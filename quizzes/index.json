@@ -1,6 +1,11 @@
 {
  "quizzes": [
   {
+   "date": "2026-11-29",
+   "theme": "Second-order effects and hidden incentives",
+   "count": 30
+  },
+  {
    "date": "2026-11-28",
    "theme": "Honest signals and safe defaults",
    "count": 30
