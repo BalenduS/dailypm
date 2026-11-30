@@ -1,6 +1,11 @@
 {
  "quizzes": [
   {
+   "date": "2026-11-30",
+   "theme": "Second looks: what the obvious answer hides",
+   "count": 30
+  },
+  {
    "date": "2026-11-29",
    "theme": "Second-order effects and hidden incentives",
    "count": 30

@@ -1,0 +1,527 @@
+{"date": "2026-11-30", "theme": "Second looks: what the obvious answer hides", "questions": [
+{"topic": "Product Sense", "concept": "Rebasing a course schedule after missed days to remove backlog guilt", "difficulty": "hard",
+ "question": "You're the PM for an online upskilling app with daily lessons on a fixed 60-day schedule. Data shows learners who miss 3+ days rarely return, and interviews reveal they feel 'too far behind' when they see a pile of overdue lessons. What is the best product response?",
+ "options": [
+  "Offer a one-tap 'reset my plan' that re-spreads remaining lessons from today, with no overdue count",
+  "Send more frequent push reminders once a learner has missed two consecutive days",
+  "Shorten every lesson to five minutes so learners can catch up on the backlog quickly",
+  "Add a leaderboard so lapsed learners see peers progressing and feel motivated to return"
+ ],
+ "answer": 0,
+ "explanation": "The churn trigger is emotional: a visible backlog turns a small lapse into a feeling of failure, so learners avoid the app entirely. Letting them rebase the plan from today removes the backlog without removing the content, so returning feels like a fresh start rather than a debt. Reminders and shorter lessons treat symptoms; the real pain is the guilt the overdue state creates.",
+ "rationales": [
+  "Correct: it removes the exact source of avoidance (the overdue pile) while keeping the full curriculum, making the return cost low.",
+  "Reminders bring users back to the same overwhelming backlog, so they reinforce the guilt and can increase opt-outs.",
+  "Shorter lessons help a little, but the overdue count is still visible and the learner still feels behind; it also changes the product for everyone.",
+  "Seeing others progress widens the felt gap for someone already behind; social comparison tends to demotivate lapsed users."
+ ],
+ "interview_tip": "Interviewers want you to find the emotional mechanism behind churn before solutioning. Name the insight ('the backlog is the pain') and design the return moment."},
+
+{"topic": "Product Sense", "concept": "Shared group cart with per-person items and a lock time for office lunch orders", "difficulty": "medium",
+ "question": "On a food-delivery app, office teams order lunch together but one person collects everyone's choices over chat, places a single order, and then chases colleagues for money. Which feature best addresses the core pain?",
+ "options": [
+  "A shared cart link where each colleague adds and pays for their own items before a lock time",
+  "A bigger discount for orders above a minimum value to reward group ordering",
+  "A saved 'office address' so the organiser doesn't retype the delivery location",
+  "A repeat-last-order button so the organiser can reorder the team's usual items"
+ ],
+ "answer": 0,
+ "explanation": "The organiser carries two burdens: collecting choices and collecting money. A shared cart with individual payment and a cut-off time removes both, while still producing one delivery. The other options make the order cheaper or faster to place but leave the coordination and repayment work with one person.",
+ "rationales": [
+  "Correct: it moves choice entry and payment to each person and the lock time ends open-ended waiting, solving both coordination and repayment.",
+  "A discount may increase group orders, but the organiser still gathers choices and chases payments; it treats price, not effort.",
+  "Saving the address removes a tiny step; the expensive work is gathering items and money, which is untouched.",
+  "Reorder helps when choices repeat, but colleagues' choices change daily and payment collection is still manual."
+ ],
+ "interview_tip": "Identify the user doing invisible work (the organiser) and solve for them. Strong answers mention edge cases like late joiners and who pays the delivery fee."},
+
+{"topic": "Product Sense", "concept": "Grouping near-duplicate photos with a suggested best shot", "difficulty": "medium",
+ "question": "A phone gallery app's users take 5–10 shots of the same moment and later complain the gallery is cluttered and storage fills up, yet they rarely delete anything. What is the most effective solution?",
+ "options": [
+  "Stack near-duplicate shots under one suggested best photo, with one tap to delete the rest",
+  "Show a storage-usage bar on the gallery home screen to prompt users to delete",
+  "Offer a paid cloud storage upgrade when the device is close to being full",
+  "Automatically delete photos that have not been viewed in more than a year"
+ ],
+ "answer": 0,
+ "explanation": "Users don't delete because choosing among near-identical shots is tedious and they fear losing the good one. Grouping duplicates and pre-selecting the best makes the decision easy while keeping control with the user. It fixes clutter immediately (one stack instead of ten tiles) and makes cleanup a one-tap action.",
+ "rationales": [
+  "Correct: it removes the effort and fear behind not deleting, and declutters the view even before anything is deleted.",
+  "A storage bar adds pressure but doesn't make the tedious choice any easier, so most users still won't act.",
+  "Upselling storage addresses space but not clutter, and pushes cost onto users for a problem the product can solve.",
+  "Auto-deleting by age destroys memories users may value; it's irreversible and would badly damage trust."
+ ],
+ "interview_tip": "Ask why users don't already do the obvious thing (delete). Solutions that lower decision effort and keep user control score well."},
+
+{"topic": "Product Sense", "concept": "Inline field validation instead of on-submit error lists", "difficulty": "easy",
+ "question": "A loan application form shows all errors only after the user taps Submit, and many users abandon at that point. Which change most directly reduces this drop-off?",
+ "options": [
+  "Validate each field as the user completes it, showing the fix right beside that field",
+  "Move the Submit button higher on the page so users reach it sooner",
+  "Show a summary of all errors in a banner at the top of the page after submit",
+  "Remove all optional fields from the form so fewer can be filled wrongly"
+ ],
+ "answer": 0,
+ "explanation": "Errors found at submit force users to scroll back, hunt for problems and re-enter data, which feels like a setback at the finish line. Inline validation catches mistakes while the user's attention is on that field, so they're fixed in seconds. It turns one big failure moment into small, easy corrections.",
+ "rationales": [
+  "Correct: errors are caught in context at the moment of entry, so there's no end-of-form failure that triggers abandonment.",
+  "Button position doesn't change when or how errors appear; users still hit the same failure after submitting.",
+  "A summary banner still surfaces errors late and away from the fields, so users still have to hunt for them.",
+  "Removing optional fields may help a little, but required fields still fail late; it doesn't fix the feedback timing."
+ ],
+ "interview_tip": "Basic UX principles come up as quick checks in product-sense rounds. Tie the fix to the user's moment of attention, not just to fewer fields."},
+
+{"topic": "Metrics", "concept": "Falling ARPU after a low-price tier expands the paying base", "difficulty": "hard",
+ "question": "A music app launched a cheaper 'Lite' plan. A month later, ARPU (revenue per paying user) is down 12% and the CFO calls the launch a failure. Total subscription revenue is up 9%. What's the best reading?",
+ "options": [
+  "ARPU fell because many new, lower-paying subscribers joined; check cannibalisation of existing premium users before judging",
+  "The launch failed: falling ARPU means each customer is now worth less, so the plan should be withdrawn",
+  "The launch clearly succeeded: total revenue is up, so no further analysis of the plan mix is needed",
+  "ARPU dropped due to seasonality; compare it with the same month last year to confirm the decline"
+ ],
+ "answer": 0,
+ "explanation": "ARPU is an average, so adding many lower-priced subscribers lowers it even if no one pays less than before. The key question is mix: how much of Lite came from new payers versus existing premium users downgrading. If most Lite users are incremental, the launch grows revenue; if many are downgraders, it may be eroding the core.",
+ "rationales": [
+  "Correct: it explains the drop as composition, then names the real risk to check — premium users trading down.",
+  "This treats an average as if every customer's value fell; with revenue up, the decline is mostly from adding cheaper payers.",
+  "Revenue up is encouraging but could hide downgrades that hurt long-term revenue; the mix still needs checking.",
+  "Seasonality is a fair check in general, but a new cheaper tier is a much more direct explanation for a lower average."
+ ],
+ "interview_tip": "Root-cause questions reward splitting an average into its parts (who joined, who moved). Say what you'd check next, not just the verdict."},
+
+{"topic": "Metrics", "concept": "Dead-end rate: sessions ending on an error or empty screen", "difficulty": "medium",
+ "question": "You want a single health metric for a travel app's discovery flow that captures 'users got stuck'. Which is the best choice?",
+ "options": [
+  "Share of sessions whose last screen was an error, an empty result, or a page with no next action",
+  "Average number of screens viewed per session in the discovery flow",
+  "Total sessions per day that include at least one discovery screen",
+  "Share of sessions in which the user opened the help centre"
+ ],
+ "answer": 0,
+ "explanation": "Getting stuck shows up as sessions that end where users had nowhere useful to go: errors, zero results or dead-end pages. Measuring the share of sessions ending there points directly at broken or empty states you can fix. Screen counts and session volumes can rise for good or bad reasons and don't isolate the stuck experience.",
+ "rationales": [
+  "Correct: it directly measures the failure state and each dead-end type points to a specific fix.",
+  "More screens could mean engaged browsing or users wandering lost; the metric is ambiguous.",
+  "Volume tells you how many people reached discovery, not whether they got stuck there.",
+  "Help-centre visits catch some stuck users, but most stuck users just leave without seeking help."
+ ],
+ "interview_tip": "When asked for a metric for a 'bad experience', pick one that measures the failure state directly and is actionable. Mention how you'd break it down by cause."},
+
+{"topic": "Metrics", "concept": "Non-linear journeys break strict ordered-funnel analysis", "difficulty": "medium",
+ "question": "Your funnel report requires users to go Search → Product page → Cart → Checkout in order. It shows only 2% reach checkout, but finance says 6% of visitors buy. What most likely explains the gap?",
+ "options": [
+  "Many buyers skip or reorder steps (e.g., buying from wishlists or reorder links), so a strict ordered funnel misses them",
+  "Finance is counting refunded orders, which inflates their conversion figure relative to the funnel",
+  "The funnel is losing data because analytics events are sampled at a fixed rate of 50%",
+  "Users who buy on the website are not tracked by the app's analytics at all"
+ ],
+ "answer": 0,
+ "explanation": "Real journeys rarely follow one linear path: users buy from wishlists, reorder buttons, notifications or direct links, skipping search entirely. A strict ordered funnel only counts users who did every step in sequence, so it undercounts conversion. Looking at paths into checkout, or using a less strict funnel definition, reconciles the numbers.",
+ "rationales": [
+  "Correct: strict sequencing drops everyone who took another path, which explains a large, systematic undercount.",
+  "Refunds could add a small gap but wouldn't triple the rate; it doesn't explain why the funnel is so low.",
+  "Uniform sampling scales counts down evenly at every step, so the conversion ratio would stay roughly the same.",
+  "Possible in some setups, but if web were untracked, the question would be about tracking scope, not funnel shape; it's less likely than path variety."
+ ],
+ "interview_tip": "When two numbers disagree, interviewers want you to question the definitions first. Explaining how a metric is built is a strong execution signal."},
+
+{"topic": "Metrics", "concept": "Gross margin percentage calculation", "difficulty": "easy",
+ "question": "A D2C skincare brand earns ₹50 lakh in monthly revenue. The cost of goods sold (product, packaging, inbound freight) is ₹20 lakh. What is its gross margin?",
+ "options": ["60%", "40%", "150%", "250%"],
+ "answer": 0,
+ "explanation": "Gross margin = (Revenue − COGS) ÷ Revenue = (50 − 20) ÷ 50 = 60%. It shows how much of each rupee of sales is left to pay for marketing, delivery, salaries and profit. COGS is divided by revenue, not the other way round.",
+ "rationales": [
+  "Correct: (50 − 20) / 50 = 0.6, so 60% of revenue remains after product costs.",
+  "40% is COGS as a share of revenue (20/50), the opposite of gross margin.",
+  "150% is the markup on cost ((50 − 20)/20); markup and margin are often confused.",
+  "250% is revenue divided by COGS (50/20), a ratio not used as gross margin."
+ ],
+ "interview_tip": "Business-literacy checks like margin vs markup come up in strategy and analytical rounds. Say the formula aloud before computing."},
+
+{"topic": "Experimentation", "concept": "Early-exposure bias: frequent users dominate the first days of a test", "difficulty": "hard",
+ "question": "You launch an A/B test on a news app's home feed, randomising users at their first visit after launch. After 2 days the lift in articles read is +8%; by day 14 it settles at +3%. No novelty effect is found. What most likely explains the shrinking lift?",
+ "options": [
+  "Daily heavy users entered the test first and respond more; lighter users joined later and diluted the effect",
+  "The test was underpowered, so the true effect is likely still +8% and day 14 is noise",
+  "Control users learned about the new feed from friends and began copying the behaviour",
+  "A bug was introduced in the treatment around day 7 and reduced the effect"
+ ],
+ "answer": 0,
+ "explanation": "When users enter a test on their first visit, the earliest sample is skewed toward frequent visitors, who can react differently from occasional users. As lighter users accumulate, the sample becomes representative and the average effect moves toward its true population value. That's why tests should run long enough to reach the full user mix, and why early reads should be segmented by user frequency.",
+ "rationales": [
+  "Correct: entry timing skews the early sample toward heavy users; the later lift reflects the full population.",
+  "Early estimates are less reliable, not more; day 14 has far more data, so it's the better estimate.",
+  "Spillover to control is possible in social products, but a feed layout is hard to copy, and nothing points to contamination.",
+  "A bug is possible but is an unsupported guess; a smooth decline fits sample composition better than a sudden break."
+ ],
+ "interview_tip": "Saying who is in the sample on day 1 versus day 14 shows real experiment maturity. Suggest segmenting the lift by visit frequency to confirm it."},
+
+{"topic": "Experimentation", "concept": "Volatile daily lift early in a test reflects small samples, not real reversals", "difficulty": "medium",
+ "question": "Three days into a planned 14-day test, the daily lift chart has gone +6%, −4%, +5%. A stakeholder wants to stop because 'the feature is inconsistent'. What's the best response?",
+ "options": [
+  "Explain that small daily samples are noisy; keep the test to its planned length and judge the cumulative result",
+  "Stop the test now, because the change in sign shows the feature has an unstable effect on users",
+  "Extend the test to 60 days so that the daily chart stops swinging between positive and negative",
+  "Switch the readout to day 2 only, since that was the day with the clearest positive signal"
+ ],
+ "answer": 0,
+ "explanation": "Each day's lift is calculated on a small slice of data, so large swings, even changes of sign, are expected early in a test. The planned duration was sized to get a stable cumulative estimate; reacting to daily noise leads to bad calls. Sticking to the plan and reading the cumulative effect with its confidence interval is the disciplined answer.",
+ "rationales": [
+  "Correct: daily swings are expected from small samples; the pre-planned cumulative read is the valid decision point.",
+  "A sign change on tiny daily samples is noise, not evidence of an unstable feature; stopping now wastes the test.",
+  "Extending far beyond the plan without reason wastes traffic; the planned length was sized for a stable estimate.",
+  "Choosing the best-looking day is cherry-picking and badly inflates false positives."
+ ],
+ "interview_tip": "Interviewers test whether you can hold experiment discipline under stakeholder pressure. Explain the statistics in plain words and keep to the plan."},
+
+{"topic": "Estimation", "concept": "Annual RO water-purifier filter replacements in urban India", "difficulty": "medium",
+ "question": "Roughly how many water-purifier filter replacement kits are sold each year to urban Indian households?",
+ "options": ["About 30 million", "About 3 million", "About 150 million", "About 300 million"],
+ "answer": 0,
+ "explanation": "Urban India has about 500 million people; at ~4 per household that's ~125 million households. If ~25% own an RO/UV purifier, that's ~30 million purifiers. Filters (sediment/carbon sets) are typically replaced about once a year, giving roughly 30 million kits annually.",
+ "rationales": [
+  "Correct: ~125M urban households × ~25% ownership × ~1 replacement per year ≈ 30M.",
+  "3 million implies only ~2–3% ownership or replacements once a decade, both far too low for urban India.",
+  "150 million exceeds the number of urban households, so it would need every home to change filters more than once a year.",
+  "300 million is about two kits per urban household per year even if every home had a purifier."
+ ],
+ "interview_tip": "State households, penetration and replacement frequency as separate assumptions. Sanity-check that the answer doesn't exceed the household count."},
+
+{"topic": "Estimation", "concept": "Daily airport lounge visits from departing passengers and eligibility", "difficulty": "easy",
+ "question": "An airport handles about 40 million passengers a year. Roughly how many lounge visits happen there per day?",
+ "options": ["About 4,000", "About 400", "About 20,000", "About 55,000"],
+ "answer": 0,
+ "explanation": "40M passengers a year is ~110,000 a day, about half departing, so ~55,000 departures daily. If ~20% have access (premium cards, business class, memberships) and ~35% of those use it on a given trip, that's about 7% of departures ≈ 4,000 visits a day. Arrivals rarely use lounges, so starting from departures matters.",
+ "rationales": [
+  "Correct: ~55k departures × ~20% eligible × ~35% usage ≈ 4,000.",
+  "400 implies under 1% of departing passengers use lounges, too low given widespread card-based access.",
+  "20,000 implies over a third of all departing passengers visit a lounge, far above realistic eligibility.",
+  "55,000 is every departing passenger visiting a lounge, which ignores eligibility completely."
+ ],
+ "interview_tip": "Start from the right base population (departures, not total passengers). Interviewers reward naming the funnel: eligible, then actually using."},
+
+{"topic": "Strategy", "concept": "Judo strategy: staying small to avoid triggering incumbent retaliation", "difficulty": "hard",
+ "question": "A startup sells low-cost accounting software to freelancers, a segment the dominant SME accounting incumbent largely ignores. Investors push it to immediately target the incumbent's core mid-size business customers. What's the strongest strategic argument for waiting?",
+ "options": [
+  "Staying in a niche the incumbent doesn't value avoids provoking a price or feature response while the startup builds strength",
+  "Mid-size businesses never switch accounting software, so that market can't be won at any point",
+  "Freelancers have higher lifetime value than mid-size businesses, so they're the better long-term segment",
+  "Competing on the incumbent's core customers is illegal under competition law until the startup is profitable"
+ ],
+ "answer": 0,
+ "explanation": "A small entrant's advantage is that it isn't worth an incumbent's attention. Attacking the core early invites retaliation — price cuts, bundling, sales pressure — that the startup can't yet absorb. Growing in a segment the incumbent undervalues builds product, brand and cash first, so the eventual move upmarket happens from strength. This is the 'puppy dog' idea in judo strategy.",
+ "rationales": [
+  "Correct: it names the real risk (incumbent retaliation) and the benefit of staying below its radar while building capability.",
+  "Overstated: switching is hard but happens; this argument would rule out ever moving upmarket, which isn't the claim.",
+  "Freelancers usually have lower LTV; the case for waiting is about competitive response, not segment value.",
+  "Competition law limits dominant firms' abuse, not entrants' targeting; there's no such restriction."
+ ],
+ "interview_tip": "Strategy rounds reward thinking about how competitors will react, not just market size. Name the incumbent's likely move and how your plan avoids it."},
+
+{"topic": "Strategy", "concept": "Cross-border arbitrage risk from regional price gaps", "difficulty": "medium",
+ "question": "A design-software company prices its annual plan at $240 in the US and the equivalent of $60 in India. US users begin buying Indian plans via VPNs. What's the best way to protect regional pricing?",
+ "options": [
+  "Tie the regional price to a local payment method or billing address, not just the user's IP location",
+  "Raise the Indian price to match the US price so there is no gap to exploit",
+  "Remove regional pricing in India and instead offer occasional global discount codes",
+  "Allow it, since any VPN purchase is still revenue the company would otherwise lose"
+ ],
+ "answer": 0,
+ "explanation": "Regional pricing only works if the company can stop customers in high-price markets from buying the low price. IP location is trivially spoofed, while local payment instruments and billing addresses are much harder to fake. Tightening the eligibility check keeps the lower price for its intended market without raising it for real local users.",
+ "rationales": [
+  "Correct: it fixes the leak at the eligibility check while keeping affordable prices for the intended market.",
+  "Matching prices stops arbitrage but prices out the Indian market that regional pricing was meant to win.",
+  "Global codes leak to the same users and lose the targeted affordability the regional price provides.",
+  "Each VPN purchase is a US customer paying a quarter of their price; at scale this erodes the main revenue base."
+ ],
+ "interview_tip": "Show you understand price discrimination needs fences that are hard to cross. Naming the fence (payment method) is the concrete answer interviewers look for."},
+
+{"topic": "Strategy", "concept": "Early-bird ticket tiers to de-risk event demand", "difficulty": "easy",
+ "question": "A conference organiser sells cheaper 'early-bird' tickets for the first six weeks. What's the main business reason?",
+ "options": [
+  "To pull sales forward, giving early cash and a demand signal while charging later buyers more",
+  "To lower the average ticket price so that the event looks more accessible in marketing",
+  "To reduce total attendance so the venue isn't overcrowded on the day",
+  "To comply with consumer rules requiring a discounted option for every event"
+ ],
+ "answer": 0,
+ "explanation": "Early-bird pricing rewards people who commit early, giving the organiser cash for deposits and an early read on demand. It also separates price-sensitive planners from late buyers who are less price-sensitive and pay full price. It's a form of price discrimination by purchase time that also reduces risk.",
+ "rationales": [
+  "Correct: early cash, an early demand signal and charging less price-sensitive late buyers more are the core benefits.",
+  "Accessibility is a side effect at most; the main goal is timing and segmenting buyers, not a lower average.",
+  "Early-bird pricing increases early sales; it isn't a tool for capping attendance.",
+  "There's no general rule requiring a discounted ticket; it's a commercial choice."
+ ],
+ "interview_tip": "Link pricing tactics to the business problem they solve (cash flow, uncertainty, segmentation). That framing is what strategy interviewers look for."},
+
+{"topic": "Execution", "concept": "Comparing story-point velocity across teams is meaningless", "difficulty": "easy",
+ "question": "A director asks you to rank five engineering teams by their average sprint velocity in story points. What's the best response?",
+ "options": [
+  "Explain that each team sizes points differently, so cross-team velocity isn't comparable; suggest outcome measures instead",
+  "Agree, since velocity is the standard way to compare productivity between teams",
+  "Ask every team to double its estimates so their velocities are on the same scale",
+  "Rank them by velocity but divide each team's points by its number of engineers first"
+ ],
+ "answer": 0,
+ "explanation": "Story points are relative to each team's own reference stories, so a '5' on one team means something different on another. Ranking teams by velocity encourages point inflation without more value delivered. Velocity is useful for a team's own planning; comparisons should use outcomes, cycle time or delivered goals.",
+ "rationales": [
+  "Correct: points are team-relative, and using them for comparison invites gaming; outcomes are a fairer lens.",
+  "Velocity is a planning tool within one team, not a cross-team productivity metric.",
+  "Rescaling estimates doesn't create a shared unit; it just changes numbers on an arbitrary scale.",
+  "Per-engineer adjustment still compares numbers on different scales, and it adds individual pressure to inflate."
+ ],
+ "interview_tip": "This tests whether you know agile measures and their limits. Strong answers redirect to what the director actually wants to know."},
+
+{"topic": "Execution", "concept": "Wait time in hand-offs dominates lead time (flow efficiency)", "difficulty": "medium",
+ "question": "A feature took 40 days from approval to release. Engineers report about 8 days of hands-on work; the rest was waiting for design review, security review and QA slots. What should the PM focus on to speed up delivery?",
+ "options": [
+  "Cut waiting between hand-offs, for example with scheduled review slots or embedding reviewers in the team",
+  "Ask engineers to estimate more carefully so the 8 days of build work can be shortened",
+  "Add two more engineers to the team so coding work is spread across more people",
+  "Skip the security review for features that are considered low-risk by the team"
+ ],
+ "answer": 0,
+ "explanation": "Only 20% of the lead time was active work (8 of 40 days), so the biggest gains come from reducing queues between steps. Making reviews predictable or moving reviewers closer to the team attacks the 32 waiting days. Speeding up coding, or adding people, optimises the smaller part of the problem.",
+ "rationales": [
+  "Correct: flow efficiency is 20%, so removing wait time is where most of the speed-up lives.",
+  "Even halving the build time saves 4 days; the 32 days of waiting are untouched.",
+  "More engineers speed up only the hands-on part and add coordination; the queues stay the same.",
+  "Skipping reviews trades speed for risk and is a governance decision; fixing queues avoids that trade-off."
+ ],
+ "interview_tip": "Showing you look at the whole system, not just engineering speed, signals strong execution thinking. Quote the ratio of work time to wait time."},
+
+{"topic": "Execution", "concept": "Re-planning after losing team capacity mid-quarter", "difficulty": "hard",
+ "question": "Halfway through a quarter, two of your six engineers leave. You committed three projects to leadership: a contractual enterprise feature (due date in contract), a growth experiment, and a platform refactor. What's the best first move?",
+ "options": [
+  "Re-plan with the team around the contractual commitment, pause or descope the others, and tell leadership the new plan now",
+  "Keep all three projects and ask the remaining engineers to work extra hours until replacements arrive",
+  "Pause all three projects until replacement engineers are hired and fully onboarded",
+  "Drop the contractual feature, since growth work has more upside, and tell the customer later"
+ ],
+ "answer": 0,
+ "explanation": "Losing a third of capacity makes the original plan unrealistic, so the PM should re-prioritise immediately rather than hope. The contractual feature carries a fixed external obligation, so it comes first; the others are paused or reduced. Telling leadership early with a clear new plan preserves trust and lets them change priorities if they disagree.",
+ "rationales": [
+  "Correct: it faces the capacity change, protects the hard commitment, and communicates early with a concrete plan.",
+  "Overtime for a whole quarter leads to burnout and more departures; it hides the problem instead of re-planning.",
+  "Hiring and onboarding take months; pausing everything misses the contract date and stalls the team.",
+  "Breaking a contractual commitment without telling the customer damages trust and may carry penalties."
+ ],
+ "interview_tip": "Interviewers look for fast re-prioritisation using clear criteria (external commitments first) and proactive communication. Say who you'd tell and when."},
+
+{"topic": "Behavioural", "concept": "Declining a customer's offer to share a competitor's confidential pricing deck", "difficulty": "hard",
+ "question": "During a renewal call, a friendly enterprise customer offers to forward you a competitor's confidential pricing proposal 'to help you beat it'. What do you do?",
+ "options": [
+  "Politely decline, explain you can't take confidential materials, and ask what matters most to them in the decision",
+  "Accept it but only share it with your sales leader so it doesn't spread widely",
+  "Accept it, since the customer offered it freely and you didn't ask for it",
+  "Decline it, but ask the customer to read out the key price points on the call instead"
+ ],
+ "answer": 0,
+ "explanation": "A competitor's confidential proposal is usually covered by an NDA between that vendor and the customer, so using it creates legal and ethical risk for you and the customer. Declining protects integrity, and asking about the customer's priorities gets the useful information — what they value — legitimately. It also shows the customer you'd protect their confidential information the same way.",
+ "rationales": [
+  "Correct: it avoids misusing confidential information and still gathers useful insight through a fair question.",
+  "Limiting who sees it doesn't make using it acceptable; the issue is receiving and using it at all.",
+  "Being offered it doesn't remove the confidentiality obligation; it may still breach the customer's NDA.",
+  "Reading it out is the same information in another form; it's still misuse of confidential material."
+ ],
+ "interview_tip": "Integrity questions test whether you hold the line even when it costs you. Strong answers decline cleanly and still find a fair way to win."},
+
+{"topic": "Behavioural", "concept": "Reporting a missed quarterly goal without excuses", "difficulty": "hard",
+ "question": "Your team missed its quarterly activation goal (reached 18% vs a 25% target). In the business review, how should you present it?",
+ "options": [
+  "State the miss first, explain what you learned about why, and present the changes you're making with a revised target",
+  "Lead with the projects you shipped this quarter to show the team worked hard",
+  "Show that activation rose from 15%, framing the result as a strong improvement on last quarter",
+  "Explain that the target was set before the market slowed, so the miss reflects external conditions"
+ ],
+ "answer": 0,
+ "explanation": "Leaders trust PMs who state results plainly and own them. Leading with the miss, then the diagnosis and a concrete plan, shows accountability and learning. Effort, reframing or external causes may be partly true, but leading with them looks defensive and delays the real discussion.",
+ "rationales": [
+  "Correct: bottom line first, then cause and corrective action — clear ownership plus a path forward.",
+  "Shipping output isn't the outcome that was promised; leading with effort avoids the result.",
+  "Progress is worth mentioning, but using it to cover the miss reads as spin and damages credibility.",
+  "External factors may matter, but opening with them sounds like excuses; mention them inside the diagnosis."
+ ],
+ "interview_tip": "Amazon-style 'tell me about a time you failed' questions reward ownership and specific learnings. Spend most of your answer on what you changed."},
+
+{"topic": "Behavioural", "concept": "Balancing one internal consumer's API request against other consumers", "difficulty": "medium",
+ "question": "You own an internal payments API used by eight teams. One high-profile team asks you to change a response field's format to suit them, which would break three other teams. What's the best approach?",
+ "options": [
+  "Understand their need, then offer a non-breaking option such as a new field or version, agreed with the other teams",
+  "Make the change since that team is high-profile, and give the other teams a week to adapt",
+  "Refuse the request because the API contract can never change once other teams depend on it",
+  "Ask the requesting team to transform the field in their own code and close the request"
+ ],
+ "answer": 0,
+ "explanation": "As a platform owner, your job is to serve all consumers, not just the loudest one. Starting from their underlying need often reveals a non-breaking solution, like an added field or new version, that meets it without hurting others. Including affected teams keeps trust and avoids surprise breakages.",
+ "rationales": [
+  "Correct: it serves the requester's need while protecting other consumers, and involves those affected.",
+  "Breaking three teams for one creates incidents and erodes trust in the platform; influence shouldn't override the contract.",
+  "Contracts can evolve safely through versioning; a flat no ignores a possibly valid need.",
+  "Sometimes right, but closing it without understanding the need misses a chance to improve the platform."
+ ],
+ "interview_tip": "Platform-PM scenarios test fairness across stakeholders. Strong answers find a third option instead of picking a winner."},
+
+{"topic": "AI Product", "concept": "Companies are liable for what their support chatbot promises", "difficulty": "medium",
+ "question": "An airline's support chatbot told a customer they could claim a bereavement refund after travel, contradicting the actual policy. The customer sued. What's the key product lesson from cases like this?",
+ "options": [
+  "Treat bot answers as company statements: ground policy answers in approved text and test them before launch",
+  "Add a disclaimer that the bot can be wrong, which removes the company's responsibility for its answers",
+  "Avoid using chatbots for customer support entirely until models no longer make mistakes",
+  "Let the bot answer freely but have humans review every conversation after it ends"
+ ],
+ "answer": 0,
+ "explanation": "In Moffatt v. Air Canada (2024), a Canadian tribunal held the airline responsible for its chatbot's incorrect refund statement, rejecting the idea that the bot was a separate entity. The product lesson is that a bot speaks for the company, so policy answers should come from approved sources and be tested. Disclaimers don't replace accuracy where customers rely on the answer.",
+ "rationales": [
+  "Correct: grounding high-stakes policy answers in approved content and testing them addresses the real liability.",
+  "In the Air Canada case a general warning didn't shield the company; customers can reasonably rely on the bot.",
+  "Overcorrection: chatbots add value when high-risk answers are controlled; a blanket ban isn't necessary.",
+  "After-the-fact review catches mistakes only after the customer has relied on them; it doesn't prevent harm."
+ ],
+ "interview_tip": "AI PM interviews increasingly ask about accountability for model outputs. Cite the risk, then the design control you'd put in place."},
+
+{"topic": "AI Product", "concept": "Synthetic LLM personas can't replace real user research", "difficulty": "medium",
+ "question": "To save time, a team proposes 'interviewing' 50 LLM-generated personas instead of real users to validate a new budgeting feature. What's the main problem?",
+ "options": [
+  "LLM personas reflect patterns in training data, not your users' real behaviour, so they can't reveal unknown needs",
+  "LLM personas are too expensive to generate at scale compared with real interviews",
+  "LLMs refuse to role-play as users, so the interviews would produce no usable answers",
+  "Fifty personas is too few; the approach works well once you generate over a thousand"
+ ],
+ "answer": 0,
+ "explanation": "A model can only recombine what it has seen; it tends to produce plausible, average answers and agrees with the framing it's given. Discovery is meant to surface surprises — real constraints, workarounds and contexts — that the team doesn't know yet. Synthetic personas can help draft questions or hypotheses, but validation needs real users.",
+ "rationales": [
+  "Correct: synthetic answers are plausible averages without real context, so they can't surface true unknowns or validate demand.",
+  "Generating personas is cheap; cost isn't the problem.",
+  "LLMs readily role-play; the issue is the quality and grounding of answers, not refusal.",
+  "More synthetic personas repeat the same biases; sample size doesn't fix a source with no real behaviour."
+ ],
+ "interview_tip": "Interviewers like PMs who use AI to speed up research without faking evidence. Say where synthetic data helps (prep) and where it doesn't (validation)."},
+
+{"topic": "AI Product", "concept": "Human agreement as the ceiling for measurable model accuracy", "difficulty": "hard",
+ "question": "Your content-classification model scores 82% agreement with human labels. Leadership wants 95% before launch. Two expert labellers agree with each other only 84% of the time on the same items. What should you tell leadership?",
+ "options": [
+  "With humans agreeing only 84%, 95% against one labeller isn't measurable; tighten guidelines or use adjudicated labels first",
+  "The model is close to 95%; a few more weeks of fine-tuning should close the remaining gap",
+  "The model is already better than humans, so it should be launched without any further evaluation",
+  "Switch to a larger model, since larger models typically reach 95% on any labelling task"
+ ],
+ "answer": 0,
+ "explanation": "If experts disagree on 16% of items, the labels themselves are noisy or the task is ambiguous, so agreement with a single labeller has a ceiling around human agreement. Pushing to 95% would mean fitting one labeller's quirks. The fix is clearer guidelines, adjudicated labels, or a different target such as matching expert consensus.",
+ "rationales": [
+  "Correct: it identifies label noise as the limit and proposes fixing the measurement before chasing the target.",
+  "More tuning can't exceed the reliability of the labels it's measured against.",
+  "82% is below human agreement (84%), so the model isn't better than humans; it still needs evaluation.",
+  "Model size can't fix ambiguous labels; the target is limited by the data, not the model."
+ ],
+ "interview_tip": "Questioning the eval before the model is a strong AI-PM signal. Mention inter-annotator agreement and adjudication by name."},
+
+{"topic": "AI Product", "concept": "Reference-guided grading for LLM judges", "difficulty": "medium",
+ "question": "Your LLM judge scoring a tax-help assistant often marks confidently wrong answers as correct. What's the most effective improvement?",
+ "options": [
+  "Give the judge an expert-written reference answer for each question and grade against it",
+  "Raise the judge model's temperature so it explores more varied judgements",
+  "Ask the judge to rate each answer on a 1–10 scale instead of pass/fail",
+  "Have the judge grade only the length and formatting of each answer"
+ ],
+ "answer": 0,
+ "explanation": "Without a reference, the judge must know the correct tax rule itself, and it's easily fooled by fluent, confident answers. Supplying an expert reference turns grading into a comparison task, which LLMs do much more reliably. This is especially important in specialised domains where the judge's own knowledge is weak.",
+ "rationales": [
+  "Correct: a reference answer gives the judge ground truth, so confident but wrong answers get caught.",
+  "Higher temperature makes judgements more random, not more accurate.",
+  "A finer scale doesn't give the judge the missing knowledge; it usually makes grades less consistent.",
+  "Length and formatting ignore correctness, which is the exact failure you need to catch."
+ ],
+ "interview_tip": "Show you know how to make evals trustworthy, not just how to run them. Mention spot-checking the judge against human grades too."},
+
+{"topic": "AI Product", "concept": "Countering shadow AI use with a sanctioned enterprise tool", "difficulty": "easy",
+ "question": "A company finds employees are pasting customer data into personal consumer AI chatbots. What's the most effective first response for the internal tools PM?",
+ "options": [
+  "Provide an approved AI assistant with enterprise data protections and make it easy to access",
+  "Block all AI websites on the company network and take no further action",
+  "Send a company-wide email reminding staff that customer data is confidential",
+  "Ask managers to review each employee's browser history for AI chatbot use"
+ ],
+ "answer": 0,
+ "explanation": "Employees use unapproved tools because the tools help them get work done. Offering a sanctioned assistant with proper data protections meets that need safely, so people switch instead of working around rules. Blocks and reminders alone tend to push usage to personal devices.",
+ "rationales": [
+  "Correct: it meets the real need safely, which is how you actually change behaviour.",
+  "Blocking without an alternative pushes usage to phones and home devices, where it's invisible.",
+  "A reminder is useful alongside a tool, but alone it rarely changes behaviour when the benefit is high.",
+  "Monitoring browser history damages trust and doesn't give people a safe way to do their work."
+ ],
+ "interview_tip": "This tests treating a policy problem as a product problem. Strong answers start with why users behave this way."},
+
+{"topic": "Technology", "concept": "Fuzzy matching (edit distance) for typo-tolerant search", "difficulty": "easy",
+ "question": "Users searching a grocery app for 'tamoto' get zero results. Which technique most directly fixes this?",
+ "options": [
+  "Fuzzy matching that returns items within a small edit distance of the typed query",
+  "Adding a database index on the product name column to speed up lookups",
+  "Caching popular search results at the CDN so they load faster",
+  "Requiring users to pick from a category list before they can search"
+ ],
+ "answer": 0,
+ "explanation": "Edit distance counts how many character changes turn one word into another; 'tamoto' is two swaps from 'tomato'. Fuzzy matching lets search return close matches, rescuing typos. Indexes and caches change speed, not which results are found.",
+ "rationales": [
+  "Correct: it tolerates small spelling errors, so misspelled queries still find the right items.",
+  "An index speeds up exact lookups but doesn't match misspellings.",
+  "Caching makes existing results faster; it can't create results for a misspelled query.",
+  "Forcing category selection adds friction and still fails on the typo itself."
+ ],
+ "interview_tip": "Technical fluency questions check you know which tool solves which problem. Pair the technique with the user outcome (fewer zero-result searches)."},
+
+{"topic": "Technology", "concept": "Cold storage tiers trade retrieval latency for lower cost", "difficulty": "easy",
+ "question": "A video app must keep users' raw uploads for 7 years for compliance, but almost nobody accesses them after 30 days. What's the best storage approach?",
+ "options": [
+  "Move files older than 30 days to an archival (cold) storage tier that's cheaper but slower to retrieve",
+  "Keep all files in the fastest storage tier so any request is served instantly",
+  "Delete files after 30 days, since users rarely access them after that point",
+  "Store all old uploads in the main application database to keep them in one place"
+ ],
+ "answer": 0,
+ "explanation": "Cloud object stores offer tiers: hot storage is fast but costs more per GB, while archival tiers are much cheaper but can take minutes to hours to retrieve. Data that must be kept but is rarely read fits cold storage, often via automatic lifecycle rules. This cuts cost while meeting the retention requirement.",
+ "rationales": [
+  "Correct: it matches cost to access pattern while still keeping data for compliance.",
+  "Paying hot-storage prices for 7 years of rarely accessed files wastes money.",
+  "Deleting breaks the 7-year compliance requirement.",
+  "Databases are expensive and poorly suited to large media files; object storage is the right home."
+ ],
+ "interview_tip": "Cost-aware infrastructure choices come up in technical PM rounds. Tie the choice to the access pattern and the requirement."},
+
+{"topic": "Growth", "concept": "Extending trials only for users who haven't activated", "difficulty": "medium",
+ "question": "A B2B analytics tool offers a 14-day trial. Users who connect a data source convert at 30%; those who don't convert at 2%. What's the best trial-extension policy?",
+ "options": [
+  "Offer a short extension, with setup help, to users near trial end who haven't yet connected a data source",
+  "Extend the trial to 30 days for every user so everyone has more time to evaluate",
+  "Offer an extension only to users who have already connected a data source and used it heavily",
+  "Never extend trials, because extensions train users to wait for more free time"
+ ],
+ "answer": 0,
+ "explanation": "Users who've activated have already seen the value and can decide; extending them mostly delays revenue. Users who haven't connected data never reached the aha moment, so extra time plus help gives them a real chance to activate. Targeting the extension keeps urgency for activated users and rescues the stalled ones.",
+ "rationales": [
+  "Correct: it puts extra time and help where activation hasn't happened yet, while keeping urgency for others.",
+  "A blanket extension delays conversion for activated users and removes urgency, without targeting the actual blocker.",
+  "Activated users have already seen the value; extending them delays payment without much gain.",
+  "A blanket no misses stalled users who would convert with a bit more time and help."
+ ],
+ "interview_tip": "Growth answers are strongest when tied to the activation event. Mention measuring the extension with a holdout."},
+
+{"topic": "Current Events", "concept": "Migrating off a retired fast mode to a cheaper successor (Claude Opus 4.8 fast mode, Nov 2026)", "difficulty": "medium",
+ "question": "The Claude API set 30 November 2026 as the removal date for fast mode on Claude Opus 4.8 (priced at $10/$50 per million input/output tokens); fast mode on Opus 5.5 is listed at $8/$40. Your coding assistant runs on Opus 4.8 fast mode. What's the best migration plan?",
+ "options": [
+  "Run your evals and latency tests on Opus 5.5 fast mode, compare cost per task, then switch before the cutoff",
+  "Swap the model name to Opus 5.5 fast mode and book a 20% cost saving, since per-token prices are 20% lower",
+  "Move to standard (non-fast) Opus 4.8 so behaviour stays exactly the same for users",
+  "Keep calling Opus 4.8 fast mode until requests start failing, then decide what to do"
+ ],
+ "answer": 0,
+ "explanation": "A new model can change output quality, verbosity and token use, so a lower per-token price doesn't guarantee a lower cost per task or the same user experience. Re-running evals, measuring latency and comparing cost per completed task before the deadline lets you migrate with evidence. Deprecations are scheduled precisely so teams can do this ahead of time.",
+ "rationales": [
+  "Correct: it checks quality, speed and per-task cost before the forced change, so the switch is safe and predictable.",
+  "Per-token savings only hold if token use stays the same; a new model may use more or fewer tokens, and quality may change.",
+  "This may keep behaviour similar, but it gives up the speed users chose fast mode for and only delays the move to a newer model.",
+  "Waiting for failures turns a planned migration into a production incident for users."
+ ],
+ "interview_tip": "AI PMs get asked how they handle model deprecations. Talk about evals, per-task cost and a dated migration plan, not just swapping a model name.",
+ "source": "https://www.datastudios.org/post/ai-api-pricing-this-week-gpt-6-cyber-gemini-omni-1-2-flash-opus-4-8-fast-mode"}
+]}
