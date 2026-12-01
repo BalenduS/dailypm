@@ -1,0 +1,667 @@
+{
+ "date": "2026-12-01",
+ "theme": "Second-order effects: when the obvious fix moves the problem",
+ "questions": [
+  {
+   "id": "2026-12-01-01",
+   "topic": "Product Sense",
+   "concept": "Pharmacist verification as the bottleneck in e-pharmacy fulfilment",
+   "difficulty": "hard",
+   "question": "You're the PM for an Indian e-pharmacy. Orders with prescription medicines take 9 hours on average to dispatch versus 40 minutes for OTC items. Digging in, you find each order waits in a queue for a licensed pharmacist to check the uploaded prescription photo, and 30% of photos are blurry or incomplete, triggering a call-back. What should you prioritise first?",
+   "options": [
+    "Show an honest 9-hour estimate at checkout so expectations match reality",
+    "Hire more pharmacists so the verification queue clears faster during peak hours",
+    "Let customers pay extra for priority verification so urgent orders skip the queue",
+    "Fix prescription capture at upload — guided photo checks, re-use of saved valid prescriptions — so fewer orders hit rework"
+   ],
+   "rationales": [
+    "Setting expectations is good hygiene, but it treats the symptom. Customers comparing with a 40-minute OTC experience will still churn.",
+    "Adding capacity helps, but it scales cost linearly and still wastes nearly a third of each pharmacist's time on bad inputs. It's the expensive answer to a quality problem.",
+    "Priority pricing reorders the queue but doesn't shorten it; most customers still wait, and charging more for medicine access is a poor trust signal.",
+    "Correct. Reducing defective inputs to the constrained step raises its effective throughput cheaply, and saved prescriptions remove repeat verification for chronic patients."
+   ],
+   "answer": 3,
+   "explanation": "The bottleneck is a scarce, regulated resource (pharmacist time), and 30% of its input is defective, so a large share of that capacity is spent on rework and call-backs. Improving input quality upstream — real-time blur detection, a checklist of required fields, re-using a still-valid prescription for refills — raises effective capacity without new headcount and shortens every order's wait. Fix the defect rate feeding the constraint before adding capacity to it.",
+   "interview_tip": "In product-sense rounds, find the constraint in the journey and ask what is feeding it. Interviewers reward candidates who spot rework hiding inside a capacity problem."
+  },
+  {
+   "id": "2026-12-01-02",
+   "topic": "Product Sense",
+   "concept": "Remote queue tokens for walk-in clinics",
+   "difficulty": "easy",
+   "question": "A chain of walk-in neighbourhood clinics asks you to improve the patient experience. Patients arrive, take a paper token and wait 60–90 minutes in a crowded room; many leave before being seen. Doctors' time is fully used. Which solution best addresses the core pain?",
+   "options": [
+    "Switch entirely to fixed appointment slots booked a day ahead",
+    "Show live wait times on a screen inside the clinic waiting room",
+    "Add more seating, a TV and water in the waiting room to make waiting more comfortable",
+    "Let patients join the queue from their phone and get a WhatsApp alert when they are about three patients away"
+   ],
+   "rationales": [
+    "Appointments remove walk-in flexibility, which is the clinic's value for sudden illness; many patients won't plan a day ahead for a fever.",
+    "Visible wait times reduce uncertainty, but only for people already in the room — they still have to stay there.",
+    "Comfort improvements help a little, but patients still lose 60–90 minutes in one place, which is the main reason they leave.",
+    "Correct. It changes the wait from physical and uncertain to remote and predictable, without changing clinic capacity or the walk-in habit."
+   ],
+   "answer": 3,
+   "explanation": "Since doctor capacity is fixed, the total wait can't shrink much — but where and how patients wait can change. A remote token with a timely alert lets patients spend the wait at home or work, keeps the walk-in model that patients value, and reduces abandonment because people no longer have to sit in a crowded room. It also smooths arrivals for the clinic.",
+   "interview_tip": "When capacity is fixed, reframe the problem from 'reduce wait' to 'reduce the cost of waiting'. Saying that out loud shows structured problem framing."
+  },
+  {
+   "id": "2026-12-01-03",
+   "topic": "Product Sense",
+   "concept": "Paid meet-and-greet to de-risk a first pet-sitting booking",
+   "difficulty": "hard",
+   "question": "On your pet-sitting marketplace, 70% of owners who view a sitter's profile never book, even for highly rated sitters. Interviews show owners are anxious about leaving their pet with a stranger for several days. Which product change best targets that anxiety?",
+   "options": [
+    "Give owners a discount on their first booking to lower the cost of trying",
+    "Add more badges to sitter profiles, such as background checks and years of experience",
+    "Offer a short, low-cost meet-and-greet or one-hour trial visit before the first multi-day booking",
+    "Show how many bookings each sitter has completed on the platform"
+   ],
+   "rationales": [
+    "A discount lowers money risk, but owners aren't worried about money — they're worried about their pet. Cheaper anxiety is still anxiety.",
+    "Badges add signals, but highly rated sitters already have strong profiles and owners still don't book. More static information doesn't remove the fear of the first handover.",
+    "Correct. Shrinking the first commitment into a low-risk trial addresses the real anxiety and gives owners direct evidence about fit with their pet.",
+    "Booking counts are social proof, similar to ratings, which already exist and aren't converting the anxious owners."
+   ],
+   "answer": 2,
+   "explanation": "The barrier isn't information or price — it's the risk of a large first commitment with a stranger. A small trial step lets owners see how the sitter handles their own pet before committing days of care, turning an abstract trust decision into first-hand evidence. It also gives sitters a chance to screen difficult pets, so both sides of the marketplace benefit.",
+   "interview_tip": "Distinguish between information gaps and risk gaps. Strong candidates match the solution to the type of barrier the research revealed."
+  },
+  {
+   "id": "2026-12-01-04",
+   "topic": "Product Sense",
+   "concept": "Landmark-based directions for users who don't navigate by street names",
+   "difficulty": "easy",
+   "question": "You're working on a maps app in Indian tier-2 cities. Many drivers and riders ignore turn-by-turn instructions like 'Turn left onto 4th Cross Road', and support tickets say 'directions are confusing'. Field research shows people give directions to each other using shops, temples and petrol pumps. What should you build first?",
+   "options": [
+    "Add a larger arrow and distance countdown to the navigation screen",
+    "Phrase instructions around well-known landmarks, such as 'Turn left after the Indian Oil petrol pump'",
+    "Add voice directions in more Indian languages using the existing instruction format",
+    "Improve the accuracy of street names and fix missing road labels in the map data"
+   ],
+   "rationales": [
+    "A clearer arrow helps at the turn itself, but doesn't fix the confusion about which turn is meant.",
+    "Correct. It aligns instructions with how people actually describe routes, which the field research revealed.",
+    "Language matters, but translating 'Turn onto 4th Cross Road' keeps the same model that confuses users.",
+    "Better data helps, but users don't navigate by street names even when they're correct — many roads have no visible signs."
+   ],
+   "answer": 1,
+   "explanation": "The research shows a mismatch between the product's mental model (named streets) and the users' mental model (landmarks). Many lanes are unsigned or locally known by other names, so even perfect street data wouldn't help. Rewriting instructions around visible landmarks meets users where they are.",
+   "interview_tip": "Ground your solution in the research detail you were given. Interviewers notice when a candidate solves the observed behaviour rather than a generic usability problem."
+  },
+  {
+   "id": "2026-12-01-05",
+   "topic": "Metrics",
+   "concept": "Quick-cancellation rate as a guardrail for one-tap ordering",
+   "difficulty": "easy",
+   "question": "A quick-commerce app launches one-tap reordering from the home screen. Orders per user go up 6%. Which guardrail metric would best reveal whether some of those orders are unintended?",
+   "options": [
+    "Time from opening the app to placing an order",
+    "Daily active users on the home screen",
+    "Average order value of one-tap orders",
+    "Share of one-tap orders cancelled within a few minutes of being placed"
+   ],
+   "rationales": [
+    "Faster time-to-order is the intended effect — it will improve whether or not orders are accidental.",
+    "DAU measures traffic to the screen, not the quality of orders placed from it.",
+    "AOV tells you about basket size, not whether the order was intended.",
+    "Correct. Fast cancellations are the clearest behavioural sign of unintended orders created by reduced friction."
+   ],
+   "answer": 3,
+   "explanation": "Making ordering faster also makes mistakes easier. Orders cancelled within minutes are a direct signal of accidental or regretted taps, and they cost the business (picking, refunds, support). Tracking this alongside the order lift tells you how much of the lift is real demand.",
+   "interview_tip": "Whenever you remove friction, name the failure that friction was preventing and pick a guardrail for it. That shows you think about both sides of a change."
+  },
+  {
+   "id": "2026-12-01-06",
+   "topic": "Metrics",
+   "concept": "Delivery time improving because far restaurants were hidden during a courier shortage",
+   "difficulty": "hard",
+   "question": "On a food-delivery app, average delivery time in one city improved from 34 to 28 minutes this week, but orders fell 9% and no product change shipped. What is the most likely explanation to check first?",
+   "options": [
+    "Customers are ordering smaller meals, which are quicker to prepare",
+    "The analytics pipeline started dropping late-delivered orders from the average",
+    "A courier shortage made the app automatically hide distant restaurants, so only short-distance orders remained",
+    "Couriers became more efficient after the recent routing algorithm update"
+   ],
+   "rationales": [
+    "Prep time is a small part of delivery time, and smaller meals wouldn't cause fewer orders.",
+    "A data issue is possible, but dropping late orders wouldn't explain a real 9% decline in orders placed. Check the supply side first.",
+    "Correct. A selection effect — removing slow orders — improves the average while reducing volume, which matches both signals.",
+    "No product change shipped this week, and efficiency gains wouldn't explain the 9% drop in orders."
+   ],
+   "answer": 2,
+   "explanation": "A faster average combined with fewer orders points to a change in which orders exist, not a faster service. Delivery apps often shrink the serviceable radius when couriers are scarce; long-distance orders disappear, the remaining mix is shorter, and the average looks better while customers lose choice. Check the radius settings and the distance mix before celebrating.",
+   "interview_tip": "In root-cause questions, look for explanations that fit every signal, not just the headline one. Saying 'the mix changed' shows you check for selection effects."
+  },
+  {
+   "id": "2026-12-01-07",
+   "topic": "Metrics",
+   "concept": "Downstream lead quality as a guardrail when shortening a demo-request form",
+   "difficulty": "medium",
+   "question": "A B2B SaaS company cuts its demo-request form from 9 fields to 3. Form completions rise 45%. Three weeks later, sales complains. Which metric should the PM have agreed on as the primary success measure?",
+   "options": [
+    "Qualified opportunities created per visitor to the demo page",
+    "Number of demos booked per week",
+    "Form completion rate on the demo-request page",
+    "Time taken to complete the form"
+   ],
+   "rationales": [
+    "Correct. It ties the change to the business outcome and accounts for both volume and quality.",
+    "Demos booked rises with any lead volume, including poor-fit leads that sales has to screen out.",
+    "Completion rate is the metric that rose — it ignores the quality drop that triggered the complaint.",
+    "Speed is the input you changed; it doesn't tell you whether the leads are worth anything."
+   ],
+   "answer": 0,
+   "explanation": "The goal of the form is pipeline, not completions. Removing qualifying fields lets more low-fit leads through, which raises completions while wasting sales time. Measuring qualified opportunities per visitor captures both the volume gain and the quality loss in one number, so the trade-off is visible before sales complains.",
+   "interview_tip": "Pick metrics as far down the funnel as you can measure in a reasonable time. Interviewers like candidates who anticipate which team will complain and why."
+  },
+  {
+   "id": "2026-12-01-08",
+   "topic": "Metrics",
+   "concept": "View-weighted time-to-removal for harmful content",
+   "difficulty": "medium",
+   "question": "A social app's trust and safety team reports a median time-to-removal of 2 hours for harmful posts. Leadership wants one metric that better reflects user harm. Which is best?",
+   "options": [
+    "Percentage of reports reviewed within one hour",
+    "Views that harmful posts received before removal, as a share of total views",
+    "Mean time-to-removal instead of the median",
+    "Number of harmful posts removed per day"
+   ],
+   "rationales": [
+    "Report review speed ignores content nobody reports and treats a low-reach post the same as a viral one.",
+    "Correct. Exposure-weighting measures what users actually saw, which is the harm leadership cares about.",
+    "The mean is more sensitive to slow cases but still treats every post equally regardless of how many people saw it.",
+    "Removal counts rise when more harmful content is posted, so a bigger number can mean things are worse."
+   ],
+   "answer": 1,
+   "explanation": "Harm comes from exposure, not from the post existing. A post seen by 10 people for 2 hours is very different from one going viral for 2 hours. Weighting by views before removal focuses the team on fast action on high-reach content, which is where most harm happens.",
+   "interview_tip": "For integrity metrics, ask 'what is the unit of harm?' — usually views or affected users, not items. That shows you think about user impact."
+  },
+  {
+   "id": "2026-12-01-09",
+   "topic": "Experimentation",
+   "concept": "Choosing a more sensitive metric to detect an effect with limited traffic",
+   "difficulty": "medium",
+   "question": "You're testing a new checkout design. Power analysis says you need 8 weeks to detect a 2% change in revenue per visitor because revenue varies widely between users. You only have 3 weeks. What is the most appropriate adjustment?",
+   "options": [
+    "Run the test for 3 weeks and accept a p-value up to 0.2 for revenue per visitor",
+    "Use checkout conversion rate as the primary metric, keeping revenue per visitor as a secondary metric to watch",
+    "Measure revenue per visitor only for the highest-spending users",
+    "Send 90% of traffic to the new design to get more data on it"
+   ],
+   "rationales": [
+    "Loosening the significance threshold just raises false positives; it doesn't make the test more informative.",
+    "Correct. A lower-variance metric aligned with the change gives more power in the same time.",
+    "Filtering to high spenders reduces the sample and cherry-picks a segment, which biases the result.",
+    "An unbalanced split reduces power — the control group becomes the bottleneck."
+   ],
+   "answer": 1,
+   "explanation": "Revenue per visitor has high variance because a few large orders dominate it. A binary metric like conversion rate has much lower variance, so the same traffic can detect a smaller relative change. Since the design mainly affects whether people complete checkout, conversion is a valid, more sensitive primary metric, with revenue watched as a secondary signal.",
+   "interview_tip": "When a test is underpowered, mention metric choice and variance reduction before 'run it longer'. It signals real experimentation experience."
+  },
+  {
+   "id": "2026-12-01-10",
+   "topic": "Experimentation",
+   "concept": "Regression to the mean when treating only the worst-performing segment",
+   "difficulty": "hard",
+   "question": "Your team picks the 50 stores with the lowest conversion last month and gives them a new layout. This month their conversion is up 18%, and the team wants to roll it out to all stores. What's the biggest problem with this evidence?",
+   "options": [
+    "Fifty stores is too small a sample to measure any change in conversion",
+    "The layout may have caused a novelty effect that will fade over time",
+    "Conversion is the wrong metric; the team should measure revenue per store",
+    "Stores chosen for unusually bad results tend to improve on their own next month, so the lift may not come from the layout"
+   ],
+   "rationales": [
+    "Fifty stores can show a real effect; the problem is the lack of a comparison, not the size.",
+    "Novelty is a possible concern, but it's secondary to the bigger flaw that even an unchanged store would likely have improved.",
+    "Conversion is a reasonable metric for a layout change; switching metrics doesn't fix the design flaw.",
+    "Correct. Picking the worst performers builds in a natural rebound, and without a control group you can't tell it from a real lift."
+   ],
+   "answer": 3,
+   "explanation": "Selecting units because they had extreme results guarantees that some of their badness was bad luck, and luck doesn't repeat. They'll drift back toward average even with no change — that's regression to the mean. You need comparable worst-performing stores that didn't get the layout (or a randomised test across stores) to separate the real effect from the bounce-back.",
+   "interview_tip": "Whenever someone says 'we fixed the worst ones and they improved', name regression to the mean and ask for a control. It's a classic analytical-round trap."
+  },
+  {
+   "id": "2026-12-01-11",
+   "topic": "Estimation",
+   "concept": "Number of street-food vendors in Delhi",
+   "difficulty": "medium",
+   "question": "Estimate the number of street-food vendors (carts, stalls, chai and snack sellers) operating in Delhi. Which figure is closest?",
+   "options": [
+    "About 1 lakh (100,000)",
+    "About 10,000",
+    "About 1 crore (10 million)",
+    "About 10 lakh (1 million)"
+   ],
+   "rationales": [
+    "Correct. Demand-side and supply-side estimates both point to roughly 1 lakh.",
+    "10,000 vendors would each need to serve around 900 customers a day — far more than a single cart can handle.",
+    "1 crore would be half of Delhi's population — clearly impossible.",
+    "10 lakh vendors would mean about 1 in 20 residents sells street food, and each would serve fewer than 10 customers a day — not a viable business."
+   ],
+   "answer": 0,
+   "explanation": "Demand side: Delhi has roughly 2 crore people. If about 40% buy something from a street vendor on a typical day (chai, snacks, a meal), that's around 80–90 lakh purchases a day. A typical stall serves about 80–100 customers a day, so you need about 90 lakh ÷ 90 ≈ 1 lakh vendors. Sanity check from supply: a commonly used rule of thumb is that around 2% of a big city's population works as street vendors (about 4 lakh in Delhi), and food is roughly a quarter of that — again about 1 lakh.",
+   "interview_tip": "Use two independent methods and check that they agree. Interviewers care more about the triangulation than the exact number."
+  },
+  {
+   "id": "2026-12-01-12",
+   "topic": "Estimation",
+   "concept": "Number of fuel stations in India from refuelling demand",
+   "difficulty": "medium",
+   "question": "Estimate how many petrol and diesel stations operate in India. Which figure is closest?",
+   "options": [
+    "About 90 lakh (9 million)",
+    "About 9 lakh (900,000)",
+    "About 90,000",
+    "About 9,000"
+   ],
+   "rationales": [
+    "90 lakh is off by two orders of magnitude; that's more stations than villages in India.",
+    "9 lakh stations would mean only about 50 fills each per day — not enough to cover staff and land costs.",
+    "Correct. Fills per day divided by a realistic average throughput per station gives about 90,000.",
+    "9,000 stations would need about 5,000 fills each per day, which is far above even busy urban stations."
+   ],
+   "answer": 2,
+   "explanation": "Start from demand: India has roughly 25 crore two-wheelers in use that refuel about once a week (≈3.5 crore fills a day) and about 5 crore cars, autos and commercial vehicles refuelling every few days (≈1 crore fills a day) — about 4.5 crore fills a day in total. A busy urban station can do 2,000+ fills a day, but many rural and highway stations do a few hundred, so a national average of around 500 fills a day is reasonable. 4.5 crore ÷ 500 ≈ 90,000 stations.",
+   "interview_tip": "Call out averages that hide skew (busy urban vs quiet rural stations). It shows you think about distribution, not just one 'typical' number."
+  },
+  {
+   "id": "2026-12-01-13",
+   "topic": "Strategy",
+   "concept": "Testing pricing power before a price increase",
+   "difficulty": "easy",
+   "question": "You run a project-management SaaS tool for agencies. The CFO wants to raise prices 20% across the board. Which evidence would best show whether you have real pricing power?",
+   "options": [
+    "Customers who hit plan limits upgrade rather than leave, and churn didn't rise after last year's 10% increase for new customers",
+    "Your gross margin is lower than the industry average",
+    "Your NPS is high and customers say they love the product",
+    "Competitors charge 25% more than you for similar features"
+   ],
+   "rationales": [
+    "Correct. Revealed behaviour under past increases and at limits is direct evidence of willingness to pay.",
+    "Low margins explain why the CFO wants more money, not whether customers will accept higher prices.",
+    "Stated satisfaction doesn't equal willingness to pay more; loved products still lose price-sensitive customers.",
+    "Competitor prices show where the market sits, but customers may stay with you precisely because you're cheaper."
+   ],
+   "answer": 0,
+   "explanation": "Pricing power means customers keep paying when the price goes up. The strongest evidence is revealed behaviour: customers paying more when they hit limits, and stable churn after a previous increase. Competitor prices and satisfaction scores suggest room, but only behaviour shows how much customers will actually tolerate.",
+   "interview_tip": "Ground pricing decisions in revealed behaviour, not opinions. A good answer also suggests testing the increase on a segment first."
+  },
+  {
+   "id": "2026-12-01-14",
+   "topic": "Strategy",
+   "concept": "Asset-light marketplace vs owned dark stores in quick commerce",
+   "difficulty": "medium",
+   "question": "A startup wants to offer 15-minute grocery delivery in Indian metros. Option A: partner with existing kirana stores and deliver from their shelves (asset-light). Option B: lease and run its own dark stores (asset-heavy). What is the strongest strategic argument for Option B?",
+   "options": [
+    "Kirana owners will refuse to partner because they see the startup as a competitor",
+    "Controlling inventory, layout and picking is what makes a reliable 15-minute promise possible",
+    "Owning stores lets the startup avoid paying any commission to partners",
+    "It needs less capital, so the startup can expand to more cities faster"
+   ],
+   "rationales": [
+    "Some kiranas may refuse, but many partner with delivery apps; this is a tactical risk, not the strategic reason.",
+    "Correct. Vertical control over operations is justified when it's essential to the core promise.",
+    "Avoiding commission is true but minor compared with the cost of running stores; it doesn't justify the extra capital.",
+    "That's an argument for Option A — asset-light models need less capital."
+   ],
+   "answer": 1,
+   "explanation": "The value proposition is speed and reliability. Owned dark stores let the company control stock accuracy, store layout for fast picking, and staffing — the factors that decide whether a 15-minute promise is kept. With partner kiranas, stock is uncertain and picking is slower, so the core promise becomes unreliable. The trade-off is capital intensity and slower expansion.",
+   "interview_tip": "Tie asset-heavy versus asset-light decisions to the core promise. Interviewers want to hear what control buys you and what it costs."
+  },
+  {
+   "id": "2026-12-01-15",
+   "topic": "Strategy",
+   "concept": "Entering a market where the OS owner bundles a free alternative",
+   "difficulty": "medium",
+   "question": "You're considering launching a standalone password manager for Android. Google's built-in password manager is free and pre-installed. Which positioning gives you the best chance?",
+   "options": [
+    "Target users who need things the built-in tool doesn't prioritise, such as cross-platform families or teams sharing credentials",
+    "Match all of Google's features and market yourself as the more polished option",
+    "Wait until Google's tool has a major security incident, then launch",
+    "Compete on price by making your app free and supported by ads"
+   ],
+   "rationales": [
+    "Correct. Focus on a segment the default underserves, so your product is clearly better for them.",
+    "Feature parity with a free default gives users no strong reason to switch, and the platform can always catch up.",
+    "Waiting for a competitor's incident isn't a strategy — and it may never come.",
+    "You can't beat free and pre-installed on price, and ads in a security product damage trust."
+   ],
+   "answer": 0,
+   "explanation": "A free, pre-installed default is hard to beat head-on for general users. The winning move is to serve a segment whose needs the platform owner doesn't prioritise — mixed-device families, small teams sharing logins, admin controls — where the default is clearly not enough. That gives users a reason to switch and pay.",
+   "interview_tip": "When a platform bundles a free alternative, show that you'd find the segment it underserves. That signals realistic competitive thinking."
+  },
+  {
+   "id": "2026-12-01-16",
+   "topic": "Execution",
+   "concept": "Setting a minimum supported app version before a breaking backend change",
+   "difficulty": "medium",
+   "question": "Your team is replacing a payments API. The old endpoint will be switched off in six weeks, but 12% of active users are on app versions that call it. What is the right plan?",
+   "options": [
+    "Delay the migration until fewer than 1% of users are on old versions",
+    "Switch off the old endpoint on schedule; users will update when the app stops working",
+    "Ship a soft update prompt now, then a forced minimum-version update before the switch-off, timed and monitored by version share",
+    "Keep the old endpoint running forever so no users are affected"
+   ],
+   "rationales": [
+    "Without a nudge, old-version share falls slowly; waiting for 1% could take months and still leaves users broken.",
+    "Letting payments fail is the worst user experience and creates a support spike and lost revenue.",
+    "Correct. Staged prompting with a hard minimum version gives a controlled, measurable path to the switch-off.",
+    "Keeping old endpoints forever creates maintenance and security costs and blocks the migration."
+   ],
+   "answer": 2,
+   "explanation": "Mobile apps can't be updated instantly, so the backend change has to be sequenced with client adoption. A soft prompt moves most users first; a forced minimum-version update before the cut-off catches the rest in a controlled way, with clear messaging. Watching version share lets you choose the timing and support load deliberately instead of letting payments silently break.",
+   "interview_tip": "Execution answers are stronger when you name the sequence and the metric that gates each step. Mention old-version share explicitly."
+  },
+  {
+   "id": "2026-12-01-17",
+   "topic": "Execution",
+   "concept": "Scheduling a planned maintenance window by usage trough and customer impact",
+   "difficulty": "easy",
+   "question": "A B2B invoicing product needs 45 minutes of planned downtime for a database upgrade. Customers are in India and the Middle East. How should the PM choose the window?",
+   "options": [
+    "Choose whichever time the database vendor recommends",
+    "Choose the lowest-usage period across both regions, avoiding month-end billing days, and notify customers in advance",
+    "Choose the time when the engineering team is most available during the work week",
+    "Choose Monday morning so that any problems are found early in the week"
+   ],
+   "rationales": [
+    "Vendors give generic advice; they don't know your customers' usage or billing cycles.",
+    "Correct. Usage data and the product's business calendar decide the window, with notice to customers.",
+    "Team convenience matters, but it shouldn't decide when customers lose access.",
+    "Monday morning is peak business time for many customers and makes the impact worse."
+   ],
+   "answer": 1,
+   "explanation": "Planned downtime should minimise customer impact. That means finding the usage trough across all time zones served and avoiding business-critical dates — for an invoicing product, month-end and quarter-end. Advance notice lets customers plan around it. The team must still be staffed, but that's a constraint, not the deciding factor.",
+   "interview_tip": "Even simple execution questions reward customer-first reasoning. Mention the domain-specific risk — here, billing dates."
+  },
+  {
+   "id": "2026-12-01-18",
+   "topic": "Execution",
+   "concept": "Re-planning after a key engineer leaves mid-project",
+   "difficulty": "medium",
+   "question": "Four weeks before a committed launch, the only engineer who knows the recommendation service resigns with two weeks' notice. What should the PM do first?",
+   "options": [
+    "Immediately announce a two-month delay to stakeholders",
+    "Assess with the tech lead which work depends on that engineer, plan knowledge transfer for the notice period, and come back with options on scope or date",
+    "Ask the rest of the team to work weekends to keep the original date",
+    "Hire a contractor to replace the engineer before deciding anything else"
+   ],
+   "rationales": [
+    "Announcing a delay before assessing impact may be unnecessary and damages credibility.",
+    "Correct. Assess, use the notice period well, then present options with trade-offs.",
+    "Weekend work burns out the team and doesn't solve the knowledge gap.",
+    "A contractor can't absorb a specialist's knowledge in four weeks; hiring is one option, not the first step."
+   ],
+   "answer": 1,
+   "explanation": "The first step is to understand the actual impact. With the tech lead, map which remaining work depends on the departing engineer, use the notice period for documentation and pairing, and then give stakeholders clear options — cut scope, move the date, or add help — with trade-offs. That's faster and more credible than guessing.",
+   "interview_tip": "Show the sequence: assess impact, reduce risk, present options. Interviewers like PMs who come to stakeholders with choices, not just problems."
+  },
+  {
+   "id": "2026-12-01-19",
+   "topic": "Behavioural",
+   "concept": "Pushing back on a dark pattern proposed to hit a target",
+   "difficulty": "hard",
+   "question": "Your growth lead proposes hiding the 'Cancel subscription' option three screens deep and adding a guilt-trip message, projecting a 15% churn reduction. Your team's quarterly goal is churn. What is the strongest response?",
+   "options": [
+    "Agree to test it on 5% of users to see how much churn falls",
+    "Explain the risks — regulatory scrutiny of hard-to-cancel flows, chargebacks, brand damage — and propose a retention flow that offers pause or downgrade with a clear cancel option",
+    "Agree, since it directly supports the team's goal and can be reversed later",
+    "Refuse and escalate to legal without discussing it with the growth lead"
+   ],
+   "rationales": [
+    "Testing a dark pattern still deceives real users; the problem is the method, not the size of the test.",
+    "Correct. It protects users and the company, and offers an alternative that still works towards the goal.",
+    "Short-term metric gains don't justify misleading users, and the damage to trust isn't easily reversed.",
+    "Legal may need to be involved, but skipping the conversation damages the relationship and misses the chance to find a better solution."
+   ],
+   "answer": 1,
+   "explanation": "Hard-to-cancel flows lower measured churn but create real costs: complaints, chargebacks, regulatory risk and lost trust. A strong PM keeps the goal but changes the method — offering pause, downgrade or a discount at the cancel moment while keeping cancellation easy. That addresses churn honestly and keeps the growth lead as an ally.",
+   "interview_tip": "Show that you'll disagree with a bad method while staying committed to the goal. Interviewers look for integrity plus a constructive alternative."
+  },
+  {
+   "id": "2026-12-01-20",
+   "topic": "Behavioural",
+   "concept": "Addressing an underperforming engineer who doesn't report to you",
+   "difficulty": "hard",
+   "question": "An engineer on your squad keeps missing estimates and skipping code reviews, and other engineers are frustrated. You're the PM; the engineer reports to an engineering manager. What should you do?",
+   "options": [
+    "Quietly assign the engineer less important work so they don't hold up the team",
+    "Bring it up in the team retro so everyone can discuss the problem openly",
+    "Go straight to the engineering manager and ask for the engineer to be moved",
+    "Talk to the engineer privately to understand what's happening, share the specific impact you've seen, and involve their manager if it doesn't improve"
+   ],
+   "rationales": [
+    "Hiding the issue by reassigning work isn't fair to the team and avoids the conversation.",
+    "Raising one person's performance in a group setting is public criticism; it damages trust and rarely helps.",
+    "Going straight to the manager skips the person entirely and may miss a simple cause.",
+    "Correct. Direct, private, specific feedback first, then the manager with evidence if needed."
+   ],
+   "answer": 3,
+   "explanation": "Start with a direct, private conversation: there may be a reason (overload, personal issues, unclear expectations), and you share concrete examples and their impact on the team. Performance management belongs to their manager, so if things don't improve, you bring the manager in with specifics. This respects the reporting line while still taking ownership of the team's results.",
+   "interview_tip": "Show that you take ownership without overstepping. Mention the private conversation, specific examples, and when you'd involve their manager."
+  },
+  {
+   "id": "2026-12-01-21",
+   "topic": "Behavioural",
+   "concept": "Responding to critical feedback from your manager that you disagree with",
+   "difficulty": "hard",
+   "question": "In your review, your manager says you 'don't communicate decisions clearly to stakeholders'. You think it's unfair, because you send weekly updates. What is the best response?",
+   "options": [
+    "Point out the weekly updates and explain why the feedback isn't accurate",
+    "Accept the feedback without comment to avoid conflict",
+    "Ask for specific examples, check with a couple of stakeholders how they experience your updates, then agree on what to change",
+    "Ask your manager to name the people who complained so you can speak to them directly"
+   ],
+   "rationales": [
+    "Defending yourself immediately signals you're not open to feedback, even if your point is valid.",
+    "Silent acceptance means you don't learn what's wrong and may resent it later.",
+    "Correct. Curiosity first, then evidence from the people affected, then an agreed change.",
+    "Asking who complained feels like looking for blame and makes people less willing to give feedback."
+   ],
+   "answer": 2,
+   "explanation": "Feedback you disagree with often points to a gap between what you send and what others actually take away. Asking for examples and checking with stakeholders turns a vague judgement into something you can act on — maybe the updates are long, or the decisions are buried. That shows openness and still lets you share your view with evidence.",
+   "interview_tip": "For 'tell me about difficult feedback', show curiosity and what you changed. Interviewers want to see self-awareness, not that you were right."
+  },
+  {
+   "id": "2026-12-01-22",
+   "topic": "AI Product",
+   "concept": "Separating regression evals from capability evals",
+   "difficulty": "medium",
+   "question": "Your AI writing assistant has one eval set of 500 prompts. Scores hover around 62% and the team argues about whether a new prompt version is better or worse. What change to your eval setup would help most?",
+   "options": [
+    "Split into a regression set of tasks the product must keep getting right (target near 100%) and a capability set of harder tasks you're trying to improve",
+    "Replace human grading with an LLM judge to speed up scoring",
+    "Only report scores on the easiest prompts so improvements are easier to see",
+    "Add 500 more prompts to the same set so the score becomes more stable"
+   ],
+   "rationales": [
+    "Correct. Two sets with different purposes give clear release rules and progress tracking.",
+    "An LLM judge changes how scoring is done, not what's measured.",
+    "Reporting only easy prompts hides problems and gives a false sense of progress.",
+    "A bigger mixed set is more stable but still mixes 'don't break' with 'get better', so the argument continues."
+   ],
+   "answer": 0,
+   "explanation": "A single mixed score hides two different questions: 'did we break anything users rely on?' and 'are we getting better at hard things?'. A regression set should be near-perfect, and any drop blocks a release. A capability set is expected to have low scores and tracks progress. Separating them makes release decisions clear.",
+   "interview_tip": "When discussing AI evals, explain what decision each eval set supports. That shows you treat evals as a product tool, not just a number."
+  },
+  {
+   "id": "2026-12-01-23",
+   "topic": "AI Product",
+   "concept": "Checking agent trajectories for unsafe intermediate actions",
+   "difficulty": "hard",
+   "question": "Your IT-support agent resolves 91% of test tickets correctly based on final outcome. Reviewing a sample, you find that in some successful runs it temporarily gave a user admin rights to finish a task faster. What should you add to your evaluation?",
+   "options": [
+    "Reduce the number of tools the agent can call so it finishes faster",
+    "Require the agent to match a reference sequence of tool calls exactly",
+    "Checks on the steps taken, flagging policy-violating actions even when the final result is correct",
+    "Nothing — the final outcome was correct, which is what users care about"
+   ],
+   "rationales": [
+    "Fewer tools may reduce capability without specifically blocking the unsafe action.",
+    "Exact sequence matching penalises valid alternative paths; you only need to forbid unsafe steps.",
+    "Correct. Scan trajectories for forbidden actions, while still scoring the outcome.",
+    "A correct result reached by an unsafe step is still a security incident waiting to happen."
+   ],
+   "answer": 2,
+   "explanation": "Outcome-only scoring hides how the agent got there. For agents that take real actions, some steps are unacceptable no matter the result — granting admin rights, deleting data, sharing private information. Add step-level checks for those policy violations, while still allowing the agent flexibility on the order of safe steps.",
+   "interview_tip": "For agent evals, say you'd score outcomes and also scan for 'never do this' steps. That shows you understand the risks of AI that takes actions."
+  },
+  {
+   "id": "2026-12-01-24",
+   "topic": "AI Product",
+   "concept": "Including unanswerable questions in a RAG eval set",
+   "difficulty": "medium",
+   "question": "Your RAG-based HR assistant scores 94% accuracy on an eval set built from questions whose answers are in the policy documents. After launch, employees report it confidently makes up policies. What gap in the eval most likely caused this?",
+   "options": [
+    "The documents weren't split into small enough chunks",
+    "The eval used the wrong temperature setting",
+    "The eval set was too small to give a reliable accuracy number",
+    "The eval set didn't include questions that the documents can't answer, so it never tested whether the assistant says 'I don't know'"
+   ],
+   "rationales": [
+    "Chunking affects retrieval quality, but the issue is answering when no relevant document exists.",
+    "Temperature can affect variety, but it doesn't explain systematic made-up policies on uncovered topics.",
+    "Size matters, but even a large set of answerable questions would miss this failure.",
+    "Correct. Without unanswerable questions, the eval can't detect confident made-up answers."
+   ],
+   "answer": 3,
+   "explanation": "If every eval question has an answer in the documents, the eval only rewards answering. Real employees ask about things the policies don't cover, and a model that always answers will make something up. Adding unanswerable questions — and scoring correct abstention — measures the behaviour that failed in production.",
+   "interview_tip": "Mention that eval sets should reflect real traffic, including questions the system should refuse. It shows you think about failure modes, not just accuracy."
+  },
+  {
+   "id": "2026-12-01-25",
+   "topic": "AI Product",
+   "concept": "Latency budget dictating model size for inline smart replies",
+   "difficulty": "easy",
+   "question": "You're adding AI-suggested quick replies that appear under each incoming chat message. Research shows users ignore suggestions that appear more than about 300 ms after the message. What is the main implication for model choice?",
+   "options": [
+    "Use a small, fast model tuned for short replies, because suggestions that arrive late won't be used",
+    "Use the largest, most capable model, since quality matters most",
+    "Show a loading spinner until the suggestion is ready",
+    "Generate long, detailed suggestions so users have more to choose from"
+   ],
+   "rationales": [
+    "Correct. The latency limit decides the model; small, specialised models fit inline suggestions.",
+    "Big models are often too slow for a 300 ms budget; their better replies arrive after the user has moved on.",
+    "A spinner draws attention to the delay; users still type before it finishes.",
+    "Longer suggestions take longer to generate and read, which works against the latency requirement."
+   ],
+   "answer": 0,
+   "explanation": "The value of a suggestion depends on it appearing before the user starts typing. That makes latency a hard requirement, so a small, fast model specialised for short replies is the right choice, even if a bigger model writes slightly better text. A great suggestion that arrives late is never seen.",
+   "interview_tip": "Show you'd decide model choice from the user's time budget. Naming a concrete latency target makes AI trade-off answers credible."
+  },
+  {
+   "id": "2026-12-01-26",
+   "topic": "AI Product",
+   "concept": "Actionable reason codes when AI auto-rejects a seller listing",
+   "difficulty": "medium",
+   "question": "Your marketplace uses an AI model to automatically reject listings that break policy. Sellers flood support asking why their listings were rejected. What should the PM prioritise?",
+   "options": [
+    "Show sellers a specific reason with the part of the listing that triggered it and how to fix it, plus a way to appeal",
+    "Hire more support agents to explain rejections individually",
+    "Lower the rejection threshold so fewer listings are rejected",
+    "Stop using AI and go back to manual review for all listings"
+   ],
+   "rationales": [
+    "Correct. Clear, actionable reasons plus appeals turn rejections into self-service fixes and better training data.",
+    "More support agents scales cost and doesn't solve the lack of information in the product.",
+    "Changing the threshold lets more policy-breaking listings through and doesn't explain the remaining rejections.",
+    "Manual review is slow and expensive; the problem is explanation, not automation itself."
+   ],
+   "answer": 0,
+   "explanation": "The support flood comes from opaque decisions, not necessarily wrong ones. Showing a specific reason ('the image contains a watermark'), pointing to what triggered it, and explaining how to fix it lets most sellers fix the problem themselves. An appeal path catches model mistakes and gives labelled data to improve the model.",
+   "interview_tip": "For AI decisions that affect users, talk about explanation and appeal. It shows you design for trust and for the model's mistakes."
+  },
+  {
+   "id": "2026-12-01-27",
+   "topic": "Technology",
+   "concept": "Duplicate cron jobs when scaling to multiple servers",
+   "difficulty": "medium",
+   "question": "Your app sends a daily summary email via a scheduled (cron) job. After the team scaled from one server to three, some users started getting three copies of the email. What is the most likely cause and fix?",
+   "options": [
+    "The cron job now runs on every server; make sure only one instance runs it, using a scheduler service or a lock",
+    "Users have three accounts; merge duplicate accounts",
+    "The database is too slow; add a cache in front of it",
+    "The email provider is retrying failed sends; switch to a different provider"
+   ],
+   "rationales": [
+    "Correct. Each server runs the job; centralise scheduling or use a lock, and make sends idempotent.",
+    "Duplicate accounts wouldn't suddenly appear when servers were added.",
+    "Database speed doesn't create extra emails.",
+    "Retries could cause duplicates, but the timing — starting exactly when servers went from one to three — points to the job itself."
+   ],
+   "answer": 0,
+   "explanation": "When the same code is deployed to three servers, each one runs its own copy of the scheduled job, so the email goes out three times. The fix is to run scheduled work once: use a dedicated scheduler service, or have servers take a lock so only one runs the job, and make the send idempotent (e.g. record that today's summary was sent) as a safety net.",
+   "interview_tip": "Tie the symptom to the change that preceded it. PMs who can reason this way earn engineers' trust in incident conversations."
+  },
+  {
+   "id": "2026-12-01-28",
+   "topic": "Technology",
+   "concept": "Append-only audit logs for admin actions",
+   "difficulty": "easy",
+   "question": "An enterprise customer asks whether your B2B app can show 'who changed what and when' for admin actions, and requires that the record can't be edited. What should the PM ask engineering to build?",
+   "options": [
+    "A weekly export of the database that admins can download",
+    "Store the latest value of each setting along with the date it was last changed",
+    "A notification to all admins whenever any setting changes",
+    "An append-only audit log that records each admin action with the user, time and old and new values, which nobody can edit or delete"
+   ],
+   "rationales": [
+    "Weekly snapshots miss changes between exports and don't record who made them.",
+    "Keeping only the latest value loses the history and doesn't show who made each change.",
+    "Notifications help awareness but don't create a searchable, trustworthy record.",
+    "Correct. An append-only log gives a complete, tamper-resistant history."
+   ],
+   "answer": 3,
+   "explanation": "Enterprise customers need a trustworthy history for security reviews and compliance. An append-only log records every action as a new entry — who, what, when, before and after — and doesn't allow edits or deletions, so the history can be relied on. Storing only the latest value loses history.",
+   "interview_tip": "Know common enterprise requirements like audit logs and SSO. Mentioning them shows you understand what B2B buyers need."
+  },
+  {
+   "id": "2026-12-01-29",
+   "topic": "Growth",
+   "concept": "Pre-permission priming before the OS push-notification prompt",
+   "difficulty": "easy",
+   "question": "On iOS, only 38% of new users allow push notifications for your fitness app. The system prompt shows on first launch, and you can only show it once per user. What is the best way to raise opt-in?",
+   "options": [
+    "Remove notifications from the app and use email instead",
+    "Offer a discount on premium to users who enable notifications",
+    "First show your own screen explaining the benefit at a relevant moment, such as after setting a workout goal, and only show the system prompt if they tap yes",
+    "Show the system prompt again on every launch until users accept"
+   ],
+   "rationales": [
+    "Email is less timely for workout reminders; giving up on push loses an important channel.",
+    "Paying for opt-in brings in users who don't want notifications and will ignore or disable them.",
+    "Correct. A contextual pre-prompt saves the one-time system prompt for users ready to say yes.",
+    "iOS won't show the system prompt again after a user declines, so this isn't possible."
+   ],
+   "answer": 2,
+   "explanation": "iOS lets you show the system prompt only once, so a 'no' is hard to undo. Asking first with your own screen, at a moment when the value is clear (reminders for the goal they just set), means you use the real prompt only for users who are likely to say yes. People who say 'not now' can be asked again later.",
+   "interview_tip": "Growth answers are stronger when you mention platform constraints. Knowing the one-time prompt rule shows practical experience."
+  },
+  {
+   "id": "2026-12-01-30",
+   "topic": "Current Events",
+   "concept": "Observe-only mode before letting an AI approve code changes (Claude Ship, Nov 2026)",
+   "difficulty": "medium",
+   "question": "On 23 November 2026, Anthropic launched Claude Ship for Team and Enterprise plans on GitHub, including Claude Approvals (beta), which approves routine code changes using a policy the team writes as a file in the repository. Anthropic suggests running approvals in observe-only mode first. As the PM rolling this out, what is the main purpose of that step?",
+   "options": [
+    "To give the model time to learn the codebase by training on the repository",
+    "To compare the agent's approve-or-escalate decisions with what human reviewers actually decide on the same changes, before giving it real approval power",
+    "Because observe-only mode is required until the feature is generally available",
+    "To keep spending low until the team sets a monthly budget"
+   ],
+   "rationales": [
+    "Observe mode doesn't train the model on your code; it records what the agent would have done.",
+    "Correct. It measures agreement with human decisions on real changes before the agent gets authority.",
+    "Anthropic suggests observe-only as a precaution while the feature is in beta; it isn't described as a requirement.",
+    "Claude Ship has separate monthly spending limits; observe-only is about checking decision quality, not cost."
+   ],
+   "answer": 1,
+   "explanation": "Before an AI is allowed to approve changes, you need evidence that its judgement matches your team's. Observe-only lets the agent make decisions without acting on them, so you can measure how often it agrees with human reviewers, where it would wrongly approve, and adjust the written policy — then hand over authority gradually. Spending limits are a separate control that the product also offers.",
+   "interview_tip": "When giving AI more autonomy, describe a staged rollout: observe, compare with humans, then expand. It shows you manage risk with evidence.",
+   "source": "https://techcrunch.com/2026/11/23/anthropic-launches-claude-ship-letting-ai-agents-review-fix-and-approve-code-changes/"
+  }
+ ]
+}
