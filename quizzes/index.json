@@ -1,6 +1,11 @@
 {
  "quizzes": [
   {
+   "date": "2026-12-02",
+   "theme": "Hidden constraints: what the headline number hides",
+   "count": 30
+  },
+  {
    "date": "2026-12-01",
    "theme": "Second-order effects: when the obvious fix moves the problem",
    "count": 30
