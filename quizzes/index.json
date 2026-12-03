@@ -1,6 +1,11 @@
 {
  "quizzes": [
   {
+   "date": "2026-12-03",
+   "theme": "Bottlenecks, permissions and who really decides",
+   "count": 30
+  },
+  {
    "date": "2026-12-02",
    "theme": "Hidden constraints: what the headline number hides",
    "count": 30

@@ -1,0 +1,667 @@
+{
+ "date": "2026-12-03",
+ "theme": "Bottlenecks, permissions and who really decides",
+ "questions": [
+  {
+   "id": "2026-12-03-01",
+   "topic": "Product Sense",
+   "concept": "Shared dose log to prevent double-dosing across multiple caregivers",
+   "difficulty": "hard",
+   "question": "You're the PM for a medication-reminder app. A growing segment is families where two or three adult siblings share care of an elderly parent. Every sibling gets the same reminders, and support tickets show repeated cases of a dose being given twice, or skipped because each sibling assumed another had done it. What should you build first?",
+   "options": [
+    "A shared dose log where whoever gives a dose marks it, everyone else's reminder clears, and the app shows who gave it and when",
+    "Louder, repeating reminders that keep firing until someone in the family dismisses them",
+    "A partnership with a smart pill-dispenser maker so doses are released automatically at the right times",
+    "A setting that sends reminders to one designated primary caregiver only, so there's always a single person responsible"
+   ],
+   "rationales": [
+    "Correct. It targets the real problem, missing shared state between caregivers, and stops both double doses and skipped doses.",
+    "Louder reminders still don't say whether the dose was given. Dismissing an alert isn't the same as giving the medicine, so double-dosing continues.",
+    "Hardware is costly and slow to adopt, and it ignores families who give medicine by hand. It's a big bet on a problem software can solve.",
+    "Single-owner reminders break the real arrangement, where whoever is present gives the dose. When the primary caregiver is away, doses get missed."
+   ],
+   "answer": 0,
+   "explanation": "The failure isn't forgetting, it's coordination: several people get the same signal and nobody knows whether anyone has acted on it. A shared, real-time log that clears everyone's reminder and shows who gave the dose fixes both double-dosing and the 'someone else did it' skip, while keeping the shared care arrangement families already use.",
+   "interview_tip": "Interviewers reward candidates who reframe the problem: here it's a coordination problem, not a memory problem. Saying 'the missing piece is shared state between users' shows you've diagnosed the problem before suggesting features."
+  },
+  {
+   "id": "2026-12-03-02",
+   "topic": "Product Sense",
+   "concept": "Consignment to bridge a seasonal timing gap between supply and demand",
+   "difficulty": "hard",
+   "question": "A campus marketplace for used textbooks gets a flood of listings in the last week of each semester, as students pack up to leave. Buyers show up two weeks into the next semester, once syllabi are out. By then 70% of listings have expired unsold and the sellers have left campus. What's the highest-leverage fix?",
+   "options": [
+    "Send sellers reminder emails at the start of the next semester to relist their books from home",
+    "Lower listing prices automatically over time so books sell before the seller leaves campus",
+    "Expand to more universities so there are more buyers during the end-of-semester listing peak",
+    "Offer a consignment drop-off where sellers leave books at a campus locker before leaving, and the platform sells and ships them once demand arrives"
+   ],
+   "rationales": [
+    "Relisting from home doesn't help much: the physical book is with a seller who may be in another city, so fulfilment still fails.",
+    "Price cuts can't create buyers who don't need the book yet. You'd discount heavily and still mostly fail to sell.",
+    "Other campuses have the same semester calendar, so expanding adds sellers and buyers on the same mismatched timing.",
+    "Correct. It holds inventory across the gap in time so sellers leaving and buyers arriving no longer have to overlap."
+   ],
+   "answer": 3,
+   "explanation": "Supply and demand are both healthy; they just arrive at different times, and the seller leaves in between. Consignment holds the supply until buyers arrive, which closes the timing gap. Sellers get paid without being present, and buyers find stock when they actually need it.",
+   "interview_tip": "In marketplace product sense questions, check whether the gap is in quantity, quality or timing. Naming 'timing mismatch' and designing around it is a sharper insight than generic liquidity fixes."
+  },
+  {
+   "id": "2026-12-03-03",
+   "topic": "Product Sense",
+   "concept": "Auto-answer for pre-approved contacts for users who struggle to pick up calls",
+   "difficulty": "medium",
+   "question": "A video-calling app for families learns that many elderly users with tremors or low vision miss calls from their children because they can't find or tap the answer button in time. Children call repeatedly and get anxious. Which feature best addresses this?",
+   "options": [
+    "A missed-call summary for the elderly user, with one-tap callback to each child",
+    "Scheduled call slots, so the parent knows exactly when to expect each call",
+    "A larger, high-contrast answer button that appears in the centre of the screen",
+    "Optional auto-answer for a short list of trusted contacts set up by the user or family, with a clear on-screen indicator and an easy hang-up"
+   ],
+   "rationales": [
+    "Callbacks recover after the fact but still depend on tapping a target. They also turn the conversation into a missed-call-then-callback chore.",
+    "Scheduling adds rigidity and doesn't fix the physical difficulty of answering when the call actually comes in.",
+    "This helps some users, but it still relies on a fast, accurate tap, which is exactly what tremors and low vision make unreliable.",
+    "Correct. It removes the hard step for trusted callers only, and keeps the user in control with clear signals."
+   ],
+   "answer": 3,
+   "explanation": "The core failure is the answer action itself. A bigger button helps, but tremors and slow reactions still cause misses. Auto-answer limited to pre-approved family removes the action for the calls that matter, and the indicator and easy hang-up keep the parent in control and protect privacy.",
+   "interview_tip": "Accessibility prompts reward thinking about removing a step, not just making it easier. Mentioning the guardrails (who is allowed, clear indicators, easy exit) shows you've thought about the risks."
+  },
+  {
+   "id": "2026-12-03-04",
+   "topic": "Product Sense",
+   "concept": "Add-to-existing-order window for forgotten items",
+   "difficulty": "easy",
+   "question": "On a 20-minute grocery delivery app, 9% of customers place a second small order within 10 minutes of their first, usually for one forgotten item, and pay a second delivery fee. Many of them complain about it. What's the simplest high-impact fix?",
+   "options": [
+    "A smart list that reminds customers to restock items based on how often they buy them",
+    "Let customers add items to an order they've already placed until picking starts, delivered in the same trip",
+    "A 'did you forget?' carousel of frequently bought items on the checkout page",
+    "Waive the delivery fee on any second order placed within an hour"
+   ],
+   "rationales": [
+    "Restock reminders cover regularly bought items, not the one-off item someone forgot for tonight's dinner.",
+    "Correct. It matches when the need arises and combines everything into one delivery, which works better for both the customer and the platform.",
+    "This may catch some items, but people often remember an item after they've checked out, which is when the problem occurs.",
+    "Waiving the fee makes the customer happy but keeps two separate deliveries, so the platform doubles its delivery cost."
+   ],
+   "answer": 1,
+   "explanation": "The need is to fix the order after remembering something, which happens after checkout. An add-to-order window meets that need directly, avoids a second fee, and saves the platform a second delivery run. Checkout nudges help some users, but they can't catch items people only remember later.",
+   "interview_tip": "Look at when the pain happens in the user's journey. Strong candidates point out that 'forgetting' is noticed after checkout, and design for that moment."
+  },
+  {
+   "id": "2026-12-03-05",
+   "topic": "Metrics",
+   "concept": "Preinstall first-open events inflating new-user counts",
+   "difficulty": "hard",
+   "question": "New users for your shopping app jumped 40% week-over-week, but day-1 retention for the week's cohort fell from 35% to 12%. Nearly all the extra new users are on one phone model that launched that week under a new OEM preinstall deal. What's the most likely explanation?",
+   "options": [
+    "The OEM's buyers are low-intent users, so the deal is bringing in weaker customers who churn faster",
+    "The app's onboarding is broken on the new phone model, so real users are dropping off after their first session",
+    "The preinstalled app is logging 'first open' during device setup or an automatic launch, so new users are being counted without anyone actually choosing to open the app",
+    "A competitor launched a promotion the same week, pulling the new users away after day one"
+   ],
+   "rationales": [
+    "User quality might be somewhat lower, but it rarely drops D1 retention by two-thirds in one week. Check the instrumentation before blaming the users.",
+    "A broken flow would hurt users who really opened the app, but it doesn't explain why new users went up so sharply in the first place.",
+    "Correct. The pattern (one device, a preinstall deal, inflated new users with almost no return) is typical of phantom first-open events.",
+    "A competitor promotion would affect users on all devices, not just one phone model, and wouldn't inflate your new-user count."
+   ],
+   "answer": 2,
+   "explanation": "A big jump in new users together with a collapse in retention, limited to one device that came with a preinstall deal, points to counting rather than behaviour. Preinstalled apps often fire launch events during setup or background starts. The fix is to count a new user only on a user-initiated open (or a meaningful first action) and restate the baseline before judging the deal.",
+   "interview_tip": "In root-cause questions, check data integrity before telling a behaviour story, especially when a metric moves very sharply in one narrow segment. Saying 'first I'd check how this event fires on that device' is what interviewers look for."
+  },
+  {
+   "id": "2026-12-03-06",
+   "topic": "Metrics",
+   "concept": "Supply-side partner-app release behind a buyer-side metric drop",
+   "difficulty": "hard",
+   "question": "On a food-delivery app, restaurant-initiated cancellations rose 30% over three days. They're spread evenly across cities and cuisines, and the consumer app hasn't been released this week. Which cut is most likely to find the cause?",
+   "options": [
+    "Split cancellations by consumer app version and platform (iOS vs Android)",
+    "Split by time of day, to see if the rise is concentrated at peak dinner hours",
+    "Split by restaurant partner-app version and any default settings that changed in a recent partner release",
+    "Split by order value, to see if large orders are being cancelled more often"
+   ],
+   "rationales": [
+    "The consumer app wasn't released, and these cancellations come from the restaurant, so a consumer-version cut is unlikely to explain it.",
+    "Time of day can sharpen the picture, but it won't show what changed. Something new happened three days ago, so look for a recent release or config change.",
+    "Correct. The partner app is common to all restaurants, and a release or default change matches a sudden, evenly spread rise.",
+    "Order value may show some pattern, but it's a symptom cut. It doesn't explain a sudden three-day change spread evenly across all cities."
+   ],
+   "answer": 2,
+   "explanation": "The cancellations come from restaurants, and they aren't tied to any city or cuisine, which points to something every restaurant shares: the partner app. A recent partner release that, for example, turned 'auto-accept orders' on by default would make busy or closed restaurants accept orders and then cancel them. People often forget to check the supply-side app when diagnosing a drop.",
+   "interview_tip": "For marketplaces, interviewers like candidates who check both sides of the market. Mentioning 'what shipped on the supply side' as an internal factor shows structured root-cause thinking."
+  },
+  {
+   "id": "2026-12-03-07",
+   "topic": "Metrics",
+   "concept": "Price–volume decomposition of revenue growth",
+   "difficulty": "medium",
+   "question": "An Indian D2C coffee brand reports revenue up 10% year-over-year, while units sold fell 5%. Roughly how much did the average revenue per unit change?",
+   "options": [
+    "About +10%",
+    "About +16%",
+    "About +5%",
+    "About +15% exactly (10% + 5%)"
+   ],
+   "rationales": [
+    "That would be true only if unit volume were flat. Volume fell 5%.",
+    "Correct. 1.10 ÷ 0.95 ≈ 1.158, so average revenue per unit rose about 16%.",
+    "This subtracts the volume decline from revenue growth, but price had to rise by more than revenue to make up for fewer units.",
+    "Adding the two rates is a decent rough estimate, but it ignores how they combine. The exact answer is 1.10/0.95 − 1 ≈ 15.8%."
+   ],
+   "answer": 1,
+   "explanation": "Revenue = units × price per unit, so the price factor = 1.10 / 0.95 ≈ 1.158, about +16%. Growth rates multiply rather than add, which matters more as the numbers get bigger. The headline growth is all price (or mix): the brand is selling fewer units, which is worth looking into before celebrating.",
+   "interview_tip": "Breaking revenue into price × volume (× mix) is a basic move in analytical rounds. A strong candidate also flags that revenue growing while volume shrinks deserves a closer look."
+  },
+  {
+   "id": "2026-12-03-08",
+   "topic": "Metrics",
+   "concept": "Inventory turnover and days of inventory",
+   "difficulty": "easy",
+   "question": "A Shopify skincare brand had cost of goods sold of ₹12 crore last year and held ₹3 crore of inventory on average. What are its inventory turnover and approximate days of inventory?",
+   "options": [
+    "Turnover of 12x; about 30 days of inventory",
+    "Turnover of 4x; about 4 days of inventory",
+    "Turnover of 0.25x; about 4 years of inventory",
+    "Turnover of 4x; about 91 days of inventory"
+   ],
+   "rationales": [
+    "Twelve turns would need average inventory of about ₹1 crore. This mixes up the COGS figure with the turnover ratio.",
+    "The turnover is right, but days of inventory is 365 ÷ turnover, not the turnover number itself.",
+    "This divides inventory by COGS. The formula is the other way round.",
+    "Correct. 12/3 = 4 turns, and 365/4 ≈ 91 days of stock on hand."
+   ],
+   "answer": 3,
+   "explanation": "Inventory turnover = COGS ÷ average inventory = 12 ÷ 3 = 4 times a year. Days of inventory = 365 ÷ 4 ≈ 91 days, so the brand holds about three months of stock. That ties up cash, and for products with a shelf life it also increases the risk of stock expiring.",
+   "interview_tip": "Commerce and marketplace interviews expect basic fluency with inventory and working capital. Linking the number to a business consequence (cash tied up, expiry risk) is what makes the answer strong."
+  },
+  {
+   "id": "2026-12-03-09",
+   "topic": "Experimentation",
+   "concept": "Quantile treatment effects when the mean is flat",
+   "difficulty": "medium",
+   "question": "A video app tests a new CDN routing rule. A t-test on mean video start time shows no significant difference. An engineer argues the rule mainly helps users on poor networks. What's the best next analysis?",
+   "options": [
+    "Extend the test for another month until the difference in means becomes significant",
+    "Accept the null result; the mean already accounts for every user, including those on poor networks",
+    "Compare start-time quantiles (p50, p90, p99) between the arms, with bootstrap confidence intervals",
+    "Remove users on good networks after the fact and re-run the t-test on the rest"
+   ],
+   "rationales": [
+    "Waiting for the mean difference to become significant is a form of peeking, and it answers a different question from the one the hypothesis asks.",
+    "A flat mean can hide gains and losses that cancel out. The mean shows the average, not who gained and who lost.",
+    "Correct. Quantile comparisons show how the effect is spread, which is exactly what a 'helps slow users' hypothesis predicts.",
+    "Filtering out users after seeing results invites p-hacking. A pre-defined network-quality segment or quantile metric is the clean way to do it."
+   ],
+   "answer": 2,
+   "explanation": "A treatment can improve the slow tail while slightly hurting the median, and the two effects cancel out in the mean. Comparing quantiles with bootstrap CIs shows where in the distribution the effect is. Tail start time is what drives abandonment, so this is the analysis that matches the hypothesis. Ideally the quantile metric is pre-registered.",
+   "interview_tip": "Interviewers look for candidates who know that 'no change in the average' isn't the same as 'no effect'. Mentioning distribution or quantile analysis for latency-type metrics is a strong signal."
+  },
+  {
+   "id": "2026-12-03-10",
+   "topic": "Experimentation",
+   "concept": "Testing on the population the launch decision will affect",
+   "difficulty": "medium",
+   "question": "An e-commerce team wants to know whether a 'free delivery over ₹499' banner lifts conversion. To keep things simple, they run the test only on logged-in repeat customers, who are easy to target. The banner would launch to all visitors, most of whom are first-time. What's the main problem with this test?",
+   "options": [
+    "Repeat customers probably already know the free-delivery threshold, so the measured lift won't reflect the first-time visitors who make up most of the launch audience",
+    "Logged-in users can't be randomised fairly, so the test will have sample ratio mismatch",
+    "Conversion is a lagging metric that can't be measured within a normal test window",
+    "The sample size will be too small because repeat customers are a minority of traffic"
+   ],
+   "rationales": [
+    "Correct. The tested group differs systematically from the launch audience, so the lift doesn't carry over.",
+    "Logged-in users are actually easy to randomise consistently. SRM comes from assignment or logging bugs, not from being logged in.",
+    "Purchase conversion usually happens within the session, so it can easily be measured within a normal test.",
+    "Sample size might be a constraint, but the bigger problem is that even a large sample of the wrong population answers the wrong question."
+   ],
+   "answer": 0,
+   "explanation": "A test's result applies to the population it ran on. Repeat customers know the offer and behave differently, so they'll likely show little or no lift. First-time visitors, whose response is what the decision depends on, aren't in the test at all. Test the population the launch will reach, or at least include them as a pre-specified segment.",
+   "interview_tip": "Ask 'who will this launch reach?' before designing the test. Interviewers notice when you check that the experiment population matches the decision."
+  },
+  {
+   "id": "2026-12-03-11",
+   "topic": "Estimation",
+   "concept": "Annual saree unit sales in India",
+   "difficulty": "medium",
+   "question": "A textile brand planning a saree line asks you for a quick sizing of the Indian market. Roughly how many sarees do Indian consumers buy in a year?",
+   "options": [
+    "About 1 billion",
+    "About 100 million",
+    "About 300 million",
+    "About 5 billion"
+   ],
+   "rationales": [
+    "Correct. About 310M wearers × about 3 sarees a year ≈ 0.9–1B.",
+    "This implies fewer than one saree per wearer every three years, far too low given festival and wedding gifting.",
+    "This is roughly the number of wearers, not purchases. It leaves out the purchase-frequency step.",
+    "This would need about 16 sarees per wearer per year, which isn't plausible even for frequent buyers."
+   ],
+   "answer": 0,
+   "explanation": "India has about 1.45 billion people, about 700 million of them women, and roughly 520 million aged 15+. Assume about 60% wear sarees regularly or for occasions, so about 310 million wearers. If each buys around 3 new sarees a year (everyday cotton, festivals, weddings, gifts), that's about 930 million, or roughly 1 billion a year. Check: everyday wearers in rural India might buy fewer, but festival gifting and wedding purchases push the average up.",
+   "interview_tip": "Interviewers care about clean segmentation (population → wearers → frequency) and a sanity check. Calling out a distractor that is really 'wearers, not purchases' shows you're keeping track of units."
+  },
+  {
+   "id": "2026-12-03-12",
+   "topic": "Estimation",
+   "concept": "Monthly LLM cost of an AI doubt-solving tutor for a coaching institute",
+   "difficulty": "medium",
+   "question": "A coaching institute with 10,000 students launches an AI doubt-solver. Each student asks about 15 questions a day, 20 days a month. Each question uses about 1,500 input tokens (prompt plus context) and 500 output tokens. The model costs $1 per million input tokens and $5 per million output tokens. What's the approximate monthly model cost?",
+   "options": [
+    "About $1,200",
+    "About $12,000",
+    "About $120,000",
+    "About $6,000"
+   ],
+   "rationales": [
+    "Off by 10x. This usually comes from dropping one zero from the 3 million monthly questions.",
+    "Correct. 3M questions × $0.004 per question ≈ $12,000 a month.",
+    "Off by 10x the other way. This would need $0.04 per question, ten times the actual token cost.",
+    "This prices all tokens at the input rate ($1/M × 2,000 tokens × 3M). It ignores the higher output price."
+   ],
+   "answer": 1,
+   "explanation": "Questions per month: 10,000 × 15 × 20 = 3,000,000. Cost per question: input 1,500 × $1/1M = $0.0015, output 500 × $5/1M = $0.0025, total $0.004. Monthly: 3M × $0.004 = $12,000. Output tokens are only a quarter of the volume but more than half of the cost, so answer length is an important cost lever.",
+   "interview_tip": "AI PM interviews increasingly include unit-cost estimates. Show the per-unit cost, then scale it up, and point out which lever dominates (here, output tokens). That shows you can manage the cost structure, not just compute a number."
+  },
+  {
+   "id": "2026-12-03-13",
+   "topic": "Strategy",
+   "concept": "Off-peak pricing to fill idle capacity and relieve peak crowding",
+   "difficulty": "easy",
+   "question": "A gym chain is packed from 6–9 pm, with members complaining about waits for equipment, while afternoons are nearly empty. Churn surveys cite crowding. Which pricing move best addresses this?",
+   "options": [
+    "Offer a referral discount to bring in more members during the evenings",
+    "Cap evening sessions at 45 minutes for all members",
+    "Add a cheaper off-peak membership that only allows entry outside peak hours",
+    "Raise prices for everyone to reduce the number of members"
+   ],
+   "rationales": [
+    "More evening members would make the crowding that drives churn worse.",
+    "Time caps ration the peak but irritate your most engaged members and don't use the afternoon capacity.",
+    "Correct. Pricing by time of day spreads demand across the day and earns money from idle capacity.",
+    "A blanket price rise reduces members at all hours, including the empty afternoons, and doesn't move anyone to quieter times."
+   ],
+   "answer": 2,
+   "explanation": "An off-peak tier attracts price-sensitive users who are flexible about timing (students, shift workers, retirees). It moves some demand into idle hours and earns revenue from capacity that was going unused. Peak members get a less crowded gym, so churn should fall.",
+   "interview_tip": "Capacity-constrained businesses (gyms, cinemas, ride-hailing) come up often in strategy rounds. Using price to shift demand across time, not just to change its level, shows commercial judgement."
+  },
+  {
+   "id": "2026-12-03-14",
+   "topic": "Strategy",
+   "concept": "Allocating scarce compute between free-tier growth and paid enterprise demand",
+   "difficulty": "medium",
+   "question": "An AI startup is GPU-constrained. Enterprise customers with signed contracts are seeing slow responses, while free consumer usage is growing 20% a month and uses 70% of capacity. More GPUs are three months away. What's the most sensible allocation?",
+   "options": [
+    "Shut down the free tier until new capacity arrives",
+    "Move enterprise customers to a smaller, cheaper model so the free tier can keep growing",
+    "Keep first-come-first-served access for everyone, since free users are tomorrow's paying customers",
+    "Reserve capacity for contracted enterprise SLAs, and put the free tier on tighter rate limits or smaller models, keeping a smaller free experience running for top-of-funnel growth"
+   ],
+   "rationales": [
+    "Shutting down the free tier entirely throws away your acquisition funnel and brand momentum for a three-month problem.",
+    "Quietly downgrading paying customers' quality to subsidise free users reverses the right priority and risks breaking contracts.",
+    "First-come-first-served lets free usage crowd out the customers you've made contractual promises to.",
+    "Correct. It protects committed revenue and keeps the growth engine running in a cheaper, rationed form."
+   ],
+   "answer": 3,
+   "explanation": "When capacity is scarce, allocate it by value and commitment. Contracted enterprise revenue and SLAs come first, because breaking them risks churn and reputational damage. The free tier still feeds future growth, so throttle it (rate limits, routing to a smaller model) rather than kill it, and plan to lift the limits once capacity lands.",
+   "interview_tip": "Resource-allocation questions test whether you separate commitments from options. Explaining tiers of priority, plus how you'd unwind the rationing later, is a mature answer."
+  },
+  {
+   "id": "2026-12-03-15",
+   "topic": "Strategy",
+   "concept": "BATNA when negotiating a distribution partnership",
+   "difficulty": "medium",
+   "question": "Your streaming app is negotiating a bundle with India's largest telecom operator, which wants a 40% revenue share on bundled subscribers. Before you counter, what's the most important thing to pin down?",
+   "options": [
+    "The telecom's internal target for how many subscribers it wants to add to bundles this year",
+    "The maximum share your finance team will approve, so you can concede up to it quickly",
+    "Your best alternative if there's no deal: direct acquisition cost per subscriber, plus terms from other operators. That sets the revenue share at which you should walk away",
+    "Industry-standard revenue shares from published reports, to anchor your counter on 'market rate'"
+   ],
+   "rationales": [
+    "Knowing the counterparty's goals helps you find trades, but it doesn't tell you when a deal stops being worth doing for you.",
+    "An approval ceiling is an internal limit, not a value-based walk-away point. Conceding quickly up to it leaves value on the table.",
+    "Correct. Your alternative's economics set your reservation point, and that's what makes your counter credible.",
+    "Benchmarks are useful, but 'market rate' ignores your own economics. A share that's standard for others could still be value-destroying for you."
+   ],
+   "answer": 2,
+   "explanation": "Your BATNA (best alternative to a negotiated agreement) sets your walk-away point. If you can acquire subscribers directly for less than 40% of their lifetime revenue, or another operator offers better terms, the deal is only worth doing below that threshold. Without knowing your BATNA, you're negotiating against your own uncertainty.",
+   "interview_tip": "Partnership and BD questions come up in strategy loops. Naming your walk-away point and how you calculated it, from LTV and direct-acquisition cost, shows commercial rigour."
+  },
+  {
+   "id": "2026-12-03-16",
+   "topic": "Execution",
+   "concept": "Risk register with owners and trigger conditions",
+   "difficulty": "easy",
+   "question": "You're running a multi-team launch and create a risk register. Which entry format makes it most useful?",
+   "options": [
+    "A ranked list of risk titles, reviewed together at the launch retrospective",
+    "A single overall risk score (red, amber or green) for the launch, updated weekly",
+    "A list of every dependency the launch relies on, with its team name",
+    "Each risk with a likelihood and impact rating, a named owner, an early-warning trigger, and a mitigation or contingency plan"
+   ],
+   "rationales": [
+    "Titles without owners or plans don't lead to action, and reviewing them at the retrospective is too late.",
+    "A single red/amber/green rating hides which specific risk is growing and who should act on it.",
+    "Dependencies are one source of risk, but a list of them doesn't say what could go wrong or what you'll do about it.",
+    "Correct. Ratings, owners, triggers and plans turn the list into a tool for managing risks early."
+   ],
+   "answer": 3,
+   "explanation": "A risk register is only useful if it drives action before the risk hits. Rating risks helps you focus, owners make someone accountable, triggers tell you when a risk is turning real, and a mitigation or contingency plan means you've decided in advance what to do.",
+   "interview_tip": "Execution interviews reward specific operating habits. Naming owners and early-warning triggers shows you manage risks before they turn into incidents."
+  },
+  {
+   "id": "2026-12-03-17",
+   "topic": "Execution",
+   "concept": "Wide planning-poker spread as a signal of hidden assumptions",
+   "difficulty": "easy",
+   "question": "During planning poker for a new export feature, most engineers estimate 3 points, one estimates 1, and one estimates 13. What should the team do?",
+   "options": [
+    "Ask the people who voted 1 and 13 to explain their reasoning, clarify the scope or assumptions behind the difference, then re-estimate",
+    "Go with the majority estimate of 3, since most of the team agrees",
+    "Use the highest estimate, 13, to be safe",
+    "Take the average, about 4 points, and move on"
+   ],
+   "rationales": [
+    "Correct. The gap between estimates is a signal to clarify scope, and the conversation is the point of the exercise.",
+    "Majority voting ignores the one person who may know about a real complexity.",
+    "Always taking the highest estimate pads the plan and still doesn't explain what's driving it.",
+    "Averaging hides the disagreement and the risk behind it, so the information that matters is lost."
+   ],
+   "answer": 0,
+   "explanation": "A wide spread usually means people are picturing different work. The engineer who said 13 may know about a large-file edge case or a permissions requirement, and the one who said 1 may assume an existing library covers it. Talking through the outliers brings those assumptions into the open, which is the real value of planning poker.",
+   "interview_tip": "Interviewers like PMs who treat estimates as conversations that surface risk, not as numbers to negotiate down. Mentioning that you'd draw out outlier views is a good signal."
+  },
+  {
+   "id": "2026-12-03-18",
+   "topic": "Execution",
+   "concept": "Tactical workaround with a tracked root-cause fix before a peak period",
+   "difficulty": "medium",
+   "question": "Two weeks before a Diwali sale, you find a bug that causes 2% of UPI payment retries to fail. The proper fix needs a six-week refactor of the payments module. A narrow workaround (an extra status check before retrying) can ship in four days. What do you do?",
+   "options": [
+    "Ship the workaround and close the bug, since it fixes the user-facing problem",
+    "Ship the workaround behind a flag with monitoring before the sale, and schedule the refactor right after, with an owner and a date",
+    "Start the refactor now and accept the 2% failure rate during the sale",
+    "Freeze all payment changes until after Diwali to avoid any risk"
+   ],
+   "rationales": [
+    "Closing the bug turns the workaround into permanent tech debt. The underlying fault will come back in another form.",
+    "Correct. It cuts the loss during the peak with a low-risk change and commits to the proper fix afterwards.",
+    "Starting the refactor now leaves customers failing during your highest-revenue week, and the refactor won't land in time anyway.",
+    "A freeze is reasonable for risky changes, but a narrow, flagged fix for an active revenue leak is worth an exception."
+   ],
+   "answer": 1,
+   "explanation": "Peak periods magnify the cost of a 2% failure, so a small, reversible fix that's monitored and can be turned off is worth shipping. But a workaround adds risk and complexity, so the root-cause fix has to be scheduled with a clear owner, or it never happens.",
+   "interview_tip": "Interviewers want to hear both halves: protect the customer now and own the debt you're taking on. Adding 'behind a flag, with monitoring' shows good release judgement."
+  },
+  {
+   "id": "2026-12-03-19",
+   "topic": "Behavioural",
+   "concept": "Peer asks you to delay your launch for their visibility",
+   "difficulty": "hard",
+   "question": "A peer PM asks you to delay your launch by two weeks so their feature can be the headline at next week's leadership review. Your launch fixes a bug that's causing support tickets from several enterprise customers. What's the strongest response?",
+   "options": [
+    "Ask what they're worried about, explain the customer impact, and propose shipping the fix quietly on schedule while their feature headlines the review. Involve the managers only if you still can't agree",
+    "Refuse and point out that customer impact matters more than visibility at a leadership review",
+    "Escalate to both managers straight away so they can decide whose launch takes priority",
+    "Agree to delay; keeping a good relationship with a peer is worth two weeks"
+   ],
+   "rationales": [
+    "Correct. It protects customers, meets the peer's real need, and keeps escalation as a last resort.",
+    "The priority is right, but refusing outright misses a solution that works for both of you and damages the relationship unnecessarily.",
+    "Escalating first hands off a problem you could solve yourselves and signals that you can't manage peer conflict.",
+    "This keeps the peer happy at the cost of enterprise customers who keep hitting a known bug, which is the wrong priority."
+   ],
+   "answer": 0,
+   "explanation": "The goals don't really conflict: customers need the fix, and your peer needs the spotlight. Separating the release (ship the fix on time) from the announcement (let them headline the review) gives both. Understanding their concern first keeps the relationship intact, and escalation remains a fallback, not the opening move.",
+   "interview_tip": "Strong behavioural answers find the underlying interests behind a request and look for an outcome that serves both sides. Interviewers are checking that you'd protect customers without burning the relationship."
+  },
+  {
+   "id": "2026-12-03-20",
+   "topic": "Behavioural",
+   "concept": "Honouring an undercharging pricing error for existing customers",
+   "difficulty": "hard",
+   "question": "A configuration error you approved charged about 3,000 SMB customers 40% below list price for two months. Finance wants to bill everyone the difference for those two months. You own the pricing area. What's the best course of action?",
+   "options": [
+    "Keep the lower price for these customers permanently as goodwill",
+    "Back finance's plan: customers agreed to the list price in the terms, so billing the difference is fair",
+    "Quietly fix the price for the next billing cycle and say nothing, to avoid drawing attention to it",
+    "Fix it going forward, honour what customers already paid, tell them clearly with notice before the correct price applies, and own the revenue loss and the process gap in a postmortem"
+   ],
+   "rationales": [
+    "A permanent discount overcorrects. It locks in lost revenue and treats these customers differently from everyone else for no lasting reason.",
+    "It might be legally defensible, but surprise back-billing for the company's own error damages trust and probably costs more in churn than it recovers.",
+    "A silent price increase looks like a bait-and-switch when customers notice, and hides your mistake from the organisation.",
+    "Correct. It's fair to customers, transparent, and accountable internally, which reflects ownership and earning trust."
+   ],
+   "answer": 3,
+   "explanation": "Billing SMBs back for your own mistake is legally defensible but damages trust and will drive churn and support load. A silent price jump is worse. Honouring what customers already paid, giving notice before the correction, and owning the loss internally with a fix to the process is the trustworthy option.",
+   "interview_tip": "Amazon-style loops probe 'Earns Trust' and 'Ownership' with stories about mistakes. Strong answers own the error, put customer trust ahead of short-term recovery, and fix the process."
+  },
+  {
+   "id": "2026-12-03-21",
+   "topic": "Behavioural",
+   "concept": "Engaging an engineer who believes the project is pointless",
+   "difficulty": "hard",
+   "question": "A respected senior engineer says openly in stand-up that your onboarding revamp is 'pointless busywork', and their pull requests have slowed noticeably. How do you respond?",
+   "options": [
+    "Restate in the next stand-up that the decision is made and everyone needs to commit",
+    "Meet one-on-one, hear their reasoning, walk through the evidence behind the project (drop-off data, user clips), and ask them to challenge the approach or say what evidence would change their mind. Update the plan if they're right",
+    "Raise it with their engineering manager so performance concerns are handled through the right channel",
+    "Move them onto a different project so their scepticism doesn't spread through the team"
+   ],
+   "rationales": [
+    "Insisting on commitment publicly before hearing them out creates compliance at best, and quiet resentment at worst.",
+    "Correct. It addresses the cause (conviction), uses evidence, and stays open to being wrong.",
+    "Escalating first treats a disagreement about the work as a performance problem and damages trust with the team.",
+    "Moving them avoids the conversation and loses a senior perspective that might have been right."
+   ],
+   "answer": 1,
+   "explanation": "Disengagement from a respected engineer is a signal: either the case for the project hasn't been made, or they can see a flaw you can't. A private conversation that shares the evidence and invites challenge turns resistance into input, and might improve the plan. Then disagree-and-commit can be a real choice, not a demand.",
+   "interview_tip": "Interviewers want to see that you lead through context and evidence, not authority. Saying 'they might be right, so I'd find out' signals humility and good judgement."
+  },
+  {
+   "id": "2026-12-03-22",
+   "topic": "AI Product",
+   "concept": "Learning curve to decide whether more labelled data will help",
+   "difficulty": "medium",
+   "question": "Your support-ticket classifier reaches 86% F1, trained on 5,000 labelled tickets. The team asks for budget to label 50,000 more. What should you check first?",
+   "options": [
+    "Whether labellers can produce 50,000 labels within the quarter",
+    "Whether competitors' classifiers report higher F1",
+    "A learning curve: retrain on 1k, 2k, 3k, 4k and 5k examples and see whether F1 is still rising or has levelled off",
+    "Whether a bigger model architecture would beat 86% on the current data"
+   ],
+   "rationales": [
+    "Feasibility is an execution detail. First establish whether the labels would improve the model at all.",
+    "Competitor numbers on different data and categories don't tell you anything about your own returns from more data.",
+    "Correct. The slope of the curve tells you the marginal return on more labelled data before you spend on it.",
+    "Trying bigger models may help, but it doesn't answer whether the labelling investment is worth it."
+   ],
+   "answer": 2,
+   "explanation": "A learning curve is a cheap way to estimate what more data will buy. If F1 is still climbing steeply at 5k, more labels will probably help. If it has plateaued, the bottleneck is elsewhere: label noise, ambiguous categories, or model capacity. Spending on 10x the data without checking can waste the budget.",
+   "interview_tip": "AI PMs are expected to make data investments based on evidence. Mentioning learning curves, or diminishing returns from more data, signals real ML product fluency."
+  },
+  {
+   "id": "2026-12-03-23",
+   "topic": "AI Product",
+   "concept": "Cherry-picked demo outputs vs eval-set performance",
+   "difficulty": "easy",
+   "question": "Sales demos of your AI email-drafting feature showed ten excellent drafts. After launch, customers say quality is 'hit or miss'. What's the most likely reason for the gap?",
+   "options": [
+    "Customers have unrealistically high expectations of AI",
+    "Demo examples were hand-picked, so they showed the best outputs rather than typical performance on a representative set of real inputs",
+    "Production servers use a different temperature setting than the demo environment",
+    "The model was quietly downgraded after the demos"
+   ],
+   "rationales": [
+    "This blames users. A 'hit or miss' complaint reflects real variance in output quality.",
+    "Correct. Cherry-picked outputs show the best the model can do, not how reliably it does it.",
+    "A configuration difference could add variance, but hand-picked examples explain the gap without assuming anything went wrong.",
+    "Possible but unlikely, and it isn't needed to explain the gap. Selection bias is the default explanation."
+   ],
+   "answer": 1,
+   "explanation": "Demos select for the best cases, while customers see the whole distribution. The fix is to judge quality, and set expectations, using a pass rate on a representative eval set of real inputs, and to show realistic examples in demos.",
+   "interview_tip": "Saying 'I'd look at the pass rate on a representative set, not the best examples' is a quick way to show you understand AI quality as a distribution."
+  },
+  {
+   "id": "2026-12-03-24",
+   "topic": "AI Product",
+   "concept": "Explicit unknown option in extraction schemas to avoid forced guesses",
+   "difficulty": "medium",
+   "question": "Your invoice-extraction feature uses a strict JSON schema in which 'payment_terms' must be one of: Net 15, Net 30, Net 60, or Due on receipt. Audits show that when an invoice states no terms, the model usually outputs 'Net 30'. What's the best fix?",
+   "options": [
+    "Remove the schema and let the model write payment terms as free text",
+    "Fine-tune the model on more invoices that state Net 30, so it learns the format better",
+    "Raise the temperature so the model doesn't keep defaulting to the most common value",
+    "Add an explicit 'not_stated' value (or allow null) to the field, and include examples of invoices with no terms in the prompt"
+   ],
+   "rationales": [
+    "Free text loses the reliability of structured output, and the model may still invent terms.",
+    "More Net 30 examples would strengthen the very bias causing the errors.",
+    "Higher temperature makes the guesses random instead of consistently 'Net 30'. They're still guesses.",
+    "Correct. The schema itself forced a guess. Adding an 'unknown' value fixes the cause."
+   ],
+   "answer": 3,
+   "explanation": "Constrained outputs force the model to pick one of the allowed values, so when the information is missing it guesses the most likely one, here Net 30. Adding a legitimate 'not stated' value gives it an honest answer to choose. This turns silent errors into explicit gaps that downstream logic or a human can handle.",
+   "interview_tip": "Designing schemas that leave room for 'I don't know' is a practical AI PM skill. Interviewers like candidates who see that silent wrong values are worse than explicit gaps."
+  },
+  {
+   "id": "2026-12-03-25",
+   "topic": "AI Product",
+   "concept": "Erasure requests once personal data is baked into fine-tuned weights",
+   "difficulty": "hard",
+   "question": "You're designing a support assistant fine-tuned on past customer chats. Legal reminds you that customers can request deletion of their personal data. Which design best keeps those requests manageable?",
+   "options": [
+    "Fine-tune on raw chats, then add an output filter that blocks the deleted customer's name from responses",
+    "Fine-tune only on de-identified data, keep customer-specific information in deletable retrieval stores, and retrain on a set schedule that drops any records deleted since the last run",
+    "Fine-tune once on all historical chats and refuse deletion requests that relate to model weights",
+    "Store chats encrypted, so the fine-tuned model can't read personal information"
+   ],
+   "rationales": [
+    "Filtering outputs only hides one string. The data is still in the weights and could come out in other forms.",
+    "Correct. It separates what the model learns from personal data, so erasure stays manageable.",
+    "Refusing deletion requests creates legal and trust risk. It isn't a design choice you can make.",
+    "Encryption protects data at rest, but fine-tuning has to decrypt it to learn from it, so the information still ends up in the weights."
+   ],
+   "answer": 1,
+   "explanation": "Once personal data shapes model weights, you can't reliably delete it without retraining. Keeping personal data out of training (by de-identifying it) and in retrieval stores, where records can be deleted, makes erasure an ordinary delete. A retraining schedule that drops deleted records covers anything that slips through.",
+   "interview_tip": "AI PM interviews increasingly probe privacy by design. Contrasting 'deletable in a retrieval store' with 'baked into weights' is an important distinction to make."
+  },
+  {
+   "id": "2026-12-03-26",
+   "topic": "AI Product",
+   "concept": "Stop sequences to end generation at a delimiter",
+   "difficulty": "easy",
+   "question": "Your app asks an LLM for a single product tagline. The model often adds extra lines such as 'Alternative:' or an explanation after the tagline. Which generation setting most directly ends the output at the right point?",
+   "options": [
+    "Set a stop sequence, such as a newline, so generation ends when the model starts a new line",
+    "Set temperature to 0",
+    "Lower top-p to 0.5",
+    "Set max tokens to 10"
+   ],
+   "rationales": [
+    "Correct. A stop sequence ends generation at a chosen delimiter.",
+    "Temperature 0 makes the output more predictable but doesn't stop the model from adding extra lines.",
+    "Top-p narrows word choice. It doesn't control where the output ends.",
+    "A low token cap can cut off long taglines mid-sentence, and short extras could still fit."
+   ],
+   "answer": 0,
+   "explanation": "A stop sequence tells the API to end generation as soon as a specific string is produced, so the output ends cleanly after the tagline. It also saves output tokens. Max tokens can cut a tagline off mid-sentence, and sampling settings change which words are chosen, not where the output ends.",
+   "interview_tip": "Knowing the basic generation controls (temperature, top-p, max tokens, stop sequences) and what each does helps you talk credibly with engineers in AI PM interviews."
+  },
+  {
+   "id": "2026-12-03-27",
+   "topic": "Technology",
+   "concept": "Readiness checks before routing traffic to new instances",
+   "difficulty": "medium",
+   "question": "Every time your team deploys, users see about a minute of 503 errors. Engineers find that the load balancer starts sending traffic to new servers as soon as the process starts, before the servers have connected to the database and warmed their caches. What's the standard fix?",
+   "options": [
+    "Add more servers so each one handles less traffic during deploys",
+    "Add a readiness check that reports healthy only once dependencies are connected, so the load balancer waits before routing traffic",
+    "Ask the client app to retry every failed request five times immediately",
+    "Deploy only during low-traffic hours so fewer users notice"
+   ],
+   "rationales": [
+    "More servers doesn't help, because each new server still gets traffic before it can handle it.",
+    "Correct. Gating traffic on readiness fixes the cause.",
+    "Immediate retries add load at the worst moment and can make the outage worse. Retries need backoff, and they don't fix the cause.",
+    "Scheduling deploys at quiet hours hides the symptom, slows how often you can ship, and still hurts whoever is online."
+   ],
+   "answer": 1,
+   "explanation": "A readiness check separates 'the process is running' from 'the server can handle requests'. The load balancer only routes traffic to instances that report ready, so deploys don't produce a burst of errors. Combined with rolling deploys, this makes deploys invisible to users.",
+   "interview_tip": "Technical-fluency questions reward knowing why a reliability practice exists. Linking readiness checks to deploys users don't notice shows you understand the customer impact."
+  },
+  {
+   "id": "2026-12-03-28",
+   "topic": "Technology",
+   "concept": "Revoking active sessions after a password reset",
+   "difficulty": "easy",
+   "question": "A user whose account was hijacked resets their password, but the attacker stays logged in on another device for days. What should the product do on a password reset?",
+   "options": [
+    "Invalidate all existing sessions and refresh tokens (optionally keeping the current device signed in) and show the user a list of devices that were logged in",
+    "Ask for the new password the next time the user logs in on any device",
+    "Shorten session length to 24 hours for all users",
+    "Send the user an email confirming the password change"
+   ],
+   "rationales": [
+    "Correct. Revoking sessions ends the attacker's access straight away.",
+    "The attacker's session never asks for a new login, so they wouldn't be prompted.",
+    "Shorter sessions limit damage in general, but still leave the attacker logged in for up to a day and annoy every user.",
+    "A confirmation email is useful, but it does nothing to remove the attacker's live session."
+   ],
+   "answer": 0,
+   "explanation": "Changing the password doesn't affect existing sessions or tokens. Those have to be revoked explicitly, or an attacker who's already logged in keeps access. Showing the user which devices were signed in also helps them understand what happened.",
+   "interview_tip": "Security basics come up in technical rounds. Explaining that authentication (the password) and an active session are separate shows you think about how accounts actually get taken over."
+  },
+  {
+   "id": "2026-12-03-29",
+   "topic": "Growth",
+   "concept": "Promo-code attribution undercounting influencer-driven sales",
+   "difficulty": "medium",
+   "question": "An Indian D2C skincare brand pays 20 Instagram creators, each with a unique promo code. Code redemptions suggest the campaign lost money. But total sales rose noticeably in the days after each post, mostly from buyers who used no code. How should the team judge the campaign?",
+   "options": [
+    "Credit every sale in the week after a post to the creator who posted",
+    "Trust the code redemptions; anything else is guesswork",
+    "Measure incremental lift, using pre/post or staggered posting comparisons plus a 'how did you hear about us?' question at checkout, alongside code and link data",
+    "Switch to paying creators only per code redemption, so attribution stops being a question"
+   ],
+   "rationales": [
+    "Crediting everything in the window over-counts organic sales and seasonality.",
+    "Code-only attribution misses buyers who don't use codes and counts leaked codes, so the error can go in either direction.",
+    "Correct. It estimates the causal lift and uses several imperfect signals rather than relying on one.",
+    "Per-redemption pay just builds the undercount into the contract, and good creators will turn it down."
+   ],
+   "answer": 2,
+   "explanation": "Promo codes undercount: many viewers search for the brand or buy later without the code, and some codes leak to coupon sites. Incrementality methods (comparing sales against a baseline around staggered posts) plus self-reported attribution give a much closer read of the creators' real effect.",
+   "interview_tip": "Growth interviews test whether you can tell attributed results from incremental impact. Combining a causal method with self-reported data is a strong, practical answer."
+  },
+  {
+   "id": "2026-12-03-30",
+   "topic": "Current Events",
+   "concept": "Enterprise agents inheriting system-of-record permissions (Salesforce ChatGPTforce, Dec 2026)",
+   "difficulty": "medium",
+   "question": "On 2 December 2026, Salesforce and OpenAI announced ChatGPTforce, which lets users update opportunities, build quotes and run campaigns in Salesforce from inside ChatGPT. Salesforce says these actions run with 'existing Salesforce permissions and approvals built in.' From a product point of view, why does this matter most to enterprise buyers?",
+   "options": [
+    "The assistant can't do more than the user could already do in Salesforce, so admins can reuse the access controls they already govern instead of reviewing a new permission model",
+    "It lets ChatGPT read every record in the Salesforce org, so answers are more complete",
+    "It removes the need for any human approval on quotes and deals",
+    "It means the AI can't make mistakes when it updates CRM records"
+   ],
+   "rationales": [
+    "Correct. Matching existing permissions lowers the friction of governance and security review for enterprise buyers.",
+    "Inheriting user permissions restricts access to what that user can see. It doesn't open up the whole org.",
+    "The opposite: existing approval steps stay in place, and Salesforce says quotes can be routed for approval.",
+    "Permissions control what the agent is allowed to do, not whether it does it correctly. Errors are still possible within the user's access."
+   ],
+   "answer": 0,
+   "explanation": "Enterprise adoption of agents usually stalls in security review: who can the agent act as, and what can it touch? Inheriting the system of record's existing permissions and approval flows means the agent's reach matches the user's, and admins manage it with the controls they already have. Salesforce also notes quotes can still be routed for approval.",
+   "interview_tip": "When discussing enterprise AI agents, interviewers look for awareness that governance and permissions, not model quality, are often what holds adoption back. Pointing that out shows B2B maturity.",
+   "source": "https://salesforce.com/news/press-releases/2026/12/02/chatgptforce-announcement"
+  }
+ ]
+}
