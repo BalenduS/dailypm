@@ -1,0 +1,637 @@
+{
+ "date": "2026-12-04",
+ "theme": "Showing up when it counts: donors, teachers and timing",
+ "questions": [
+  {
+   "topic": "Product Sense",
+   "concept": "Reframing a nightly sleep score that is causing user anxiety",
+   "difficulty": "hard",
+   "question": "You're the PM for a sleep-tracking wearable. Each morning the app shows a 0-100 sleep score. Interviews and app reviews show a growing group of users who feel anxious after a low score, check the app repeatedly at night, and some stop wearing the device. What should you change first?",
+   "options": [
+    "De-emphasise the single nightly number: lead with the weekly trend, explain what drove last night's score, and give one small thing to try, with an option to hide the daily score",
+    "Improve the accuracy of the sleep-staging model so that low scores are less often wrong",
+    "Add streaks and badges for nights above 80 so users feel rewarded for good sleep",
+    "Send a gentle evening notification reminding users of their score target so they prepare for bed earlier"
+   ],
+   "answer": 0,
+   "explanation": "The pain isn't that the score is inaccurate; it's that a single judgemental number, seen every morning, has become a source of stress that worsens the very thing it measures. Shifting emphasis to trends, context and one actionable step keeps the value (understanding your sleep) while removing the daily verdict. Letting people hide the score respects users who are better off without it. Good product sense solves the user's real problem, even when it means showing less of your own headline feature.",
+   "rationales": [
+    "Correct. It keeps the insight but removes the daily verdict that drives anxiety, and gives a constructive next step plus user control.",
+    "Accuracy matters, but even a perfectly accurate low score would still cause the anxiety. It fixes a different problem.",
+    "Streaks raise the stakes of each night, so a missed night feels like failure. That deepens the anxiety you're trying to reduce.",
+    "More score-focused reminders put the number in front of users at bedtime, exactly when worry interferes with sleep."
+   ],
+   "interview_tip": "Product-sense interviewers reward candidates who notice when a feature harms its own users. Naming the second-order effect (the metric changing the behaviour it measures) and proposing user control signals maturity."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Eligibility-aware donor matching for urgent blood requests",
+   "difficulty": "hard",
+   "question": "You run a blood-donation app in an Indian metro. When a hospital posts an urgent request, the app blasts a notification to every registered donor in the city. Response is low, donors complain of spam, and many who reply turn out to be ineligible because they donated within the last three months. What should you build first?",
+   "options": [
+    "Matching that notifies a small ranked batch of donors filtered by blood group, distance and donation eligibility date, widening the circle only if the request stays unfilled",
+    "A rewards programme that gives donors points and badges for every request they respond to",
+    "A city-wide leaderboard of top donors to create social motivation to reply faster",
+    "Repeating the city-wide notification every 30 minutes until the request is marked filled"
+   ],
+   "answer": 0,
+   "explanation": "The core problems are relevance and eligibility: most notified donors can't or shouldn't help, so everyone learns to ignore the alerts. Targeting the right blood group, nearby, and eligible donors first, then expanding in waves, raises the chance each alert leads to a donation and protects the channel for the next emergency. Fixing who gets asked usually beats adding incentives to answer.",
+   "rationales": [
+    "Correct. It cuts noise for donors, removes ineligible replies, and keeps a fallback by widening only when needed.",
+    "Rewards for responding encourage more replies, including from ineligible donors, and don't fix the notification spam.",
+    "A leaderboard motivates a few heavy donors but does nothing about the wrong people being notified.",
+    "Repeating mass blasts makes the spam problem worse and trains donors to mute the app entirely."
+   ],
+   "interview_tip": "In product-sense rounds, interviewers look for diagnosis before solution. Spotting that the channel is being burned by irrelevant alerts, and protecting it, is a strong signal."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Availability poll to settle dates for a group trip",
+   "difficulty": "easy",
+   "question": "In a group-messaging app, research shows friend groups planning trips get stuck for days deciding on dates, with long chats of 'I can't do that weekend'. Which feature most directly fixes this?",
+   "options": [
+    "A date-availability poll where each member marks the days they're free and the app highlights the best overlap",
+    "A shared itinerary document where the group can list places to visit",
+    "An integration to book flights and hotels directly from the chat",
+    "An AI summary of the chat so latecomers can catch up quickly"
+   ],
+   "answer": 0,
+   "explanation": "The stuck step is reaching agreement on dates, which is a coordination problem across several people's calendars. A structured availability poll turns a long back-and-forth into one view of the best overlap. The other features help later steps or a different pain.",
+   "rationales": [
+    "Correct. It targets the exact bottleneck, date coordination, with a structured input that resolves it quickly.",
+    "An itinerary helps once dates are fixed. It doesn't help the group agree on when to go.",
+    "Booking is a later step. You can't book until the dates are settled.",
+    "A summary helps people catch up on the discussion but doesn't produce a decision."
+   ],
+   "interview_tip": "Interviewers like candidates who locate the specific step in the user journey where people get stuck and design for that step, rather than adding features around it."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Teacher office hours and class broadcasts to cut repetitive parent messages",
+   "difficulty": "hard",
+   "question": "You're the PM for a school-parent messaging app. Teachers report receiving 50+ one-to-one parent messages every evening, many asking the same things ('What's the homework?', 'Is there a test Friday?'). Teachers are burning out and some have stopped using the app. What should you prioritise?",
+   "options": [
+    "Class-wide posts for shared information that parents see first, plus teacher-set reply hours with an automatic note outside them",
+    "Limiting each parent to one message per day so the volume becomes manageable",
+    "An AI bot that automatically answers parents on the teacher's behalf without the teacher seeing the replies",
+    "Read receipts so parents can see the teacher has read their message and stop sending follow-ups"
+   ],
+   "answer": 0,
+   "explanation": "Most of the load is the same information delivered one parent at a time, and it arrives at all hours. A broadcast channel answers the common questions once, and reply hours set expectations without blocking genuine one-to-one concerns. This serves both sides: parents get answers faster and teachers get their evenings back. Teachers are the supply side here; if they leave, the product is empty for parents.",
+   "rationales": [
+    "Correct. It removes repeated questions at the source and sets healthy expectations, protecting the users the product depends on.",
+    "A hard cap blocks urgent or legitimate concerns and frustrates parents, without reducing repeated questions.",
+    "Unsupervised AI replies risk wrong answers about a child, and teachers lose visibility of what was said in their name.",
+    "Read receipts can increase pressure on teachers, because parents now know their message was seen and expect a reply."
+   ],
+   "interview_tip": "Strong answers identify which user group the product can't survive without and design to keep them. Calling out that teachers are the supply side shows marketplace thinking even in a non-marketplace product."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Downgrade rate as an early warning before logo churn",
+   "difficulty": "medium",
+   "question": "In a B2B project-management SaaS, monthly logo churn has been flat for six months, but the share of accounts moving from the Business plan to the cheaper Starter plan has doubled in the last two months. What is the best interpretation?",
+   "options": [
+    "It's an early warning: customers are reducing their commitment, which often comes before cancelling, so find out which features downgraders stop using and why",
+    "It's good news, because those customers stayed instead of churning, so retention is working",
+    "It only matters if net revenue retention drops below 100%, so wait for that before acting",
+    "It's probably a billing-page change, since flat logo churn shows customer satisfaction hasn't changed"
+   ],
+   "answer": 0,
+   "explanation": "Logo churn is a lagging metric: by the time an account cancels, the decision was made months earlier. Downgrades show customers are getting less value from the higher tier, often a step on the way out. Investigating what downgraders stop using, and why, gives you time to act before it shows up as churn.",
+   "rationales": [
+    "Correct. It treats downgrades as a leading signal and moves straight to diagnosing the cause.",
+    "Keeping the logo is better than losing it, but a downgrade still means falling value and revenue. Calling it success hides the risk.",
+    "Waiting for net revenue retention to fall means acting only after the damage is in the lagging numbers.",
+    "A billing-page change is possible and worth checking, but flat logo churn doesn't prove satisfaction is unchanged."
+   ],
+   "interview_tip": "Interviewers like candidates who separate leading from lagging signals and explain what they'd investigate next, not just which number to watch."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "On-time rate against the promised ETA versus average delivery time",
+   "difficulty": "hard",
+   "question": "A quick-commerce app cut its average delivery time from 14 to 12 minutes this quarter. In the same period, 'order was late' complaints rose 25%. The team also changed the app to show a 10-minute promise on most orders, to lift checkout conversion. What is the most likely explanation, and what should you track?",
+   "options": [
+    "The promise got faster than delivery did, so more orders miss what customers were told; track the share of orders delivered within the promised time",
+    "Customers became more demanding as delivery got faster, so complaints will settle down on their own",
+    "The complaint data is probably noisy, so rely on average delivery time, which clearly improved",
+    "Riders are rushing to hit the new target and making more mistakes, so track item-accuracy rate"
+   ],
+   "answer": 0,
+   "explanation": "Customers judge lateness against what they were promised, not against last quarter's average. Cutting the promise from roughly 14 to 10 minutes while delivery only improved to 12 means many more orders now arrive after the promised time. The right metric is on-time rate against the promise, ideally with how late the late orders are.",
+   "rationales": [
+    "Correct. It links the complaint rise to the gap between promise and reality and picks the metric customers actually experience.",
+    "Rising expectations can play a part, but the team directly changed the promise, which is a much more specific cause.",
+    "Averages hide what matters here. Complaints are a real signal that the promise is being missed.",
+    "Rider errors would show up as wrong-item complaints. These complaints are specifically about lateness."
+   ],
+   "interview_tip": "Root-cause questions reward candidates who ask 'what else changed?' and check that the metric matches what the user experiences. Averages versus promises is a classic trap."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "North Star for a teacher assignment tool",
+   "difficulty": "medium",
+   "question": "You lead a web tool where teachers create assignments and students complete them online. Revenue comes from school subscriptions. Which North Star metric best captures the value the product delivers?",
+   "options": [
+    "Weekly number of students who complete at least one teacher-assigned activity",
+    "Number of teachers who have signed up",
+    "Number of assignments created by teachers each week",
+    "Average time students spend in the tool per week"
+   ],
+   "answer": 0,
+   "explanation": "The product's value happens when a teacher's assignment actually reaches and is completed by students; that's what schools pay for. Counting students completing assigned work captures both teacher adoption and student engagement. Sign-ups and assignments created measure inputs, and time spent can rise when the tool is confusing.",
+   "rationales": [
+    "Correct. It measures value delivered to both teachers and students, and it tracks what drives school renewals.",
+    "Sign-ups are a vanity count. Many teachers sign up and never assign anything.",
+    "Assignments created is a strong input metric, but an assignment no student completes delivers no value.",
+    "More time isn't always better; a hard-to-use tool would raise time spent while hurting learning."
+   ],
+   "interview_tip": "When asked for a North Star, interviewers want the moment value is delivered, and an explanation of why sign-ups and time spent fall short."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Share of blood requests filled within the needed time",
+   "difficulty": "easy",
+   "question": "For the blood-donation app's matching feature, which primary success metric best reflects whether it's working?",
+   "options": [
+    "The share of hospital requests filled by an eligible donor within the time the hospital needed",
+    "The number of notifications sent to donors per request",
+    "The number of new donors who register each month",
+    "The donor reply rate to notifications"
+   ],
+   "answer": 0,
+   "explanation": "The job is getting blood to patients in time, so success is requests filled within the needed window. Notifications sent is a cost, registrations are a supply input, and reply rate can rise even if the people replying can't actually donate.",
+   "rationales": [
+    "Correct. It measures the outcome the feature exists to deliver: requests filled, on time.",
+    "More notifications is a cost, not a success. The goal is fewer, better-targeted alerts.",
+    "Registrations grow the donor pool but don't show whether requests actually get filled.",
+    "Replies are an intermediate step. Ineligible or far-away donors can reply without filling a request."
+   ],
+   "interview_tip": "Interviewers check that your primary metric reflects the user's outcome rather than activity. Mentioning time-to-fill as part of the definition shows care with metric design."
+  },
+  {
+   "topic": "Experimentation",
+   "concept": "Stepped-wedge rollout when withholding a safety feature is unacceptable",
+   "difficulty": "hard",
+   "question": "You've built a faster donor-matching system for urgent blood requests and want to measure its effect on time-to-fill across 40 partner hospitals. Leadership won't accept leaving some hospitals on the old system indefinitely, because delays can harm patients. Which design best balances rigour and ethics?",
+   "options": [
+    "Switch hospitals to the new system in randomly ordered waves over several weeks, and compare hospitals that have switched with those not yet switched in the same weeks",
+    "Launch to all hospitals at once and compare time-to-fill with the same months last year",
+    "Let each hospital choose whether to adopt the new system and compare adopters with non-adopters",
+    "Randomise individual requests within each hospital to the old or new system for six months"
+   ],
+   "answer": 0,
+   "explanation": "A stepped-wedge design gives every hospital the new system, but the random order of switching creates fair comparisons at each point in time. Comparing switched and not-yet-switched hospitals in the same weeks controls for seasonal swings in demand. Pre-post and self-selection designs are confounded, and a long per-request randomisation keeps deliberately using the slower system.",
+   "rationales": [
+    "Correct. Everyone gets the treatment, the order is randomised, and time trends are controlled.",
+    "Year-on-year comparisons are confounded by changes in donor pools, hospital load and seasons.",
+    "Hospitals that opt in may be better organised, so differences reflect who adopted, not the system.",
+    "Six months of sending some urgent requests to the slower system is exactly what leadership ruled out."
+   ],
+   "interview_tip": "Interviewers like candidates who adapt experiment design to real constraints instead of insisting on a textbook A/B. Naming a staged, randomised rollout shows practical rigour."
+  },
+  {
+   "topic": "Experimentation",
+   "concept": "Randomising by school when teachers in the same school share materials",
+   "difficulty": "medium",
+   "question": "You want to test an AI worksheet generator for teachers. Teachers in the same school often share worksheets with each other in staff WhatsApp groups. How should you randomise the test?",
+   "options": [
+    "Randomise by school, so all teachers in a school are in the same group, and analyse at the school level",
+    "Randomise individual teachers, since the feature is used by individual teachers",
+    "Randomise individual students, since learning outcomes are measured per student",
+    "Randomise by day of the week, giving the feature on alternate days"
+   ],
+   "answer": 0,
+   "explanation": "If control teachers receive worksheets made by treatment colleagues, the control group is partly treated and the measured lift shrinks toward zero. Randomising whole schools keeps sharing inside one arm. Analyse at the school level, or use methods that account for clustering, because teachers in a school aren't independent.",
+   "rationales": [
+    "Correct. It contains the spillover and the analysis respects the unit that was randomised.",
+    "Teacher-level randomisation lets treated worksheets leak to control teachers, biasing the result toward no effect.",
+    "Students don't use the generator, and splitting a class's students doesn't stop worksheets being shared.",
+    "Alternating days doesn't stop sharing, and saved worksheets carry over from one day to the next."
+   ],
+   "interview_tip": "Spotting interference and choosing the randomisation unit to contain it is a common interview test. Mentioning the analysis implications earns extra credit."
+  },
+  {
+   "topic": "Estimation",
+   "concept": "Daily blood units needed in a city of 10 million",
+   "difficulty": "medium",
+   "question": "Estimate roughly how many units of blood a city of 10 million people needs per day. Use the commonly cited benchmark that donations by about 1% of the population each year meet a country's basic blood needs.",
+   "options": [
+    "About 30 units a day",
+    "About 275 units a day",
+    "About 2,700 units a day",
+    "About 27,000 units a day"
+   ],
+   "answer": 1,
+   "explanation": "1% of 10 million is 100,000 donations a year, roughly 100,000 units. Dividing by 365 days gives about 275 units a day. The method matters more than precision: state the benchmark, apply it to the population, and convert annual to daily. A city that's a regional hospital hub would need more, which is a good assumption to mention.",
+   "rationales": [
+    "Too low by a factor of ten, which usually comes from dividing by 3,650 or using 0.1% instead of 1%.",
+    "Correct. 10M × 1% = 100,000 units a year, ÷ 365 ≈ 275 a day.",
+    "Ten times too high: this assumes 10% of people donate each year.",
+    "This would mean almost every resident gives blood each year; it confuses the population with annual donations."
+   ],
+   "interview_tip": "In estimation rounds, say your benchmark out loud, keep the arithmetic simple, and sense-check the result. Flagging that hub cities draw patients from outside shows good judgement."
+  },
+  {
+   "topic": "Estimation",
+   "concept": "Number of school teachers in India from enrolment and pupil-teacher ratio",
+   "difficulty": "easy",
+   "question": "Estimate the number of school teachers in India. Assume about 250 million students are enrolled in schools and the average pupil-teacher ratio is about 25.",
+   "options": [
+    "About 1 million",
+    "About 10 million",
+    "About 25 million",
+    "About 60 million"
+   ],
+   "answer": 1,
+   "explanation": "Teachers ≈ students ÷ pupil-teacher ratio = 250 million ÷ 25 = 10 million. This matches official figures of just under 10 million. The method is a supply-from-demand estimate: size the population being served, then divide by how many each provider serves.",
+   "rationales": [
+    "Too low: 250M students with only 1M teachers would mean 250 pupils per teacher.",
+    "Correct. 250M ÷ 25 ≈ 10M teachers.",
+    "Too high: that implies a ratio of 10 pupils per teacher, far below the stated 25.",
+    "Far too high: 60M teachers would be close to a quarter of the student count."
+   ],
+   "interview_tip": "Interviewers like 'serve population ÷ load per provider' estimates because they're quick and easy to sanity-check. Mention how you'd validate it, for example against government education data."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Trade-in partnerships to secure supply for a refurbished-phone marketplace",
+   "difficulty": "medium",
+   "question": "You run a refurbished-smartphone marketplace in India. Buyer demand is strong and growing, but you often run out of good-quality devices in popular models, and you lose sales. Which strategic move best addresses the real constraint?",
+   "options": [
+    "Partner with phone brands and large retailers to buy the devices from their trade-in programmes, locking in a steady flow of good supply",
+    "Spend more on performance marketing to grow buyer demand further",
+    "Cut prices on the refurbished phones you do have to win share from competitors",
+    "Expand into refurbished laptops so buyers have more categories to choose from"
+   ],
+   "answer": 0,
+   "explanation": "The bottleneck is supply, not demand. Securing trade-in flows from brands and retailers gives you predictable volume of the models buyers want, and it's hard for competitors to copy once the contracts are in place. Adding demand or categories while you can't stock what buyers already want only increases lost sales.",
+   "rationales": [
+    "Correct. It fixes the binding constraint and builds a supply advantage competitors can't easily match.",
+    "More demand without more stock means more buyers finding items unavailable.",
+    "Price cuts sell out scarce stock faster and lower margins, without adding supply.",
+    "New categories spread a supply-constrained team thinner and have their own sourcing problems."
+   ],
+   "interview_tip": "Strategy interviewers look for candidates who find the binding constraint before proposing growth. In marketplaces, saying 'which side is scarce?' early is a strong move."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "IP indemnity as a way to unblock enterprise gen-AI purchases",
+   "difficulty": "medium",
+   "question": "Your generative-image tool is popular with individual designers, but enterprise deals keep stalling in legal review over fears of copyright claims on generated images. What does offering IP indemnity (you cover customers' legal costs if outputs infringe) mainly achieve strategically?",
+   "options": [
+    "It removes a procurement blocker by moving risk to you, which is credible only if your training data and safeguards let you price that risk",
+    "It proves your outputs can never infringe copyright, so legal review is no longer needed",
+    "It mainly helps marketing, because few enterprises read contract terms closely",
+    "It lets you raise prices, because indemnity is a premium feature that individual users also want"
+   ],
+   "answer": 0,
+   "explanation": "Enterprise buyers stall because they can't measure or carry the legal risk. Indemnity moves that risk to the vendor, who knows more about the training data and can manage it, which unblocks deals. It's only sustainable if you have licensed or well-documented data and output filters; otherwise you've written yourself an open-ended liability.",
+   "rationales": [
+    "Correct. It changes who carries the risk and depends on data provenance to be affordable.",
+    "Indemnity doesn't guarantee non-infringement; it promises to cover costs if a claim happens.",
+    "Enterprise legal teams read indemnity terms very closely. It's a contractual commitment, not a slogan.",
+    "Individual designers rarely buy on indemnity, and pricing isn't the main purpose; unblocking enterprise deals is."
+   ],
+   "interview_tip": "Interviewers want to see that you understand B2B buying: who blocks a deal and why. Mentioning the conditions that make the commitment safe shows you weigh both sides."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Site licence priced by enrolment band versus per-teacher seats for schools",
+   "difficulty": "medium",
+   "question": "Your teacher tool spreads bottom-up: individual teachers adopt it free, then you want schools to pay. Principals say they need a fixed annual cost they can budget for. Which pricing structure fits best?",
+   "options": [
+    "An annual school-wide licence priced by student-enrolment band, so any number of teachers can use it",
+    "Per-teacher monthly seats, so schools pay only for teachers who use it",
+    "Usage-based pricing per assignment created",
+    "A free product funded by showing ads to students"
+   ],
+   "answer": 0,
+   "explanation": "Schools buy on fixed annual budgets, so predictability matters more to them than paying only for what's used. A site licence by enrolment band gives a known price, scales with school size, and lets every teacher join without a new purchase, which supports bottom-up spread. Per-seat and usage pricing make each new teacher a budget question.",
+   "rationales": [
+    "Correct. It matches how schools budget and removes friction to teachers joining.",
+    "Per-teacher seats make costs unpredictable and force approvals each time a teacher joins.",
+    "Per-assignment pricing is hard to forecast and discourages teachers from using the tool.",
+    "Ads to students raise serious privacy and trust concerns with schools and parents."
+   ],
+   "interview_tip": "Pricing questions test whether you match the model to the buyer's purchasing process. Mentioning budget cycles and how the structure helps adoption shows business sense."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Timing a school launch to the academic budget cycle",
+   "difficulty": "medium",
+   "question": "You're launching a paid school plan in India. Most schools set the next academic year's budget in February–March, before the year starts in April. Your product will be ready in May. What's the best plan?",
+   "options": [
+    "Launch free pilots with schools now, gather usage and outcome evidence, and build the sales push around the next budget window",
+    "Launch paid plans in May and push hard for sales during the school year",
+    "Delay everything until next February so the launch lines up with budgets",
+    "Offer a large discount to schools that buy mid-year from leftover budget"
+   ],
+   "answer": 0,
+   "explanation": "Budgets are already set by May, so a paid launch then fights the calendar. Pilots during the school year create usage data and teacher champions, which is exactly what principals need when deciding the next budget. You use the off-cycle time to build evidence instead of waiting or forcing sales.",
+   "rationales": [
+    "Correct. It uses the time productively and lines up the sales effort with when decisions are made.",
+    "Most budgets are already committed, so the sales push will struggle no matter how hard the team works.",
+    "Waiting nine months wastes time you could spend learning and building proof.",
+    "Leftover budget is rare and unpredictable, and deep discounts anchor schools on a low price."
+   ],
+   "interview_tip": "Interviewers like execution plans that respect the customer's calendar and buying process. Showing how you'd use the waiting time signals strong planning."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Sequencing a pilot to build evidence before a full rollout",
+   "difficulty": "medium",
+   "question": "The blood-matching system will replace manual phone-calling at 40 hospitals. The blood-bank team is nervous about relying on it in emergencies. What's the best rollout approach?",
+   "options": [
+    "Run it alongside the manual process at a few hospitals first, compare results, fix gaps, and only then switch hospitals over in stages",
+    "Switch all hospitals at once on a set date so staff aren't confused by two systems",
+    "Launch to all hospitals but keep the old phone tree available if staff want it",
+    "Let the blood-bank team decide on their own when each hospital should move"
+   ],
+   "answer": 0,
+   "explanation": "When failure can harm people, you want evidence before you rely on a new system. Running in parallel at a few sites shows whether it fills requests faster without missing any, and builds the team's trust. A staged switch then limits the impact of any remaining problems.",
+   "rationales": [
+    "Correct. It manages risk, builds evidence, and earns the confidence of the people who'll use it.",
+    "A big-bang switch puts every hospital at risk at once if something goes wrong.",
+    "Optional fallback without a plan creates confusion about which system is the source of truth.",
+    "Handing the decision away without criteria leads to inconsistent timing and no clear success test."
+   ],
+   "interview_tip": "In execution questions about risky launches, interviewers listen for parallel runs, staged rollouts and clear go/no-go criteria. Mentioning stakeholder trust shows you think beyond the system."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Giving every open launch item one named owner and a due date",
+   "difficulty": "easy",
+   "question": "Two weeks before launch, your tracker has 18 open items with owners listed as 'Eng', 'Design' or 'TBD'. Several items have slipped with no one noticing. What's the most useful fix?",
+   "options": [
+    "Give every item a single named owner and a due date, and review the list in a short regular check-in",
+    "Add more detail to each item's description so the work is clearer",
+    "Move the tracker into a different project-management tool",
+    "Ask each team lead to report status in a weekly email"
+   ],
+   "answer": 0,
+   "explanation": "Items owned by a team or 'TBD' belong to no one, so slips go unnoticed. One named person and a date makes accountability clear, and a short regular review surfaces slips early. Better tools or more detail don't fix missing ownership.",
+   "rationales": [
+    "Correct. Clear individual ownership plus a regular check is what catches slips.",
+    "More detail helps execution but doesn't create accountability.",
+    "Switching tools moves the problem without fixing it.",
+    "A weekly email is slow and still leaves items without a named owner."
+   ],
+   "interview_tip": "Interviewers like simple, concrete mechanisms. Saying 'one owner, one date, regular review' shows you know how launches actually slip."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Responding when an exec pulls a launch date forward by a month",
+   "difficulty": "hard",
+   "question": "Your VP asks you to move a launch forward by four weeks so it can be announced at a big industry event. The team estimates the full scope needs the original date. How should you respond?",
+   "options": [
+    "Come back quickly with options: a smaller scope that fits the event, the full scope on the original date, or the event date with stated risks, then give your recommendation and let the VP decide",
+    "Agree straight away and ask the team to work weekends to hit the new date",
+    "Explain that the date is fixed because the estimate came from engineering",
+    "Agree to the date in the meeting, then quietly cut scope without telling the VP"
+   ],
+   "answer": 0,
+   "explanation": "The VP's real goal is a strong announcement at the event; the date is a means to that. Laying out clear trade-offs and a recommendation lets the VP make an informed choice and keeps trust with both the VP and the team. A demo-ready core may meet the event goal without risking quality.",
+   "rationales": [
+    "Correct. It understands the goal behind the ask, makes trade-offs visible, and keeps the decision with the right person.",
+    "Saying yes without understanding the trade-offs risks burnout and a poor-quality launch.",
+    "Refusing outright ignores the business goal and positions you as a blocker.",
+    "Hiding scope changes damages trust when the VP finds out at the event."
+   ],
+   "interview_tip": "Behavioural interviewers look for 'disagree with options, not just no'. Showing you looked for the goal behind the request is the strongest signal."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Presenting a missed quarterly target in a business review",
+   "difficulty": "hard",
+   "question": "You missed your quarterly activation target by 20% and present to the leadership team tomorrow. Which approach is strongest?",
+   "options": [
+    "Open with the miss, explain the main cause briefly with data, say what you learned, and present the plan and a revised forecast with your confidence level",
+    "Lead with the wins from the quarter, then mention the activation result near the end",
+    "Explain all the external factors that made the target unrealistic",
+    "Present the numbers without comment and let leaders draw their own conclusions"
+   ],
+   "answer": 0,
+   "explanation": "Leaders value candour and a credible plan more than a perfect record. Stating the miss upfront, owning the cause, showing what you learned, and giving a realistic forecast builds trust and keeps the discussion on what to do next.",
+   "rationales": [
+    "Correct. It shows ownership, learning and a forward plan, which is what leaders need.",
+    "Burying the miss looks evasive and wastes leaders' time getting to the main issue.",
+    "Blaming external factors sounds defensive, even when some factors are real.",
+    "Leaving leaders to interpret the data gives up the chance to own the story and the plan."
+   ],
+   "interview_tip": "Amazon-style 'Ownership' questions reward candidates who own outcomes, show learning, and move to a concrete plan. Interviewers listen for 'I' statements and specifics."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Earning a sceptical support team's buy-in for an AI deflection bot",
+   "difficulty": "hard",
+   "question": "You're launching an AI bot to answer common support questions. The support team is sceptical: they fear it will give wrong answers that they'll have to clean up, and worry about their jobs. What's the best first step?",
+   "options": [
+    "Involve them early: have senior agents help write and review the bot's answers, agree on escalation rules together, and be honest about how roles will change",
+    "Launch quickly to show the bot works, then share the results with the team",
+    "Ask their manager to tell the team the bot is a company priority",
+    "Keep the project quiet until launch to avoid worrying the team"
+   ],
+   "answer": 0,
+   "explanation": "The support team knows the edge cases and will handle the bot's failures, so their input improves quality and their involvement builds ownership. Honesty about role changes builds trust; secrecy or top-down pressure creates resistance that surfaces later.",
+   "rationales": [
+    "Correct. It uses their expertise, addresses their concerns directly, and builds shared ownership.",
+    "Launching without them risks avoidable errors and confirms their fears.",
+    "Top-down pressure gets compliance at best, not support.",
+    "Secrecy damages trust and leaves the bot without the team's knowledge."
+   ],
+   "interview_tip": "Interviewers look for influence without authority. Strong answers show empathy for the other team's concerns and turn sceptics into contributors."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Custom vocabulary and read-back for drug names in voice ordering",
+   "difficulty": "medium",
+   "question": "Your e-pharmacy app lets users order medicines by voice. Speech recognition often mishears drug names, for example confusing similar-sounding brands. What's the best fix?",
+   "options": [
+    "Give the speech model a custom vocabulary of medicine names and read back the recognised medicine and dose for the user to confirm before ordering",
+    "Switch to the speech model with the lowest overall word error rate on public benchmarks",
+    "Ask users to speak more slowly and clearly",
+    "Remove voice ordering and require typing for all medicines"
+   ],
+   "answer": 0,
+   "explanation": "Errors on rare, domain-specific words like drug names are common even in strong models, because those words are uncommon in training data. Supplying a custom vocabulary improves recognition of those terms, and a read-back step catches remaining errors before a wrong medicine is ordered.",
+   "rationales": [
+    "Correct. It improves accuracy on the specific terms and adds a safety check where errors matter most.",
+    "Public benchmarks measure common words; they don't tell you how a model handles drug names.",
+    "Putting the burden on users doesn't fix recognition of uncommon terms.",
+    "Removing voice gives up a useful feature when a targeted fix exists."
+   ],
+   "interview_tip": "AI PM interviews reward combining a model fix with a product safeguard. Calling out where error costs are highest shows good judgement."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Teacher-approved AI drafts for routine parent questions",
+   "difficulty": "medium",
+   "question": "To reduce teacher workload in the school messaging app, you're adding AI replies to parent messages. Which design is best for a first launch?",
+   "options": [
+    "The AI drafts replies to routine questions from class information, and the teacher reviews, edits and sends them",
+    "The AI replies automatically to all parent messages and the teacher sees a daily summary",
+    "The AI replies only after the teacher hasn't answered for 24 hours",
+    "The AI rewrites parents' messages to be shorter before the teacher sees them"
+   ],
+   "answer": 0,
+   "explanation": "Wrong answers about a child or school rules are costly, and teachers are accountable for what's sent. Drafting saves most of the typing while keeping the teacher in control. As accuracy is proven on routine questions, you can consider more automation for low-risk categories.",
+   "rationales": [
+    "Correct. It cuts effort while keeping the accountable person in the loop.",
+    "Fully automatic replies risk wrong answers the teacher only discovers later.",
+    "A delayed automatic reply still sends unreviewed content, and parents get a reply the teacher never saw.",
+    "Changing parents' words risks losing meaning and doesn't reduce reply effort."
+   ],
+   "interview_tip": "Interviewers look for autonomy matched to error cost. Describing how you'd expand automation as trust grows shows a thoughtful AI roadmap."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Measuring an AI tutor by students' unassisted performance on later problems",
+   "difficulty": "medium",
+   "question": "Your AI homework helper has high usage and great ratings from students. Teachers worry students are just getting answers. Which metric best shows whether the tutor helps students learn?",
+   "options": [
+    "Students' performance on similar problems later, attempted without the tutor's help",
+    "Number of questions students ask the tutor per week",
+    "Student satisfaction ratings after each session",
+    "Share of sessions that end with the correct answer shown"
+   ],
+   "answer": 0,
+   "explanation": "Learning means students can solve problems on their own later. Measuring unassisted performance captures that, whereas usage, ratings and correct answers shown can all rise even if the tutor is simply doing the work for students.",
+   "rationales": [
+    "Correct. It measures the actual goal, learning, rather than how much students liked or used the help.",
+    "Heavy usage could mean students depend on the tutor instead of learning.",
+    "Students tend to rate answer-giving highly, so ratings can reward the wrong behaviour.",
+    "Showing correct answers is exactly the behaviour teachers fear; it doesn't show learning."
+   ],
+   "interview_tip": "AI PM interviews often test whether you can tell engagement apart from real outcomes. Naming how users could 'like' a harmful behaviour is a strong signal."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Mandatory human check on safety-critical fields extracted from prescriptions",
+   "difficulty": "hard",
+   "question": "Your e-pharmacy uses an AI model to read photos of prescriptions and fill in medicine, dose and quantity. Overall field accuracy is 97%, and the team wants to auto-approve orders when the model's confidence is high. What's the best policy?",
+   "options": [
+    "Always have a pharmacist verify medicine and dose, whatever the model's confidence, and use confidence only to prioritise or pre-fill",
+    "Auto-approve orders when confidence is above 95%, since overall accuracy is already high",
+    "Auto-approve all orders and handle mistakes through the returns process",
+    "Ask the patient to confirm the extracted details instead of a pharmacist"
+   ],
+   "answer": 0,
+   "explanation": "A 3% error rate is fine for many fields but not for medicine and dose, where one mistake can harm a patient, and model confidence can be high even when it's wrong. Requiring expert verification on safety-critical fields, while using AI to speed up the work, keeps the benefit without unacceptable risk. Regulations also often require a pharmacist's check.",
+   "rationales": [
+    "Correct. It matches review to the cost of errors and still uses the model to save time.",
+    "Confidence scores aren't perfectly calibrated, and confident mistakes on dosage are the most dangerous.",
+    "Returns can't undo a patient taking the wrong medicine.",
+    "Patients can't reliably check prescription details they don't understand."
+   ],
+   "interview_tip": "Interviewers want to see that you set the level of automation by the cost of errors, not by average accuracy. Mentioning regulation shows awareness beyond the model."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Run-to-run variation in LLM outputs from sampling",
+   "difficulty": "easy",
+   "question": "A stakeholder notices that asking your AI assistant the same question twice gives differently worded answers and asks if something is broken. What's the best explanation?",
+   "options": [
+    "LLMs choose words by sampling from probabilities, so wording varies between runs; settings like a lower temperature reduce variation",
+    "The model is retraining itself after every question",
+    "There's a bug, because the same input should always give the same output",
+    "The model is randomly switching between different language models"
+   ],
+   "answer": 0,
+   "explanation": "LLMs generate text by sampling the next word from a probability distribution, so the same prompt can produce different wording. That's expected. If consistency matters, for example in data extraction, you can lower the temperature, use structured output formats, and test consistency in evals.",
+   "rationales": [
+    "Correct. It explains why outputs vary and what can be adjusted.",
+    "Models aren't retrained on each question; their weights don't change during use.",
+    "Variation isn't a bug, though it may need controlling for some uses.",
+    "There's no random model switching; one model sampling produces the variation."
+   ],
+   "interview_tip": "Explaining basic AI behaviour simply to non-technical stakeholders is a valued skill. Interviewers like it when you also say when variation matters and how to control it."
+  },
+  {
+   "topic": "Technology",
+   "concept": "SCIM provisioning to remove access automatically when employees leave",
+   "difficulty": "easy",
+   "question": "An enterprise customer already uses single sign-on (SSO) with your SaaS app. They ask that when employees leave the company, their accounts in your app are removed automatically, without an admin doing it manually. What should you build?",
+   "options": [
+    "SCIM support, so the customer's identity provider can create, update and deactivate user accounts in your app automatically",
+    "A shorter session timeout so departed employees are logged out sooner",
+    "Two-factor authentication for all users",
+    "A weekly email to admins listing all active users"
+   ],
+   "answer": 0,
+   "explanation": "SSO controls how users log in, but it doesn't remove accounts, licences or data access in your app when someone leaves. SCIM is the standard that lets the identity provider push changes, so deactivating an employee in the company directory automatically deactivates them in your app. It's a common enterprise requirement.",
+   "rationales": [
+    "Correct. SCIM automates account lifecycle from the customer's directory.",
+    "Shorter sessions limit access time but don't deactivate accounts or free up licences.",
+    "Two-factor authentication strengthens login security but doesn't remove leavers.",
+    "A weekly list still needs manual action and leaves a gap of up to a week."
+   ],
+   "interview_tip": "Enterprise readiness often comes up in B2B PM interviews. Knowing the difference between SSO and SCIM signals technical fluency with real buying requirements."
+  },
+  {
+   "topic": "Technology",
+   "concept": "Stale push tokens lowering notification delivery",
+   "difficulty": "easy",
+   "question": "Your app's push-notification delivery rate has slowly fallen over six months, with many sends failing as 'invalid token'. What's the most likely cause and fix?",
+   "options": [
+    "Device tokens go out of date when users reinstall apps or change phones; refresh the token at app start and remove tokens the push service reports as invalid",
+    "The notification copy is too long, so phones are rejecting the messages",
+    "Your servers are too slow to send notifications in time",
+    "Users have turned off notifications, so you should send more to reach them"
+   ],
+   "answer": 0,
+   "explanation": "Push services address devices by a token that changes when an app is reinstalled, data is cleared or a phone is replaced. If the app doesn't register the new token and the backend keeps old ones, more sends fail over time. Re-registering tokens on app start and pruning invalid ones fixes delivery.",
+   "rationales": [
+    "Correct. It explains the 'invalid token' errors and gives the standard fix.",
+    "Long text may be truncated, but it doesn't cause 'invalid token' errors.",
+    "Server speed would cause delays, not invalid-token failures.",
+    "Opt-outs are a different error, and sending more won't reach users who opted out."
+   ],
+   "interview_tip": "Technical-fluency questions reward reading the error clue. Interviewers like it when you connect a symptom to its mechanism and the standard fix."
+  },
+  {
+   "topic": "Growth",
+   "concept": "Quarterly seat true-up to remove friction from team expansion",
+   "difficulty": "medium",
+   "question": "In your B2B collaboration tool, adding a user requires the admin to buy a new seat first. Usage data shows teams often wait weeks to invite colleagues. Which change best supports expansion revenue?",
+   "options": [
+    "Let admins add users freely and bill for the extra seats in a regular true-up, for example each quarter, with clear notice",
+    "Offer a discount on seats bought in bulk at the start of the contract",
+    "Send admins monthly reminder emails to buy more seats",
+    "Limit invitations so admins plan seat purchases more carefully"
+   ],
+   "answer": 0,
+   "explanation": "The friction is a purchase approval at the moment a colleague is needed, which delays spread inside the account. Letting usage grow first and reconciling later turns adoption directly into revenue. Clear notice and admin visibility avoid billing surprises.",
+   "rationales": [
+    "Correct. It removes the blocker at the moment of need and lets usage drive revenue.",
+    "Bulk discounts help planned purchases but still require buying before inviting.",
+    "Reminders don't remove the approval step that's causing the delay.",
+    "More restrictions slow adoption further."
+   ],
+   "interview_tip": "Growth interviews like candidates who find friction in the expansion loop. Mentioning safeguards against bill shock shows you consider customer trust."
+  },
+  {
+   "topic": "Current Events",
+   "concept": "Activity view showing a proactive assistant's background work (OpenAI Dots, Dec 2026)",
+   "difficulty": "easy",
+   "question": "In December 2026, OpenAI rolled out Dots, a proactive assistant in ChatGPT that can watch for bill increases and price drops, track follow-ups and send a morning brief, to ChatGPT Plus users worldwide. Dots include an Activity view listing in-progress tasks and background monitoring, which users can delete. What product problem does that view mainly solve?",
+   "options": [
+    "It makes invisible background work visible, so users can see what the assistant is doing for them and stop anything they don't want",
+    "It increases engagement by giving users another screen to browse",
+    "It replaces the need for approvals before purchases or sending emails",
+    "It mainly helps OpenAI debug failed tasks"
+   ],
+   "answer": 0,
+   "explanation": "Proactive assistants act without being asked, which can feel surprising or intrusive if users can't see what's going on. An activity view gives transparency and control: users see what's being monitored and can remove tasks. That builds the trust proactive products need. OpenAI pairs it with approvals before refund requests, purchases and sending drafted emails.",
+   "rationales": [
+    "Correct. It addresses the trust problem of background work by giving visibility and control.",
+    "The purpose is transparency and control, not adding more browsing.",
+    "OpenAI keeps approvals for purchases, refunds and emails; the view complements them.",
+    "Debugging may be a side benefit, but the view is designed for users."
+   ],
+   "interview_tip": "Current-events questions test whether you can read the product reasoning behind a launch. Linking proactive features to the need for transparency and control is a strong AI-product insight.",
+   "source": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt"
+  }
+ ]
+}

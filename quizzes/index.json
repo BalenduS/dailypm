@@ -1,6 +1,11 @@
 {
  "quizzes": [
   {
+   "date": "2026-12-04",
+   "theme": "Showing up when it counts: donors, teachers and timing",
+   "count": 30
+  },
+  {
    "date": "2026-12-03",
    "theme": "Bottlenecks, permissions and who really decides",
    "count": 30
