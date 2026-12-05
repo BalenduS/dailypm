@@ -1,6 +1,11 @@
 {
  "quizzes": [
   {
+   "date": "2026-12-05",
+   "theme": "Trust under real-world conditions: truck stops, doorbells and live translation",
+   "count": 30
+  },
+  {
    "date": "2026-12-04",
    "theme": "Showing up when it counts: donors, teachers and timing",
    "count": 30

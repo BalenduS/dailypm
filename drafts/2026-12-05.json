@@ -1,0 +1,637 @@
+{
+ "date": "2026-12-05",
+ "theme": "Trust under real-world conditions: truck stops, doorbells and live translation",
+ "questions": [
+  {
+   "topic": "Product Sense",
+   "concept": "Reservable overnight parking for long-haul truck drivers",
+   "difficulty": "hard",
+   "question": "You're a PM at a freight-logistics app used by long-haul truck drivers. Research shows drivers lose 30-60 minutes of legal driving time each evening hunting for a safe place to park overnight, and some end up parked on highway shoulders. Which first product bet best addresses this?",
+   "options": [
+    "A community map where drivers rate truck stops for food, showers and cleanliness after each visit",
+    "Reservable overnight spots at partner lots along the route, bookable hours ahead, with a voice-first flow usable while driving",
+    "A route optimiser that recommends the fastest path between pickup and drop to save driving hours",
+    "In-app rewards for drivers who complete trips on time, redeemable for fuel discounts at partner stations"
+   ],
+   "answer": 1,
+   "explanation": "The core pain is uncertainty: drivers can't know whether a safe spot will be free when their legal hours run out, so they search or settle for unsafe shoulders. Letting them reserve a spot hours ahead removes that uncertainty at the moment it matters, and a voice-first flow fits the context (they're driving). Ratings and route speed are nice but don't guarantee a spot tonight.",
+   "rationales": [
+    "Ratings help choose between stops, but a well-rated stop that's full at 9 pm still leaves the driver searching. It doesn't remove the availability uncertainty.",
+    "Correct. It turns a last-minute gamble into a planned booking and respects the in-cab context, solving the time loss and the safety risk together.",
+    "Faster routes save time elsewhere; the evening search problem remains and may even get worse if drivers arrive at busy corridors at peak time.",
+    "Incentives target punctuality, not parking. They don't help a driver who is out of hours with nowhere safe to stop."
+   ],
+   "interview_tip": "For 'design for an unusual user' prompts, interviewers look for you to name the precise pain (uncertainty at a time-boxed moment) and fit the solution to the context of use, not just list features."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Career-break returners hidden by recruiter gap filters",
+   "difficulty": "hard",
+   "question": "You're a PM on a professional networking site. Members returning after a 2-3 year career break (caregiving, health, study) get far fewer recruiter messages than peers with similar skills. Interviews show recruiters' searches quietly deprioritise profiles with an employment gap. What should you build first?",
+   "options": [
+    "A premium badge returners can buy to boost their profile ranking in recruiter search results",
+    "A structured 'career break' entry with reason and recent upskilling, plus recruiter search that treats a declared break as neutral rather than a gap",
+    "A blog series and webinars coaching returners on how to explain their gap during interviews",
+    "An auto-filled placeholder job title that hides the gap so the timeline looks continuous"
+   ],
+   "answer": 1,
+   "explanation": "The problem sits on both sides: returners can't explain the gap in a structured way, and recruiter tools penalise it. A first-class career-break entry gives context (and recent skills), and changing ranking so a declared break isn't treated as missing data fixes the hidden mechanism. It addresses the system, not just the user's pitch.",
+   "rationales": [
+    "Making returners pay to undo a ranking penalty is unfair and leaves the underlying bias in place for everyone who doesn't pay.",
+    "Correct. It fixes the information problem on the profile side and the bias in recruiter search, which is where the drop in messages actually happens.",
+    "Coaching helps at the interview stage, but these members aren't getting contacted in the first place, so it targets the wrong step.",
+    "Hiding the gap is misleading, damages trust in profiles and backfires when the truth comes out in screening."
+   ],
+   "interview_tip": "Strong answers look at both sides of a two-sided product. Spotting that the real lever is in the recruiter's tool, not the returner's profile, shows you dig for root causes."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Irrelevant motion alerts from a street-facing smart doorbell",
+   "difficulty": "medium",
+   "question": "Your smart doorbell's top complaint is from owners whose door faces a busy street: they get 40+ motion alerts a day from passing cars and pedestrians, so many have muted all alerts and miss real visitors and deliveries. What's the best fix?",
+   "options": [
+    "Lower motion sensitivity for every device by default so fewer events trigger alerts",
+    "Let owners draw activity zones and choose alerts by type (person at the door, package, vehicle), with smart defaults suggested from their first week of events",
+    "Batch all alerts into an hourly digest so owners aren't interrupted as often",
+    "Add a cheaper subscription tier with fewer alerts for customers who want less noise"
+   ],
+   "answer": 1,
+   "explanation": "The goal is to keep the alerts that matter (someone at the door, a package) while removing the noise (traffic). Activity zones and event-type filters target relevance rather than volume, and suggesting defaults from observed events makes setup easy. Blunt fixes like lower sensitivity or digests reduce noise but also delay or drop the important events.",
+   "rationales": [
+    "A global sensitivity drop hurts owners on quiet streets and can miss a real visitor, while busy-street owners may still get traffic alerts.",
+    "Correct. It separates relevant from irrelevant events at the source, so owners can unmute and trust alerts again.",
+    "An hourly digest makes a delivery or visitor alert useless because it arrives too late to act on.",
+    "Pricing doesn't fix relevance; it charges customers to work around a product flaw."
+   ],
+   "interview_tip": "Interviewers like to see you optimise for signal-to-noise, not just volume. Mention that muted users are a hidden failure metric."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Standby players for last-minute dropouts in amateur cricket",
+   "difficulty": "medium",
+   "question": "You run an app that organises weekend amateur cricket matches. The biggest pain for captains is players dropping out the night before, leaving teams short and matches cancelled. Which feature most directly reduces cancelled matches?",
+   "options": [
+    "A reliability score shown on each player's profile based on past attendance",
+    "A standby list where nearby players opt in to fill gaps, auto-offered a slot when someone drops, plus an RSVP confirm-by deadline the day before",
+    "A group chat inside the app so captains can message all players at once",
+    "A fine charged to players who drop out within 24 hours of a match"
+   ],
+   "answer": 1,
+   "explanation": "Dropouts will always happen; the outcome that matters is whether the match still goes ahead. A standby pool that's automatically offered open slots, combined with an earlier confirm-by deadline that surfaces dropouts sooner, directly converts a dropout into a filled slot. The other options try to discourage dropouts but don't replace the missing player.",
+   "rationales": [
+    "Reliability scores may nudge behaviour over time, but they don't help a captain who is two players short tonight.",
+    "Correct. It addresses the outcome (a full team) by creating supply for gaps and surfacing gaps early enough to fill them.",
+    "Chat is already available in WhatsApp; it doesn't create replacement players.",
+    "Fines create friction and resentment in a casual hobby and may push players to just not show up without telling anyone."
+   ],
+   "interview_tip": "Show that you separate the symptom (dropouts) from the outcome to protect (matches played). Designing for inevitable failure is a strong product-sense signal."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Rating-prompt relocation changing who rates and the average score",
+   "difficulty": "hard",
+   "question": "A food-delivery app moved its rating prompt from a pop-up on the next app open to a small card on the order-tracking screen. Ratings per order fell from 35% to 12%, and the average rating rose from 4.1 to 4.5. Leadership wants to announce that customer satisfaction improved. What's the right read?",
+   "options": [
+    "Satisfaction improved, since the average rating is a direct measure of how happy customers are",
+    "The rater population changed: fewer, likely more motivated customers now rate, so the average isn't comparable; check satisfaction with a consistent measure like complaints or repeat orders",
+    "The drop in ratings means customers are less engaged, so the change should be rolled back immediately",
+    "The new average is more accurate because pop-ups annoy users into giving random ratings"
+   ],
+   "answer": 1,
+   "explanation": "When a change alters who responds, the average of the responses shifts even if nobody's experience changed. A small card is mostly used by people with a reason to rate, so the 4.5 reflects a different, self-selected group. To judge satisfaction, use measures unaffected by the prompt, such as complaint rate, refund requests or reorder rate, or compare like-for-like segments.",
+   "rationales": [
+    "The average is only a satisfaction measure if the raters are comparable before and after; here the sample itself changed.",
+    "Correct. It identifies selection bias in who rates and points to stable outcome metrics to answer the real question.",
+    "Fewer ratings reflects lower prompt visibility, not lower engagement with ordering. Rolling back without understanding is premature.",
+    "Possible in part, but you can't conclude the new number is 'more accurate' without evidence; the mix change alone could explain the rise."
+   ],
+   "interview_tip": "In root-cause questions, always ask whether the measurement or the population changed before believing a behaviour change. Interviewers reward that reflex."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Success metric for a lost-device locator feature",
+   "difficulty": "medium",
+   "question": "You own the 'Find my phone' feature in a phone maker's account app. Which metric best captures whether the feature is succeeding?",
+   "options": [
+    "Monthly active users of the Find my phone screen",
+    "Share of reported loss events where the device was located and recovered, and the median time to locate it",
+    "Number of times users ring their device from the app each month",
+    "Percentage of users who have the feature turned on"
+   ],
+   "answer": 1,
+   "explanation": "Users open this feature for one job: getting their lost phone back. The best measure is the recovery rate of loss events, with time-to-locate as a quality signal. Opens and rings measure activity, which can rise when the feature fails (users retry). Enablement rate is an important input metric but says nothing about outcomes.",
+   "rationales": [
+    "More visits could mean more anxious retries when the map is wrong; usage isn't success for a utility feature.",
+    "Correct. It measures the outcome the user wants, normalised by the number of loss events, plus how fast it happens.",
+    "Rings are one tool on the way to recovery; counting them rewards activity, not results.",
+    "Enablement is a prerequisite (input metric), but a feature can be on everywhere and still fail to find phones."
+   ],
+   "interview_tip": "For utility features, say explicitly that engagement is the wrong goal and define success per occurrence of the user's problem. That framing reads as senior."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Charge-start success rate as the core reliability metric for an EV charging app",
+   "difficulty": "medium",
+   "question": "You're a PM for an app that lets EV drivers find and pay for public chargers across many operators. Drivers' top complaint is arriving at a charger that 'shows available' but won't start. Which metric should you make the team's primary quality metric?",
+   "options": [
+    "Number of chargers listed on the map",
+    "Charge-start success rate: share of start attempts that begin charging within two minutes, tracked per charger and per operator",
+    "Average app rating in the app stores",
+    "Average kWh delivered per completed session"
+   ],
+   "answer": 1,
+   "explanation": "The pain is the failed start after a driver has already detoured to the charger. Charge-start success rate directly measures that moment, and breaking it down by charger and operator tells you where to act (hide unreliable chargers, escalate to operators). Listing count and session energy describe supply and usage, not reliability.",
+   "rationales": [
+    "More listings can make things worse if many of them are broken; coverage isn't reliability.",
+    "Correct. It measures the exact failure users hit and is actionable at the charger and operator level.",
+    "App ratings are lagging, noisy and mix many issues; they won't show which chargers are failing.",
+    "kWh per session only covers sessions that started, so it ignores the failures you care about."
+   ],
+   "interview_tip": "When a complaint is about a specific moment, define a metric around that moment, with a time bound and a denominator of attempts. It shows precision."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Year-over-year return rate for a once-a-year tax-filing product",
+   "difficulty": "easy",
+   "question": "An online tax-filing service is used by most customers once a year, in the weeks before the filing deadline. Which retention metric makes most sense?",
+   "options": [
+    "Day-7 retention after sign-up",
+    "Monthly active users across the year",
+    "Share of last season's filers who file with you again this season",
+    "Average session length during filing season"
+   ],
+   "answer": 2,
+   "explanation": "Retention windows should match the natural usage cycle. For an annual product, the meaningful question is whether last year's customers come back this year. Short windows like day-7 or monthly actives would make a healthy product look like it churns everyone.",
+   "rationales": [
+    "Most filers finish and leave within days, so day-7 retention would look terrible even for delighted customers.",
+    "MAU will spike in season and collapse afterwards, which reflects the calendar, not loyalty.",
+    "Correct. Season-over-season return matches the once-a-year usage pattern.",
+    "Longer sessions could mean the product is confusing; it isn't a retention measure."
+   ],
+   "interview_tip": "Mentioning that the retention window must match usage frequency is a quick way to show metric judgement in analytical rounds."
+  },
+  {
+   "topic": "Experimentation",
+   "concept": "Shared cache leaking treatment search results into control",
+   "difficulty": "hard",
+   "question": "You A/B test a new search-ranking model. To save cost, results are cached by query text for 10 minutes, shared across all users. The test shows almost no difference between arms even though offline evaluation predicted a sizeable gain. What's the most likely problem?",
+   "options": [
+    "The test is underpowered and simply needs to run longer",
+    "The shared cache serves whichever arm computed a query first to both arms, so control users often see treatment results and vice versa, diluting the difference",
+    "Users in the treatment arm are experiencing a novelty effect that cancels the gain",
+    "The offline evaluation was wrong, and the new model should be dropped"
+   ],
+   "answer": 1,
+   "explanation": "A cache keyed only on query text ignores the experiment arm, so popular queries get served from whichever model filled the cache first. Both arms then see a mix of rankings, which pushes the measured effect towards zero. The fix is to include the arm (or model version) in the cache key, then re-run.",
+   "rationales": [
+    "Power may matter, but there's a concrete mechanism contaminating the arms; running longer won't remove it.",
+    "Correct. Treatment leakage through shared infrastructure biases the estimated effect towards zero.",
+    "Novelty usually inflates early results rather than cancelling them, and it wouldn't explain arms looking identical.",
+    "Discarding the model before ruling out a broken test setup risks killing a real improvement."
+   ],
+   "interview_tip": "When a test shows 'no effect' against strong priors, check that each arm actually received its treatment. Naming infra-level leakage is a senior-level answer."
+  },
+  {
+   "topic": "Experimentation",
+   "concept": "Multi-arm dose-response test for notification frequency",
+   "difficulty": "medium",
+   "question": "Your team wants to know how many reminder notifications per week a habit app should send. A simple A/B test of 'current (2/week)' vs '5/week' is proposed. What design will tell you more?",
+   "options": [
+    "Run the A/B test and, if 5/week wins, ship it and test 10/week next quarter",
+    "Randomise users into several frequency arms (for example 0, 1, 2, 4 and 7 per week), measure engagement and opt-outs over several weeks, and look at the shape of the response",
+    "Survey users about how many notifications they want and set the frequency to the median answer",
+    "Let users choose their own frequency in onboarding and compare users who pick high versus low"
+   ],
+   "answer": 1,
+   "explanation": "The question is about a curve, not a single comparison. Multiple arms across a range, including zero, show where benefits flatten and where opt-outs start rising, so you can pick the best point. Running for several weeks catches fatigue that builds over time.",
+   "rationales": [
+    "Sequential pairwise tests are slow and can miss the peak; you'd learn one point at a time.",
+    "Correct. A dose-response design maps the trade-off between engagement and opt-outs in one experiment, including the no-notification baseline.",
+    "Stated preferences often differ from behaviour, and a median hides very different needs.",
+    "Self-selection means high-choice users differ in motivation, so differences can't be attributed to frequency."
+   ],
+   "interview_tip": "If the decision is 'how much', suggest testing several levels, not just two. It shows you design experiments around the decision."
+  },
+  {
+   "topic": "Estimation",
+   "concept": "Annual replacement car tyres sold in India",
+   "difficulty": "medium",
+   "question": "Roughly how many replacement tyres for passenger cars are sold in India each year? Assume about 35 million cars in active use, about 10,000 km driven per car per year, and a tyre life of about 40,000 km.",
+   "options": [
+    "About 9 million",
+    "About 35 million",
+    "About 140 million",
+    "About 350 million"
+   ],
+   "answer": 1,
+   "explanation": "Each tyre lasts 40,000 / 10,000 = 4 years, so each car replaces its 4 tyres about every 4 years, which is about 1 tyre per car per year. 35 million cars x 1 tyre = about 35 million tyres a year. (Spare tyres and early replacements from damage would add a little; cars not replacing at the right time would subtract a little.)",
+   "rationales": [
+    "This counts sets of four (35M / 4), not individual tyres.",
+    "Correct. 4 tyres every 4 years is 1 tyre per car per year, times 35 million cars.",
+    "This assumes every car replaces all four tyres every year, ignoring tyre life.",
+    "This is off by a factor of 10, as if each car bought 10 tyres a year."
+   ],
+   "interview_tip": "Replacement-cycle sizing is common. State the formula (installed base x units per item / life) out loud and sanity-check units; interviewers watch for sets-vs-units slips."
+  },
+  {
+   "topic": "Estimation",
+   "concept": "Monthly home deep-cleaning bookings in Mumbai",
+   "difficulty": "easy",
+   "question": "Estimate the monthly bookings for professional home deep-cleaning in Mumbai. Assume 5 million households, 20% are in the target income band, 30% of those use a professional deep-clean, and users book about 1.5 times a year.",
+   "options": [
+    "About 4,000",
+    "About 40,000",
+    "About 400,000",
+    "About 4 million"
+   ],
+   "answer": 1,
+   "explanation": "Target households: 5M x 20% = 1M. Users: 1M x 30% = 300,000. Annual bookings: 300,000 x 1.5 = 450,000. Monthly: 450,000 / 12 = about 37,500, so roughly 40,000. In practice demand peaks around festivals, so a real plan would add seasonality.",
+   "rationales": [
+    "This is about 10x too low, as if only a tenth of users booked in a year.",
+    "Correct. 5M x 0.2 x 0.3 x 1.5 / 12 is about 37,500.",
+    "This is close to the annual figure; it forgets to divide by 12.",
+    "This is close to the number of households, as if every household booked monthly."
+   ],
+   "interview_tip": "Write the funnel as a chain of multiplications and say which step is the shakiest assumption. Mentioning seasonality earns extra credit."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "D2C brand weighing quick-commerce reach against customer data and margin",
+   "difficulty": "hard",
+   "question": "You lead growth at an Indian D2C snack brand selling mainly through its own website. Quick-commerce apps offer listing and 10-minute delivery in eight cities, which could triple volume, but they take a sizeable margin, run their own discounts and don't share customer-level data. What's the strongest strategy?",
+   "options": [
+    "Decline quick commerce to protect margins and customer data, and keep investing only in the website",
+    "List on quick commerce for discovery and impulse buys with a focused range, while using packaging, subscriptions and loyalty to bring repeat buyers to owned channels where you keep the relationship",
+    "Move all volume to quick commerce and close the website, since that's where customers are shopping",
+    "List every product on quick commerce at a lower price than the website to win share quickly"
+   ],
+   "answer": 1,
+   "explanation": "Quick commerce is a powerful discovery and convenience channel the brand can't ignore, but it weakens margin and the customer relationship. Using it selectively (hero products sized for impulse buys) while building reasons to come back to owned channels (subscriptions, loyalty, QR-led offers on packs) captures the reach without becoming fully dependent on a platform that controls pricing and data.",
+   "rationales": [
+    "Avoiding the channel gives competitors the shelf in the fastest-growing part of the market; protecting data doesn't help if customers never find you.",
+    "Correct. It uses the platform for reach while deliberately building owned relationships and limiting dependence.",
+    "Closing owned channels hands the platform full control over price, visibility and customer data.",
+    "Undercutting your own website trains customers to buy where you earn least and invites channel conflict."
+   ],
+   "interview_tip": "Channel-strategy answers score well when you name both the upside and the dependency risk, then propose how to keep owning the customer."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Licensing core technology to rivals versus keeping it exclusive",
+   "difficulty": "medium",
+   "question": "Your fintech built a fraud-detection engine that gives your payments product a clear edge. Several competitors offer to license it. When does licensing it to them make the most strategic sense?",
+   "options": [
+    "Whenever the licensing fees are larger than this quarter's engineering costs",
+    "When the engine improves with more data from more transactions, and licensing terms let you learn from that wider network while your core product still wins on other strengths",
+    "Never, because any capability shared with competitors destroys your advantage",
+    "Only once the engine is outdated and you plan to replace it soon"
+   ],
+   "answer": 1,
+   "explanation": "Licensing makes sense when it strengthens rather than weakens your position. If the engine gets better with more data, licensing can turn rivals into data contributors and make you the industry standard, especially if your main product competes on more than fraud detection. If the engine is your only edge and doesn't benefit from scale, keeping it exclusive is safer.",
+   "rationales": [
+    "Short-term fees ignore the long-term cost of giving rivals your edge; it's an accounting test, not a strategic one.",
+    "Correct. It ties the decision to whether licensing builds a data advantage and whether you keep a differentiated core.",
+    "Too absolute. Many companies win by becoming the supplier others depend on.",
+    "Licensing outdated tech earns little and doesn't address the strategic question."
+   ],
+   "interview_tip": "Strategy interviewers like 'it depends' only when you state exactly what it depends on. Tie the answer to where your moat really comes from."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Launching an AI feature at negative margin while betting on falling inference costs",
+   "difficulty": "medium",
+   "question": "Your AI writing feature costs more to serve than the extra revenue it brings in today. Model prices per token have been falling sharply year after year. A finance partner proposes delaying launch until it's profitable. What's the best way to decide?",
+   "options": [
+    "Delay launch until unit economics are positive at today's prices, as finance suggests",
+    "Launch if it wins meaningful users or retention, with usage limits and a cost model that shows when expected price drops and cheaper models make it profitable, and track that plan",
+    "Launch with no usage limits to maximise adoption, since costs will fall anyway",
+    "Raise the subscription price for all users to cover the AI cost before launch"
+   ],
+   "answer": 1,
+   "explanation": "Delaying can cost market position if competitors launch first, but launching blindly can create an uncontrolled loss. The disciplined approach is to launch when there is strategic value, cap the downside (limits, routing to cheaper models), and model the path to profitability under realistic cost declines, then monitor actual costs against that plan.",
+   "rationales": [
+    "Waiting may protect margins today but gives competitors time to win users while your costs fall anyway.",
+    "Correct. It balances strategic value against cost risk, with guardrails and a measurable path to profit.",
+    "No limits exposes you to heavy users whose costs could swamp the business before prices fall.",
+    "Raising prices for everyone, including people who won't use the feature, risks churn and doesn't test its value."
+   ],
+   "interview_tip": "AI-strategy questions often test whether you understand cost curves. Show that you'd launch with guardrails and an explicit unit-economics plan, not on faith."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Support macros and escalation path ready before general availability",
+   "difficulty": "medium",
+   "question": "You're two weeks from making a new billing feature generally available to 200,000 small businesses. Engineering and QA are on track. Which launch-readiness gap is most worth closing now?",
+   "options": [
+    "Getting a press release approved for launch day",
+    "Making sure customer support has trained agents, ready answers for likely questions, an internal FAQ and a clear escalation path to the team for billing issues",
+    "Adding two more nice-to-have settings that the beta users requested",
+    "Running a final design review of icon colours with the brand team"
+   ],
+   "answer": 1,
+   "explanation": "Billing changes create questions and urgent issues on day one. If support isn't ready, customers wait, small problems become escalations, and trust in billing drops. Preparing support with training, ready answers and an escalation path protects the launch more than extra polish or publicity.",
+   "rationales": [
+    "PR matters, but a well-announced launch with unprepared support amplifies any problems.",
+    "Correct. Support readiness is a common gap in launches where engineering is on track, and billing issues need fast escalation.",
+    "Adding scope two weeks out raises risk without addressing launch readiness.",
+    "Icon colours are low-impact compared with customers being unable to get billing help."
+   ],
+   "interview_tip": "When asked about launches, mention the teams beyond engineering (support, sales, ops). It signals you've shipped real products to real customers."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Capacity shortfall found in a load test days before launch",
+   "difficulty": "medium",
+   "question": "Five days before a heavily marketed launch, a load test shows your backend can handle only about 60% of forecast peak traffic. Engineering says a proper fix will take three weeks. What's the best plan?",
+   "options": [
+    "Launch as planned and hope the forecast was too high",
+    "Keep the launch date but control the inflow: open access in waves or with a waitlist, add quick capacity where possible, and prepare degradation for non-critical features",
+    "Postpone the launch by three weeks without telling marketing until the fix is ready",
+    "Ask engineering to work overtime to finish the three-week fix in five days"
+   ],
+   "answer": 1,
+   "explanation": "You can't make the backend handle 100% in five days, but you can control how much traffic hits it. Waves or a waitlist keep load within limits, quick wins (scaling, caching) buy some headroom, and planned degradation protects the core experience. It preserves the marketing moment while avoiding an outage.",
+   "rationales": [
+    "Hoping is not a plan; a public outage at launch is worse than a controlled rollout.",
+    "Correct. It manages demand to match capacity and keeps the launch moment.",
+    "Delay may be valid, but hiding it from marketing breaks trust and leaves them committing spend to the wrong date.",
+    "Compressing a three-week fix into five days through overtime is unrealistic and adds risk."
+   ],
+   "interview_tip": "Interviewers want to see options beyond 'ship or delay'. Controlling exposure is a strong middle path."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Verifying analytics events fire correctly before launch",
+   "difficulty": "easy",
+   "question": "Your team is about to launch a new onboarding flow and will judge it by the completion rate. What should you check before launch so you can measure the result?",
+   "options": [
+    "That the onboarding copy has been proofread",
+    "That every event in the onboarding funnel fires once, with the right properties, in a test build, and shows up correctly in the dashboard",
+    "That the design matches the Figma file pixel-perfectly",
+    "That the launch blog post links to the new flow"
+   ],
+   "answer": 1,
+   "explanation": "If events are missing, duplicated or mislabelled, you can't trust the completion rate, and you often can't fix past data. Checking instrumentation end to end before launch makes sure the success metric will be measurable from day one.",
+   "rationales": [
+    "Copy matters for users, but it doesn't affect whether you can measure success.",
+    "Correct. Verified tracking is a precondition for judging the launch.",
+    "Visual fidelity is a quality check, not a measurement check.",
+    "The blog post affects traffic, not whether you can measure completion."
+   ],
+   "interview_tip": "Mention instrumentation checks in launch answers. It shows you plan for learning, not just shipping."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Pressure to skip a required privacy review to hit a launch date",
+   "difficulty": "hard",
+   "question": "Your feature uses users' contact lists to suggest connections. The privacy review is booked for next week, but your director asks you to launch this week to hit a quarterly goal and 'do the review afterwards'. What do you do?",
+   "options": [
+    "Launch as asked, since your director owns the decision and the review is only a formality",
+    "Explain the risk clearly, propose options such as an expedited review this week or launching without the contacts-based part, and don't ship personal-data processing without the review",
+    "Quietly delay the launch and tell the director there was a technical problem",
+    "Go straight to the legal team to report your director for asking"
+   ],
+   "answer": 1,
+   "explanation": "Privacy review exists to prevent harm to users and the company, and processing contact data without it could create legal and trust problems that are hard to undo. A strong PM holds the line but helps solve the director's goal: speed up the review, or ship the part that doesn't need it. Being transparent keeps trust with your director.",
+   "rationales": [
+    "Personal-data processing without review risks real harm and can't be easily reversed once data is collected.",
+    "Correct. It protects users while offering real options to meet the business goal.",
+    "Lying about the reason damages trust and avoids the actual conversation.",
+    "Escalating before talking to your director skips a reasonable first step; escalate only if they insist on shipping."
+   ],
+   "interview_tip": "Amazon-style questions about integrity reward 'disagree respectfully, offer alternatives, don't compromise on the non-negotiable'. Show how you protected both the user and the relationship."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Recurring breakages from a peer team's changes without contract tests",
+   "difficulty": "hard",
+   "question": "For the third time this quarter, another team's API change has broken your checkout flow in production. Their PM is friendly but says their roadmap is too full for extra testing. What's the best next step?",
+   "options": [
+    "Complain to both managers that the other team is careless",
+    "Bring data on the incidents and their cost to the other PM, propose a shared fix (contract tests for the endpoints you depend on, change notices), and offer your team's effort to set it up",
+    "Copy their API code into your service so you no longer depend on them",
+    "Accept the breakages as normal and add more on-call people on your side"
+   ],
+   "answer": 1,
+   "explanation": "The issue is structural, not personal. Quantifying the impact makes it concrete, and offering to build the safeguards yourself removes the 'no time' objection. Contract tests catch breaking changes before they ship, and change notices give you warning. Escalate only if this doesn't work.",
+   "rationales": [
+    "Escalating with blame damages the relationship and doesn't propose a fix.",
+    "Correct. It uses data and offers help to fix the root cause together.",
+    "Duplicating code creates drift and a different kind of breakage; it avoids the collaboration problem.",
+    "Accepting repeat incidents costs customers and burns out your team."
+   ],
+   "interview_tip": "For cross-team conflict stories, interviewers look for you making it easy for the other side to say yes. Offering your own team's effort is a strong signal."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Getting a decision from an executive who keeps deferring",
+   "difficulty": "medium",
+   "question": "For three weeks, a VP has postponed a decision on which of two pricing options to launch, asking for 'a bit more analysis' each time. Your team is blocked. What's the most effective move?",
+   "options": [
+    "Pick one option yourself and start building without telling the VP",
+    "Find out what's actually holding them back, then send a short decision memo with a recommendation, the cost of waiting, and a date by which you'll proceed with the recommendation unless they say otherwise",
+    "Keep doing more analysis until the VP is satisfied",
+    "Ask your manager to take over the conversation with the VP"
+   ],
+   "answer": 1,
+   "explanation": "Repeated deferral often hides an unspoken concern. Understanding it lets you address the real blocker. A short memo with a clear recommendation, the cost of delay, and a default date turns an open-ended question into an easy decision while keeping the VP in control.",
+   "rationales": [
+    "Acting without telling the VP undermines trust and may need to be undone.",
+    "Correct. It uncovers the real concern and creates a clear, respectful path to a decision.",
+    "More analysis without knowing what's missing can continue indefinitely.",
+    "Your manager may help, but handing it off first means you haven't tried to solve it."
+   ],
+   "interview_tip": "Interviewers like 'disagree and commit' and 'bias for action' paired with respect. A default date with an opt-out shows both."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Not-as-described returns as the outcome metric for AI-written listings",
+   "difficulty": "medium",
+   "question": "A marketplace launched AI-generated product descriptions for sellers. 85% of sellers accept them without edits, and the team calls this a success. What metric should you add to judge whether the feature is actually good?",
+   "options": [
+    "Average length of the AI-generated descriptions",
+    "Rate of buyer returns and complaints for 'item not as described' on listings using AI descriptions, compared with similar listings written by sellers",
+    "Number of sellers who tried the feature at least once",
+    "Time sellers spend creating a listing"
+   ],
+   "answer": 1,
+   "explanation": "High acceptance can simply mean sellers trust the AI without checking. The real risk is that descriptions contain wrong details that mislead buyers. Comparing 'not as described' returns and complaints against similar seller-written listings measures whether the AI content is accurate where it matters.",
+   "rationales": [
+    "Length says nothing about accuracy or buyer outcomes.",
+    "Correct. It measures the downstream harm that matters, with a fair comparison group.",
+    "Trial counts measure adoption, not quality.",
+    "Faster listing creation is a benefit, but it doesn't tell you whether descriptions are correct."
+   ],
+   "interview_tip": "For AI features, interviewers like to hear that acceptance isn't the same as correctness. Name the downstream outcome that catches silent errors."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Cost per resolved conversation for an AI support assistant",
+   "difficulty": "medium",
+   "question": "You're choosing between two LLMs for a customer-support assistant. Model A costs $0.002 per conversation and resolves 50% of issues without a human. Model B costs $0.02 per conversation and resolves 70%. Human handling costs $3 per conversation. Which model is cheaper per 1,000 conversations?",
+   "options": [
+    "Model A, because it costs 10x less per conversation",
+    "Model B, because the fewer human handoffs save far more than the extra model cost",
+    "They cost the same, since higher resolution balances the higher price",
+    "It can't be compared without knowing the token counts"
+   ],
+   "answer": 1,
+   "explanation": "Per 1,000 conversations: Model A costs $2 + 500 handoffs x $3 = $1,502. Model B costs $20 + 300 handoffs x $3 = $920. The model cost is tiny next to human handling, so resolution rate drives total cost. Judge AI models by cost per resolved issue, not cost per call.",
+   "rationales": [
+    "It ignores the much larger cost of human handoffs.",
+    "Correct. $920 vs $1,502 per 1,000 conversations.",
+    "The numbers aren't equal; B is about 40% cheaper overall.",
+    "Per-conversation costs are already given, so token counts aren't needed."
+   ],
+   "interview_tip": "Show that you think in total cost of the outcome, not unit model price. AI PM interviews often test this trade-off."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Adding AI summaries to an end-to-end encrypted messenger",
+   "difficulty": "hard",
+   "question": "You're a PM at an end-to-end encrypted messaging app. Users want AI summaries of long group chats, but the best model is too large to run on most phones. How should you approach this?",
+   "options": [
+    "Send chats to your normal servers for summaries, protected by a privacy policy promising not to store them",
+    "Use an on-device model where possible; for larger models, process only in a verifiable private environment that can't store or expose messages, make it opt-in, and be transparent with group members",
+    "Turn off end-to-end encryption in any group that uses AI summaries",
+    "Don't offer AI summaries at all, because encryption makes any AI feature impossible"
+   ],
+   "answer": 1,
+   "explanation": "End-to-end encryption is a promise that no one but participants can read messages. Sending plaintext to normal servers breaks it, even with a policy. A combination of on-device models and a technically verifiable private processing environment, with opt-in and visibility for others in the chat, adds the feature without breaking the core promise.",
+   "rationales": [
+    "A policy promise isn't the same as encryption. It changes the trust model users signed up for.",
+    "Correct. It keeps the security guarantee as the constraint and designs the AI feature around it.",
+    "Removing encryption breaks the product's core value proposition and affects members who didn't opt in.",
+    "Too pessimistic. On-device and private processing make many AI features possible."
+   ],
+   "interview_tip": "When the product's core promise conflicts with a new feature, show that you treat the promise as a constraint and design creatively within it."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Discounted batch API for non-urgent LLM workloads",
+   "difficulty": "easy",
+   "question": "Each night your product uses an LLM to tag 2 million new support tickets for a weekly report. Results aren't needed for several hours. Several LLM providers offer a batch API at a discount, with results returned within about 24 hours. Should you use it?",
+   "options": [
+    "No, because batch processing gives lower-quality outputs",
+    "Yes, because the work isn't time-sensitive, so you can accept a slower turnaround for a large cost saving",
+    "No, because batch APIs can only handle a few hundred requests",
+    "Yes, but only if you also switch to a smaller model"
+   ],
+   "answer": 1,
+   "explanation": "Batch APIs trade speed for price: providers process requests when they have spare capacity and charge less. For offline, non-urgent jobs like nightly tagging, that trade-off is ideal. Output quality is the same, since the same model runs.",
+   "rationales": [
+    "Batch uses the same model, so quality doesn't change.",
+    "Correct. Latency doesn't matter here, so the discount is pure saving.",
+    "Batch APIs are designed for large volumes of requests.",
+    "Model choice is a separate decision; batching saves money on its own."
+   ],
+   "interview_tip": "Matching cost levers to latency needs is a common AI PM topic. Mention batching for offline work and real-time calls for interactive work."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Multimodal input letting users show instead of describe",
+   "difficulty": "easy",
+   "question": "A home-repair app wants to help users identify what's wrong with a leaking pipe. Many users don't know the names of plumbing parts. What does a multimodal model add here?",
+   "options": [
+    "It can answer faster because it skips text processing",
+    "Users can share a photo or video of the leak, and the model can identify the parts and likely problem without users having to name them",
+    "It guarantees the diagnosis is correct because it sees the actual pipe",
+    "It removes the need for any human plumbers"
+   ],
+   "answer": 1,
+   "explanation": "Multimodal models accept images, audio or video alongside text. When users can't describe a problem in words, letting them show it lowers the effort and improves accuracy. It still isn't a guarantee, so the app should express uncertainty and suggest a professional when needed.",
+   "rationales": [
+    "Multimodal input isn't about speed; images can make requests slower and more expensive.",
+    "Correct. It removes the vocabulary barrier by letting users show the problem.",
+    "Images help but don't guarantee correctness; models can misread photos.",
+    "Some issues still need a professional; the AI helps triage."
+   ],
+   "interview_tip": "When discussing AI features, link the capability (multimodality) to a concrete user barrier it removes."
+  },
+  {
+   "topic": "Technology",
+   "concept": "Recomputing prices on the server instead of trusting client-sent totals",
+   "difficulty": "easy",
+   "question": "Your shopping app calculates the cart total, including coupon discounts, in the mobile app and sends that total to the server to charge the customer. A security reviewer flags this. Why?",
+   "options": [
+    "Calculating totals on the phone drains the battery faster",
+    "Anyone can modify the request the app sends, so a user could submit a lower total; the server should recompute prices and discounts from its own data before charging",
+    "Mobile apps can't do decimal arithmetic accurately enough for prices",
+    "It makes the checkout screen load more slowly for users"
+   ],
+   "answer": 1,
+   "explanation": "Anything sent from a client (app or browser) can be tampered with using common tools. If the server trusts a client-sent total, a user can pay less than the real price. The app can still show a total for a good experience, but the server must recompute prices, discounts and eligibility from its own records before charging.",
+   "rationales": [
+    "Battery use from a simple sum is negligible and isn't the security concern.",
+    "Correct. Client input is untrusted, so prices must be validated or recomputed on the server.",
+    "Apps can handle money correctly with proper types; this isn't the main risk.",
+    "A local calculation is usually fast; speed isn't the issue being flagged."
+   ],
+   "interview_tip": "Technical rounds for PMs often probe trust boundaries. Saying 'never trust the client for anything that affects money or permissions' is a crisp, strong answer."
+  },
+  {
+   "topic": "Technology",
+   "concept": "App download size limiting installs on low-storage phones",
+   "difficulty": "easy",
+   "question": "Your Android app's download size has grown from 30 MB to 120 MB, and installs from smaller Indian cities have dropped. What's the most likely link?",
+   "options": [
+    "Larger apps rank lower in the Play Store search results only in India",
+    "Many users in these markets have budget phones with little free storage and limited mobile data, so a large download stops them from installing",
+    "Users in smaller cities prefer web apps to native apps",
+    "The bigger app has more bugs, which leads to fewer installs"
+   ],
+   "answer": 1,
+   "explanation": "Download size is a real barrier where phones have little storage and data is limited. Users may cancel the download or lack space to install. Reducing size (splitting features into on-demand modules, compressing assets) or offering a lite version can recover these users.",
+   "rationales": [
+    "There's no evidence of an India-only ranking rule; the user-side constraints explain the drop.",
+    "Correct. Storage and data limits make app size a key install barrier.",
+    "Preferences may vary, but that doesn't explain a drop that followed the size increase.",
+    "Bugs affect ratings and retention more than the decision to install."
+   ],
+   "interview_tip": "Linking a technical attribute to a user constraint in a specific market shows you understand the 'next billion users' context."
+  },
+  {
+   "topic": "Growth",
+   "concept": "UPI Autopay mandates to lift subscription conversion in India",
+   "difficulty": "medium",
+   "question": "A streaming app in India sees many users start a monthly plan but fail to renew because they forget to pay or their card isn't saved. What's the best change to improve renewals?",
+   "options": [
+    "Send more reminder emails before the renewal date",
+    "Offer UPI Autopay so users set up a recurring mandate once and renewals happen automatically, with clear notice before each charge",
+    "Give a discount to users who renew manually on time",
+    "Only accept annual plans so renewals happen less often"
+   ],
+   "answer": 1,
+   "explanation": "Most Indian users pay by UPI, and manual renewal creates a monthly drop-off point. A UPI Autopay mandate lets users approve recurring payments once, removing that friction, while pre-debit notifications keep them informed. This addresses involuntary churn directly.",
+   "rationales": [
+    "Reminders help a little, but each renewal still needs manual action, and emails are often missed.",
+    "Correct. It removes the repeated payment step using the method users prefer, while staying transparent.",
+    "Discounts cost money and still rely on users remembering.",
+    "Annual-only plans raise the upfront cost and may block many users from subscribing."
+   ],
+   "interview_tip": "Growth answers are stronger when you separate voluntary from involuntary churn and fit the fix to local payment habits."
+  },
+  {
+   "topic": "Current Events",
+   "concept": "Time-to-start as the headline metric for live speech translation (Gemini 4 Live Translate, Dec 2026)",
+   "difficulty": "easy",
+   "question": "On 2 December 2026, Google launched Gemini 4 Live Translate, highlighting that it cuts initial live-translation start time from over three seconds to under two seconds. Why might a PM treat start-up latency as a headline improvement for live speech translation?",
+   "options": [
+    "Because lower latency always means lower serving costs",
+    "Because in a live conversation, the pause before translated speech begins makes talking awkward, causing people to repeat themselves or talk over each other",
+    "Because translation quality can't be measured, so latency is the only option",
+    "Because app stores rank apps by translation speed"
+   ],
+   "answer": 1,
+   "explanation": "Live translation is used in conversation, where natural turn-taking depends on short gaps. A long silence before the translation starts makes conversations feel broken, even when the translation is accurate. Google's post also discussed translation quality, but for this use case the start delay strongly shapes the experience.",
+   "rationales": [
+    "Latency and cost aren't always linked; faster responses can even cost more.",
+    "Correct. Conversation flow depends on short pauses, so start-up delay is a key user-experience metric.",
+    "Translation quality can be measured, and Google reported quality results too.",
+    "App store ranking isn't based on translation speed."
+   ],
+   "interview_tip": "When discussing AI launches, tie the technical metric to the user experience in the specific context. That's what separates a PM from a benchmark reader.",
+   "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+  }
+ ]
+}
