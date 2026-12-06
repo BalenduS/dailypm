@@ -1,6 +1,11 @@
 {
  "quizzes": [
   {
+   "date": "2026-12-06",
+   "theme": "Reading between the lines: gamed metrics, unstated constraints and quiet deviations",
+   "count": 30
+  },
+  {
    "date": "2026-12-05",
    "theme": "Trust under real-world conditions: truck stops, doorbells and live translation",
    "count": 30

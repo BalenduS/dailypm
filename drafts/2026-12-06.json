@@ -1,0 +1,637 @@
+{
+ "date": "2026-12-06",
+ "theme": "Reading between the lines: gamed metrics, unstated constraints and quiet deviations",
+ "questions": [
+  {
+   "topic": "Product Sense",
+   "concept": "Committed ready-by time for two-wheeler servicing",
+   "difficulty": "medium",
+   "question": "You're the PM for an app that books scooter and motorbike servicing at partner workshops in Pune. Interviews show riders' top complaint isn't price. They drop the bike at 9 am with no idea whether it will be ready by evening, so they call the workshop again and again and sometimes miss work. What should v1 focus on?",
+   "options": [
+    "A committed ready-by time at drop-off, with automatic updates when work starts, when it slips and when the bike is ready",
+    "A loyalty-points scheme that rewards riders for booking more services through the app",
+    "A marketplace of more workshops so riders can compare prices before every service",
+    "A detailed maintenance guide so riders can do basic servicing themselves at home"
+   ],
+   "answer": 0,
+   "explanation": "The pain is uncertainty about when the bike will be ready, not cost or choice. Giving a commitment at drop-off and proactive status updates removes the repeated calls and lets riders plan their day. The workshop also gets a reason to manage its queue against promised times.",
+   "rationales": [
+    "Correct: it targets the stated pain (not knowing when the bike will be ready) and replaces repeated calls with proactive updates.",
+    "Loyalty points address retention and price, which riders said was not the main problem; the uncertainty would remain.",
+    "More choice helps price comparison, but riders already said price isn't the issue, so the readiness problem stays.",
+    "DIY guides avoid the workshop entirely, which doesn't fit most riders and ignores the actual job of getting a professional service with a predictable timeline."
+   ],
+   "interview_tip": "Product-sense interviewers want you to anchor the solution on the pain the user actually described. Saying 'the core pain is uncertainty, not price' shows you listened before proposing a feature."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Prorating shared flat expenses when flatmates move in or out mid-month",
+   "difficulty": "medium",
+   "question": "A bill-splitting app is popular with young professionals sharing flats in Bengaluru. Support tickets show the most frequent disputes happen when someone moves in or out mid-month and nobody agrees on how much of the rent, Wi-Fi and electricity they owe. What is the most targeted improvement?",
+   "options": [
+    "Let users set move-in and move-out dates so recurring shared bills are prorated by days of occupancy, with an editable split everyone sees before it's final",
+    "Add a group chat inside the app so flatmates can negotiate their shares in one place",
+    "Default every bill to an equal split so there is never any ambiguity about the numbers",
+    "Send automated payment reminders more often so outstanding amounts get settled faster"
+   ],
+   "answer": 0,
+   "explanation": "The dispute comes from the lack of a fair, shared rule for partial months. Prorating by occupancy dates gives a default most people accept as fair, and keeping the split visible and editable handles exceptions like someone who never uses the Wi-Fi. That removes the negotiation that creates the conflict.",
+   "rationales": [
+    "Correct: it encodes a fair default for the exact situation that causes the dispute and keeps the split transparent and adjustable.",
+    "Chat moves the argument into the app but doesn't give anyone a fair rule to agree on.",
+    "An equal split is unambiguous but unfair to someone who lived there for only 10 days, and that unfairness is exactly what causes these tickets.",
+    "Reminders speed up payment of amounts people agree on. They don't help when the amount itself is disputed."
+   ],
+   "interview_tip": "Good answers find the specific moment where things break (mid-month changes) instead of redesigning the whole product. Interviewers like candidates who say what the support data reveals and design for that moment."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Personal push alerts for platform changes for passengers who can't hear announcements",
+   "difficulty": "hard",
+   "question": "You're designing features for a railway ticketing app in India. Research with deaf and hard-of-hearing passengers shows that last-minute platform changes, announced only over loudspeakers, regularly make them miss trains. Which solution best fits this need?",
+   "options": [
+    "Push a vibrating alert with the new platform number to passengers booked on that train when the change is published, with a large-text screen to confirm it",
+    "Install more loudspeakers on platforms so announcements reach every corner of the station clearly",
+    "Add a sign-language video explaining how to read the station departure boards",
+    "Add a chatbot passengers can ask about their train's status whenever they're unsure"
+   ],
+   "answer": 0,
+   "explanation": "These users can't receive the announcement channel, and the information is urgent and time-bound. A proactive, non-audio alert tied to their booking delivers the change at the moment it matters, without relying on them to check. A large-text confirmation screen makes the new platform easy to read while walking.",
+   "rationales": [
+    "Correct: it uses a channel they can receive, pushes the update proactively and ties it to the specific train they booked.",
+    "Louder or more speakers don't help people who can't hear the announcements; the channel is the problem.",
+    "Explaining departure boards assumes they look at the board at the right moment, but last-minute changes happen after they have already checked.",
+    "A chatbot is pull-based: it only helps if the passenger already suspects a change, which is exactly when they don't."
+   ],
+   "interview_tip": "Accessibility prompts test whether you design for the user's actual constraints. Strong candidates point out that pull-based fixes fail for time-critical changes and that proactive, multi-sensory alerts help everyone, not just the target group."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Daily order cutoff with headcount confirmation for a home tiffin business on WhatsApp",
+   "difficulty": "medium",
+   "question": "You're building tools for home cooks who sell daily lunch tiffins to office workers through WhatsApp. Cooks say their biggest loss is food waste: they don't know how many meals to cook because customers skip days without telling them. What should you build first?",
+   "options": [
+    "A daily WhatsApp check-in that asks each subscriber to confirm or skip tomorrow's meal before a set cutoff, giving the cook a final headcount",
+    "A recipe-costing calculator that shows the cook the margin on each dish",
+    "A public review page so new customers can discover the cook and grow demand",
+    "A delivery-tracking link so customers can see when their tiffin is on the way"
+   ],
+   "answer": 0,
+   "explanation": "Waste comes from not knowing demand at the time of cooking. A cutoff with a quick confirm/skip on WhatsApp, the channel both sides already use, turns silent skips into explicit signals and gives the cook a reliable count. It also sets a clear rule for customers about when changes are allowed.",
+   "rationales": [
+    "Correct: it fixes the information gap behind the waste, using the channel cooks and customers already use.",
+    "Costing improves pricing decisions but doesn't tell the cook how many meals to make tomorrow.",
+    "More demand doesn't solve unpredictable daily headcount and could make waste worse.",
+    "Tracking improves the delivery experience, but the waste happens before cooking, when the count is unknown."
+   ],
+   "interview_tip": "Interviewers reward finding the root cause (unknown demand at cooking time) and fitting the solution into existing behaviour, like WhatsApp, rather than asking small businesses to adopt a new app."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Auto-acknowledgement messages gaming first-response time",
+   "difficulty": "hard",
+   "question": "A B2B helpdesk team celebrates a drop in median first-response time from 4 hours to 2 minutes after a release. CSAT is flat and customers still complain about slow answers. You learn the release added an automatic 'We've received your ticket' message that the metric counts as a response. What's the best conclusion?",
+   "options": [
+    "The metric is being met by a message that doesn't help the customer; redefine first response as the first substantive human or AI reply and track time to resolution alongside it",
+    "Agents have become much faster, so the CSAT survey must be broken and should be replaced",
+    "Customers dislike automated messages, so the acknowledgement should be removed to raise CSAT",
+    "The improvement is real, but customers need more time to notice it before CSAT moves"
+   ],
+   "answer": 0,
+   "explanation": "The automatic message meets the metric's definition without delivering what the metric is supposed to represent: getting the customer real help. This is Goodhart's law in action. Fix the definition to count only substantive replies, and pair it with an outcome measure such as time to resolution.",
+   "rationales": [
+    "Correct: it spots the measurement artifact and restores a definition that reflects real customer value, with an outcome metric alongside.",
+    "Nothing suggests agents got faster; the change matches the release that added the automatic message, so blaming CSAT ignores the obvious cause.",
+    "Acknowledgements can reassure customers; the problem is counting them as a response, not sending them.",
+    "A 120x improvement that matches a release adding an automatic message isn't a lagging customer reaction. It's a definition problem."
+   ],
+   "interview_tip": "When a metric improves dramatically with no matching outcome change, interviewers expect you to check what the metric is actually counting. Naming Goodhart's law and proposing a better definition plus an outcome metric shows maturity."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Time-to-complete as the success metric for bulk invoice import",
+   "difficulty": "easy",
+   "question": "An accounting SaaS for Indian SMBs launches bulk invoice import so accountants can upload a month of purchase invoices at once instead of entering them one by one. Which primary success metric best reflects the value of this feature?",
+   "options": [
+    "Median time for an accountant to get a month's invoices fully recorded and reconciled, compared with manual entry",
+    "Number of times the bulk-import button is clicked each week",
+    "Total number of files uploaded through the feature",
+    "Share of users who open the bulk-import help article"
+   ],
+   "answer": 0,
+   "explanation": "The feature exists to save accountants time on a recurring job. Measuring time to finish that job, including fixing import errors, captures the real benefit and penalises an import that needs lots of manual cleanup. Clicks and uploads count activity, not value.",
+   "rationales": [
+    "Correct: it measures the outcome the feature promises (time saved on the full job) and catches imports that create cleanup work.",
+    "Clicks show interest, but someone who clicks, fails and goes back to manual entry still counts.",
+    "Uploads can rise while failed parses force manual rework, so this measures volume, not success.",
+    "Help-article views more likely signal confusion than success."
+   ],
+   "interview_tip": "For productivity features, interviewers look for metrics tied to the job being done, such as time or effort saved, rather than feature usage counts."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Net GMV after cancellations and returns",
+   "difficulty": "easy",
+   "question": "A fashion marketplace reports 100 crore rupees of GMV in a festive month. Of that, 12 crore of orders were cancelled before shipping and 18 crore were returned. What is the net GMV, and why do finance teams prefer it?",
+   "options": [
+    "70 crore; it reflects merchandise that actually stayed sold, which matters in categories with high returns",
+    "88 crore; only cancellations should be removed because returns happen after delivery",
+    "82 crore; only returns should be removed because cancelled orders never shipped",
+    "100 crore; gross GMV already reflects demand, and returns are a logistics issue"
+   ],
+   "answer": 0,
+   "explanation": "Net GMV = 100 − 12 − 18 = 70 crore. In fashion, where returns are high, gross GMV can greatly overstate the value of goods that were actually sold. Net GMV is closer to the revenue and commission base the business keeps.",
+   "rationales": [
+    "Correct: subtracting both cancellations and returns gives the value of merchandise that stayed sold.",
+    "Returned goods aren't sold value either. Keeping them in overstates the result by 18 crore.",
+    "Cancelled orders never became sales, so keeping them in overstates the result by 12 crore.",
+    "Gross GMV is useful for demand, but treating returns as only a logistics issue hides a major cost and quality signal."
+   ],
+   "interview_tip": "Knowing the difference between gross and net GMV signals commercial fluency. Mention that rising GMV with rising returns can hide a worsening business."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Geo-IP currency mis-detection behind a new-visitor conversion drop",
+   "difficulty": "hard",
+   "question": "A global SaaS company sees trial sign-up conversion from India fall 35% week over week. Returning visitors are unaffected, other countries are flat and there was no pricing change. A CDN provider migration happened the same week. What is the most likely cause to check first?",
+   "options": [
+    "The new CDN passes a different client IP, so geo-detection now shows some first-time Indian visitors USD prices instead of INR",
+    "Indian users are seasonally less likely to sign up for trials in that week",
+    "A competitor launched a cheaper product in India and is taking new users",
+    "The marketing team's Indian ad campaign attracted lower-intent visitors"
+   ],
+   "answer": 0,
+   "explanation": "The drop affects only first-time visitors in one country and starts the same week as an infrastructure change that affects how visitor location is detected. Returning visitors probably have a saved currency or locale preference, so they're unaffected. Seeing an unexpected USD price is a strong reason to leave, so check the price page that new Indian visitors are actually served.",
+   "rationales": [
+    "Correct: it explains every clue — country-specific, new-visitor-only, and starting with the CDN change that alters IP-based geolocation.",
+    "Seasonality wouldn't spare returning visitors and wouldn't start suddenly in the week of an infrastructure change.",
+    "Possible, but nothing in the data points to it; external causes come after checking internal changes that match the timing exactly.",
+    "A campaign shift is plausible but wasn't mentioned, and it wouldn't line up with the CDN change. Check traffic mix, but the timing points elsewhere."
+   ],
+   "interview_tip": "In root-cause questions, list the clues (segment, timing, unaffected groups) and pick the hypothesis that explains all of them. Checking internal changes before blaming external factors is what interviewers want to see."
+  },
+  {
+   "topic": "Experimentation",
+   "concept": "Summed individual test lifts overstating combined impact",
+   "difficulty": "medium",
+   "question": "Over a quarter, a checkout team shipped eight winning A/B tests with measured lifts that add up to +14% conversion. Leadership asks why overall checkout conversion rose only about 4%. What's the best explanation and next step?",
+   "options": [
+    "Individual lifts overlap and statistically significant winners overestimate their true effects, so sums are inflated; keep a quarterly holdback to measure the combined effect directly",
+    "The tests must have had sample ratio mismatch, so all eight results should be discarded",
+    "Traffic was lower this quarter, which mechanically reduces conversion rate gains",
+    "The team should re-run all eight tests at the same time to confirm each lift"
+   ],
+   "answer": 0,
+   "explanation": "Lifts from separate tests aren't additive. Changes can target the same users or the same friction, and selecting only significant results inflates the estimates (the winner's curse). A holdback group that receives none of the quarter's changes measures their combined effect directly.",
+   "rationales": [
+    "Correct: it names both reasons summed lifts overstate reality and proposes a direct way to measure the cumulative impact.",
+    "Nothing points to SRM; the gap is expected even with clean tests, so throwing out all results is an overreaction.",
+    "Conversion rate is a ratio, so lower traffic doesn't reduce it mechanically, and this ignores the known reasons sums are inflated.",
+    "Re-running tests side by side is expensive and still doesn't measure the combined effect. A holdback does that directly."
+   ],
+   "interview_tip": "Saying 'lifts don't add up, and here's how we'd measure the combined effect' shows you understand experiments at program level, which strong analytical PMs are expected to know."
+  },
+  {
+   "topic": "Experimentation",
+   "concept": "Post-launch monitoring for rare harms an A/B test can't power",
+   "difficulty": "medium",
+   "question": "A payments app tests one-tap repeat transfers. The two-week test shows clear gains in completed transfers and no significant change in fraud reports. But fraud happens in about 1 in 20,000 transfers, and the test had roughly 400,000 transfers per arm. How should the PM read the fraud result?",
+   "options": [
+    "The test was underpowered to detect a meaningful fraud increase; launch with a staged ramp, fraud-specific monitoring and a pre-agreed rollback threshold",
+    "No significant change means fraud is unaffected, so the guardrail can be closed",
+    "Extend the test to a full year so fraud can be measured with statistical significance",
+    "Drop the feature, because any unmeasurable risk in payments is unacceptable"
+   ],
+   "answer": 0,
+   "explanation": "At 1 in 20,000, each arm would expect only about 20 fraud cases, far too few to detect even a sizable relative increase. 'Not significant' here means 'not measurable,' not 'safe.' The practical answer is a staged rollout with targeted monitoring and clear rollback criteria.",
+   "rationales": [
+    "Correct: it recognises the power limit for a rare event and replaces false reassurance with monitoring and rollback criteria.",
+    "This treats 'no evidence of harm' as 'evidence of no harm,' even though the test couldn't detect plausible increases.",
+    "A year-long test delays a clear win and still may not be well powered. Monitoring after launch is more practical.",
+    "That standard would block almost every payments feature; managing the risk with monitoring is the proportionate response."
+   ],
+   "interview_tip": "Interviewers like candidates who check whether a guardrail could have detected harm at all. Calculating the expected event count (about 20 per arm) makes the answer concrete."
+  },
+  {
+   "topic": "Estimation",
+   "concept": "Annual LLM tokens for a bank's support chatbot",
+   "difficulty": "medium",
+   "question": "Estimate the annual LLM token volume for a large Indian bank's support chatbot. Assume 20 million customers, 5% of whom have one chatbot conversation each month, 6 turns per conversation, and each turn uses about 1,500 input tokens (system prompt, history and retrieved policy text) plus 150 output tokens.",
+   "options": [
+    "About 1.2 billion tokens",
+    "About 12 billion tokens",
+    "About 120 billion tokens",
+    "About 1.2 trillion tokens"
+   ],
+   "answer": 2,
+   "explanation": "Conversations: 20M × 5% = 1M per month, or 12M per year. Tokens per conversation: 6 turns × (1,500 + 150) ≈ 10,000. Annual total: 12M × 10,000 = 120 billion tokens. Nearly all of it is input, which is why prompt caching and shorter retrieved context matter for cost.",
+   "rationales": [
+    "Off by 100x: this is about one month of conversations at only ~1,000 tokens each, dropping both the 12-month multiplier and most of the context.",
+    "Off by 10x: roughly what you get by counting only output tokens, or only one month, and forgetting that every turn re-reads the full context.",
+    "Correct: 12M conversations a year × about 10,000 tokens each ≈ 120 billion.",
+    "Off by 10x on the high side: roughly what you get by assuming far more customers chat each month or many more turns per conversation."
+   ],
+   "interview_tip": "AI-PM estimation questions often turn into cost. State your assumptions, show how input tokens dominate the total, and name the levers (caching, shorter context, smaller model) to show you can link estimates to product decisions."
+  },
+  {
+   "topic": "Estimation",
+   "concept": "Annual driver onboarding needed to offset churn in a ride-hail fleet",
+   "difficulty": "medium",
+   "question": "A ride-hailing company has 50,000 active drivers in a city. About 6% of active drivers stop driving each month, and the business wants 20% more active drivers by year-end. Roughly how many new active drivers must it add during the year?",
+   "options": [
+    "About 3,000",
+    "About 36,000",
+    "About 46,000",
+    "About 10,000"
+   ],
+   "answer": 2,
+   "explanation": "Replacing churn: 50,000 × 6% × 12 ≈ 36,000 a year (slightly more as the fleet grows). Growth target: 20% × 50,000 = 10,000. Total ≈ 46,000 new active drivers. Operations would then divide by the activation rate: if only 60% of sign-ups become active, they need about 77,000 sign-ups.",
+   "rationales": [
+    "Far too low: this is roughly one month of churn (50,000 × 6%), not a year's.",
+    "This replaces a year of churn but forgets the 20% growth target.",
+    "Correct: about 36,000 to replace churn plus 10,000 for growth ≈ 46,000.",
+    "This covers only the growth target and ignores that 6% of drivers leave every month."
+   ],
+   "interview_tip": "Supply-side estimation shows you understand marketplace operations. Separating replacement from growth, then converting to onboarding volume with an activation rate, signals clear thinking."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Discontinuing a profitable but distracting product line to focus",
+   "difficulty": "medium",
+   "question": "A B2B SaaS company's core analytics product is losing ground to a fast-moving competitor. A legacy on-premise reporting add-on is still profitable, but it takes 30% of engineering time for custom fixes for a few large clients. What strategic move is most defensible?",
+   "options": [
+    "Announce a managed wind-down of the add-on with migration support and move that capacity to the core product where the competitive battle is",
+    "Keep the add-on indefinitely because it's profitable, and hire separately to compete in the core",
+    "Raise the add-on's price sharply so the remaining clients pay for the distraction",
+    "Sell the core analytics product and focus the company on the on-premise add-on"
+   ],
+   "answer": 0,
+   "explanation": "Profit isn't the only test. The add-on's opportunity cost is 30% of engineering time while the main business is under attack. A planned wind-down with migration support protects client relationships and frees capacity for what decides the company's future.",
+   "rationales": [
+    "Correct: it weighs opportunity cost against short-term profit and exits responsibly with migration support.",
+    "Hiring takes time and spreads management attention, and this ignores that the add-on keeps consuming scarce senior engineers.",
+    "Raising prices may improve margin but keeps the engineering drain and can damage relationships with key accounts.",
+    "This abandons the growth market to protect a legacy niche, which is the opposite of focus."
+   ],
+   "interview_tip": "Interviewers look for opportunity-cost thinking. Explaining why you'd stop doing something profitable, and how you'd do it responsibly, shows strategic courage and judgment."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Gift-card breakage as a revenue lever and its trust risk",
+   "difficulty": "easy",
+   "question": "A D2C beauty brand's finance team notes that about 15% of gift-card value is never redeemed ('breakage') and proposes shortening expiry from 12 months to 3 months to raise it. What's the strongest product objection?",
+   "options": [
+    "Revenue from forced expiry costs trust with both the buyer and the recipient, may conflict with consumer-protection rules, and gives up redemptions that bring new customers",
+    "Breakage can't be recognised as revenue under any accounting standard",
+    "Shorter expiry will make gift cards sell faster because people feel urgency",
+    "Gift-card recipients are always existing customers, so expiry doesn't matter"
+   ],
+   "answer": 0,
+   "explanation": "Breakage looks like free money, but deliberately increasing it makes the product worse for the recipient, who may be a new customer, and hurts the gift-giver's reputation with them. Many markets also regulate gift-card expiry. Redeemed gift cards are a valuable acquisition channel.",
+   "rationales": [
+    "Correct: it names the trust, regulatory and acquisition costs of increasing breakage on purpose.",
+    "False: under common accounting standards, breakage can be recognised as revenue in line with the pattern of redemptions.",
+    "Urgency affects recipients, not buyers, and shorter expiry makes the gift less attractive to buy.",
+    "Recipients are often new to the brand, and that's why gift cards work as an acquisition tool."
+   ],
+   "interview_tip": "Business-model questions often test whether you notice when a revenue tactic erodes customer trust. Weighing the short-term gain against long-term costs is what interviewers want to hear."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "White-label manufacturing for rival brands to use idle capacity",
+   "difficulty": "medium",
+   "question": "An Indian D2C snack brand owns its factory, which runs at 55% utilisation. A rival brand offers a contract to manufacture its products. What's the key strategic trade-off to evaluate?",
+   "options": [
+    "Better fixed-cost absorption and cash flow versus helping a competitor scale and exposing recipes, costs and capacity to them",
+    "Higher marketing spend versus lower brand awareness among the rival's customers",
+    "Faster app development versus slower physical retail expansion",
+    "Lower ingredient prices versus higher delivery charges for customers"
+   ],
+   "answer": 0,
+   "explanation": "Filling idle capacity spreads fixed costs and improves margins and cash. But manufacturing for a direct competitor lowers their costs, can leak know-how, and creates capacity conflicts when your own demand spikes. Contract terms (exclusions, capacity priority, confidentiality) and how close the competitor's products are to yours decide whether it makes sense.",
+   "rationales": [
+    "Correct: it names the real economic benefit and the competitive risks of supplying a rival.",
+    "Marketing spend and awareness aren't what's at stake in a manufacturing contract.",
+    "App development has nothing to do with factory capacity.",
+    "Ingredient and delivery costs are operational details; they miss the core question of whether to help a competitor."
+   ],
+   "interview_tip": "Strategy interviewers want both sides of a trade-off and the deciding factors. Mentioning protections like capacity-priority clauses shows practical business sense."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Submitting the app build early behind a server-side flag for a date-locked launch",
+   "difficulty": "medium",
+   "question": "Your mobile feature must go live on the morning of a fixed marketing event. App-store review times vary from a few hours to several days. What's the most reliable launch plan?",
+   "options": [
+    "Ship the code in a build submitted well before the event with the feature turned off by a server-side flag, then turn it on remotely at launch time",
+    "Submit the build the night before and request expedited review",
+    "Delay the marketing event until the app store approves the build",
+    "Launch the feature on the website only and skip the mobile app"
+   ],
+   "answer": 0,
+   "explanation": "Separating 'code is in users' hands' from 'feature is on' removes app-store review time from the critical path. Submitting early with the feature off by default gives time to handle rejections and for users to update. Flipping the server-side flag at launch time controls the reveal precisely and allows a quick rollback.",
+   "rationales": [
+    "Correct: it removes review uncertainty from the launch date and allows a precise, reversible launch.",
+    "Expedited review isn't guaranteed, and a last-minute rejection would miss the event.",
+    "Moving a fixed marketing event is costly and unnecessary when the timing can be managed in engineering.",
+    "Dropping mobile abandons most users and ignores a standard, safe technique."
+   ],
+   "interview_tip": "Execution interviewers like candidates who separate deploying code from releasing a feature. Mentioning time for user adoption of the new build is a nice detail."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Testing against OS developer betas before a major OS release",
+   "difficulty": "easy",
+   "question": "A new major version of iOS or Android ships every year, and last year your app's camera-upload feature broke on launch day for users who updated. What should the PM build into the yearly plan?",
+   "options": [
+    "Reserve engineering time to test against the OS developer betas during the summer and ship fixes before the public release",
+    "Wait for the OS to launch and fix any issues users report",
+    "Ask users not to update their phones until the app is updated",
+    "Remove features that use the camera so OS updates can't break them"
+   ],
+   "answer": 0,
+   "explanation": "OS release timing is predictable and betas are available months ahead. Building beta testing and fix time into the plan catches breaking changes before users see them. It's a recurring, known dependency, so it should be scheduled, not left to emergencies.",
+   "rationales": [
+    "Correct: it treats the yearly OS release as a known dependency and finds problems early.",
+    "Reactive fixing repeats last year's launch-day breakage.",
+    "Users won't wait to update, and asking them to signals poor quality.",
+    "Removing valuable features to avoid testing is a disproportionate trade-off."
+   ],
+   "interview_tip": "Interviewers like PMs who plan for predictable external events. Saying 'we learned from last year and built it into the yearly plan' shows ownership."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Resolving two teams' launches colliding on the same surface and date",
+   "difficulty": "medium",
+   "question": "Two days before launch, you learn another team plans to launch a redesigned banner on the same home-screen slot, on the same day as your promotion. Both launches have executive sponsors. What should you do first?",
+   "options": [
+    "Meet the other PM to compare goals, user impact and flexibility, then bring a joint recommendation (sequencing or combining) to both sponsors if you can't agree",
+    "Launch a day early so your feature gets the slot first",
+    "Escalate immediately to your VP and ask them to cancel the other launch",
+    "Launch as planned and let the A/B test platform sort out any conflict"
+   ],
+   "answer": 0,
+   "explanation": "Collisions are best resolved by the people closest to the work, starting with shared facts: what each launch needs, what the user would see and what can move. A joint recommendation respects both sponsors and usually gets a faster, better decision than a unilateral move or a cold escalation.",
+   "rationales": [
+    "Correct: talk to your peer first and arrive at a joint proposal, escalating only with options if needed.",
+    "Racing to launch damages trust and may break the user experience; it's unilateral.",
+    "Escalating without talking to your peer first turns a coordination problem into a political fight.",
+    "Overlapping launches on one surface confounds both experiments and can give users a confusing experience."
+   ],
+   "interview_tip": "Execution and collaboration interviewers look for 'peer first, escalate with options.' Mentioning a shared launch calendar to prevent repeats is a strong closing point."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Addressing an engineer who silently deviated from an agreed spec",
+   "difficulty": "hard",
+   "question": "At a sprint demo, you notice a senior engineer implemented a different onboarding flow than the one the team agreed with design and legal. They say their version is 'technically cleaner.' Stakeholders are watching. What's the best response?",
+   "options": [
+    "Acknowledge it neutrally in the demo, then talk privately to understand their reasoning, review the change with design and legal, and agree how spec changes get raised in future",
+    "Tell the engineer in front of everyone that they need to follow the spec as written",
+    "Accept the change, since the engineer knows the technical details best",
+    "Report the engineer to their manager immediately without discussing it with them"
+   ],
+   "answer": 0,
+   "explanation": "The issue is both the change itself, which may have legal implications, and the process: decisions changed without telling anyone. Avoid public conflict, get the reasoning (it may be a good idea), re-validate with the people who signed off, and set a clear norm for raising changes. That protects both the product and the relationship.",
+   "rationales": [
+    "Correct: it handles the moment calmly, takes the engineer's reasoning seriously, checks the risk and fixes the process.",
+    "Public reprimand damages trust and shuts down a possibly valid idea.",
+    "Accepting it skips the design and legal review the original agreement required.",
+    "Going to their manager first skips a direct conversation and escalates before you understand what happened."
+   ],
+   "interview_tip": "For conflict questions, interviewers want you to separate the decision from the process and handle each. Showing you're open to the engineer being right adds credibility."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Advocating for a small underserved segment leadership dismissed",
+   "difficulty": "hard",
+   "question": "Your research shows visually impaired users struggle with your fintech app's checkout, but leadership calls it 'too small a segment' to prioritise this quarter. How do you best make the case?",
+   "options": [
+    "Quantify the affected users and any regulatory exposure, show the fixes also help other users (for example low-light or one-handed use), and propose a small, scoped first step",
+    "Accept the decision, since leadership has already ruled on priorities",
+    "Fix it quietly with spare engineering time without telling leadership",
+    "Post the research on internal channels to build public pressure on leadership"
+   ],
+   "answer": 0,
+   "explanation": "Change the framing with evidence: the real size of the segment, compliance risk and the broader benefits of accessibility fixes. A scoped first step lowers the cost of saying yes. This respects leadership's role while giving them better information.",
+   "rationales": [
+    "Correct: it brings data, risk and wider benefits, and makes the ask easy to approve.",
+    "Giving up without new evidence fails to advocate for users when you have information leadership lacks.",
+    "Working around priorities secretly erodes trust and planning, even with good intentions.",
+    "Public pressure campaigns damage relationships and rarely change decisions in a sustainable way."
+   ],
+   "interview_tip": "This tests advocacy without overstepping. Strong answers show respect for decision rights while bringing new evidence and making the ask small."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Customer champion leaving mid-rollout of an enterprise deployment",
+   "difficulty": "hard",
+   "question": "Halfway through rolling out your product across a large enterprise customer, your main internal champion there leaves the company. Usage is uneven and renewal is in five months. What's the most effective response?",
+   "options": [
+    "Quickly map other stakeholders, meet the new owner to re-establish their goals, show proof of value from teams already using the product, and build several relationships",
+    "Wait for the customer to name a replacement champion before contacting anyone",
+    "Offer a large discount now to lock in renewal before anything changes",
+    "Hand the account to sales since champion relationships are their job"
+   ],
+   "answer": 0,
+   "explanation": "Losing a champion is a major renewal risk. The answer is to rebuild sponsorship proactively: find who now owns the outcome, connect the product to their goals with evidence of value, and avoid depending on a single person again.",
+   "rationales": [
+    "Correct: it acts quickly, reconnects value to the new stakeholders and reduces single-person dependency.",
+    "Waiting wastes time before renewal and lets the product drift without a sponsor.",
+    "Discounting early gives away value without addressing why the customer would renew.",
+    "Sales should be involved, but the PM owns proof of value and product adoption; handing it off loses that."
+   ],
+   "interview_tip": "B2B behavioural questions reward proactive ownership and multi-threading. Mentioning the lesson — never rely on a single champion — shows you learned from it."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Eval items reused as few-shot examples inflating scores",
+   "difficulty": "hard",
+   "question": "Your team's support-reply assistant scores 94% on its eval set, but production quality ratings are much lower. You discover that several eval questions were copied into the prompt as few-shot examples. What's the right interpretation and fix?",
+   "options": [
+    "The eval is contaminated: the model sees answers to those items in its prompt. Remove the overlap, keep few-shot examples and eval sets separate, and re-score",
+    "The few-shot examples are working well, so add more eval items to the prompt to raise scores further",
+    "Production ratings are noisy, so trust the 94% eval score",
+    "Switch to a larger model, since it will generalise from the few-shot examples"
+   ],
+   "answer": 0,
+   "explanation": "If eval items appear in the prompt, the model is partly copying answers, so the score overstates real-world performance. Eval sets must be kept separate from anything the system sees at inference time, just as train and test sets are kept separate. Rescoring on clean data shows true quality.",
+   "rationales": [
+    "Correct: it identifies the leakage and restores a clean evaluation.",
+    "This makes the contamination worse and inflates scores without improving real quality.",
+    "The gap is explained by a known flaw, so ignoring production signals would be a mistake.",
+    "A larger model doesn't fix an eval that measures memorisation from the prompt."
+   ],
+   "interview_tip": "AI-PM interviews test whether you can spot when an eval is lying. Connecting this to the classic train/test separation shows depth."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Implicit user constraints missing from an agent's objective",
+   "difficulty": "medium",
+   "question": "A travel agent built on an LLM is asked to 'book the cheapest flight from Delhi to Bengaluru on Friday.' It books a 19-hour, two-stop itinerary that's ₹300 cheaper than a direct flight. Users are unhappy. What's the best product fix?",
+   "options": [
+    "Encode sensible default constraints (reasonable duration, stops, timing) and have the agent confirm significant trade-offs before booking",
+    "Tell users to write longer, more precise prompts",
+    "Remove price sorting so the agent always picks direct flights",
+    "Train the agent on more flight data so it learns airline pricing better"
+   ],
+   "answer": 0,
+   "explanation": "People leave obvious constraints unstated; 'cheapest' implicitly means 'cheapest reasonable option.' Good agents apply sensible defaults and check with the user when the optimal choice involves an unusual trade-off. This reduces failures from following instructions too literally without burdening users.",
+   "rationales": [
+    "Correct: it fills in the unstated constraints and adds a confirmation step for unusual trade-offs.",
+    "Shifting the burden to users ignores how people actually make requests.",
+    "Some users do want the cheapest option; hard-coding direct flights overcorrects.",
+    "Better pricing knowledge doesn't fix the problem of reading the instruction too literally."
+   ],
+   "interview_tip": "Explaining the difference between literal instructions and user intent shows strong AI product sense. Mention defaults plus confirmation as the pattern."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Stale reference answers in an eval set after a policy change",
+   "difficulty": "medium",
+   "question": "Your insurance chatbot's eval pass rate dropped from 91% to 78% right after the company updated its claims policy and you refreshed the retrieval index. Spot checks show the new answers match the new policy. What's most likely happening?",
+   "options": [
+    "The eval's reference answers still reflect the old policy, so correct new answers are being marked wrong; update the references with the policy owners",
+    "The retrieval refresh broke the system, so roll back to the old index",
+    "The model has degraded, so switch to a different model provider",
+    "Pass rates naturally fluctuate, so take no action"
+   ],
+   "answer": 0,
+   "explanation": "Eval sets encode the 'truth' at a point in time. When policy changes, reference answers go stale and penalise correct behaviour. Version the references alongside policy documents and have owners update them when policies change.",
+   "rationales": [
+    "Correct: it explains why a correct system fails the eval and fixes the root cause.",
+    "Rolling back would bring back outdated answers to customers, which is the actual harm.",
+    "Spot checks show the answers are right, so the model isn't the problem.",
+    "A 13-point drop that matches a known change isn't noise."
+   ],
+   "interview_tip": "This tests whether you treat evals as living artifacts. Mentioning that eval references should be versioned with the source of truth is a strong signal."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Converting English word counts to tokens for cost estimates",
+   "difficulty": "easy",
+   "question": "You're estimating LLM cost for summarising 1,500-word English articles. Roughly how many input tokens is each article?",
+   "options": [
+    "About 500 tokens",
+    "About 1,100 tokens",
+    "About 2,000 tokens",
+    "About 7,500 tokens"
+   ],
+   "answer": 2,
+   "explanation": "In English, one token is roughly three-quarters of a word (about four characters), so 1,500 words ≈ 2,000 tokens. The exact count varies by tokenizer and language; non-English scripts often use many more tokens per word.",
+   "rationales": [
+    "Too low: this assumes about three words per token, the reverse of the usual ratio.",
+    "Too low: this treats tokens as fewer than words, but English usually needs more tokens than words.",
+    "Correct: about 1.3 tokens per word × 1,500 ≈ 2,000.",
+    "Too high: this is roughly the character count, not the token count."
+   ],
+   "interview_tip": "Quick rules of thumb like this let you size AI costs on the spot in interviews. Mention that the ratio differs for Indic languages."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "New model version producing longer outputs and raising cost per request",
+   "difficulty": "hard",
+   "question": "After upgrading to a newer model version at the same per-token price, your AI writing feature's cost per request rises 40%. Input tokens are unchanged and quality is slightly better. What's the most likely cause and response?",
+   "options": [
+    "The new model writes longer outputs (or uses more reasoning tokens); measure output length, set length guidance or limits, and check whether the extra length adds value",
+    "The provider secretly raised prices, so switch providers",
+    "Input caching stopped working, so rebuild the cache",
+    "Usage grew, so cost per request naturally rises"
+   ],
+   "answer": 0,
+   "explanation": "With unchanged input and the same price, a higher cost per request must come from output, including reasoning tokens. Model updates often change verbosity. Measure it, test prompts or limits that control length, and decide whether the extra quality is worth the cost.",
+   "rationales": [
+    "Correct: it narrows the cause to output tokens and proposes measurement and control.",
+    "The price is unchanged by assumption; blaming the provider ignores the evidence.",
+    "Input tokens and cost are unchanged, so caching isn't the cause.",
+    "Higher usage raises total cost, not cost per request."
+   ],
+   "interview_tip": "Cost-diagnosis questions reward ruling out causes step by step. Showing that you'd test whether length helps quality balances cost and value."
+  },
+  {
+   "topic": "Technology",
+   "concept": "Unicode normalisation so visually identical text matches in search",
+   "difficulty": "easy",
+   "question": "Users of a recipe app report that searching 'café' sometimes finds nothing even though recipes with that word exist. Engineers say the text 'looks the same but is stored differently.' What's the likely technical fix?",
+   "options": [
+    "Normalise text to a consistent Unicode form (for example NFC) when storing and searching, so equivalent characters match",
+    "Add more servers to the search cluster",
+    "Ban accented characters in recipe titles",
+    "Switch the database to store text in uppercase only"
+   ],
+   "answer": 0,
+   "explanation": "Unicode can represent the same character in different ways, such as a precomposed 'é' or 'e' plus a combining accent. Without normalisation, strings that look identical don't match. Normalising consistently at write and query time fixes search, deduplication and comparisons; it matters even more for Indic scripts.",
+   "rationales": [
+    "Correct: it addresses the encoding mismatch at its source.",
+    "More servers don't change whether strings match.",
+    "Banning accents degrades the product for many users and languages.",
+    "Uppercasing doesn't fix different Unicode representations of the same character."
+   ],
+   "interview_tip": "Technical-fluency questions reward knowing why a bug happens. Linking it to multilingual markets like India shows product awareness."
+  },
+  {
+   "topic": "Technology",
+   "concept": "Keeping personal data out of application logs",
+   "difficulty": "easy",
+   "question": "During a security review, you learn your app logs full request bodies, including phone numbers and addresses, to help debugging. What's the right product-engineering decision?",
+   "options": [
+    "Redact or mask personal data before it's logged, restrict log access and set retention limits, keeping only what debugging actually needs",
+    "Keep logging everything, since logs are internal",
+    "Turn off all logging to eliminate the risk",
+    "Encrypt the log files at rest but keep logging full request bodies"
+   ],
+   "answer": 0,
+   "explanation": "Logs are often copied widely, kept for a long time and accessible to many people, so personal data in them creates privacy and compliance risk (including under India's DPDP Act). Redact at the source, limit access and retention, and log only what's needed.",
+   "rationales": [
+    "Correct: data minimisation, access control and retention limits address the risk while keeping logs useful.",
+    "'Internal' logs still leak and are often accessible to many employees and vendors.",
+    "Turning off logging makes incidents impossible to debug; minimising is better.",
+    "Encryption at rest protects stolen disks, but anyone with access to the logging tools still sees the personal data, and it is kept just as long."
+   ],
+   "interview_tip": "Interviewers want PMs who think about privacy by default. Mentioning data minimisation and retention shows awareness of real compliance requirements."
+  },
+  {
+   "topic": "Growth",
+   "concept": "Ad creative fatigue raising acquisition cost at high frequency",
+   "difficulty": "easy",
+   "question": "A D2C brand's best-performing Instagram ad has seen click-through fall and cost per acquisition rise 50% over three weeks, while the average frequency per user climbed from 1.5 to 6. What's the most likely cause and fix?",
+   "options": [
+    "Creative fatigue: the same audience has seen the ad too often. Rotate fresh creatives and broaden or refresh targeting",
+    "The product has become less popular, so cut the ad budget entirely",
+    "Instagram's algorithm penalises successful ads, so switch to another platform",
+    "The landing page must be broken, so rebuild it"
+   ],
+   "answer": 0,
+   "explanation": "Rising frequency with falling CTR and rising CPA is the classic sign of creative fatigue: the audience stops responding to an ad it has seen many times. Refreshing creatives and widening the audience usually restores performance.",
+   "rationales": [
+    "Correct: the frequency trend explains the decline, and the fix targets it.",
+    "There's no evidence demand fell; the pattern points to ad wear-out.",
+    "There's no such penalty; leaving the platform doesn't address over-exposure.",
+    "A broken landing page would hurt conversion after the click, not click-through."
+   ],
+   "interview_tip": "Growth interviewers like seeing you read the signals (frequency, CTR, CPA) together to diagnose a problem before suggesting fixes."
+  },
+  {
+   "topic": "Current Events",
+   "concept": "Speaker diarization accuracy for meeting action-item attribution (MAI-Transcribe-2.5, Dec 2026)",
+   "difficulty": "medium",
+   "question": "In December 2026, Microsoft released MAI-Transcribe-2.5 and claimed a 66% reduction in word-level diarization (speaker attribution) error in complex meetings compared with its previous version. For a PM building an AI meeting-notes product that assigns action items to people, why is this improvement especially material?",
+   "options": [
+    "Even with accurate words, attributing speech to the wrong speaker assigns commitments and action items to the wrong person",
+    "Diarization mainly reduces the cost per audio hour, so margins improve",
+    "Diarization improves translation into other languages",
+    "It removes the need for any human review of meeting notes"
+   ],
+   "answer": 0,
+   "explanation": "Diarization decides who said what. In meeting notes, that determines who owns each action item or decision. A transcript can be word-perfect but still assign 'I'll send the proposal by Friday' to the wrong person. Better attribution directly improves the accuracy and trustworthiness of the product's main output.",
+   "rationales": [
+    "Correct: speaker attribution errors corrupt who owns each commitment, even when the words are right.",
+    "The announcement presents this as an accuracy gain, not a price change.",
+    "Diarization is about who is speaking, not translation.",
+    "Better accuracy reduces errors but doesn't remove the need for review in high-stakes notes."
+   ],
+   "interview_tip": "Connecting a model improvement to a specific product outcome — who owns which action item — is what interviewers look for when they ask about recent AI news.",
+   "source": "https://alphasignal.ai/news/microsoft-s-mai-transcribe-2-5-cuts-speech-errors-by-23-at-the-same-price"
+  }
+ ]
+}
