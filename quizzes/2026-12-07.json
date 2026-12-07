@@ -1,0 +1,667 @@
+{
+ "date": "2026-12-07",
+ "theme": "Unknown isn't zero: missing data, silent assumptions and hidden costs",
+ "questions": [
+  {
+   "id": "2026-12-07-01",
+   "topic": "Product Sense",
+   "concept": "Bundle listings for low-value outgrown baby clothes",
+   "difficulty": "medium",
+   "question": "You're the PM for a resale app in India. Parents have piles of outgrown baby clothes in good condition, but few list them. In interviews they say photographing, describing and shipping a ₹120 romper 'isn't worth it', while buyers say they need a whole wardrobe in the next size. What would you build first?",
+   "options": [
+    "A lower commission on baby clothes so that sellers keep more of each sale",
+    "A reminder every three months to list the clothes the child has outgrown",
+    "A size-based bundle listing: one photo of the pile, one price, one shipment",
+    "A price-suggestion tool that tells sellers what each single item is worth"
+   ],
+   "rationales": [
+    "Even at zero commission, ₹120 doesn't pay for photographing, describing and packing one item.",
+    "Reminders help when people forget. These parents know about the pile and have decided it isn't worth the work.",
+    "Correct: it spreads the listing and shipping effort over many items and matches how buyers shop, by the next size up.",
+    "Sellers aren't stuck on price. Knowing a romper is worth ₹120 only confirms that listing it alone isn't worth the effort."
+   ],
+   "answer": 2,
+   "explanation": "The fixed effort per listing is too high for the value of one item. Changing the unit from a garment to a size bundle raises the value per listing and cuts the effort per item. It also fits the buyer's need, so both sides gain from the same change.",
+   "interview_tip": "Look for a mismatch between the product's unit (a listing) and the user's unit (a pile, a wardrobe). Naming that mismatch signals deeper insight than proposing incentives."
+  },
+  {
+   "id": "2026-12-07-02",
+   "topic": "Product Sense",
+   "concept": "Starting insurance and billing steps before the discharge decision",
+   "difficulty": "hard",
+   "question": "You're designing for a hospital chain in Hyderabad. Doctors approve discharge at about 10 am, but insured patients leave at about 5 pm. The log shows this sequence, each step starting when the last one ends: discharge summary (2 h), pharmacy returns and final bill (2 h), insurer approval (3 h). Families' top complaint is the lost day. Doctors can usually predict a discharge the evening before. Which v1 would cut the wait most?",
+   "options": [
+    "A live tracker on the family's phone showing which of the three steps is in progress",
+    "An 'expected tomorrow' flag at evening rounds that starts the summary, returns and provisional bill",
+    "An AI tool that drafts the discharge summary in minutes once the doctor approves discharge",
+    "A comfortable discharge lounge with meals, so families wait well and beds are freed earlier"
+   ],
+   "rationales": [
+    "A tracker reduces uncertainty, but the complaint is the lost day. All seven hours of sequential work would remain.",
+    "Correct: it uses the evening prediction to move about four hours of hospital work off the critical path, leaving mainly the insurer step and final changes.",
+    "This saves up to two hours on one step. Starting early removes that step and the billing step from the wait.",
+    "This helps the hospital reuse beds and makes waiting nicer, but the family still leaves at 5 pm."
+   ],
+   "answer": 1,
+   "explanation": "The wait exists because predictable work starts only after the final decision. Flagging likely discharges the evening before lets the summary, pharmacy returns and provisional bill run overnight, saving up to about four of the seven hours. The PM must plan for discharges that get postponed, but discarding a draft bill costs little.",
+   "interview_tip": "When a prompt gives you a process with timings, compare solutions by the hours they remove. Strong candidates separate 'make the wait feel better' from 'make the wait shorter' and say which one the user asked for."
+  },
+  {
+   "id": "2026-12-07-03",
+   "topic": "Product Sense",
+   "concept": "Catch-up context for members who join a group mid-planning",
+   "difficulty": "medium",
+   "question": "You work on a group messaging app. When someone is added to an active trip-planning group, they can't see earlier messages. Research shows they ask 'what's the plan?', and existing members re-type the dates, hotel and costs. Some members object to newcomers reading old chats. What's the best first solution?",
+   "options": [
+    "Let a member choose key messages to share with the newcomer when adding them",
+    "Prompt the newcomer to introduce themselves and ask the group for an update",
+    "Show every newcomer the full chat history so that nothing needs repeating",
+    "Send the newcomer a digest of all messages posted in their first 24 hours"
+   ],
+   "rationales": [
+    "Correct: it delivers the context the newcomer needs while members keep control over which past messages are revealed.",
+    "This formalises today's problem. Existing members would still have to re-type everything.",
+    "This fixes the context gap but exposes messages written for a smaller audience, which members explicitly objected to.",
+    "The missing information was posted before they joined, so a digest of later messages doesn't contain it."
+   ],
+   "answer": 0,
+   "explanation": "There are two needs in tension: the newcomer's need for context and existing members' expectation of privacy. Selective sharing at the moment of adding someone meets both with little effort. Full history solves one need by breaking the other.",
+   "interview_tip": "Meta-style product-sense prompts often hide a second stakeholder. Saying 'the people already in the group are users too' and designing for both is what earns the score."
+  },
+  {
+   "id": "2026-12-07-04",
+   "topic": "Product Sense",
+   "concept": "Customer confirmation of shop-credit entries at the time of purchase",
+   "difficulty": "hard",
+   "question": "A ledger app helps kirana owners record udhaar (shop credit). Owners log entries reliably, yet month-end arguments are still common: customers say 'I never took that' about purchases from weeks ago. Owners fear that asking for a signature would insult regulars, and many customers won't install an app. Which v1 best reduces the disputes?",
+   "options": [
+    "Send the customer an itemised statement at month-end, with a payment link and a due date",
+    "Ask the customer for an OTP before each credit entry can be saved in the owner's ledger",
+    "Let the owner attach a photo of the goods to each entry as evidence for later arguments",
+    "Send the customer an automatic receipt with each entry and running balance, with a one-tap way to query it"
+   ],
+   "rationales": [
+    "The statement arrives when memories have already faded, so it presents the disputed entries more neatly without settling them.",
+    "This gives strong proof but slows the counter and signals distrust, which is the social cost owners said they can't accept.",
+    "A photo shows goods, not who took them. It adds work to every sale and arms one side without creating agreement.",
+    "Correct: it gives both sides the same record while memory is fresh, needs no app and doesn't make the owner demand proof."
+   ],
+   "answer": 3,
+   "explanation": "The ledger is one-sided: only the owner sees an entry when it's made. A neutral receipt, unlike a payment reminder, asks for nothing and turns the ledger into a shared record and moves any disagreement to the same day, when it's easy to settle. Silence isn't legal proof of agreement, but early visibility removes most of the surprise that causes arguments.",
+   "interview_tip": "Strong answers respect social constraints as firmly as technical ones. Show that you can get most of the benefit of verification without the friction or insult of a formal check."
+  },
+  {
+   "id": "2026-12-07-05",
+   "topic": "Metrics",
+   "concept": "Missing values stored as zero dragging down an average",
+   "difficulty": "medium",
+   "question": "Average delivery rating on your food app fell from 4.4 to 3.9 overnight. The number of 1- to 5-star ratings and their distribution are unchanged. Yesterday a new pipeline began writing a 0 whenever a customer skipped the rating prompt. What should you do?",
+   "options": [
+    "Report the median rating from now on, since it is less affected by zeros",
+    "Alert the courier operations team that delivery quality has fallen sharply",
+    "Store skipped ratings as null, recompute the average and backfill the affected day",
+    "Replace each skipped rating with 4.4 so that the average returns to normal"
+   ],
+   "rationales": [
+    "A median is still wrong if enough zeros are included, and it leaves bad data in place for every other use.",
+    "The real ratings haven't changed. Escalating would send operations after a problem that exists only in the data.",
+    "Correct: a skipped rating is unknown, not a score of zero, so it belongs outside the average.",
+    "This invents data. It would also hide a real decline later, because skipped prompts would keep pulling the average to 4.4."
+   ],
+   "answer": 2,
+   "explanation": "Zero and missing mean different things. Averaging in placeholder zeros makes the metric depend on how many people skip the prompt. Store nulls, backfill, and track response rate separately, since a change in who responds can also move the average.",
+   "interview_tip": "In root-cause questions, check how the metric is computed before explaining user behaviour. Asking 'what happens to users with no value?' is a quick sign of real analytics experience."
+  },
+  {
+   "id": "2026-12-07-06",
+   "topic": "Metrics",
+   "concept": "Kept-substitute rate for grocery replacements",
+   "difficulty": "easy",
+   "question": "A grocery delivery app starts suggesting replacements when an item is out of stock. Which metric best shows whether the replacements meet customers' needs?",
+   "options": [
+    "Total number of replacement items delivered to customers across all orders each week",
+    "Share of out-of-stock items replaced with something the customer accepts and keeps",
+    "Average time that the picker spends choosing a replacement for each missing item",
+    "Share of out-of-stock items for which the app was able to suggest a replacement"
+   ],
+   "rationales": [
+    "This rises when stock-outs get worse, so it could improve while customers are having a poorer experience.",
+    "Correct: it covers every out-of-stock item and counts only replacements the customer actually wanted.",
+    "This is an efficiency measure. Fast picking says nothing about whether the customer liked the result.",
+    "This measures coverage. The app could suggest a poor match every time and score 100%."
+   ],
+   "answer": 1,
+   "explanation": "The customer's goal is to end up with something usable. Counting accepted-and-kept replacements over all out-of-stock items combines coverage and quality. Refunds and complaints on replaced items are useful guardrails.",
+   "interview_tip": "For 'how would you measure this feature?' questions, define the user's successful outcome first, then choose the denominator. Explaining your denominator separates strong answers from lists of metrics."
+  },
+  {
+   "id": "2026-12-07-07",
+   "topic": "Metrics",
+   "concept": "Preselected wrong saved address behind rising failed deliveries",
+   "difficulty": "hard",
+   "question": "Failed deliveries at an e-commerce company rose from 4% to 7% in two weeks. Findings: the rise is the same across couriers and cities; it appears only on the newest app version; customers with one saved address are unaffected; and median time on the address step fell from 9 to 3 seconds. What is the most likely cause?",
+   "options": [
+    "Couriers are marking orders as failed without attempting them during a busy period",
+    "The new version preselects a saved address, and customers confirm the wrong one",
+    "The new version attracts more first-time customers, who tend to enter poor addresses",
+    "The new version's faster checkout raised order volume beyond courier capacity"
+   ],
+   "rationales": [
+    "Fake attempts would cluster by courier or city and wouldn't depend on app version or the number of saved addresses.",
+    "Correct: it explains all four clues: the app version, the multiple-address customers, the faster step and the lack of a courier pattern.",
+    "First-time customers usually have one address or none saved, and customers with one saved address are unaffected.",
+    "Overloaded couriers would miss deliveries for all customers, including those with one address or an older app version."
+   ],
+   "answer": 1,
+   "explanation": "Test each hypothesis against every clue. A preselected address, such as the most recently added one, speeds up the step and only matters when there's a choice to get wrong. Confirm it by comparing the chosen address with past orders, then restore the old default or show the address clearly before payment.",
+   "interview_tip": "Meta and Google root-cause rounds reward elimination. State what each hypothesis predicts, then rule it out with the data. Noticing that a 'better' number (a faster step) is part of the problem is a standout moment."
+  },
+  {
+   "id": "2026-12-07-08",
+   "topic": "Metrics",
+   "concept": "Burn multiple calculation",
+   "difficulty": "easy",
+   "question": "A SaaS startup burned ₹30 crore of net cash last year and grew ARR from ₹20 crore to ₹35 crore. What is its burn multiple?",
+   "options": [
+    "0.86, meaning ₹0.86 burned for each ₹1 of ending ARR",
+    "2.0, meaning ₹2 burned for each ₹1 of new ARR",
+    "0.5, meaning ₹0.50 burned for each ₹1 of new ARR",
+    "1.5, meaning ₹1.50 burned for each ₹1 of starting ARR"
+   ],
+   "rationales": [
+    "This divides burn by the total ending ARR of ₹35 crore. The multiple uses only the ARR added in the period.",
+    "Correct: net burn of ₹30 crore divided by net new ARR of ₹15 crore is 2.0.",
+    "This flips the ratio. ₹15 crore ÷ ₹30 crore is the ARR added per rupee burned.",
+    "This divides burn by the starting ARR of ₹20 crore, which doesn't measure the growth that the burn paid for."
+   ],
+   "answer": 1,
+   "explanation": "Burn multiple = net burn ÷ net new ARR. Here it's 30 ÷ (35 − 20) = 2.0. Lower is better, because the company spends less cash for each rupee of recurring revenue it adds.",
+   "interview_tip": "Strategy rounds at growth-stage companies may probe capital efficiency. Give the number, then say what would improve it: better retention, cheaper acquisition or lower operating costs."
+  },
+  {
+   "id": "2026-12-07-09",
+   "topic": "Experimentation",
+   "concept": "Restarting a test after fixing a treatment bug midway",
+   "difficulty": "medium",
+   "question": "On day 6 of a planned 14-day checkout test, you find that the treatment's pay button has been broken on some Android phones since day 1. The fix ships that afternoon. What's the best way to get a trustworthy result?",
+   "options": [
+    "Continue to day 14 but remove the affected Android users from the treatment arm only",
+    "Continue to day 14 and analyse all the data, since both arms ran for the same period",
+    "Keep the same users in their arms and count only the data collected after the fix",
+    "Restart the test with freshly randomised users and run the full planned duration"
+   ],
+   "rationales": [
+    "Removing users from one arm makes the groups different, which destroys the comparison that randomisation created.",
+    "The result would blend a broken and a working treatment, so it wouldn't estimate the effect of what you plan to ship.",
+    "Treatment users who met a broken button may have left or lost trust, so the arms no longer start out equal.",
+    "Correct: it measures the fixed treatment on users whose behaviour wasn't shaped by the broken version."
+   ],
+   "answer": 3,
+   "explanation": "The question is whether the fixed design works. Data from the broken period measures another product, and users exposed to the bug carry that experience forward. A clean restart with new randomisation costs time but gives an answer you can act on.",
+   "interview_tip": "Interviewers like 'something went wrong mid-test' prompts. Say what the contaminated data would actually measure, then accept the delay. It shows you value a valid decision over a fast one."
+  },
+  {
+   "id": "2026-12-07-10",
+   "topic": "Experimentation",
+   "concept": "Ceiling effect when a baseline is near its maximum",
+   "difficulty": "medium",
+   "question": "Your team tests a redesigned delivery-address form. Form completion is 98.5% in control and 98.6% in treatment, with no significant difference. In usability sessions, people found the new form much easier. What's the best interpretation?",
+   "options": [
+    "The usability sessions were wrong, because a live test always outranks small studies",
+    "The test needs far more users, so run it until the 0.1-point gain is significant",
+    "Completion had almost no room to rise, so measure time, errors and failed deliveries",
+    "The redesign has no value, because the primary metric of the test didn't move"
+   ],
+   "rationales": [
+    "The two methods measured different things: ease of use and completion. Both findings can be true.",
+    "A tiny gain might become significant, but this metric still couldn't show how much easier the form is.",
+    "Correct: with only 1.5 points of headroom, completion can't show much improvement, while effort and accuracy still can.",
+    "The test shows little effect on completion. It doesn't show that effort, errors or address quality stayed the same."
+   ],
+   "answer": 2,
+   "explanation": "A ceiling effect occurs when the baseline is so close to the maximum that a metric can't reflect improvement. Choose a metric with headroom that captures the benefit you expect, such as time to complete, correction rate or failed deliveries. Since this choice comes after the first result, confirm it in a new test.",
+   "interview_tip": "Before proposing a success metric, say its current baseline and how far it could move. That habit prevents flat tests and shows experimentation maturity."
+  },
+  {
+   "id": "2026-12-07-11",
+   "topic": "Estimation",
+   "concept": "Daily FASTag toll transactions in India",
+   "difficulty": "easy",
+   "question": "Estimate daily FASTag toll transactions in India. Assume 1,100 toll plazas, an average of 8 lanes per plaza, and 50 vehicles per lane per hour averaged over the full 24 hours. Treat every vehicle as one FASTag payment.",
+   "options": [
+    "About 1.1 crore (11 million)",
+    "About 4.4 lakh (0.44 million)",
+    "About 11 crore (110 million)",
+    "About 13 lakh (1.3 million)"
+   ],
+   "rationales": [
+    "Correct: 8 × 50 × 24 = 9,600 vehicles per plaza per day, and 9,600 × 1,100 ≈ 10.6 million.",
+    "This is 1,100 × 8 × 50, the number of transactions per hour. It still needs multiplying by 24.",
+    "This is ten times too high. Check the zeros: 9,600 × 1,100 is about 1.06 crore.",
+    "This is 1,100 × 50 × 24, which assumes one lane per plaza and leaves out the 8 lanes."
+   ],
+   "answer": 0,
+   "explanation": "Work from one unit upwards. One plaza handles 8 lanes × 50 vehicles × 24 hours = 9,600 vehicles a day. Across 1,100 plazas that's about 10.6 million, or roughly 1.1 crore transactions. The 50-per-hour average allows for quiet nights, so peak lanes would be much busier.",
+   "interview_tip": "Choose a supply-side (plazas × throughput) or demand-side (vehicles × trips) approach and say why. Offering to cross-check with the other one is a strong finish."
+  },
+  {
+   "id": "2026-12-07-12",
+   "topic": "Estimation",
+   "concept": "Monthly cost of two-stage AI photo moderation",
+   "difficulty": "medium",
+   "question": "A marketplace receives 2 million new listings a month with 4 photos each. A small model checks every photo: 1,000 input tokens at $0.10 per million and 50 output tokens at $0.40 per million. It escalates 5% of photos to a larger model costing $0.005 per photo. What's the approximate monthly cost?",
+   "options": [
+    "About $3,000",
+    "About $41,000",
+    "About $1,000",
+    "About $740"
+   ],
+   "rationales": [
+    "Correct: the first pass costs $960 and the escalations cost $2,000, for a total of $2,960.",
+    "This sends all 8 million photos to the larger model ($40,000) instead of just the escalated 5%.",
+    "This covers only the first pass ($800 input + $160 output) and leaves out the escalated photos.",
+    "This counts 2 million photos instead of 8 million, missing the four photos per listing."
+   ],
+   "answer": 0,
+   "explanation": "Photos: 2M × 4 = 8M. First pass: 8B input tokens × $0.10/M = $800, plus 400M output tokens × $0.40/M = $160, so $960. Escalations: 400,000 × $0.005 = $2,000. The total is $2,960, and the 5% that escalates drives about two-thirds of it, so the escalation rate is the lever to watch.",
+   "interview_tip": "After giving the total, point out which term dominates. AI PM interviewers want to hear 'I'd work on the escalation rate first', because it links the arithmetic to a product decision."
+  },
+  {
+   "id": "2026-12-07-13",
+   "topic": "Strategy",
+   "concept": "Hold-up risk from customer-specific investment",
+   "difficulty": "medium",
+   "question": "A packaging supplier is asked by a large quick-commerce company to spend ₹25 crore on machines that can only make that customer's custom insulated bags. The customer offers a good price but only a one-year contract. What is the supplier's main strategic risk?",
+   "options": [
+    "Rivals will copy the custom bag and sell it to other quick-commerce companies",
+    "The new machines will lower its unit costs and force it to cut prices everywhere",
+    "Once the money is spent, the customer can push prices down at each renewal",
+    "The order will take up its sales team's time and slow the search for new customers"
+   ],
+   "rationales": [
+    "The bag is specific to this customer, so copying is a smaller threat than the customer's own leverage.",
+    "The machines make only this product, so they don't change the costs or prices of its other lines.",
+    "Correct: the machines have little value elsewhere, so the supplier's bargaining power collapses after it invests.",
+    "This is a real but modest distraction. It's small beside having ₹25 crore tied to one buyer's goodwill."
+   ],
+   "answer": 2,
+   "explanation": "Economists call this the hold-up problem: an asset that's useful in only one relationship gives the other side power once the cost is sunk. The supplier should negotiate before investing. Options include a longer contract, minimum volumes, a customer contribution to the machines, or a termination payment.",
+   "interview_tip": "This applies to B2B custom builds too. When asked whether to build for one big customer, talk about who holds the leverage after the money is spent and which contract terms would rebalance it."
+  },
+  {
+   "id": "2026-12-07-14",
+   "topic": "Strategy",
+   "concept": "Physical stores lifting nearby online sales",
+   "difficulty": "medium",
+   "question": "An Indian D2C eyewear brand opened 10 stores. On in-store sales alone, they lose a little money. Online orders from pincodes near the stores rose 25%, while similar cities without stores stayed flat. A board member wants to close the stores. What's the best response?",
+   "options": [
+    "Close the stores, since each channel should have to make a profit on its own sales",
+    "Judge stores on the extra margin across both channels in their area, net of store costs",
+    "Keep the stores as a brand investment, since brand value can't be measured anyway",
+    "Open 50 more stores right away, since a 25% online lift proves the model works"
+   ],
+   "rationales": [
+    "This ignores the online sales the stores appear to create. Closing them could lose that profit as well.",
+    "Correct: stores seem to lift online demand, so total area profit against comparable areas is the right test.",
+    "Comparing similar cities gives a usable measure. Calling it unmeasurable avoids the decision.",
+    "A revenue lift isn't profit. The extra margin must cover the store losses before the brand expands."
+   ],
+   "answer": 1,
+   "explanation": "Stores can act as a showroom and an advert: people try frames, build trust and buy online later. Channel-level profit hides this. Compare extra margin, online and offline, in store areas with matched areas, subtract store costs, and then decide to close, keep or expand.",
+   "interview_tip": "When a channel looks unprofitable, ask what it does for other channels. Pairing that with a comparison group shows you can defend the claim instead of relying on 'brand halo' as a slogan."
+  },
+  {
+   "id": "2026-12-07-15",
+   "topic": "Strategy",
+   "concept": "Operating leverage in software businesses",
+   "difficulty": "easy",
+   "question": "A software company has ₹40 crore of fixed costs a year and serves each extra customer at very low cost. Revenue doubles from ₹50 crore to ₹100 crore with fixed costs unchanged. Why does profit grow much faster than revenue?",
+   "options": [
+    "Financial leverage: the company is using borrowed money to increase its returns",
+    "Pricing power: larger companies can charge each customer more for the same product",
+    "Network effects: each new customer makes the product more valuable to the others",
+    "Operating leverage: most costs are fixed, so most new revenue becomes profit"
+   ],
+   "rationales": [
+    "Financial leverage comes from debt. This effect comes from the mix of fixed and variable costs.",
+    "The scenario doesn't mention a price rise. Profit would grow this way even at constant prices.",
+    "Network effects concern value to users. Nothing here says customers benefit from one another.",
+    "Correct: the ₹40 crore is already covered, so extra revenue falls almost entirely to profit."
+   ],
+   "answer": 3,
+   "explanation": "Ignoring the small variable costs, profit goes from 50 − 40 = ₹10 crore to 100 − 40 = ₹60 crore. Revenue doubled, but profit grew sixfold. It works in reverse too: if revenue falls, fixed costs remain and profit drops quickly.",
+   "interview_tip": "Use this to contrast classic SaaS with AI products, where inference adds a real cost per use and weakens operating leverage. That comparison lands well in AI strategy interviews."
+  },
+  {
+   "id": "2026-12-07-16",
+   "topic": "Execution",
+   "concept": "External certification lead time on the critical path",
+   "difficulty": "medium",
+   "question": "Your team is building a card-payment terminal app. Development will finish in 8 weeks, and launch is planned for week 9. In week 2, you learn that the card network must certify the integration. Certification takes 4 to 6 weeks and can start only when the payment module is complete. What should you do first?",
+   "options": [
+    "Keep the plan and ask the card network to speed up its review when development ends",
+    "Re-sequence work to finish the payment module first, and book the certification slot now",
+    "Add two engineers so that all development finishes early enough to fit certification in",
+    "Launch in week 9 to a few merchants and complete the certification in the background"
+   ],
+   "rationales": [
+    "This bets the launch on a favour from an outside body whose queue you don't control.",
+    "Correct: it starts the longest external wait as early as possible, so it runs alongside the remaining development.",
+    "Cutting 8 weeks to 3 or 4 is unrealistic. Only the payment module has to be finished for certification to start.",
+    "Processing live card payments without the required certification breaks network rules and puts merchants at risk."
+   ],
+   "answer": 1,
+   "explanation": "Outside approvals have lead times you can't compress, so plan backwards from them. If the payment module is ready in week 4, certification ends in weeks 8 to 10, close to the original date. Share the new date range with stakeholders now and allow time for a failed first attempt.",
+   "interview_tip": "Execution interviewers look for candidates who ask early about approvals: app stores, banks, regulators and security reviews. Mention starting the long-lead item first and telling people the revised range."
+  },
+  {
+   "id": "2026-12-07-17",
+   "topic": "Execution",
+   "concept": "Checking rollback safety when new data can't be read by the old version",
+   "difficulty": "hard",
+   "question": "You're launching a new order-notes format to 100% of users tonight. The plan says 'if errors rise, roll back to the old version'. In the go/no-go meeting, an engineer mentions that the old version crashes when it opens an order saved in the new format. The date is self-imposed. What's the right call?",
+   "options": [
+    "Delay until the old version can read the new format, then launch and test a rollback",
+    "Launch to 5% of users tonight, since a small rollout keeps the rollback plan safe",
+    "Launch as planned with extra engineers on call to fix any problems by going forward",
+    "Launch tonight, and restore last night's database backup if you need to roll back"
+   ],
+   "rationales": [
+    "Correct: it restores a working escape route before any new-format data exists, at the cost of a date you control.",
+    "A smaller rollout shrinks the damage, but those orders would still crash the old version if you rolled back.",
+    "This removes the fallback. A serious bug would leave you choosing between a broken new version and a crashing old one.",
+    "Restoring the backup would erase every order placed since then, which is worse than most bugs you'd be fixing."
+   ],
+   "answer": 0,
+   "explanation": "A rollback plan works only if the old code can handle data written by the new code. First ship a version that reads both formats, then start writing the new one. With a self-imposed date, a short delay is cheap compared with a launch you can't undo.",
+   "interview_tip": "When you say 'I'd roll back' in an interview, add 'after checking that the old version can read the new data'. That one line shows hands-on launch experience."
+  },
+  {
+   "id": "2026-12-07-18",
+   "topic": "Execution",
+   "concept": "Smoke test after a deployment",
+   "difficulty": "easy",
+   "question": "Minutes after a deployment, the team checks that users can log in, search and pay. If any of these fail, they roll back. What is this check called, and what is it for?",
+   "options": [
+    "A smoke test: a quick check that the most critical paths work at all",
+    "A regression test: a full check that all existing features still work",
+    "A load test: a check that the system can handle its expected peak traffic",
+    "A usability test: a check that real users can finish key tasks without help"
+   ],
+   "rationales": [
+    "Correct: it's a fast, shallow check of essentials that catches a badly broken release early.",
+    "Regression testing is much broader. Three quick checks can't show that all existing behaviour is intact.",
+    "Load testing simulates heavy traffic. Trying each flow once says nothing about capacity.",
+    "Usability testing observes people using a design. Here, the team is checking that the release functions."
+   ],
+   "answer": 0,
+   "explanation": "A smoke test asks 'is anything obviously on fire?' It covers a few critical paths in minutes, so a broken release is caught before many users see it. It complements regression testing and monitoring and doesn't replace them.",
+   "interview_tip": "In launch questions, name the two or three flows you'd smoke-test and who decides on a rollback. Specific details sound more credible than 'we'd test it thoroughly'."
+  },
+  {
+   "id": "2026-12-07-19",
+   "topic": "Behavioural",
+   "concept": "Treating a partner team's silence as agreement",
+   "difficulty": "hard",
+   "question": "Two weeks ago, you posted a proposal in a partner team's channel: 'We'll start calling your pricing service on the 20th. Shout if there's a problem.' Nobody replied. It's the 17th, your build is done, and your manager asks whether the partner team is on board. What do you do?",
+   "options": [
+    "Say it's unconfirmed, and move the launch back until the team replies in the channel",
+    "Say yes, since they had two weeks to object and the message was clearly worded",
+    "Say yes, then launch to a small share of traffic so any problem stays contained",
+    "Say it's unconfirmed, then get a clear yes or no today from the team's owner"
+   ],
+   "rationales": [
+    "The status is honest, but waiting passively in the same channel that failed gives up the date without trying.",
+    "No reply may mean nobody read it. You'd be passing on an assumption as a fact, with another team's service at stake.",
+    "A small launch limits the damage, but you'd still mislead your manager and use a service without its owner's consent.",
+    "Correct: it reports the true status and uses the remaining three days to replace an assumption with a decision."
+   ],
+   "answer": 3,
+   "explanation": "Silence tells you nothing about agreement. The PM owns getting an explicit answer from a named person, especially when the change adds load or risk to someone else's system. Reporting 'unconfirmed, and I'll know by tonight' keeps your manager's trust whatever the answer is.",
+   "interview_tip": "This maps to Amazon's Ownership and Earn Trust. In your own story, include the moment you realised that agreement was assumed, and what you changed afterwards, such as naming an approver for each dependency."
+  },
+  {
+   "id": "2026-12-07-20",
+   "topic": "Behavioural",
+   "concept": "Using a customer's name in a launch story without consent",
+   "difficulty": "hard",
+   "question": "Your launch is tomorrow morning. The blog post, already approved by your VP, opens with a named hospital and its results. While checking facts, you learn that the hospital's project lead shared the numbers with you informally and nobody asked whether they could be published. The lead isn't answering calls. What do you do?",
+   "options": [
+    "Launch with the hospital's name and numbers removed, tell your VP why, and seek consent for later",
+    "Keep the exact results but call them 'a 400-bed hospital in Kochi' to protect the name",
+    "Hold the whole launch until the lead replies, since the story is central to the post",
+    "Publish as approved, and offer to edit the post quickly if the hospital raises a concern"
+   ],
+   "rationales": [
+    "Correct: it protects the customer and keeps the date, and the named story can still follow if they agree.",
+    "Those details could easily identify the hospital, so this has the look of anonymity without the protection.",
+    "The product doesn't depend on this story. Delaying everyone is out of proportion when a safe edit is available.",
+    "Published details can't be fully recalled. The harm to the hospital and the lead would come before your edit."
+   ],
+   "answer": 0,
+   "explanation": "An informal chat isn't permission to publish, and the project lead could face consequences at work. Removing the story solves the problem tonight without moving the date. Telling the VP directly matters too, because they approved the post believing it was cleared.",
+   "interview_tip": "Interviewers are checking whether you protect a customer when it costs you something. Show that you looked for an option that kept both the trust and the date before choosing between them."
+  },
+  {
+   "id": "2026-12-07-21",
+   "topic": "Behavioural",
+   "concept": "Declining a hackathon winner your team wants on the roadmap",
+   "difficulty": "hard",
+   "question": "Your engineers won the company hackathon with a clever AR feature and are excited to build it. You check the evidence: no customer has raised the problem, and building it would push back a fix for the top reason customers leave. The team asks you to add it to next quarter's roadmap. What's the best response?",
+   "options": [
+    "Add it to next quarter's roadmap, since a motivated team will deliver both pieces of work",
+    "Share the trade-off openly, keep the churn fix first, and agree a small test that could change your mind",
+    "Put it on the 'later' list, so the team stays positive and the idea fades without conflict",
+    "Ask the VP to rule on it, so that the decision doesn't harm your relationship with the team"
+   ],
+   "rationales": [
+    "This hides the trade-off. Capacity is limited, and the customers who are leaving would pay for the optimism.",
+    "Correct: it's honest about the priority and gives the idea a fair, cheap route to earn a place.",
+    "This is a no disguised as a maybe. The team will work it out, and trust in the roadmap will suffer.",
+    "Prioritisation is your job. Escalating to avoid an awkward talk weakens your standing with the team and the VP."
+   ],
+   "answer": 1,
+   "explanation": "The team deserves a clear answer and the reasoning behind it. Showing the churn evidence turns 'the PM said no' into a shared view of the trade-off. A small test, such as showing the prototype to ten customers, respects their work and lets evidence decide.",
+   "interview_tip": "Good stories about saying no include how you kept the relationship. Explain the evidence you showed, what would have changed your mind, and how the team responded."
+  },
+  {
+   "id": "2026-12-07-22",
+   "topic": "AI Product",
+   "concept": "Training versus inference",
+   "difficulty": "easy",
+   "question": "A teammate says, 'Every time a customer asks our assistant a question, we pay to train the model.' Your product calls a hosted LLM through an API. What's the accurate correction?",
+   "options": [
+    "Each question triggers inference: the trained model generates an answer without changing its weights",
+    "Each question triggers evaluation: the model is scored on the answer before it is returned",
+    "Each question triggers fine-tuning: the model adjusts its weights slightly towards your customers",
+    "Each question triggers retrieval: the model looks up a stored answer in its training data"
+   ],
+   "rationales": [
+    "Correct: training sets the weights beforehand, and answering a request only uses them.",
+    "Evaluation measures quality, usually on test sets. It isn't what produces a customer's answer.",
+    "Fine-tuning is a separate, deliberate job. Ordinary API calls don't update the weights.",
+    "An LLM generates text from learned weights. It doesn't look up saved answers in a database of training text."
+   ],
+   "answer": 0,
+   "explanation": "Training is the large, occasional job that sets a model's weights. Inference is the repeated job of running the model to answer requests, and it's what per-token API prices cover. That's why costs grow with usage, and why the model doesn't learn from a chat just by answering it.",
+   "interview_tip": "Getting this right matters in AI PM screens. Link it to the business: for most AI products built on APIs, inference is the recurring cost that shapes pricing and margin."
+  },
+  {
+   "id": "2026-12-07-23",
+   "topic": "AI Product",
+   "concept": "Agent reading a failed lookup as an empty result",
+   "difficulty": "medium",
+   "question": "A support agent tells some customers, 'You have no orders with us', though they do. Logs show that when the order service times out, the tool returns an empty list, exactly as it does for customers with no orders. What's the best fix?",
+   "options": [
+    "Have the agent apologise and ask for an order number whenever the tool's list is empty",
+    "Switch to a stronger model that is better at reasoning about unexpected tool results",
+    "Return a distinct 'lookup failed' status, and have the agent retry or say it can't check now",
+    "Tell the agent in its prompt to double-check before saying that a customer has no orders"
+   ],
+   "rationales": [
+    "This burdens customers who really have no orders, and a second lookup could time out in the same way.",
+    "A stronger model still receives the same ambiguous input. The information was lost before it reached the model.",
+    "Correct: it gives the model the one fact it's missing: whether the answer is 'none' or 'unknown'.",
+    "The agent can't tell the two cases apart from the same empty list, so checking harder doesn't help."
+   ],
+   "answer": 2,
+   "explanation": "The model answered faithfully from what it was given. The tool turned 'I couldn't find out' into 'there are none'. Making failure a separate, explicit state lets the agent retry, be honest or hand over, and lets you track how often lookups fail.",
+   "interview_tip": "When an interviewer describes a 'hallucination', ask what the model actually saw. Tracing the error to a tool or data contract, before blaming the model, is a strong AI PM signal."
+  },
+  {
+   "id": "2026-12-07-24",
+   "topic": "AI Product",
+   "concept": "Labelling agent-made edits in shared records",
+   "difficulty": "medium",
+   "question": "Your CRM lets an AI agent update deal records for salespeople. Managers complain: they see changed deal stages under a rep's name, ask the rep about them, and the rep has no idea. What's the best product change?",
+   "options": [
+    "Show each edit as made by 'System', so that nobody gets blamed for the agent's changes",
+    "Show each edit under the manager's name, since managers are accountable for the pipeline",
+    "Email each rep a weekly list of the agent's edits, and leave the record history unchanged",
+    "Show each edit as 'AI agent for [rep]', with its reason and source, and a way to revert it"
+   ],
+   "rationales": [
+    "This hides whose agent acted and on what basis, so there's nobody to ask and no way to check.",
+    "This moves the confusion to someone else and makes the record even less accurate.",
+    "Managers would still see the wrong author in the record, and reps could be up to a week behind.",
+    "Correct: it makes clear who acted and for whom, so people can check, trust or undo the change."
+   ],
+   "answer": 3,
+   "explanation": "People using a shared record need to know both the actor (the agent) and the person it acted for. Adding the reason and source, such as a call transcript, makes an edit easy to check, and revert makes mistakes cheap. The rep stays accountable without appearing to have typed something they didn't.",
+   "interview_tip": "Agent questions often focus on the person who delegates. Bring up the colleagues who see the results, because trust in shared data is often what decides whether a team keeps the agent on."
+  },
+  {
+   "id": "2026-12-07-25",
+   "topic": "AI Product",
+   "concept": "Verification time cancelling out the time an AI draft saves",
+   "difficulty": "hard",
+   "question": "Insurance assessors take 12 minutes to write a claim summary. With your AI tool, generating a draft takes 1 minute and checking it against a 40-page file takes 9. In 25% of cases the draft is rejected after checking and written from scratch (12 minutes). Usage is falling. What does the maths say, and what should you work on first?",
+   "options": [
+    "It averages 10 minutes, so it saves time; tell assessors to skip checks on simple claims",
+    "It averages 13 minutes, slower than by hand; use a faster model to cut generation time",
+    "It averages 10 minutes, so it saves time; run training sessions to rebuild the usage",
+    "It averages 13 minutes, slower than by hand; link each claim to its page to cut checking time"
+   ],
+   "rationales": [
+    "The total ignores rewrites, and skipping checks puts wrong summaries into claims decisions.",
+    "The total is right, but generation takes only 1 minute. Even an instant draft would just match working by hand.",
+    "This leaves out rejected drafts, which add 3 minutes on average. Assessors have noticed that the tool is slower.",
+    "Correct: 1 + 9 + 0.25 × 12 = 13 minutes, and checking is the largest part and the one a design change can shrink."
+   ],
+   "answer": 3,
+   "explanation": "Expected time = generate + check + (rejection rate × rewrite) = 1 + 9 + 3 = 13 minutes, against 12 by hand. If page-linked evidence cut checking to 4 minutes, the average would be 8. Lowering the rejection rate helps too, but removing every rejection saves only 3 minutes.",
+   "interview_tip": "For AI productivity questions, write out the whole workflow, including checking and rework. Saying 'the bottleneck is verification, not generation' and backing it with numbers is a top-tier answer."
+  },
+  {
+   "id": "2026-12-07-26",
+   "topic": "AI Product",
+   "concept": "Model picker versus automatic selection for mainstream users",
+   "difficulty": "medium",
+   "question": "A consumer AI assistant shows a menu of six models. Data shows that 92% of users never open it, many who do pick a slow model for simple questions, and a small group of experts changes models daily and values it. What should you do?",
+   "options": [
+    "Make the most capable model the default for everyone, so that no one gets a weak answer",
+    "Add a short description and a speed rating to each model so that users choose better",
+    "Remove the menu entirely, since 92% of users never touch it and it adds clutter",
+    "Choose automatically by default, with a simple 'think longer' option and the full menu in settings"
+   ],
+   "rationales": [
+    "This makes simple questions slow and costly for everyone, which is the problem the menu already causes for some.",
+    "Better labels help a little, but users still have to turn their question into a technical choice.",
+    "This takes away something a valued expert group uses daily, though tucking it away would cost very little.",
+    "Correct: it removes a choice most users can't judge and keeps control for the experts who need it."
+   ],
+   "answer": 3,
+   "explanation": "Most people know what they want, a quick answer or a careful one, but not which model delivers it. A good default handles the common case, an intent-based option covers the rest, and experts keep full control. Track answer quality and how often users override the automatic choice.",
+   "interview_tip": "OpenAI- and Google-style interviews may ask you to simplify an AI product. Segment the users first, then show how one design can serve both without forcing the same interface on them."
+  },
+  {
+   "id": "2026-12-07-27",
+   "topic": "Technology",
+   "concept": "Omitted field versus explicit null in a partial update",
+   "difficulty": "medium",
+   "question": "Merchants update products through your API. A merchant's tool sends only {\"price\": 499} to change a price, and the product's description disappears. Your API treats any field missing from an update as 'clear this field'. What's the best behaviour for a partial update?",
+   "options": [
+    "Keep the behaviour, and add a clear warning about missing fields to the documentation",
+    "Leave missing fields unchanged, and ignore any field that is sent with a null value",
+    "Leave missing fields unchanged, and clear a field only when it's explicitly sent as null",
+    "Require every update to include all product fields, so that nothing is ever ambiguous"
+   ],
+   "rationales": [
+    "Merchants would keep losing data by making a reasonable assumption. Safe behaviour beats a warning.",
+    "This prevents accidental loss but gives merchants no way to clear a field on purpose.",
+    "Correct: it separates 'I'm not mentioning this' from 'delete this', so small updates are safe.",
+    "That's a full replacement. It makes small edits heavy and risks overwriting newer changes with old values."
+   ],
+   "answer": 2,
+   "explanation": "In a partial update, commonly sent with PATCH, a missing field should mean 'no change' and an explicit null can mean 'clear it'. The JSON Merge Patch standard (RFC 7396) works this way. Because some clients may depend on the current behaviour, introduce the change through a new version or a clear migration.",
+   "interview_tip": "Platform PM interviews test empathy for developers. Describe what a reasonable developer would expect, then mention how you'd change the behaviour without breaking existing integrations."
+  },
+  {
+   "id": "2026-12-07-28",
+   "topic": "Technology",
+   "concept": "Integration tests versus unit tests",
+   "difficulty": "easy",
+   "question": "The cart team's code sends prices in rupees, and the payment team's code expects paise. Each team's unit tests pass, but in production a ₹500 order is charged as ₹5. Which kind of test is designed to catch this?",
+   "options": [
+    "An integration test that runs the cart and payment components together",
+    "More unit tests covering extra price values inside each team's own code",
+    "A load test that sends thousands of orders through the checkout at once",
+    "An A/B test comparing the new checkout with the old one on live customers"
+   ],
+   "rationales": [
+    "Correct: the fault lies in how two parts connect, which appears only when they're run together.",
+    "Each part is correct by its own assumptions, so testing them separately will keep passing.",
+    "Load tests look for capacity problems. The amount would be wrong with a single order.",
+    "This would charge real customers the wrong amount to find a fault that testing should catch before release."
+   ],
+   "answer": 0,
+   "explanation": "Unit tests check one component in isolation. Integration tests check that components work together, including shared formats and units. Many costly bugs sit at the boundaries between teams, where each side's assumptions look right on its own.",
+   "interview_tip": "You won't write these tests as a PM, but you should ask about them. 'What did we test across the boundary between the two teams?' is a good question in launch reviews and interviews."
+  },
+  {
+   "id": "2026-12-07-29",
+   "topic": "Growth",
+   "concept": "Ad-to-landing-page message match",
+   "difficulty": "easy",
+   "question": "A skincare brand's Instagram ad promotes a '₹299 sunscreen trial pack'. Clicks are strong, but 85% of visitors leave the page without doing anything. The ad links to the brand's homepage, where the trial pack is three taps away. What should you try first?",
+   "options": [
+    "Add a pop-up on the homepage offering 10% off to visitors about to leave",
+    "Increase the ad budget so that more visitors make up for the high exit rate",
+    "Link the ad to a page that opens with the ₹299 trial pack and a buy button",
+    "Change the ad to promote the whole brand so that it matches the homepage"
+   ],
+   "rationales": [
+    "A general discount doesn't help people find the ₹299 pack they came for, and it costs margin.",
+    "This pays for more people to reach the same mismatched page and raises the cost of each sale.",
+    "Correct: visitors clicked for one specific offer, so showing it immediately continues the promise.",
+    "The specific offer is what earns the clicks. Weakening the ad would fix the match by losing the interest."
+   ],
+   "answer": 2,
+   "explanation": "Message match means the page a visitor lands on delivers exactly what the ad promised. Strong clicks show the offer works, so the break is after the click. Fixing the destination is cheap and quick to test, with purchases per click as the measure.",
+   "interview_tip": "In funnel questions, find the step where intent is lost before suggesting more traffic or discounts. Noting that the ad is working and the page isn't shows clear diagnosis."
+  },
+  {
+   "id": "2026-12-07-30",
+   "topic": "Current Events",
+   "concept": "Missing shipping data means unknown, not free (Shopify Catalog API, Dec 2026)",
+   "difficulty": "medium",
+   "question": "On 4 December 2026, Shopify said its Catalog API now returns estimated shipping prices and delivery dates in a 'fulfillment' field. It notes that a missing field means the shipping cost is unknown, not free, and that checkout is the source of truth. You're building an AI shopping assistant that ranks products by total cost. How should it treat a product with no 'fulfillment' field?",
+   "options": [
+    "Fill in the average shipping price of similar products, and show the total as final",
+    "Show the item price with 'shipping confirmed at checkout', and don't rank it as if shipping were free",
+    "Count shipping as ₹0 in the ranking, and correct the total if checkout shows a charge",
+    "Remove the product from results, since a total-cost ranking needs complete data"
+   ],
+   "rationales": [
+    "An estimate could help with ranking if labelled, but presenting a guess as the final price misleads the buyer.",
+    "Correct: it's honest about what's unknown and stops missing data from winning the comparison.",
+    "This is the mistake Shopify warns about. Products with missing data would look cheapest, then surprise the buyer.",
+    "This hides products that may be the best choice and penalises merchants for a gap in the data."
+   ],
+   "answer": 1,
+   "explanation": "Treating unknown as zero would systematically favour the products you know least about. The assistant should keep 'unknown' as its own state, tell the buyer, and confirm the total at checkout. Shopify also says to pass the buyer's destination, with a postal code for delivery dates, which helps fill the gaps.",
+   "interview_tip": "Agentic commerce is a live interview topic. Explaining how missing data can bias a ranking, and how you'd show uncertainty to the buyer, demonstrates both technical and user judgement.",
+   "source": "https://shopify.dev/changelog/posts/catalog-api-returns-shipping-prices-and-delivery"
+  }
+ ]
+}

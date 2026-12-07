@@ -1,6 +1,11 @@
 {
  "quizzes": [
   {
+   "date": "2026-12-07",
+   "theme": "Unknown isn't zero: missing data, silent assumptions and hidden costs",
+   "count": 30
+  },
+  {
    "date": "2026-12-06",
    "theme": "Reading between the lines: gamed metrics, unstated constraints and quiet deviations",
    "count": 30
