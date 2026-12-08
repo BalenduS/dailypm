@@ -1,0 +1,637 @@
+{
+ "date": "2026-12-08",
+ "theme": "Check the source: missing context, hidden causes and facts you can trust",
+ "questions": [
+  {
+   "topic": "Product Sense",
+   "concept": "Document pre-check before booking a visa appointment",
+   "difficulty": "medium",
+   "question": "You're the PM for a visa-application service. 30% of applicants are turned away at the centre because a document is missing or in the wrong format, and the next slot can be three weeks later. Most of them had read the published checklist. What would you build first?",
+   "options": [
+    "An upload-and-check step that reviews each applicant's documents before the visit",
+    "A clearer checklist page with larger text, icons and a sample of each document",
+    "A faster rebooking flow that offers rejected applicants the next available slot",
+    "A reminder the day before the visit asking applicants to bring all documents"
+   ],
+   "answer": 0,
+   "explanation": "The failure is created at home but discovered at the counter, when fixing it is most expensive. Moving the check earlier turns a three-week delay into a quick correction. Information alone hasn't worked, because applicants can't judge their own documents reliably.",
+   "rationales": [
+    "Correct: it catches the mistake while there's still time to fix it, and checks the real documents rather than the applicant's reading of a list.",
+    "Most rejected applicants had already read the list. Better wording helps a little, but nobody finds out their own photo or statement is wrong.",
+    "This softens the damage after the failure. The wasted trip and most of the delay still happen.",
+    "These people believe their documents are fine. A day's notice is also too short to get a new bank statement or letter."
+   ],
+   "interview_tip": "In journey questions, ask where an error is made and where it's found. Closing that gap is often a stronger answer than polishing the instructions."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Get-off alerts for passengers on unfamiliar bus routes",
+   "difficulty": "medium",
+   "question": "You're a PM on a maps app. Occasional bus riders in Indian cities choose the right bus, but many keep the app open for the whole ride. Interviews show they're worried about missing their stop, because stops are rarely announced and signs are hard to see from inside a crowded bus. What's the best feature to build first?",
+   "options": [
+    "A vibrating alert a stop or two before theirs that works with the phone locked",
+    "A live map showing the bus moving along its route with every stop labelled",
+    "A crowding forecast so that riders can choose a bus with better visibility",
+    "A list of nearby landmarks for each stop that riders can read before boarding"
+   ],
+   "answer": 0,
+   "explanation": "The long app session is a symptom of anxiety, not engagement. The rider's real job is to get off at the right place without having to pay attention the whole way. An early alert does the watching for them and fits the setting: standing, crowded, phone in a pocket.",
+   "rationales": [
+    "Correct: it takes over the job of watching for the stop, works in a crowded bus and gives riders time to move to the door.",
+    "Riders are already staring at the map. This improves the screen but keeps the burden of watching it.",
+    "It may make the ride nicer, but an empty bus on an unfamiliar route still leaves them unsure when to get off.",
+    "It asks riders to memorise and spot landmarks from a packed bus, which is the hard part of the problem."
+   ],
+   "interview_tip": "Interviewers like candidates who read heavy usage as a possible pain point. Say what the user is worried about, then remove the need to monitor it."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Using a garment that already fits instead of self-measurement for online tailoring",
+   "difficulty": "hard",
+   "question": "You're the PM for an online tailoring service for made-to-measure blouses and shirts. 35% of first orders need alterations. Customers get a video guide and a free tape measure, and 80% finish the measurement form. Repeat orders, cut from a corrected pattern, rarely need changes. What would you test first to fix first orders?",
+   "options": [
+    "Collecting a garment that already fits well and copying its measurements",
+    "Adding photo examples and warnings for unusual values to the form",
+    "Offering free alterations with doorstep pickup on every first order",
+    "Asking for twice as many measurements so the pattern is more precise"
+   ],
+   "answer": 0,
+   "explanation": "Form completion is high and repeat orders fit, so the tailoring works and the weak link is the quality of the input. Amateurs measure inconsistently and can't describe how loose they like a garment. A reference garment removes both problems at once. The cost of a pickup can be tested against the cost of alterations.",
+   "rationales": [
+    "Correct: the well-fitting garment already holds accurate measurements and the customer's preferred fit, so a professional can read them directly.",
+    "It will catch obvious typos. Plausible but slightly wrong numbers still pass, and these are what spoil a close fit.",
+    "This is good service recovery, but the first garment still arrives wrong and the cost per order goes up.",
+    "More measurements by an untrained person add more error and effort. Precision isn't the same as accuracy."
+   ],
+   "interview_tip": "Strong candidates use the evidence to rule out causes: completion is fine and production is fine, so the input is wrong. Then they change the source of the input rather than coaching users harder."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Recurring small groups over one-off events for making friends",
+   "difficulty": "hard",
+   "question": "Meta asks you to help adults who've just moved to a city make friends. Your pilot recommends local one-off events. Attendance is strong and people rate events 4.5 out of 5, but after three months only 6% have met anyone from an event again. What should you build next?",
+   "options": [
+    "Small groups of the same people who meet weekly for six weeks",
+    "Better event matching based on each person's interests and age",
+    "A prompt after each event to send friend requests to attendees",
+    "More events per week so that newcomers have a wider choice"
+   ],
+   "answer": 0,
+   "explanation": "The pilot is optimising for a good evening, while the goal is an ongoing friendship. The drop-off happens between the first and second meeting. Schools and workplaces create friends because people keep seeing each other by default, and a fixed small group copies that condition.",
+   "rationales": [
+    "Correct: friendship needs repeated contact with the same people, and a fixed series provides it without anyone having to ask.",
+    "Events are already rated 4.5. Better matching improves a single evening but doesn't create a second meeting.",
+    "It adds a connection on a screen, but someone still has to take the awkward step of proposing a plan.",
+    "More choice spreads people across more rooms, which makes it less likely that they'll see the same faces again."
+   ],
+   "interview_tip": "This tests whether you hold on to the user's real outcome when surface metrics look good. Point to the step where the journey breaks, then design for that step."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Same-store sales growth separates existing-store performance from expansion",
+   "difficulty": "easy",
+   "question": "A retail chain had 100 stores and ₹100 crore in sales last year. This year those 100 stores sold ₹104 crore, and 20 new stores sold ₹16 crore. What is same-store sales growth?",
+   "options": [
+    "4%",
+    "20%",
+    "16%",
+    "0%"
+   ],
+   "answer": 0,
+   "explanation": "Same-store growth asks whether the existing business is getting healthier. Total growth of 20% looks impressive, but 16 points came from opening stores. The same idea applies to software: look at existing cities or customers separately from new ones.",
+   "rationales": [
+    "Correct: compare only the stores open in both years. ₹104 crore against ₹100 crore is 4% growth.",
+    "This is total growth (₹120 crore against ₹100 crore). It includes sales from stores that didn't exist last year.",
+    "This is the new stores' contribution to growth, which same-store growth deliberately leaves out.",
+    "This compares average sales per store (₹1 crore in both years), which mixes in the smaller new stores."
+   ],
+   "interview_tip": "When told that revenue grew, ask how much came from the existing base and how much from expansion. It shows you separate organic health from footprint."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Session timeout change inflating sessions per user",
+   "difficulty": "easy",
+   "question": "After an analytics update, your news app shows sessions per user up 25% and average session length down 20%. Daily users, articles read and total time per user are all flat. The update ends a session after 10 minutes of inactivity instead of 30. What's the best reading?",
+   "options": [
+    "The same behaviour is now being cut into more, shorter sessions",
+    "Readers have formed a habit of opening the app more often each day",
+    "Content has become less engaging, so readers leave sooner than before",
+    "The update is dropping some events, so part of each visit is now missing"
+   ],
+   "answer": 0,
+   "explanation": "A session is a definition, not a natural fact. Shortening the inactivity limit splits visits at each pause, so the count rises and the average length falls by a matching amount. Totals that don't depend on the definition, such as time and articles per user, tell you whether behaviour moved.",
+   "rationales": [
+    "Correct: a shorter timeout splits one visit with a pause into two. Total time and articles read confirm that nothing changed.",
+    "More real visits would usually move articles read or total time. Both are flat, and the definition changed at the same moment.",
+    "If readers were leaving sooner without coming back, total time per user would fall. It hasn't.",
+    "Lost events would lower articles read or total time. These totals are unchanged."
+   ],
+   "interview_tip": "When two related metrics move in opposite directions while totals stay flat, check definitions first. Saying so early signals good data hygiene."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Success metric and guardrail for automatic call screening",
+   "difficulty": "medium",
+   "question": "You're the PM for a phone feature that answers unknown callers automatically and filters out spam. Which pair of metrics best tells you whether it's working?",
+   "options": [
+    "Spam calls that still ring per user, with wanted calls wrongly blocked as guardrail",
+    "Total calls screened per user, with the share of users who enable it as guardrail",
+    "Share of users who keep the feature on, with battery use per day as guardrail",
+    "Average length of screened calls, with the time taken to answer as guardrail"
+   ],
+   "answer": 0,
+   "explanation": "A filter can fail in two ways: letting spam through and blocking something wanted. The second error is rarer, more harmful and mostly invisible to the user, so it needs its own measure, for example by sampling blocked calls or tracking call-backs to blocked numbers.",
+   "rationales": [
+    "Correct: it measures the interruption users want removed, and the guardrail covers the costly mistake of missing a doctor or a delivery.",
+    "Both numbers measure activity. Screening every call would maximise the first one while blocking people users want to hear from.",
+    "Retention is useful but slow and indirect. Users often don't know about a wanted call that was blocked, so they may keep it on.",
+    "These describe how the screening conversation runs, not whether the right calls get through."
+   ],
+   "interview_tip": "For any filter or detection feature, name both error types and say which one costs the user more. Adding how you'd measure the invisible one lifts the answer."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Expired music licence behind a drop in short-video uploads",
+   "difficulty": "hard",
+   "question": "Short-video uploads in Brazil fell 9% overnight on 1 December. Other countries are flat. The fall appears on every app version and on both iOS and Android. The number of people opening the camera is unchanged, uploads with original audio are flat, and more drafts are abandoned at the 'add sound' step. What do you check first?",
+   "options": [
+    "Whether a music licensing deal for Brazil lapsed and removed popular tracks",
+    "Whether a new app release broke the sound picker for users with older phones",
+    "Whether a rival app launched a creator fund that is drawing Brazilian creators away",
+    "Whether the summer holidays have started and people have less time to create videos"
+   ],
+   "answer": 0,
+   "explanation": "Each fact removes a family of causes. Stable camera opens rule out lower intent, all versions rule out a release bug, and one country points to something set by country. The sound step and the first of the month narrow it to content rights. You can confirm it by comparing the Brazilian catalogue on 30 November and 1 December.",
+   "rationales": [
+    "Correct: it explains one country, all platforms, a first-of-the-month start, stable original audio and drop-off at the sound step.",
+    "A release bug would follow an app version or a platform. This fall shows up on all of them, in one country only.",
+    "Creators leaving would reduce camera opens and original-audio uploads too, and it would build up gradually.",
+    "A seasonal change would affect camera opens and all kinds of upload, not a single step of the flow."
+   ],
+   "interview_tip": "In root-cause rounds, say what each clue rules out before naming a cause. Remember non-technical causes such as contracts, regulation and partner changes."
+  },
+  {
+   "topic": "Experimentation",
+   "concept": "Feature-removal experiment to measure what a legacy feature is worth",
+   "difficulty": "medium",
+   "question": "An old 'Stories' row takes up the top of your shopping app's home page and needs two engineers to maintain. Its users buy 40% more than other users, so the sales team wants to keep it. How would you find out what it's really worth?",
+   "options": [
+    "Hide the row for a random group of users and compare total purchases",
+    "Compare purchases by people who tap the row with those who don't",
+    "Survey regular users of the row on how much they'd miss it if it went",
+    "Count the purchases that begin with a tap on the row in the past month"
+   ],
+   "answer": 0,
+   "explanation": "Teams test new features but rarely test old ones. A removal experiment puts a legacy feature through the same causal test: withhold it at random and see what changes overall. If purchases hold up, you can reclaim the space and the engineers.",
+   "rationales": [
+    "Correct: random removal shows what is lost without the row, including purchases that would have happened anyway elsewhere.",
+    "This is the same comparison behind the 40% figure. Keen shoppers tap more things, so it can't show what the row causes.",
+    "Stated attachment is useful context, but people are poor at predicting how their spending would change.",
+    "This gives the row credit for every purchase it touches, even when shoppers would have found the item by search."
+   ],
+   "interview_tip": "Suggesting a removal test shows that you treat the existing product as a set of hypotheses. Mention starting with a small share of users to limit the risk."
+  },
+  {
+   "topic": "Experimentation",
+   "concept": "Experiment length when enrolment and retention windows add up",
+   "difficulty": "easy",
+   "question": "You're testing a new onboarding flow. New users will be enrolled for 14 days, and the primary metric is whether each user is active 28 days after joining. Roughly how long after the test starts can you read the full result?",
+   "options": [
+    "About 42 days",
+    "About 28 days",
+    "About 14 days",
+    "About 56 days"
+   ],
+   "answer": 0,
+   "explanation": "For a metric measured a fixed time after joining, the calendar time is the enrolment window plus the observation window. If 42 days is too long, you can shorten enrolment when traffic allows or use an earlier metric known to predict day-28 retention.",
+   "rationales": [
+    "Correct: the last users join around day 14 and need another 28 days before their outcome is known. 14 + 28 = 42.",
+    "By then only the users who joined on the first day have reached their 28-day mark.",
+    "This is when enrolment ends. Nobody's 28-day outcome is known yet.",
+    "This counts the enrolment period twice. Nothing more is learned after the last cohort matures on day 42."
+   ],
+   "interview_tip": "Candidates often quote only the sample-size duration. Adding the time for the metric to mature shows that you've planned real tests."
+  },
+  {
+   "topic": "Estimation",
+   "concept": "Daily printed newspaper copies in Delhi",
+   "difficulty": "easy",
+   "question": "Estimate the number of printed newspaper copies bought in Delhi each day. Assume 20 million people, 4 people per household, 30% of households taking one copy a day, and another 3 lakh copies for offices, shops and stalls.",
+   "options": [
+    "About 18 lakh",
+    "About 63 lakh",
+    "About 15 lakh",
+    "About 53 lakh"
+   ],
+   "answer": 0,
+   "explanation": "Choose the unit that makes the purchase. Newspapers are bought per household, so 20 million people become 50 lakh households. 30% of these gives 15 lakh copies, and the 3 lakh non-household copies bring the total to about 18 lakh a day.",
+   "rationales": [
+    "Correct: 20 million ÷ 4 = 50 lakh households. 30% is 15 lakh copies, plus 3 lakh others gives 18 lakh.",
+    "This applies 30% to people (60 lakh) rather than households, then adds 3 lakh. A household shares one copy.",
+    "This covers household copies only and leaves out the 3 lakh for offices, shops and stalls.",
+    "This assumes every household takes a paper (50 lakh), then adds 3 lakh. Only 30% of them do."
+   ],
+   "interview_tip": "Say out loud whether the buyer is a person, a household or a business before multiplying. That choice alone can change the answer four-fold."
+  },
+  {
+   "topic": "Estimation",
+   "concept": "Number of ATMs needed in India from withdrawal volume",
+   "difficulty": "medium",
+   "question": "Estimate how many ATMs India needs. Assume 50 crore people withdraw cash from an ATM in a typical month, averaging one withdrawal each, and an ATM handles about 70 withdrawals a day. Use a 30-day month.",
+   "options": [
+    "About 2.4 lakh",
+    "About 71 lakh",
+    "About 24 lakh",
+    "About 24,000"
+   ],
+   "answer": 0,
+   "explanation": "Match demand and capacity over the same period. Demand is 50 crore withdrawals a month. Each ATM serves 70 × 30 = 2,100 a month. Dividing gives about 2.4 lakh ATMs. As a sanity check, that's one for roughly every 6,000 people, which is plausible.",
+   "rationales": [
+    "Correct: 50 crore withdrawals a month ÷ (70 × 30 = 2,100 per ATM) is about 2.38 lakh machines.",
+    "This divides 50 crore monthly withdrawals by 70 a day without turning the daily figure into a monthly one.",
+    "The method is right but there's a slip of one zero. 50 crore ÷ 2,100 is 2.38 lakh, not 23.8 lakh.",
+    "This is ten times too small. It would mean about 700 withdrawals a day at every machine."
+   ],
+   "interview_tip": "Unit mismatches, such as daily capacity against monthly demand, are the commonest slip. Finish with a per-person check to show you test your own answer."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Anchor tenant terms to attract traffic for smaller sellers",
+   "difficulty": "medium",
+   "question": "You're launching an online mall for premium home brands. A famous furniture brand will join only if it pays a 5% commission, while smaller brands pay 18%. When is it sensible to agree?",
+   "options": [
+    "When its shoppers will also buy enough from the smaller brands",
+    "When its own sales at 5% will cover the cost of serving its orders",
+    "When it agrees to keep the lower rate hidden from the other brands",
+    "When it's the largest brand by revenue in the furniture category"
+   ],
+   "answer": 0,
+   "explanation": "Shopping malls charge department stores low rent because they bring in visitors who then spend in smaller shops. The same logic applies to a marketplace. Estimate the extra sales other sellers gain, multiply by their commission and compare it with the discount. Set a review date in case the spillover doesn't appear.",
+   "rationales": [
+    "Correct: an anchor's value lies in the demand it brings to others. The discount is justified if that spillover exceeds the lost commission.",
+    "Covering its own costs avoids a loss, but it doesn't explain why this brand should get better terms than everyone else.",
+    "Secrecy rarely lasts and creates a trust problem. It also has no bearing on whether the deal makes money.",
+    "Size alone isn't enough. A large brand whose customers buy one sofa and leave brings little to the others."
+   ],
+   "interview_tip": "In marketplace deals, talk about the value one participant creates for the others. Saying how you'd measure spillover turns a nice analogy into a decision."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Reverse positioning: removing expected features to stand out",
+   "difficulty": "medium",
+   "question": "Every project-management tool in your market adds features each quarter, and buyers say they all feel alike. Small agencies complain that set-up takes weeks. You have a small team and can't match the leaders feature for feature. Which move is the strongest?",
+   "options": [
+    "Drop most standard features and excel at being usable within ten minutes",
+    "Build the five most-used features of the leaders and sell them for less",
+    "Add a set-up consultant to every plan so that agencies get going sooner",
+    "Match the leaders on features over two years, then compete on support"
+   ],
+   "answer": 0,
+   "explanation": "When a category keeps adding features, each addition stops setting anyone apart. Reverse positioning takes away things buyers have come to expect and puts something unexpected in their place, here near-instant set-up. It suits a segment that is over-served, and it accepts that larger customers will go elsewhere.",
+   "rationales": [
+    "Correct: it gives up the race you can't win and offers a benefit that rivals can't copy without removing features their customers use.",
+    "You'd be a weaker copy with a lower price. Leaders can match the price, and set-up may be no quicker.",
+    "This helps customers but leaves the complexity in place and adds a cost that a small team can't easily carry.",
+    "You'd be chasing a moving target with fewer people, and buyers would still see another similar tool."
+   ],
+   "interview_tip": "Strong strategy answers say what you'll give up and whom you'll disappoint. A plan with no sacrifice usually sounds like a wish list."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Net profit from a cheaper plan after cannibalisation",
+   "difficulty": "easy",
+   "question": "A streaming app launches a cheaper plan that earns ₹50 margin per subscriber a month. It gets 1,000 subscribers: 800 are new, and 200 moved down from a plan earning ₹150. What's the change in total monthly margin?",
+   "options": [
+    "₹20,000 increase",
+    "₹50,000 increase",
+    "₹40,000 increase",
+    "₹10,000 increase"
+   ],
+   "answer": 0,
+   "explanation": "Count what's gained and what's lost. 800 new subscribers add 800 × ₹50 = ₹40,000. 200 switchers each lose ₹100 of margin, which is ₹20,000. The net gain is ₹20,000 a month. If half the subscribers had been switchers, the plan would have lost money.",
+   "rationales": [
+    "Correct: the new plan earns 1,000 × ₹50 = ₹50,000. The 200 who moved used to earn ₹30,000, so the net gain is ₹20,000.",
+    "This counts the new plan's margin but ignores the ₹30,000 that the 200 switchers used to bring in.",
+    "This counts only the 800 new subscribers and leaves out the ₹100 lost on each of the 200 switchers.",
+    "This takes away the switchers' old margin (₹30,000) from the new subscribers' ₹40,000, but forgets that switchers still pay ₹50 each."
+   ],
+   "interview_tip": "When proposing a cheaper tier, raise cannibalisation yourself and give the break-even share of switchers. Here it's one third of the plan's subscribers."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Carrying over old privacy choices when settings are redesigned",
+   "difficulty": "hard",
+   "question": "You're replacing 14 confusing privacy settings with 4 simple ones. For 12% of users, the old combination doesn't map neatly: for example, 'friends can see posts but not photos' has no equivalent. Launch is in two weeks. How should you migrate these users?",
+   "options": [
+    "Move them to the closest option that shares no more, and tell them what changed",
+    "Move them to the new default so that everyone starts from one consistent state",
+    "Move them to the closest option that most people with similar settings would pick",
+    "Keep the 14 old settings running for these users until each one chooses again"
+   ],
+   "answer": 0,
+   "explanation": "The two kinds of error aren't equal. Being too strict causes a small annoyance that can be undone. Being too open can expose someone permanently. So when a choice can't be carried over exactly, round towards less sharing, explain it clearly and make it easy to change.",
+   "rationales": [
+    "Correct: nobody's content becomes more visible without their say, and the notice lets them loosen the setting if they want to.",
+    "The default may be more open than what they chose. Overriding a deliberate privacy choice can expose content that can't be unseen.",
+    "A good guess on average will still expose some people's photos. With privacy, the errors aren't equally costly.",
+    "It's safe, but you'd maintain two privacy systems for years, because many users will never come back to choose."
+   ],
+   "interview_tip": "Interviewers look for asymmetric-risk thinking in migrations. State the principle first (never widen access without consent), then handle the edge cases."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Audience-size check and small first batch before a bulk customer message",
+   "difficulty": "medium",
+   "question": "A marketer meant to message 4,000 customers about a delayed order. A wrong filter sent 'Your order is delayed' to 9 lakh people on WhatsApp. The tool already asks 'Are you sure?' before every send. Which change would best prevent a repeat?",
+   "options": [
+    "Show the audience size, require typing it and send a small batch first",
+    "Make the 'Are you sure?' message larger, red and harder to dismiss",
+    "Retrain the marketing team on filters and share the incident widely",
+    "Allow only the head of marketing to press send on every campaign"
+   ],
+   "answer": 0,
+   "explanation": "A generic confirmation asks whether the sender is sure, and they always are. A useful check shows the fact that would reveal the mistake, here 9,00,000 against an expected 4,000. Sending a small batch first adds a second layer, so one missed error reaches hundreds rather than lakhs.",
+   "rationales": [
+    "Correct: the number exposes the wrong filter, typing it forces attention, and a small batch limits the damage if it's still missed.",
+    "People click through a prompt they see every time. It also says nothing about what is wrong with this particular send.",
+    "Training fades and new people join. The tool would still let one slip reach 9 lakh customers.",
+    "A busy approver who can't see the mismatch will approve it too, and routine sends will now wait in a queue."
+   ],
+   "interview_tip": "After an incident, go beyond 'be more careful'. Propose one change that makes the error visible and one that limits its blast radius."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Purpose of backlog refinement",
+   "difficulty": "easy",
+   "question": "Your team spends the first two hours of every sprint planning session working out what the tickets mean. Which regular practice is designed to fix this?",
+   "options": [
+    "Backlog refinement",
+    "Sprint review",
+    "Daily stand-up",
+    "Sprint retrospective"
+   ],
+   "answer": 0,
+   "explanation": "Refinement is ongoing preparation of the next few items: clarifying the problem, splitting large pieces, spotting dependencies and sizing. Keep it to the near-term backlog, because details written for work that's months away usually go stale.",
+   "rationales": [
+    "Correct: the team clarifies, splits and estimates upcoming items ahead of time, so planning can focus on what to commit to.",
+    "This is where the team shows finished work to stakeholders and gets feedback. It looks at what was built.",
+    "This is a short daily check on progress and blockers within the current sprint, too brief for detailing future work.",
+    "This is where the team discusses how it works together. It might surface the problem, but it doesn't prepare tickets."
+   ],
+   "interview_tip": "Expect this in execution screens about a slow team. Link the practice to the symptom rather than reciting a list of Scrum events."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Reporting a security flaw found in a competitor's product",
+   "difficulty": "hard",
+   "question": "While trying out a competitor's app, your engineer changes a number in a web address and sees another customer's invoice. A sales colleague suggests mentioning it to prospects you're both chasing. What do you do?",
+   "options": [
+    "Stop testing, tell your security and legal teams, and report it privately to the rival",
+    "Collect a few more examples first, so that the report to the rival is convincing",
+    "Say nothing to anyone, since it's the rival's problem and contact could be risky",
+    "Tell shared prospects in general terms that they should check the rival's security"
+   ],
+   "answer": 0,
+   "explanation": "The people at risk are ordinary customers, whoever's product they use. Good judgement means not exploring further, bringing in the people who handle disclosure and passing the report on quickly and privately. Winning a deal with it would cost far more trust than the deal is worth.",
+   "rationales": [
+    "Correct: it protects the people whose data is exposed, keeps your company on safe legal ground and gets the flaw fixed.",
+    "Opening more invoices means viewing more people's private data and could be unlawful. One example is enough to report.",
+    "The risk is a reason to involve legal, not to stay silent while real customers' invoices remain exposed.",
+    "It uses customers' exposure for a sales advantage and may tip off attackers before the flaw is fixed."
+   ],
+   "interview_tip": "Integrity questions often include a tempting commercial upside. Name who could be harmed, then show restraint and speed at the same time."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Reconciling opposite feedback from your team and your leadership",
+   "difficulty": "hard",
+   "question": "In the same review cycle, your engineers say you're too involved in details, while your director says you don't know enough about the details. Both groups are people you respect. What's the best response?",
+   "options": [
+    "Ask each side for recent examples, then agree which details matter to whom",
+    "Follow the director's view, since the director has the most say in your growth",
+    "Aim for the middle by being slightly less involved and slightly better informed",
+    "Treat the two views as cancelling out, and carry on while watching for patterns"
+   ],
+   "answer": 0,
+   "explanation": "Opposite feedback is often about two different things. Engineers may dislike you reviewing implementation choices, while the director wants firmer command of customers and numbers. Specific examples turn labels into behaviours. You can then step back from one set of details and go deeper on the other.",
+   "rationales": [
+    "Correct: the two groups probably mean different details. Examples reveal this, and you can then fix both instead of trading one off.",
+    "It may worsen the problem your engineers raised, and you still wouldn't know what the director found missing.",
+    "Splitting the difference on vague feedback changes little. You don't yet know which behaviours each side means.",
+    "Both groups took the trouble to raise a concern. Opposite labels don't mean that either one is wrong."
+   ],
+   "interview_tip": "A strong story shows curiosity before action, then a visible change and a follow-up with both sides. Avoid telling it as a story about who was right."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Telling leadership that a goal was met through luck",
+   "difficulty": "hard",
+   "question": "Your team's goal was to grow sign-ups by 15%. They grew by 18%, and your director wants to present it as your team's success. Your analysis shows that a rival's week-long outage brought about 11 points, and your launches about 7. What do you do?",
+   "options": [
+    "Show the director the split and recommend presenting 7 points as the team's impact",
+    "Let the 18% stand, since the goal was about sign-ups and not about what caused them",
+    "Present the 18% now and add the outage analysis to the appendix for anyone who asks",
+    "Raise the outage during the leadership meeting so that everyone hears it together"
+   ],
+   "answer": 0,
+   "explanation": "A goal can be hit for reasons that have nothing to do with the plan. Separating your own impact from luck protects future decisions, and it means you'll be believed when an outside event hurts your numbers. It's also worth asking what would keep the visitors the outage sent you.",
+   "rationales": [
+    "Correct: leaders need the real cause to plan the next quarter, and raising it before the meeting lets the director correct the story.",
+    "It's literally true but misleading. Next quarter's targets and headcount would be built on growth that won't repeat.",
+    "Placing the main explanation where few will look is a way of hiding it while feeling honest.",
+    "The facts are right but the timing isn't. It surprises your director in public when a private word beforehand would do."
+   ],
+   "interview_tip": "Interviewers trust candidates who give the less flattering number without being asked. In your own stories, say what share of the result you caused and how you know."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Classification versus regression models",
+   "difficulty": "easy",
+   "question": "A food-delivery team wants two models: one predicts how many minutes an order will take, and the other predicts whether an order will be cancelled. Which description is right?",
+   "options": [
+    "The first is regression and the second is classification",
+    "The first is classification and the second is regression",
+    "Both are regression, because both are predicting the future",
+    "Both are classification, because both learn from past orders"
+   ],
+   "answer": 0,
+   "explanation": "The output decides the type. Regression predicts a quantity and is judged by how far off it is, for example average error in minutes. Classification predicts a category and is judged by measures such as precision and recall. Naming the type early helps the team pick the right metric.",
+   "rationales": [
+    "Correct: minutes are a number on a continuous scale, while cancelled or not cancelled is a choice between categories.",
+    "This is reversed. Classification picks a category, and delivery time is a quantity.",
+    "Predicting the future doesn't decide the type. What matters is whether the output is a number or a category.",
+    "Both do learn from labelled past orders, which makes them supervised learning. That covers regression too."
+   ],
+   "interview_tip": "You won't be asked to build the model, but you should be able to frame the problem. Match the output to a metric and to the cost of getting it wrong."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Giving an assistant the current date and the user's time zone",
+   "difficulty": "medium",
+   "question": "Your AI scheduling assistant often books the wrong day when users say 'next Friday' or 'tomorrow morning'. It handles full dates such as '18 December at 10 am' correctly. Errors are worst for users far from your servers. What's the most likely fix?",
+   "options": [
+    "Pass the user's current date, time and time zone to the model with each request",
+    "Move to a larger model with stronger reasoning so that it can work out the dates",
+    "Fine-tune the model on thousands of examples of people using relative dates",
+    "Ask users to type full calendar dates whenever they want to book a meeting"
+   ],
+   "answer": 0,
+   "explanation": "Full dates work, so the calendar tool and the language understanding are fine. Only phrases that depend on 'now' fail, and distant users suffer most because the server's day may not be theirs. The app should supply the local date, time and zone, and repeat the full date back before booking.",
+   "rationales": [
+    "Correct: relative dates mean nothing without a reference point, and the model has no clock of its own.",
+    "Even a stronger model can't know what today is for this user unless it's told. The information is missing.",
+    "It already understands the phrases. Training can't supply today's date, which changes every day.",
+    "It avoids the error by removing the convenience people came for. The app already knows the date and can supply it."
+   ],
+   "interview_tip": "Before suggesting a better model, ask whether the model has the information it needs. Interviewers see missing context as the most commonly overlooked cause."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "One-off gift purchases distorting personal recommendations",
+   "difficulty": "medium",
+   "question": "A shopper buys a toy train for a nephew and sees toys on her home page for the next six weeks. Complaints like this peak after festivals. Your recommender weights recent purchases heavily, which works well for most people. What would you try first?",
+   "options": [
+    "Give less weight to purchases with gift signals, and let users remove an item",
+    "Stop using recent purchases and rely on each shopper's long-term history only",
+    "Ask shoppers at every checkout whether the order is for them or for someone else",
+    "Fill the home page with bestsellers for a few weeks after every major festival"
+   ],
+   "answer": 0,
+   "explanation": "The model isn't wrong about what was bought. It's wrong about who it was for. Existing signals such as gift wrap, a gift message, a different address or an unusual category can lower the weight of that purchase. A simple 'don't use this for recommendations' control handles the rest and produces useful labels.",
+   "rationales": [
+    "Correct: it keeps recency for most purchases, uses clues such as gift wrap or another address, and lets users fix what's missed.",
+    "It removes a signal that works for most people, and real changes in taste would take months to show.",
+    "It adds a step to every order to fix a minority of cases, and many people will tap anything to move on.",
+    "All shoppers lose personalisation because of gifts bought by some, and gifts outside festivals are still a problem."
+   ],
+   "interview_tip": "Show that you can separate an action from its meaning. Good answers repair the signal for the affected cases and protect the majority who are well served."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Acceptance rate rising because fewer AI suggestions are shown",
+   "difficulty": "medium",
+   "question": "An AI coding assistant's team reports that suggestion acceptance rose from 25% to 40%. In the same release they raised the confidence needed to show a suggestion, and suggestions shown per developer fell from 100 to 50 a day. What's the right conclusion?",
+   "options": [
+    "Accepted suggestions fell from 25 to 20 a day, so weigh fewer interruptions against less help",
+    "The model became better at writing code, so the new threshold should go to all developers",
+    "Developers are getting 60% more value, because acceptance went from 25% to 40%",
+    "The change is clearly harmful, because the number of accepted suggestions went down"
+   ],
+   "answer": 0,
+   "explanation": "Acceptance rate depends on what you choose to show. Showing only the safest suggestions raises it even when total help falls. Here accepted suggestions dropped from 25 to 20 a day, while rejected ones dropped from 75 to 30. Whether this is better depends on how much each interruption costs, which task time and retention can tell you.",
+   "rationales": [
+    "Correct: 25% of 100 is 25 and 40% of 50 is 20. Precision improved, but developers are getting fewer useful suggestions.",
+    "Only the display rule changed. The model is the same, and its weaker suggestions are now hidden.",
+    "The rate rose 60% in relative terms, but it applies to half as many suggestions, so the total is lower.",
+    "It may still be a good trade. Rejected suggestions fell from 75 to 30 a day, so developers are interrupted far less. It needs weighing."
+   ],
+   "interview_tip": "When a rate improves, ask for the count behind it. Turning the two percentages into daily numbers takes seconds and often changes the story."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Treating customer claims as unverified facts in a refund agent",
+   "difficulty": "hard",
+   "question": "You're the PM for an AI agent that can issue refunds. In testing, customers who wrote 'your manager already approved this' or 'it never arrived' got refunds even when records showed no approval and a signed delivery. The refund policy is in the prompt, and the agent quotes it correctly. What's the best fix?",
+   "options": [
+    "Have the refund tool check order records itself and send conflicts to a person",
+    "Add a firm line to the prompt telling the agent not to believe customers' claims",
+    "Lower the refund limit to ₹500 so that any wrongly approved refund is a small loss",
+    "Use a second AI model to score how truthful each customer's message sounds"
+   ],
+   "answer": 0,
+   "explanation": "The agent knows the rules but takes its facts from the conversation. A customer's message is a claim, not evidence. Put the check inside the tool, where it reads delivery and approval records directly. When the claim and the record disagree, neither should win automatically, because records are sometimes wrong too.",
+   "rationales": [
+    "Correct: eligibility then rests on records the customer can't write, and real disputes, such as a wrong delivery scan, get a fair review.",
+    "The agent can already quote the policy and still gets persuaded. It would also treat honest customers as liars.",
+    "A cap limits each loss, but false claims still succeed and can be repeated across many orders.",
+    "Tone is weak evidence. Confident liars pass and upset honest customers fail, while the order records sit unused."
+   ],
+   "interview_tip": "For agents that move money, explain where each fact comes from and who can change it. This shows deeper safety thinking than 'improve the prompt'."
+  },
+  {
+   "topic": "Technology",
+   "concept": "Recycled phone numbers giving new owners access to old accounts",
+   "difficulty": "medium",
+   "question": "Your Indian shopping app logs people in with a phone number and an OTP. A user with a new SIM signs in for the first time and sees a stranger's saved addresses and past orders. The OTP system is working correctly. What's the most likely cause, and the best fix?",
+   "options": [
+    "The operator reissued an old number; ask for extra proof when a long-idle account logs in on a new device",
+    "The OTP was intercepted by an attacker; switch to longer codes that expire within thirty seconds",
+    "The app cached another user's session; clear all stored data on the phone after every logout",
+    "Two accounts were merged in the database; add a rule that each phone number must be unique"
+   ],
+   "answer": 0,
+   "explanation": "Operators reassign numbers that have been inactive for a while. If the phone number is the identity, the account passes to whoever gets the number next. Ask for a second proof, such as an email code or a past order detail, when risk is high. If it fails, start a fresh account instead of opening the old one.",
+   "rationales": [
+    "Correct: an OTP proves who holds the number today, not who opened the account. Long inactivity plus a new device is the warning sign.",
+    "Nobody intercepted anything. The new owner received the code properly on their own SIM, so stronger codes change nothing.",
+    "A cache mix-up would need the stranger to have used the same phone. The link here is the number itself.",
+    "The number is already unique: one number leads to one account. The trouble is that its owner has changed."
+   ],
+   "interview_tip": "This is a good example of confusing a contact method with an identity. Raising it when designing a login for India shows practical security sense."
+  },
+  {
+   "topic": "Technology",
+   "concept": "Purpose of continuous integration",
+   "difficulty": "easy",
+   "question": "Five engineers work separately for three weeks and then combine their code. Merging takes four days and breaks several features. Which practice is meant to prevent this?",
+   "options": [
+    "Continuous integration",
+    "Continuous monitoring",
+    "Autoscaling",
+    "Penetration testing"
+   ],
+   "answer": 0,
+   "explanation": "The longer code stays apart, the more it drifts, and the harder it is to find which change caused a failure. Merging at least daily with automatic tests keeps each problem small. For a PM, it also makes progress easier to see and dates more reliable.",
+   "rationales": [
+    "Correct: engineers merge small changes often, and automated builds and tests run each time, so conflicts surface early.",
+    "This watches the live system for errors and slowdowns. It would notice problems after release, not prevent painful merges.",
+    "This adds or removes servers as traffic changes. It has nothing to do with combining engineers' code.",
+    "This looks for security weaknesses by simulating attacks. It doesn't help code from several people work together."
+   ],
+   "interview_tip": "Explain it by its effect on delivery: smaller merges, earlier surprises and steadier dates. That's the level of depth a PM needs."
+  },
+  {
+   "topic": "Growth",
+   "concept": "Free single-purpose tool as an acquisition channel",
+   "difficulty": "medium",
+   "question": "You sell GST invoicing software to small Indian businesses. Paid ads cost too much, and few people search for 'invoicing software'. Many owners do search for 'GST calculator' every month. What's the best low-cost growth experiment?",
+   "options": [
+    "A free GST calculator that needs no login and can turn the result into an invoice",
+    "A free GST calculator that shows the result only after a phone number is entered",
+    "A long guide to choosing invoicing software, aimed at the term 'invoicing software'",
+    "Search ads on 'GST calculator' that take visitors to your software's pricing page"
+   ],
+   "answer": 0,
+   "explanation": "A small free tool works when the right people already look for it and when the next step is close to what you sell. Someone working out GST is often about to write an invoice. Judge the test by activated accounts from the tool, not by visits, because students and one-off users will come too.",
+   "rationales": [
+    "Correct: it meets demand that already exists, gives value at once and leads naturally to the task your product does.",
+    "Other calculators are one click away, so most visitors will leave, and the numbers you collect will show little interest.",
+    "Few people search for that term. Good content can't create demand that isn't there.",
+    "People wanting a quick sum will land on a price list. You'd pay for clicks whose need you don't meet."
+   ],
+   "interview_tip": "Explain why this visitor is likely to become a customer. Linking the tool's task to the product's task separates a growth loop from a traffic stunt."
+  },
+  {
+   "topic": "Current Events",
+   "concept": "Closing a fallback that exposed contact details (Shopify displayName, Dec 2026)",
+   "difficulty": "medium",
+   "question": "On 1 December 2026, Shopify said a customer's displayName will no longer fall back to their email or phone number for apps without access to that data. If the customer has no name, such apps now get '•••'. You're the PM of an affected app that lists customers by displayName for packing staff. What's the best response?",
+   "options": [
+    "Show a neutral label with the order number, and skip requesting email or phone access",
+    "Request email and phone access, so that the list looks as it did before the change",
+    "Treat '•••' as a missing customer, and hide these orders until a name is added",
+    "Use '•••' as the customer's name, and group the orders that share it into one parcel"
+   ],
+   "answer": 0,
+   "explanation": "The old fallback let contact details reach apps through a field that looked harmless. Shopify suggests requesting access if the app really needs the email or phone, and otherwise showing a placeholder. Start from the job: packers need a reliable way to identify an order, and an order number is better for that than a name.",
+   "rationales": [
+    "Correct: packers need to tell orders apart, not contact buyers. An order number does this without collecting more personal data.",
+    "Access is available to request, but packing doesn't need contact details. You'd take on more sensitive data to fill a label.",
+    "The customer exists and the order is real. Hiding it would mean paid orders don't get packed.",
+    "Many different customers can return the same placeholder. Grouping by it could send people each other's goods."
+   ],
+   "interview_tip": "Data minimisation is a product skill. When a platform removes a data field, ask what the user needed it for before asking for it back.",
+   "source": "https://shopify.dev/changelog/posts/displayname-no-longer-exposes-unapproved-email-or-phone"
+  }
+ ]
+}

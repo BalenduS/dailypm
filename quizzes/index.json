@@ -1,6 +1,11 @@
 {
  "quizzes": [
   {
+   "date": "2026-12-08",
+   "theme": "Check the source: missing context, hidden causes and facts you can trust",
+   "count": 30
+  },
+  {
    "date": "2026-12-07",
    "theme": "Unknown isn't zero: missing data, silent assumptions and hidden costs",
    "count": 30
