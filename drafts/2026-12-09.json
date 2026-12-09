@@ -1,0 +1,637 @@
+{
+ "date": "2026-12-09",
+ "theme": "Same label, different thing: names, averages and what's really being counted",
+ "questions": [
+  {
+   "topic": "Product Sense",
+   "concept": "Reusable application profile for parents applying to several schools",
+   "difficulty": "easy",
+   "question": "You're the PM for a school-admissions portal. Parents apply to six schools on average, and each school has its own online form. About 80% of the fields are the same across schools. Parents say that filling in the forms is the worst part. What should you build first?",
+   "options": [
+    "One saved profile that fills the shared fields in every school's form",
+    "A dashboard that shows the status of each application in one place",
+    "A recommendation tool that suggests schools matching the child's needs",
+    "A chat assistant that answers questions about each school's deadlines"
+   ],
+   "answer": 0,
+   "explanation": "The stated pain is repeated data entry, and 80% of it is identical. Entering the shared details once and reusing them removes most of the work, while each school keeps its own extra questions.",
+   "rationales": [
+    "Correct: it removes the repeated typing, which is the main complaint, without forcing schools to agree on one form.",
+    "Useful after applying, but parents still type the same details six times.",
+    "It helps parents choose schools. These parents have chosen and are stuck on the paperwork.",
+    "Deadline questions may be real, but nothing in the evidence says they're the biggest problem."
+   ],
+   "interview_tip": "When the prompt gives you a clear top pain point, solve that one first. Naming attractive ideas you're leaving out, and why, shows prioritisation."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Synced shared audio for museum visitors who come in groups",
+   "difficulty": "hard",
+   "question": "You're the PM for a museum's audio-guide app. Solo visitors love it, but only 8% of people who come with family or friends use it, and half of those stop after two rooms. In interviews, groups say the content is good. They stopped because 'we each ended up in our own world'. What would you test first?",
+   "options": [
+    "Short clips that play in sync for the whole group, with pauses to talk",
+    "A shorter highlights tour that covers the ten best-known objects",
+    "Separate tours for children, adults and experts in the same group",
+    "A group discount that makes the guide cheaper for three or more people"
+   ],
+   "answer": 0,
+   "explanation": "Groups come to a museum to spend time together, and individual headphones work against that. The product has to support the social visit: everyone hears the same thing at the same moment, then has time to react. Content, length and price aren't what drove them away.",
+   "rationales": [
+    "Correct: it keeps the content groups already like and removes the isolation that made them stop.",
+    "Less time listening may help a little, but each person is still alone in their headphones during the tour.",
+    "Personalised tours sound user-centred, yet they push the group further apart, which is the actual complaint.",
+    "A lower price may raise trials. It doesn't explain why half of those who already started gave up."
+   ],
+   "interview_tip": "Product-sense interviewers often hide a social job behind a content product. Segment by who the user is with, not only by age or interest."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Linking a crop diagnosis to treatments the local dealer has in stock",
+   "difficulty": "hard",
+   "question": "You're the PM for an app that diagnoses crop disease from a photo. Field checks show 92% accuracy, and farmers say they trust the result. Yet only 25% apply the right treatment within the useful five-day window. Most of the others visited their local farm-supply shop within two days and came back with a different product or nothing. What should you build first?",
+   "options": [
+    "A list of suitable products that nearby shops have in stock today",
+    "A model upgrade that raises diagnosis accuracy from 92% to 97%",
+    "Daily reminders to treat the crop until the farmer confirms it's done",
+    "A detailed explanation of the disease and how it spreads in the field"
+   ],
+   "answer": 0,
+   "explanation": "Follow the journey: the farmer believes the diagnosis and acts quickly, but the attempt fails at the shop counter. The app recommends something the shop doesn't stock, so the seller substitutes. Matching the advice to what's really available fixes the broken step.",
+   "rationales": [
+    "Correct: it repairs the step where the journey breaks by turning correct advice into something the farmer can buy that day.",
+    "Accuracy is already high and trusted. Better diagnosis doesn't put the right product on the shelf.",
+    "Motivation isn't the gap. Most of these farmers went to the shop within two days.",
+    "More knowledge may help a farmer question a substitute, but it can't create stock that isn't there."
+   ],
+   "interview_tip": "Strong answers walk through the full journey and locate the drop-off before proposing features. For AI products, show that a correct prediction isn't the same as a solved problem."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Building a change-of-address list from past senders",
+   "difficulty": "medium",
+   "question": "You're a PM on an email product exploring a 'moving house' feature. People who moved in the last year say they updated their bank and employer, but months later found that an insurer, a clinic or an old subscription still had their previous address. What would help them most?",
+   "options": [
+    "A checklist built from organisations that have emailed them before",
+    "A template letter they can send to any organisation they remember",
+    "A calendar reminder one month after the move to update addresses",
+    "A general article listing the types of organisation to inform"
+   ],
+   "answer": 0,
+   "explanation": "People forget the organisations they rarely deal with, so any tool that relies on memory misses the same ones. Their inbox already holds evidence of who they deal with. With the user's permission, it can become a personal list to work through.",
+   "rationales": [
+    "Correct: it surfaces the specific organisations that the person would otherwise forget.",
+    "It speeds up each update, but only for the organisations they already remember.",
+    "A reminder prompts the task without saying who is missing from the list.",
+    "It jogs the memory by category, but the user still has to work out which insurer or clinic applies."
+   ],
+   "interview_tip": "Ask what information the product already has that the user lacks. Mention consent too, as interviewers will probe the privacy side of reading an inbox."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Inspection paradox: riders experience more crowding than the average bus",
+   "difficulty": "hard",
+   "question": "You're a PM for a city bus app. Operations data shows the average bus is 50% full. But in a well-sampled survey, 60% of riders say their last bus was badly overcrowded. Both figures are accurate. What's the best explanation?",
+   "options": [
+    "A few packed buses carry most of the riders, so most riders see a crowd",
+    "Riders remember bad trips more clearly, so the survey overstates crowding",
+    "The average includes night buses, so daytime buses must all be overcrowded",
+    "Riders and operations use different definitions of a full bus"
+   ],
+   "answer": 0,
+   "explanation": "The two numbers weight things differently. Take ten 60-seat buses: two carry 90 people and eight carry 15. The average bus has 30 riders, or 50% full, yet 180 of the 300 riders (60%) are on a packed one. This is the inspection paradox: crowded buses are, by definition, where more people are.",
+   "rationales": [
+    "Correct: one figure averages over buses and the other over riders, and crowded buses hold more riders.",
+    "Recall bias is possible in general, but the question says both figures are accurate, so there's no error to explain away.",
+    "Quiet night buses can lower the average, but it doesn't follow that every daytime bus is overcrowded.",
+    "This is worth checking in real life, but it isn't needed. The gap appears even with one shared definition."
+   ],
+   "interview_tip": "When a company metric and user feedback disagree, ask what each is averaged over. Proposing a rider-weighted metric is a strong follow-up."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "AI notetaker bots inflating meeting participant metrics",
+   "difficulty": "hard",
+   "question": "You're the PM for a video-meeting product. Over two months, participant-minutes rose 14% and average meeting size rose from 4.0 to 4.6. The number of meetings, meeting length and weekly active hosts are flat. Chat messages and camera-on minutes are flat too. The growth is mostly among business accounts, and most new participants join as guests. What would you check first?",
+   "options": [
+    "Whether third-party AI notetakers are joining and being counted as people",
+    "Whether hosts are inviting more colleagues because meetings are more useful",
+    "Whether a calendar change is making it easier for invited people to join",
+    "Whether clients are joining more often because of an end-of-quarter sales push"
+   ],
+   "answer": 0,
+   "explanation": "More 'people' are present, but nobody is talking, typing or turning on a camera more than before. Silent guests in business meetings fit automated notetakers. Until they're separated out, the team may celebrate growth that isn't human, and may also miss a real demand for meeting notes.",
+   "rationales": [
+    "Correct: it explains the rise in guests, the business skew and the lack of any extra human activity.",
+    "More colleagues would mostly be signed-in users, and some would chat or use a camera.",
+    "Easier joining should raise attendance by invited users, along with some chat and camera use.",
+    "Real clients would join as guests, but they'd also speak on camera and probably add meetings."
+   ],
+   "interview_tip": "In root-cause questions, use the metrics that did not move. They often rule out more hypotheses than the one that did."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Measuring scheduled send by the recipient's after-hours messages",
+   "difficulty": "medium",
+   "question": "Your workplace chat app is adding 'schedule send'. The goal is to reduce the number of people disturbed by work messages outside their working hours. Which primary metric best shows whether it's working?",
+   "options": [
+    "After-hours messages received per user, with reply time as a guardrail",
+    "Share of weekly active users who schedule at least one message",
+    "Total number of messages scheduled per week across all workspaces",
+    "Satisfaction score from senders who have used the scheduling option"
+   ],
+   "answer": 0,
+   "explanation": "The sender uses the feature, but the benefit goes to the recipient. Success therefore has to be measured on the receiving side. The guardrail checks that urgent work isn't being slowed down by messages that should have gone out right away.",
+   "rationales": [
+    "Correct: it measures the outcome the feature exists for, on the people it's meant to help.",
+    "This is adoption. People could schedule messages within the working day and disturb just as many colleagues at night.",
+    "Volume grows with the user base and says nothing about whether interruptions fell.",
+    "Senders may enjoy the option while recipients notice no difference."
+   ],
+   "interview_tip": "Before naming a metric, ask who benefits. When the user and the beneficiary differ, a feature-usage metric is a common trap."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Rule of 40 calculation",
+   "difficulty": "easy",
+   "question": "A SaaS company's revenue is growing 28% a year, and its free cash flow margin is 15%. How does it score on the 'Rule of 40'?",
+   "options": [
+    "43, so it passes: growth rate plus margin is above 40",
+    "13, so it fails: growth rate minus margin is below 40",
+    "28, so it fails: only the growth rate counts toward 40",
+    "21.5, so it fails: the average of the two is below 40"
+   ],
+   "answer": 0,
+   "explanation": "The Rule of 40 adds revenue growth rate and profit margin: 28 + 15 = 43. A healthy software company is expected to reach about 40 or more. The idea is that fast growth can justify thin margins, and slow growth needs strong ones.",
+   "rationales": [
+    "Correct: the two percentages are added together, and 43 clears the benchmark.",
+    "Subtracting would punish a company for being profitable, which is the opposite of the rule's intent.",
+    "Growth alone ignores the trade-off with profit that the rule is designed to capture.",
+    "The benchmark of 40 applies to the sum, not to the average."
+   ],
+   "interview_tip": "It comes up in strategy and B2B rounds. Use it to discuss the trade-off between growth and profit, and say which margin you're using."
+  },
+  {
+   "topic": "Experimentation",
+   "concept": "Complier average causal effect from partial feature uptake",
+   "difficulty": "medium",
+   "question": "You randomly offer half your new users a free onboarding call. Only 40% of those offered take it, and nobody in control can get one. Thirty-day conversion is 12% in the offered group and 10% in control. Assuming the offer itself has no effect on people who decline, what's the estimated effect on those who took the call?",
+   "options": [
+    "About 5 percentage points: the 2-point gap divided by 40% uptake",
+    "About 2 percentage points: the gap between the two groups as it stands",
+    "About 0.8 percentage points: the 2-point gap multiplied by 40% uptake",
+    "It can't be estimated, because the people who took the call chose to"
+   ],
+   "answer": 0,
+   "explanation": "The whole 2-point difference must come from the 40% who took the call, so the effect on them is 2 ÷ 0.4 = 5 points. This is the complier average causal effect. The 2-point figure is still the right one for forecasting what the offer does overall.",
+   "rationales": [
+    "Correct: the overall gap was produced by only 40% of the group, so the effect per taker is larger.",
+    "That's the effect of being offered a call. It averages in the 60% who never had one.",
+    "Multiplying goes the wrong way. It dilutes a number that's already diluted.",
+    "Comparing takers with non-takers directly would be biased, but the random offer gets around that."
+   ],
+   "interview_tip": "Be ready to separate the effect of offering something from the effect of using it. The first guides the rollout decision, and the second tells you whether raising uptake is worthwhile."
+  },
+  {
+   "topic": "Experimentation",
+   "concept": "Rule of three for zero observed events",
+   "difficulty": "medium",
+   "question": "You pilot an automatic payment-retry feature on 3,000 transactions and see zero double charges. A colleague says, 'So the double-charge rate is zero.' With 95% confidence, what can you say about the true rate?",
+   "options": [
+    "It could be as high as about 1 in 1,000, or 0.1%",
+    "It could be as high as about 1 in 3,000, or 0.03%",
+    "It is zero, since 3,000 is a large enough sample",
+    "It could be as high as about 1 in 60, or 1.7%"
+   ],
+   "answer": 0,
+   "explanation": "When you see no events in n independent trials, the 95% upper limit on the rate is roughly 3 ÷ n. Here that's 3 ÷ 3,000 = 0.1%. At a million transactions a month, that could still mean up to about 1,000 double charges, so the pilot isn't proof of safety.",
+   "rationales": [
+    "Correct: the rule of three gives 3 ÷ 3,000, which is 0.1%.",
+    "This uses 1 ÷ n. At that true rate, you'd see zero events in 3,000 tries about 37% of the time, so higher rates are still plausible.",
+    "Not seeing a rare event isn't evidence that it can't happen. The sample only limits how common it can be.",
+    "At 1.7% you'd expect around 50 double charges in 3,000 transactions, so seeing none rules it out."
+   ],
+   "interview_tip": "It's a quick way to challenge 'we saw no issues in the pilot'. Convert the upper limit into expected incidents at full scale, then decide."
+  },
+  {
+   "topic": "Estimation",
+   "concept": "Annual bath-soap bars sold in India",
+   "difficulty": "easy",
+   "question": "Estimate how many bars of bath soap are sold in India each year. Assume 350 million households, 90% of them using bar soap, and about 4 bars per household per month.",
+   "options": [
+    "About 15 billion",
+    "About 1.3 billion",
+    "About 4 billion",
+    "About 60 billion"
+   ],
+   "answer": 0,
+   "explanation": "350 million × 90% = 315 million households. At 4 bars a month, that's 1.26 billion bars a month, and × 12 gives about 15 billion a year. Sanity check: that's roughly 11 bars per person per year, or just under one a month, which is believable.",
+   "rationales": [
+    "Correct: 315 million households × 4 bars × 12 months ≈ 15 billion.",
+    "This is the monthly figure. The question asks for a year.",
+    "This is 315 million × 12, which assumes one bar per household per month.",
+    "This is about four times too high, as if every person used 4 bars a month."
+   ],
+   "interview_tip": "Pick the household or the person as your unit and stick with it. A per-person sanity check at the end catches most slips."
+  },
+  {
+   "topic": "Estimation",
+   "concept": "Monthly LLM cost of photo-based meal logging",
+   "difficulty": "medium",
+   "question": "A fitness app has 500,000 monthly users, and 20% are active on a given day. Each active user logs 3 meal photos a day. A photo and prompt use 1,200 input tokens at $0.50 per million, and the reply uses 200 output tokens at $3 per million. What's the approximate model cost for a 30-day month?",
+   "options": [
+    "About $11,000",
+    "About $54,000",
+    "About $5,400",
+    "About $360"
+   ],
+   "answer": 0,
+   "explanation": "Daily active users are 500,000 × 20% = 100,000, so there are 300,000 photos a day and 9 million a month. Each photo costs 1,200 × $0.50/M = $0.0006 for input and 200 × $3/M = $0.0006 for output, or $0.0012 in total. 9 million × $0.0012 = $10,800.",
+   "rationales": [
+    "Correct: 9 million photos at $0.0012 each is about $10,800.",
+    "This treats all 500,000 monthly users as active every day, making it five times too high.",
+    "This counts only the input or only the output cost. Here each is half of the total.",
+    "This is the cost for a single day, not the month."
+   ],
+   "interview_tip": "Work out cost per action first, then multiply by volume. Finish by comparing it with revenue: here it's about 2 cents per monthly user."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Choosing whether to keep an acquired product's brand",
+   "difficulty": "medium",
+   "question": "A large, budget-focused software company buys a small design tool. The tool's customers pay premium prices, and surveys show that many chose it because it feels independent and craft-focused. The buyer's own brand is well known but seen as cheap and basic. What's the best branding choice for the first year?",
+   "options": [
+    "Keep the tool's own brand and integrate behind the scenes",
+    "Move the tool to the parent brand at once to build awareness",
+    "Create a brand-new name that replaces both existing brands",
+    "Use the tool's name for all of the parent's products as well"
+   ],
+   "answer": 0,
+   "explanation": "Much of what was bought is the brand's meaning to its customers. Putting a 'cheap and basic' name on a premium product would weaken the reason people pay. Shared billing, infrastructure and sales can still deliver savings without customers seeing a new label.",
+   "rationales": [
+    "Correct: it protects the associations that support premium prices, while leaving room for back-end savings.",
+    "Awareness isn't the constraint. The parent's associations conflict with why customers chose the tool.",
+    "This throws away the recognition of both brands and pays to rebuild it from zero.",
+    "The premium name would be stretched over basic products, which weakens what it stands for."
+   ],
+   "interview_tip": "In acquisition questions, say what asset was really bought: technology, team, customers or brand. The integration plan should protect that asset first."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Double marginalisation across a distribution chain",
+   "difficulty": "medium",
+   "question": "A hardware maker with pricing power sells smart locks to an exclusive regional distributor. Each adds its own profit-maximising margin. The shelf price ends up higher, and total profit lower, than if one company owned both steps. Which change best addresses the cause?",
+   "options": [
+    "Sell units near cost and charge the distributor a fixed annual fee",
+    "Raise the wholesale price so the maker earns more on each unit",
+    "Offer the distributor more marketing material to lift shop demand",
+    "Require the distributor to charge at least a set minimum price"
+   ],
+   "answer": 0,
+   "explanation": "This is double marginalisation: two margins stacked on one product push the price too high. If the distributor buys near cost, it has a reason to choose the price that maximises the total profit. The fixed fee then shares that profit with the maker without raising the price of each unit.",
+   "rationales": [
+    "Correct: it removes one of the stacked per-unit margins and uses the fee to divide the larger profit.",
+    "A higher wholesale price adds to the first margin, so the shelf price climbs further and volume falls.",
+    "Demand may grow, but both margins are still stacked and the price is still too high.",
+    "A price floor stops prices falling. The problem here is that they're already too high."
+   ],
+   "interview_tip": "You rarely need the term itself. Showing that each party's sensible choice produces a bad joint result, and then fixing the incentive, is what impresses."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Complements versus substitutes",
+   "difficulty": "easy",
+   "question": "You run a printer business. Which product is a complement to your printers, so that a fall in its price would tend to increase demand for them?",
+   "options": [
+    "Ink cartridges that work with your printers",
+    "Printers of similar quality from a rival brand",
+    "Tablets that let people read and sign documents",
+    "A local print shop that charges for each page"
+   ],
+   "answer": 0,
+   "explanation": "A complement is used together with your product, so when it gets cheaper, owning your product becomes more attractive. A substitute does the same job instead of your product, so when it gets cheaper, you lose demand.",
+   "rationales": [
+    "Correct: people need ink to use the printer, so cheaper ink lowers the total cost of owning one.",
+    "A rival printer is a direct substitute. If it gets cheaper, some of your buyers switch.",
+    "Reading and signing on screen replaces printing, so tablets are a substitute from another category.",
+    "It does the printing for the customer, which makes it an alternative to owning a printer."
+   ],
+   "interview_tip": "List substitutes from outside your category as well as direct rivals. Then ask who controls your complements, as that's often where the risk lies."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Epic versus user story",
+   "difficulty": "easy",
+   "question": "In a typical agile backlog, what's the difference between an epic and a user story?",
+   "options": [
+    "An epic is a large goal that is split into several smaller user stories",
+    "An epic is written by engineers, and a user story is written by the PM",
+    "An epic is a story that has slipped from one sprint into the next",
+    "An epic describes technical work, and a story describes visible features"
+   ],
+   "answer": 0,
+   "explanation": "An epic is a body of work too large for one sprint, such as 'let customers return items online'. It's broken into stories that can each be finished within a sprint, such as 'print a return label'. The difference is size and scope.",
+   "rationales": [
+    "Correct: size is the difference, and an epic is delivered through its stories.",
+    "Either can be written by anyone on the team. Authorship doesn't define them.",
+    "That's carryover. A delayed story is still a story.",
+    "Both can include user-facing and technical work."
+   ],
+   "interview_tip": "It's basic vocabulary, but interviewers notice how you split an epic. Show slices that each give users something, rather than one story per technical layer."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Holding each rollout stage long enough for slow failures to appear",
+   "difficulty": "medium",
+   "question": "You're rolling out a new version of a subscription app's backend. The plan is to go from 1% to 10% to 50% to 100%, with two hours at each stage if error rates look normal. In the last two incidents, one was a slow memory leak that crashed servers after 30 hours, and the other hit the nightly renewal job. What's the best change to the plan?",
+   "options": [
+    "Hold an early stage for about two days before expanding further",
+    "Start at 0.1% instead of 1% and keep the two-hour stages",
+    "Add two more stages, at 25% and 75%, of two hours each",
+    "Lower the error-rate threshold that stops the rollout"
+   ],
+   "answer": 0,
+   "explanation": "Both past failures needed time, not more users, to show up. The whole plan takes about six hours, so it would reach 100% before a 30-hour leak or perhaps even a nightly job had a chance to appear. One long hold at a small percentage covers both while few customers are exposed.",
+   "rationales": [
+    "Correct: it lasts beyond the 30-hour leak and covers at least one nightly renewal run.",
+    "It reduces early exposure, but the rollout still finishes hours before the slow failures appear.",
+    "This adds only four hours, which is still far short of 30.",
+    "A stricter threshold can't catch an error that hasn't started yet."
+   ],
+   "interview_tip": "Interviewers expect 'staged rollout'. Stand out by explaining how long each stage lasts and which failure it's meant to catch."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Finding a retired feature written into customer contracts",
+   "difficulty": "hard",
+   "question": "You've announced that a little-used reporting feature will be removed in 60 days. A week later, legal finds that three enterprise contracts name the feature as a deliverable, with 5, 9 and 14 months left to run. Those customers log in to it about once a quarter. Keeping it for everyone costs half an engineer. What's the best next step?",
+   "options": [
+    "Keep it for those three and offer each a replacement to agree in writing",
+    "Go ahead on schedule, since once-a-quarter use shows they won't mind",
+    "Cancel the removal for all customers until the last contract has ended",
+    "Remove it on schedule and offer service credits to anyone who complains"
+   ],
+   "answer": 0,
+   "explanation": "The contracts create an obligation whatever the usage is, but only to three customers. Limiting the exception to them keeps the simplification for everyone else. Meanwhile you find out what they use the report for and agree a change properly. An amendment signed by the customer ends the obligation earlier than waiting 14 months.",
+   "rationales": [
+    "Correct: it honours the commitment, keeps the exception small and opens a route to ending it early.",
+    "Low use doesn't cancel a contract, and a quarterly report may be needed for an audit or a board meeting.",
+    "It's safe but too broad. Every customer's clean-up waits 14 months because of three contracts.",
+    "This knowingly breaches the contract and then puts the burden on customers to notice."
+   ],
+   "interview_tip": "Show that you'd check contracts before announcing a removal, then recover well. Good answers separate what's owed, to whom, and the smallest way to honour it."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Responding when a customer demeans a teammate on a call",
+   "difficulty": "hard",
+   "question": "On a call with your largest customer, their director makes a demeaning remark about your engineer's accent and asks for 'someone who can speak properly'. The engineer goes quiet. Your account manager looks at you. The contract renewal is next month. What do you do?",
+   "options": [
+    "Calmly say the remark isn't acceptable, back the engineer as the expert, then follow up",
+    "Take over the engineer's part so the call can finish, and check on them later",
+    "Let it pass on the call, and ask the account manager to raise it after the renewal",
+    "End the call at once and tell the customer that you're cancelling the contract"
+   ],
+   "answer": 0,
+   "explanation": "The engineer needs to see support at the moment it happens, and silence from the senior person reads as agreement. A short, calm statement sets the limit and lets the meeting go on. Afterwards, check what the engineer wants, and involve your manager and the account lead in raising it formally with the customer.",
+   "rationales": [
+    "Correct: it sets a clear limit in the moment, restores the engineer's standing and leaves room for a proper follow-up.",
+    "It may feel protective, but it grants the customer's request and removes the engineer from their own work.",
+    "Waiting for the renewal tells the engineer, and everyone else on the call, that revenue comes first.",
+    "The anger is understandable, but ending the contract isn't your decision alone, and it skips the engineer's wishes."
+   ],
+   "interview_tip": "Values questions test what you do under commercial pressure. Give the actual words you'd use, then cover the private follow-up with the teammate."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Returning from leave to a roadmap changed by your cover",
+   "difficulty": "hard",
+   "question": "You return from five months of parental leave. The PM who covered for you dropped a project you'd championed and started a different one, which is now half built. The team seems happy with it. You think the original project was the better bet. What should you do first?",
+   "options": [
+    "Learn what evidence drove the change, then judge both options from today",
+    "Restore your original roadmap, since the cover role was only temporary",
+    "Accept the new plan without questions so the team doesn't feel disrupted",
+    "Ask your manager to decide which of the two roadmaps should stand"
+   ],
+   "answer": 0,
+   "explanation": "Your view is five months old, and your cover may have seen data you haven't. Start by understanding the decision. Then compare the options on what remains to be done and what each is worth now, not on who started what. If you still disagree, you can make a case that the team will take seriously.",
+   "rationales": [
+    "Correct: it respects the work done in your absence and still leaves room to change course on evidence.",
+    "Reversing by authority ignores what was learned, wastes the half-built work and undermines your colleague.",
+    "It keeps the peace, but you own the outcome now and need to understand and believe in the plan.",
+    "Escalating before you know the facts hands over a decision that's yours to make."
+   ],
+   "interview_tip": "This tests ego against ownership. Strong candidates show curiosity first, and also explain what evidence would lead them to reverse the decision."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Getting past 'it's technically impossible' with constraint questions",
+   "difficulty": "medium",
+   "question": "You ask for order updates to appear 'in real time'. The tech lead says, 'That's technically impossible,' and the meeting moves on. You don't have the background to challenge this. What's the best response?",
+   "options": [
+    "Ask what limits it, and what could be done if updates took 30 seconds",
+    "Ask an engineer on another team whether the tech lead is right about this",
+    "Drop the request, since technical feasibility is the tech lead's decision",
+    "Say that competitors offer this, so there must be some way to build it"
+   ],
+   "answer": 0,
+   "explanation": "'Impossible' often means 'impossible as you've described it, at a sensible cost'. Asking about the constraint and relaxing the requirement shows which part is hard. Customers may be perfectly happy with a 30-second delay, which could be simple to build.",
+   "rationales": [
+    "Correct: it treats the lead as the expert, uncovers the real constraint and opens up options that may meet the need.",
+    "Going around the lead damages trust, and the other engineer doesn't know this system.",
+    "Feasibility is their call, but your requirement was vague, so you don't yet know what was ruled out.",
+    "It starts an argument about competence, and a rival's system may be built very differently."
+   ],
+   "interview_tip": "Interviewers ask how you work with engineers when you're not technical. Describe the user need and how much slack it has, and let engineering find the solution."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Supervised versus unsupervised learning",
+   "difficulty": "easy",
+   "question": "Which of these is an example of supervised learning?",
+   "options": [
+    "Predicting late deliveries using past orders marked 'late' or 'on time'",
+    "Grouping customers into clusters without deciding the groups beforehand",
+    "Finding unusual transactions without any examples labelled as fraud",
+    "Reducing 200 survey questions to a few underlying themes automatically"
+   ],
+   "answer": 0,
+   "explanation": "Supervised learning trains on examples that come with the right answer, here the 'late' or 'on time' label. Unsupervised learning looks for structure in data that has no labels, such as clusters, outliers or themes.",
+   "rationales": [
+    "Correct: each past order has a known outcome, and the model learns to predict it.",
+    "Clustering has no correct answer to learn from, so it's unsupervised.",
+    "With no labelled fraud cases, the model can only look for what's unusual, which is unsupervised.",
+    "Finding themes in unlabelled answers is dimensionality reduction, another unsupervised method."
+   ],
+   "interview_tip": "The practical follow-up is where the labels come from. Mention their cost, quality and delay, as these often decide whether an ML project is feasible."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Agent updating the wrong record when names match",
+   "difficulty": "medium",
+   "question": "Your CRM assistant takes requests such as 'Move Ravi Kumar's renewal to March.' In 3% of cases it edits the wrong customer, because several records share a name and it picks the first search result. What's the best fix?",
+   "options": [
+    "When several records match, show the company and email and ask which one",
+    "Switch to a stronger model that makes better guesses about who is meant",
+    "Ask users to confirm every update, including those with a single match",
+    "Tell the model in the prompt to be careful when customer names are similar"
+   ],
+   "answer": 0,
+   "explanation": "The request doesn't contain enough information to identify one person, so a guess will sometimes be wrong however good the model is. The system can detect this exactly: the search returned more than one match. Ask only then, show details that tell the records apart, and make the edit using the record's unique ID.",
+   "rationales": [
+    "Correct: it resolves the ambiguity only when it exists and gives the user what they need to choose.",
+    "A stronger model may use context better, but it can't recover information that isn't there.",
+    "It adds friction to every request, and people soon approve without reading, especially if only the name is shown.",
+    "A general warning is unreliable. A check on the number of matches works every time."
+   ],
+   "interview_tip": "Separate model errors from missing information. Good agent design uses simple code to detect ambiguity and asks the user only when it matters."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Majority-vote labels hiding real disagreement on subjective tasks",
+   "difficulty": "medium",
+   "question": "You're building a classifier that flags offensive jokes. Five people label each item, and you keep the majority vote. On 30% of items the split is 3–2, and the two who object are often from the group being joked about. What's the main risk of training on the majority label alone?",
+   "options": [
+    "It treats a consistent minority view as noise, so the model misses real offence",
+    "It leaves too few labelled examples, since the split items have to be removed",
+    "It makes the model slower, because it has to learn from five labels per item",
+    "It makes the two classes unbalanced, so overall accuracy can't be measured"
+   ],
+   "answer": 0,
+   "explanation": "On factual tasks, disagreement is often error and voting cleans it up. On subjective tasks, it can be information. Here the people most affected are regularly outvoted, so the model learns that their view is wrong. Keeping the spread of votes, or looking at results by group, lets you make that policy choice on purpose.",
+   "rationales": [
+    "Correct: the disagreement follows a pattern, and majority voting removes it from the training data.",
+    "Majority voting keeps the split items. It just gives them a single label.",
+    "The votes are combined before training, and the number of labellers doesn't affect the model's speed.",
+    "Voting may shift the class balance a little, but that can be measured and handled. It isn't the main risk."
+   ],
+   "interview_tip": "When asked about data quality, ask whether the task has one right answer. Then say whose judgement should count and why, because that's a product decision."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Quoted email history triggering actions on old requests",
+   "difficulty": "medium",
+   "question": "Your AI assistant reads customer emails and drafts actions. A customer replies, 'Thanks, all sorted now!' and the assistant starts a refund. You find that the refund request was in an older message quoted below the reply. What's the best fix?",
+   "options": [
+    "Separate the new text from the quoted history and act only on the new text",
+    "Remove all earlier messages so that the assistant never sees any history",
+    "Raise the confidence level that's needed before the assistant starts a refund",
+    "Add more examples of thank-you emails to the assistant's instructions"
+   ],
+   "answer": 0,
+   "explanation": "The assistant was given one block of text and couldn't tell which part was new. Marking the latest message as the request, and the earlier ones as dated background, fixes the input. The history is still useful for working out what 'sorted' refers to, so it should be labelled rather than deleted.",
+   "rationales": [
+    "Correct: it fixes the cause by showing what's new, while keeping the history for context.",
+    "It stops this error but creates others. 'Yes, please go ahead' means nothing without the earlier messages.",
+    "The model was probably confident, because a clear refund request really was in the text.",
+    "This covers one kind of reply. Any other message with an old request quoted below could still fail."
+   ],
+   "interview_tip": "When an AI feature misbehaves, look at the exact input it received before blaming the model. Many failures are input-formatting bugs."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Unknown recall when reviewers only see flagged items",
+   "difficulty": "hard",
+   "question": "Your AI flags risky insurance claims, and investigators review only the flagged ones. They confirm 85% of flags as real fraud. The ops head says, 'The model is catching 85% of fraud, so let's cut the manual audit team.' What's the best response?",
+   "options": [
+    "Audit a random sample of unflagged claims first, as we don't know what's missed",
+    "Agree to the cut, as 85% is likely to be better than the manual audit team",
+    "Raise the flagging threshold first, so the confirmed share goes above 95%",
+    "Ask a second investigator to review the flagged claims to confirm the 85%"
+   ],
+   "answer": 0,
+   "explanation": "The 85% is precision: of the claims flagged, how many were fraud. The share of all fraud that's caught is recall, and it can't be known when nobody looks at unflagged claims. The model could be catching most fraud or very little. A random audit of the unflagged claims gives an estimate before an irreversible cut.",
+   "rationales": [
+    "Correct: it identifies the missing number and gathers it from the only place it can be found.",
+    "It accepts the mix-up. The 85% says nothing about how much fraud gets through.",
+    "That would improve precision, but it would flag fewer claims and probably miss more fraud.",
+    "It tests whether the 85% is reliable, but that's still precision, and the blind spot remains."
+   ],
+   "interview_tip": "Translate precision and recall into plain words when a stakeholder mixes them up. Then point out that the review process itself decides what you can measure."
+  },
+  {
+   "topic": "Technology",
+   "concept": "Permanent (301) versus temporary (302) redirects",
+   "difficulty": "easy",
+   "question": "Your company is moving its help centre to a new web address for good. Old links appear all over the web and rank well in search. What should the old pages do?",
+   "options": [
+    "Return a 301 redirect, which says that the page has moved permanently",
+    "Return a 302 redirect, which says that the page has moved temporarily",
+    "Return a 404 error, so that search engines remove the old pages quickly",
+    "Show the same content at both addresses, so that no link ever breaks"
+   ],
+   "answer": 0,
+   "explanation": "A 301 sends visitors to the new page and tells browsers and search engines that the move is permanent, so the new address should replace the old one. A 302 also sends visitors on, but signals that the old address will be back.",
+   "rationales": [
+    "Correct: visitors arrive at the right page, and search engines learn to use the new address.",
+    "People would still reach the page, but the signal is wrong, so search engines may keep the old address for longer.",
+    "Every existing link would break, and the ranking those pages have earned would be lost.",
+    "Links keep working, but search engines see duplicates, and you have two copies to maintain."
+   ],
+   "interview_tip": "Site moves are a common source of lost traffic. Mentioning a redirect map and a before-and-after traffic check shows hands-on experience."
+  },
+  {
+   "topic": "Technology",
+   "concept": "Using an email address as the permanent user identifier",
+   "difficulty": "medium",
+   "question": "An early-stage product uses each person's email address as their user ID in every database table and partner integration. What's the main long-term problem with this choice?",
+   "options": [
+    "Emails change, so one update must be made everywhere or history is lost",
+    "Emails are text, so the database can't create an index on that column",
+    "Emails are unique to each person, so two users could never share a team",
+    "Emails need to be verified, so new users can't be stored until they click"
+   ],
+   "answer": 0,
+   "explanation": "An identifier should never change and shouldn't mean anything by itself. People switch jobs, names and email providers. If the email is the ID, orders, permissions and partner records all point to a value that's out of date. A random internal ID with the email as an editable field avoids this, and keeps personal data out of other systems.",
+   "rationales": [
+    "Correct: a value that can change is being used as a permanent reference across many systems.",
+    "Databases index text columns all the time. It may be a little slower than a number, but it works.",
+    "Team membership is a separate relationship. Unique IDs don't prevent it.",
+    "A record can be stored as unverified. Verification doesn't depend on which ID is used."
+   ],
+   "interview_tip": "You won't be asked to design the schema, but knowing that IDs should be stable and meaningless helps in discussions on account merging, privacy and integrations."
+  },
+  {
+   "topic": "Growth",
+   "concept": "Double opt-in trades list size for list quality",
+   "difficulty": "easy",
+   "question": "A D2C brand is considering double opt-in for its newsletter, where people must click a link in a confirmation email before they're added. What's the main trade-off?",
+   "options": [
+    "A smaller list, but with real addresses and more interested subscribers",
+    "A larger list, because the confirmation email works as a second advert",
+    "A cheaper list, because people who confirm can be emailed for free",
+    "A faster-growing list, because confirmed subscribers invite their friends"
+   ],
+   "answer": 0,
+   "explanation": "Some people never click the confirmation link, so the list grows more slowly. Those who do have proved that the address works and that they want the emails. This means fewer bounces and spam complaints, which helps later emails reach the inbox.",
+   "rationales": [
+    "Correct: some sign-ups are lost at the extra step, and those who remain are valid and interested.",
+    "An extra step loses people. It doesn't add new ones.",
+    "Email tools charge the same to send to a confirmed address as to any other.",
+    "Confirming a subscription doesn't give anyone a reason to invite others."
+   ],
+   "interview_tip": "Growth questions often set quantity against quality. Say which metric you'd judge it on, such as revenue per sign-up attempt, rather than list size."
+  },
+  {
+   "topic": "Current Events",
+   "concept": "Renaming a visible handle while keeping the automation command (Cursor to Grok Build, Dec 2026)",
+   "difficulty": "medium",
+   "question": "On 30 November 2026, Cursor announced it was becoming Grok Build. From 7 December, people should use @Build instead of @Cursor in Slack, GitHub, Linear and Jira. Command-line and API automations that call 'agent' keep working as written. What's the strongest product reason for leaving the automation command unchanged?",
+   "options": [
+    "People can learn a new name, but a renamed command breaks scripts nobody is watching",
+    "Developers type commands more often than mentions, so they'd notice a new name sooner",
+    "Commands are hidden from customers, so changing them would bring no legal benefit",
+    "Keeping the old command lets the company go back to the Cursor name more easily"
+   ],
+   "answer": 0,
+   "explanation": "A rebrand has to change what people see, and people adapt after a short notice period. Scripts and scheduled jobs can't read an announcement. They fail, sometimes unnoticed, and the customer pays for a change that brings them nothing. The announcement doesn't give a reason, but keeping machine-facing interfaces stable is the sound principle here.",
+   "rationales": [
+    "Correct: it separates human-facing names, which can change, from machine-facing ones that other systems depend on.",
+    "Frequent typing might help people adapt. The larger risk is automation, where nobody is typing.",
+    "Legal benefit isn't the point. The cost of broken customer workflows is what matters.",
+    "The command is 'agent', which doesn't contain the Cursor name, so it has no bearing on going back."
+   ],
+   "interview_tip": "If you're asked to plan a rename, list every place the old name is used, and split it into people and machines. Each needs its own notice period and fallback.",
+   "source": "https://forum.cursor.com/t/cursor-is-now-grok-build/179623"
+  }
+ ]
+}
