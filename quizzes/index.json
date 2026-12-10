@@ -1,6 +1,11 @@
 {
  "quizzes": [
   {
+   "date": "2026-12-10",
+   "theme": "Where the job ends: who decides, who pays and what you're really counting",
+   "count": 30
+  },
+  {
    "date": "2026-12-09",
    "theme": "Same label, different thing: names, averages and what's really being counted",
    "count": 30

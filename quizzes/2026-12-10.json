@@ -1,0 +1,667 @@
+{
+ "date": "2026-12-10",
+ "theme": "Where the job ends: who decides, who pays and what you're really counting",
+ "questions": [
+  {
+   "id": "2026-12-10-01",
+   "topic": "Product Sense",
+   "concept": "Request-to-admin flow when a non-paying member hits a paid-feature wall",
+   "difficulty": "hard",
+   "question": "You're the PM for a B2B design tool. Only workspace admins can buy upgrades. Data shows 70% of upgrade-wall hits come from regular members, and fewer than 2% of those members' workspaces upgrade within 30 days. Interviews show members usually don't know who their admin is. What should you build first?",
+   "options": [
+    "Let members pay for the upgrade with a personal card and expense it later",
+    "A 'Request from admin' button that sends the admin the member's use case, the feature and the price",
+    "A bigger, more persuasive upgrade wall with customer logos and a discount code",
+    "A 14-day free trial of the paid feature for every member who hits the wall"
+   ],
+   "rationales": [
+    "Personal-card purchases clash with company billing and procurement, and most members won't risk their own money.",
+    "Correct: it connects the user with the need to the person with the budget, and gives the admin the context to decide.",
+    "Persuading someone who can't buy doesn't convert; the members already want it.",
+    "A trial may deepen the need, but when it ends the member still can't buy and still doesn't know who can."
+   ],
+   "answer": 1,
+   "explanation": "The person who hits the wall isn't the person who can pay. The fix is to carry the need to the buyer, with enough context (who wants it, for what, at what cost) for the admin to say yes quickly. Better persuasion of the member doesn't help when the member can't act.",
+   "interview_tip": "In B2B product sense, separate the user, the buyer and the approver early. Interviewers look for candidates who notice when the person in pain can't make the purchase."
+  },
+  {
+   "id": "2026-12-10-02",
+   "topic": "Product Sense",
+   "concept": "Building-verified household-help recommendations for people new to a city",
+   "difficulty": "hard",
+   "question": "You're designing a product for people who have just moved to a new Indian city. Research shows the biggest pain in the first month is hiring household help (cooks, cleaners) because newcomers have no one to ask and fear letting a stranger into their home. Which solution best addresses that pain?",
+   "options": [
+    "Recommendations of helpers who already work in the same apartment society, vouched for by current residents",
+    "Discounts on deep-cleaning services from a national home-services brand",
+    "A city-wide directory of helpers with star ratings from anyone who used the app",
+    "An AI chat assistant that explains typical salaries and duties for household help"
+   ],
+   "rationales": [
+    "Correct: it rebuilds the neighbour referral that newcomers are missing, which is exactly the trust gap.",
+    "A one-off cleaning service avoids the hiring problem rather than solving the ongoing need for regular help.",
+    "Anonymous ratings from strangers don't give the same reassurance as people in your own building, and the newcomer still has to vet a stranger.",
+    "Salary information helps negotiation, but doesn't solve whom to trust in your home."
+   ],
+   "answer": 0,
+   "explanation": "The core pain is trust, not discovery. Newcomers lack the neighbour network that locals use to find help. A helper already working in the same building, vouched for by named residents, recreates that local word-of-mouth trust and is also practical, because the helper already travels there.",
+   "interview_tip": "When research names the emotional barrier (fear, trust), design around that barrier. Strong candidates say why a solution builds trust, not just why it adds supply."
+  },
+  {
+   "id": "2026-12-10-03",
+   "topic": "Product Sense",
+   "concept": "Use-it-soon nudges from grocery order history to cut household food waste",
+   "difficulty": "easy",
+   "question": "You're the PM at a quick-commerce grocery app. Users say they often throw away vegetables and dairy because they forget what they bought. You already know exactly what each user ordered and when. What's the most practical first feature?",
+   "options": [
+    "A manual fridge inventory where users type in everything they buy from any store",
+    "A monthly report showing users how much money they wasted on food",
+    "A smart-fridge camera integration that detects items automatically",
+    "A 'use soon' reminder listing perishables from recent orders that are near their typical shelf life, with quick recipe ideas"
+   ],
+   "rationales": [
+    "Manual logging is high effort; most users stop within days.",
+    "A waste report arrives after the food is gone and can feel like blame rather than help.",
+    "Very few households have smart fridges, so this reaches almost no one and is costly to build.",
+    "Correct: it uses data you already have, asks nothing of the user and gives a next step."
+   ],
+   "answer": 3,
+   "explanation": "The app already holds the purchase data, so it can remind users without any extra effort from them. Pairing the reminder with something to cook turns a guilt prompt into an easy action.",
+   "interview_tip": "Look for solutions that use data the product already has before asking users for effort. Interviewers reward candidates who make the user do less, not more."
+  },
+  {
+   "id": "2026-12-10-04",
+   "topic": "Product Sense",
+   "concept": "Waking one sleeper without disturbing their partner",
+   "difficulty": "medium",
+   "question": "You're the PM for a smart-band maker. Shift workers say their phone alarm wakes their partner, who sleeps on a different schedule, so they keep the volume low and sometimes oversleep. What should the band's alarm feature focus on?",
+   "options": [
+    "A sunrise lamp that gradually brightens the bedroom before the alarm time",
+    "A louder phone alarm with a choice of gentler tones",
+    "A sleep score each morning showing how much the alarm disrupted the partner",
+    "A wrist vibration alarm that escalates in strength and only falls back to sound if the wearer doesn't respond"
+   ],
+   "rationales": [
+    "A brightening room affects both people equally.",
+    "Any sound loud enough to wake the user will likely wake the partner too; tones don't fix that.",
+    "Measuring the disruption doesn't prevent it.",
+    "Correct: it targets only the wearer and still guards against oversleeping."
+   ],
+   "answer": 3,
+   "explanation": "The job is to wake one person and not the other. A vibration on the wearer's wrist is private to them, escalation makes it reliable, and the sound fallback covers the oversleeping risk without being the default.",
+   "interview_tip": "Restate the job in a single line ('wake A, not B') before solutioning. It quickly rules out ideas that sound nice but miss the constraint."
+  },
+  {
+   "id": "2026-12-10-05",
+   "topic": "Metrics",
+   "concept": "OS-level notification opt-in behind a push-reach drop on new installs",
+   "difficulty": "hard",
+   "question": "Push-driven sessions from new users of your Android app fell 35% over two months. Existing users are unaffected, iOS is flat, and the drop is concentrated on devices running Android 13 or later after your app started targeting that OS version. What's the most likely cause?",
+   "options": [
+    "A competitor launched a promotion that pulled new users away",
+    "New installs on those devices must now grant a notification permission, and many never do, so pushes can't reach them",
+    "Your push content became less relevant for new users, so they open fewer notifications",
+    "The analytics SDK stopped tagging sessions that start from a notification"
+   ],
+   "rationales": [
+    "A competitor would affect new users on both platforms and all Android versions.",
+    "Correct: the pattern (new installs, newer Android, after the target change, iOS flat) matches a permission change.",
+    "A content problem would show on iOS and among existing users too.",
+    "A tagging bug is possible, but wouldn't explain why only newer Android versions and only new installs are hit; you'd check sends and opt-in rates first."
+   ],
+   "answer": 1,
+   "explanation": "Android 13 made posting notifications a runtime permission. Fresh installs start without it until the user accepts the prompt, while users who upgrade may keep their previous access. A drop limited to new installs on newer Android versions, timed with targeting that version, points to permission opt-in, not content.",
+   "interview_tip": "In root-cause questions, use the segment pattern to eliminate causes. Saying 'which hypothesis explains every cut of the data?' is what interviewers want to hear."
+  },
+  {
+   "id": "2026-12-10-06",
+   "topic": "Metrics",
+   "concept": "First sale, not first listing, as marketplace seller activation",
+   "difficulty": "medium",
+   "question": "You run seller onboarding for a handmade-goods marketplace. The team's activation metric is 'listed at least one product within 7 days', and it's at 80%. Yet half of new sellers leave within three months. Which activation metric would better predict whether a seller stays?",
+   "options": [
+    "Completed every field of their shop profile",
+    "Logged in on three separate days in the first week",
+    "Listed at least five products within 7 days",
+    "Made a first sale within 30 days of signing up"
+   ],
+   "rationales": [
+    "A complete profile is a setup task, not the value moment.",
+    "Logins show interest, but sellers checking for orders that never come will still leave.",
+    "More listings is still input effort; a seller with five unsold items may leave just the same.",
+    "Correct: it captures the value sellers came for, so it's a stronger predictor of whether they stay."
+   ],
+   "answer": 3,
+   "explanation": "Sellers join to earn money. Listing is a step toward that, but the moment of value is the first sale. A metric tied to that moment is more likely to predict retention and points the team at what actually helps, such as pricing guidance and visibility for new shops.",
+   "interview_tip": "Define activation as the first time the user gets the value they came for. Then say how you'd check it against retention data rather than assuming."
+  },
+  {
+   "id": "2026-12-10-07",
+   "topic": "Metrics",
+   "concept": "Composite partner scores letting strength in one component mask failure in another",
+   "difficulty": "hard",
+   "question": "A food-delivery company ranks delivery partners using one score: 50% on-time rate plus 50% customer rating. Top-ranked partners get the best shifts. Ops notices some high scorers have rising rates of spilled or tampered orders. What's the best change?",
+   "options": [
+    "Add more components to the score so no single one dominates",
+    "Rank partners on on-time rate alone, since it's objectively measured",
+    "Rebalance the weights to 40/60 so customer rating counts more",
+    "Keep the components visible and require a minimum on order-safety before any partner can rank highly"
+   ],
+   "rationales": [
+    "More components dilute each one further, making it easier to hide a failure.",
+    "Optimising speed alone strengthens the incentive that produced the problem.",
+    "New weights still allow a fast partner with poor handling to rank well.",
+    "Correct: a floor stops a must-have failure from being averaged away and keeps trade-offs visible."
+   ],
+   "answer": 3,
+   "explanation": "A weighted average lets excellence on one dimension offset failure on another. Speed can be bought at the expense of care. Floors on must-have dimensions, with the components shown separately, stop partners from trading one for the other.",
+   "interview_tip": "When asked to design a scorecard, mention floors or gates for non-negotiables. It shows you know averages hide trade-offs."
+  },
+  {
+   "id": "2026-12-10-08",
+   "topic": "Metrics",
+   "concept": "Orders vs unique buyers when a promo drives repeat orders",
+   "difficulty": "easy",
+   "question": "A D2C snack brand ran a 'buy again within 7 days for 30% off' promo. Orders rose 40% during the promo. The founder wants to call it a big win for customer acquisition. What should you check first?",
+   "options": [
+    "How many of the orders came from new, unique buyers versus existing buyers ordering again",
+    "Website traffic during the promo",
+    "Return rate on the promo orders",
+    "Average order value during the promo"
+   ],
+   "rationales": [
+    "Correct: it separates new customers from repeat orders, which is what the acquisition claim depends on.",
+    "Traffic can come from existing customers returning to use the code.",
+    "Returns matter for profit but don't answer the acquisition question.",
+    "Order value says nothing about whether new people bought."
+   ],
+   "answer": 0,
+   "explanation": "A repeat-purchase discount mainly makes existing buyers order more often. Order count can rise sharply with almost no new customers. To judge acquisition, count unique and new buyers, not orders.",
+   "interview_tip": "Before accepting a claim, ask which unit it counts. Orders, users and accounts answer different questions."
+  },
+  {
+   "id": "2026-12-10-09",
+   "topic": "Experimentation",
+   "concept": "Seller-randomized tool taking sales from control sellers",
+   "difficulty": "hard",
+   "question": "A marketplace gives a new AI pricing assistant to a random 50% of sellers. Treatment sellers' sales rise 12% versus control sellers, and total marketplace sales are flat. What's the best reading?",
+   "options": [
+    "The tool works: a 12% lift on a random half of sellers means roughly 6% total growth",
+    "Much of the lift may be sales moved from control sellers to treatment sellers, so the true marketplace gain is likely far smaller",
+    "Total sales are flat because of seasonality, so the 12% lift is the real effect",
+    "The test is invalid because sellers weren't asked for consent"
+   ],
+   "rationales": [
+    "Scaling the lift assumes the groups are independent, which they aren't when they compete for buyers.",
+    "Correct: shared demand means the control group is harmed by the treatment, inflating the measured difference.",
+    "Seasonality would hit both groups equally and can't explain a gap between them.",
+    "Consent may matter, but it doesn't explain the gap between seller lift and flat totals."
+   ],
+   "answer": 1,
+   "explanation": "Treatment and control sellers compete for the same buyers. If the assistant helps treatment sellers win buyers who would have bought from control sellers, the comparison overstates the gain. Flat total sales are a strong hint. Market-level designs (randomising by category or region) or switching periods give a cleaner read.",
+   "interview_tip": "In marketplace experiment questions, check whether treatment and control share a resource (buyers, drivers, budget). Naming the bias and a fix such as cluster randomisation signals experience."
+  },
+  {
+   "id": "2026-12-10-10",
+   "topic": "Experimentation",
+   "concept": "Email open rates inflated by mail-app image prefetching in subject-line tests",
+   "difficulty": "easy",
+   "question": "You're testing two email subject lines. Open rates jumped for both versions since last year, and most of the increase comes from Apple Mail users. Which metric should decide the test?",
+   "options": [
+    "Open rate counting only Apple Mail users",
+    "Unsubscribe rate",
+    "Click-through or conversion rate per email sent",
+    "Open rate, since it's still the most direct measure of a subject line"
+   ],
+   "rationales": [
+    "Apple Mail users are the group whose opens are least reliable.",
+    "Unsubscribes are a useful guardrail but don't measure whether the subject line worked.",
+    "Correct: clicks and conversions are real actions, unaffected by automatic image loading.",
+    "Opens are now inflated for many users, so differences between versions are noisy and can mislead."
+   ],
+   "answer": 2,
+   "explanation": "Apple Mail Privacy Protection loads email images, including tracking pixels, in the background, so many 'opens' are recorded without the person reading. Clicks or conversions per send are real actions and still reflect whether the subject line got people in.",
+   "interview_tip": "When a metric jumps without a product change, ask whether measurement changed. Interviewers like candidates who question the instrument before trusting the result."
+  },
+  {
+   "id": "2026-12-10-11",
+   "topic": "Estimation",
+   "concept": "Annual spectacle pairs sold in India",
+   "difficulty": "medium",
+   "question": "Roughly how many pairs of spectacles (prescription glasses) are sold in India each year?",
+   "options": [
+    "About 10 million",
+    "About 400 million",
+    "About 30 million",
+    "About 110 million"
+   ],
+   "rationales": [
+    "That would mean only a few percent of Indians wear glasses or that pairs last decades.",
+    "That's more than one pair for every wearer every year, which overshoots.",
+    "This would need very few wearers or very long replacement cycles.",
+    "Correct: it follows from population, need, actual use and replacement cycle."
+   ],
+   "answer": 3,
+   "explanation": "Start with about 1.45 billion people. Assume about 40% need vision correction, including most people over 45 with age-related near-vision loss: about 580 million. Assume about half actually wear glasses (others go uncorrected or use contacts): about 290 million wearers. If a pair is replaced every two and a half years, that's about 115 million pairs a year, so roughly 110 million.",
+   "interview_tip": "Split need from actual usage. In markets like India, the gap between those who need a product and those who use it changes the answer a lot."
+  },
+  {
+   "id": "2026-12-10-12",
+   "topic": "Estimation",
+   "concept": "Daily UPI payments at a busy tea stall",
+   "difficulty": "easy",
+   "question": "A busy roadside tea stall in Bengaluru is open 14 hours a day and sells about 30 cups an hour on average. Groups often pay together, so one payment covers about 1.5 cups, and about 60% of payments are made by UPI. Roughly how many UPI payments does it get a day?",
+   "options": [
+    "About 20",
+    "About 170",
+    "About 1,700",
+    "About 700"
+   ],
+   "rationales": [
+    "This is roughly the UPI payments for a couple of hours, not a full day.",
+    "Correct: 420 cups ÷ 1.5 = 280 payments × 0.6 ≈ 170.",
+    "This is ten times too high and assumes many more cups than stated.",
+    "This ignores group payments and the cash share, and still overshoots."
+   ],
+   "answer": 1,
+   "explanation": "30 cups × 14 hours = 420 cups. Divide by 1.5 cups per payment: 280 payments. 60% by UPI: about 170 UPI payments a day.",
+   "interview_tip": "State each assumption and show the arithmetic step by step. Interviewers care about the structure more than the exact number."
+  },
+  {
+   "id": "2026-12-10-13",
+   "topic": "Strategy",
+   "concept": "Ingredient branding when licensing technology to device makers",
+   "difficulty": "medium",
+   "question": "Your startup makes noise-cancellation software and licenses it to phone makers, who keep cutting your per-unit fee. Which move most directly strengthens your bargaining position?",
+   "options": [
+    "Open-source the software to spread adoption faster",
+    "Build consumer recognition for your technology with a 'Powered by' mark on devices so buyers seek it out",
+    "Offer phone makers a larger volume discount to lock in multi-year deals",
+    "Build your own phone to compete with your customers"
+   ],
+   "rationales": [
+    "Open-sourcing removes the licence fee you're trying to protect.",
+    "Correct: consumer demand for your ingredient makes you harder to replace.",
+    "A larger discount gives away more margin and confirms that you compete on price.",
+    "Competing with your customers puts your licensing revenue at risk and needs huge capital."
+   ],
+   "answer": 1,
+   "explanation": "Device makers can swap one supplier for another if end buyers don't care. If consumers recognise and look for your technology, makers lose sales by dropping it. Visible ingredient branding gives the supplier power with its customers.",
+   "interview_tip": "For supplier-power questions, ask who the end customer cares about. Brand pull from end users is a classic way for a component maker to gain leverage."
+  },
+  {
+   "id": "2026-12-10-14",
+   "topic": "Strategy",
+   "concept": "Seeding an integrations marketplace by funding early complementors",
+   "difficulty": "hard",
+   "question": "You're launching an app marketplace for your B2B accounting platform. Third-party developers won't build until there are customers asking for apps, and customers don't value the marketplace until there are apps. What's the strongest way to start?",
+   "options": [
+    "Open the marketplace to everyone at launch with a 0% revenue share",
+    "Build or fund the top ten integrations customers already ask for, then open the platform to outside developers",
+    "Wait until the platform has ten times more customers before launching",
+    "Run a hackathon offering cash prizes for any app idea"
+   ],
+   "rationales": [
+    "A low fee doesn't help if developers see no customers to sell to.",
+    "Correct: it solves the cold-start problem by supplying proven demand, which then draws developers in.",
+    "Waiting delays the network effect and lets competitors move first.",
+    "Prize-driven ideas often don't match what customers need and are rarely maintained afterwards."
+   ],
+   "answer": 1,
+   "explanation": "A new platform must create the first wave of value itself. Picking the integrations customers already request and building or paying for them makes the marketplace useful from day one. That demand then attracts outside developers.",
+   "interview_tip": "For platform cold-start questions, say which side you'll supply yourself first and why. Tying it to evidence of demand makes the answer stronger."
+  },
+  {
+   "id": "2026-12-10-15",
+   "topic": "Strategy",
+   "concept": "Free standalone tool as a lead-generation wedge for a paid product",
+   "difficulty": "medium",
+   "question": "Your paid accounting software targets small Indian businesses. Paid ads are expensive and attract low-intent clicks. Which acquisition strategy best fits this market?",
+   "options": [
+    "Cold-calling every registered business in the target cities",
+    "Running more ads on bigger keywords to increase volume",
+    "A free, no-login GST invoice generator that lets users save their invoices into a trial account",
+    "A 50% lifetime discount for anyone who signs up this month"
+   ],
+   "rationales": [
+    "Cold calling is costly per lead and poorly targeted at this scale.",
+    "Scaling an expensive, low-intent channel makes the problem worse.",
+    "Correct: it pulls in high-intent users and gives them a natural path to the paid product.",
+    "A deep lifetime discount cuts revenue and attracts deal-seekers."
+   ],
+   "answer": 2,
+   "explanation": "A useful free tool attracts exactly the people with the problem your paid product solves, often through search, and gives them a reason to start a trial. It acquires high-intent users at low cost and shows product value before asking for money.",
+   "interview_tip": "When paid acquisition is expensive, propose a channel that both reaches and qualifies users. Showing how it links to the paid product is the key part."
+  },
+  {
+   "id": "2026-12-10-16",
+   "topic": "Execution",
+   "concept": "Remote kill switch for a risky feature in a mobile app with slow release cycles",
+   "difficulty": "medium",
+   "question": "You're launching a new checkout flow in a mobile shopping app. App-store review and user updates mean a fix can take days to reach most users. What's the most important safeguard to build before launch?",
+   "options": [
+    "A larger QA team to test every device before release",
+    "In-app messaging to warn users if checkout breaks",
+    "A server-side switch that turns the new flow off and returns users to the old one without an app update",
+    "A hotfix process that pushes an emergency app version within 24 hours"
+   ],
+   "rationales": [
+    "More testing lowers risk but can't catch everything, and gives you no way to respond in production.",
+    "Warning users doesn't fix broken checkouts or protect revenue.",
+    "Correct: it gives you a fast way to stop the damage without waiting for an app update.",
+    "Even an urgent release still needs review and user updates, which takes days."
+   ],
+   "answer": 2,
+   "explanation": "On mobile, you can't quickly ship a fix to everyone. A server-controlled switch lets you turn off the risky flow in minutes if it fails, while keeping the old path working, and buys time to fix it properly.",
+   "interview_tip": "When launching on mobile, mention that the release cycle limits your response. A kill switch shows you plan for failure, not just success."
+  },
+  {
+   "id": "2026-12-10-17",
+   "topic": "Execution",
+   "concept": "Status updates at a fixed cadence during an outage even with no new findings",
+   "difficulty": "medium",
+   "question": "Your SaaS product has a major outage. Engineers are still investigating, and there's no new information in the last 30 minutes. Customers are flooding support. What should the status page do?",
+   "options": [
+    "Post an update at a set interval (for example every 30 minutes) saying what's known, what's being done and when the next update will come",
+    "Post one update saying the team is aware, and update again only when fixed",
+    "Wait until the root cause is known to avoid sharing anything inaccurate",
+    "Remove the incident from the status page to avoid alarming other customers"
+   ],
+   "rationales": [
+    "Correct: a predictable rhythm builds trust and cuts support contacts.",
+    "A single update leaves customers guessing for the rest of the outage.",
+    "Waiting for root cause can mean hours of silence, which hurts trust more.",
+    "Hiding an outage that customers can see damages trust badly."
+   ],
+   "answer": 0,
+   "explanation": "During an outage, silence feels like neglect. Regular updates, even without news, show the team is working, set expectations and reduce support load. Saying when the next update will come lets customers stop refreshing.",
+   "interview_tip": "In incident questions, cover communication as well as fixing. A strong answer mentions cadence, audience and setting expectations."
+  },
+  {
+   "id": "2026-12-10-18",
+   "topic": "Execution",
+   "concept": "Reproduction steps and expected vs actual results in a bug report",
+   "difficulty": "easy",
+   "question": "A customer reports 'the export button doesn't work'. You need to file a bug for engineering. What should the report include so engineers can act on it fastest?",
+   "options": [
+    "A request to schedule a call between the engineer and the customer",
+    "Steps to reproduce, the expected result, the actual result, and the account, browser and time it happened",
+    "Your guess at the root cause and the code you think is broken",
+    "The customer's message forwarded as is, marked high priority"
+   ],
+   "rationales": [
+    "A call can help later, but first they need the basic details.",
+    "Correct: it gives engineers everything needed to reproduce and diagnose the issue.",
+    "A guess can send engineers in the wrong direction; facts are more valuable.",
+    "A vague message makes engineers redo the investigation, and priority without facts isn't useful."
+   ],
+   "answer": 1,
+   "explanation": "Engineers can only fix what they can reproduce. Clear steps, what should happen, what happened instead and the environment details let them confirm the bug and find the cause quickly.",
+   "interview_tip": "Interviewers sometimes ask how you work with engineers day to day. Clear, factual bug reports show you respect their time."
+  },
+  {
+   "id": "2026-12-10-19",
+   "topic": "Behavioural",
+   "concept": "Correcting your own analysis error after a decision was made on it",
+   "difficulty": "hard",
+   "question": "Last week leadership approved your proposal to cut a feature, based on your analysis showing only 3% of users used it. You now find a query bug: the real figure is 18%, mostly paying customers. What do you do?",
+   "options": [
+    "Tell the decision-makers right away, share the corrected numbers and what it changes, and propose pausing the removal until they re-decide",
+    "Quietly fix the query and continue with the removal, since the decision is already made",
+    "Wait to see whether customers complain after the removal, then raise it",
+    "Ask an analyst to rerun the numbers so the correction comes from someone else"
+   ],
+   "rationales": [
+    "Correct: it owns the mistake, gives leaders the right data and limits harm.",
+    "Removing a feature that 18% of users (mostly paying) rely on, knowing the data was wrong, risks real harm and trust.",
+    "Waiting for complaints means customers absorb the cost of your mistake.",
+    "Passing the correction to someone else avoids ownership and delays action."
+   ],
+   "answer": 0,
+   "explanation": "A decision built on wrong data needs to be revisited, and the person who found the error should own it. Raising it quickly, with the corrected data and a clear proposal, protects customers and builds trust in your future analysis.",
+   "interview_tip": "Ownership stories land best when you surface your own mistake quickly and show what changed afterwards, such as how you now check your queries."
+  },
+  {
+   "id": "2026-12-10-20",
+   "topic": "Behavioural",
+   "concept": "Top engineer threatening to leave over ignored tech debt",
+   "difficulty": "hard",
+   "question": "Your most senior engineer tells you privately that she'll start interviewing elsewhere unless the team addresses tech debt that slows every release. The roadmap is full of committed features. What's the best response?",
+   "options": [
+    "Escalate to HR to discuss a retention bonus",
+    "Ask her to quantify the cost of the debt, then work with her and your manager to reserve a set share of capacity for it, explaining which features move",
+    "Promise to drop features to fix all the debt this sprint",
+    "Tell her the roadmap is fixed this quarter and you'll revisit next quarter"
+   ],
+   "rationales": [
+    "Money doesn't fix the frustration of slow work and skips the real issue.",
+    "Correct: it takes her seriously, builds a data-based case and produces a lasting change.",
+    "Promising everything at once breaks other commitments and isn't realistic.",
+    "A flat no ignores a real problem and increases the chance she leaves."
+   ],
+   "answer": 1,
+   "explanation": "Her concern may be valid and her leaving would be costly. Turning the debt into numbers (time lost per release, incident counts) makes the case to stakeholders. A steady capacity share is sustainable and shows her she's been heard, while you stay open about which features move.",
+   "interview_tip": "In retention or conflict stories, show you dealt with the cause, not the symptom, and that you balanced the person's concern with commitments to others."
+  },
+  {
+   "id": "2026-12-10-21",
+   "topic": "Behavioural",
+   "concept": "Being asked in an exec review to commit to a launch date on the spot",
+   "difficulty": "medium",
+   "question": "In a review, the VP asks you to commit right now to a launch date for a feature your team hasn't estimated yet. What's the best response?",
+   "options": [
+    "Give a rough range with the main assumptions, and commit to a firm date by a specific day after the team estimates",
+    "Name an aggressive date to show confidence",
+    "Decline to give any timing until the full spec is complete",
+    "Give the date the VP seems to expect, and adjust it later"
+   ],
+   "rationales": [
+    "Correct: it's honest, useful and keeps the team involved in the commitment.",
+    "An aggressive guess is likely to slip and damage trust.",
+    "Giving nothing looks evasive and doesn't help the VP plan.",
+    "Agreeing to an expected date sets up a broken promise."
+   ],
+   "answer": 0,
+   "explanation": "A range with stated assumptions gives the VP something to plan with, without making a promise the team hasn't agreed to. Committing to when you'll have a firm date shows ownership.",
+   "interview_tip": "Interviewers test how you handle pressure from senior leaders. Showing you can be helpful without overcommitting signals good judgement."
+  },
+  {
+   "id": "2026-12-10-22",
+   "topic": "AI Product",
+   "concept": "Dry-run preview of an agent's bulk edits before execution",
+   "difficulty": "medium",
+   "question": "Your e-commerce admin tool has an AI agent that can update prices across hundreds of products from a plain-language instruction like 'cut prices on winter items by 15%'. What's the most important safeguard to add?",
+   "options": [
+    "Show a preview listing every product and old and new price, and apply changes only after the merchant confirms",
+    "Limit the agent to 10 products per instruction",
+    "Log the changes so the merchant can review them the next day",
+    "Ask the merchant to type 'I'm sure' before the agent starts"
+   ],
+   "rationales": [
+    "Correct: the merchant sees exactly what will change and can catch misreadings before they go live.",
+    "A hard limit removes the feature's value and still doesn't show errors.",
+    "Reviewing the next day means wrong prices have already been live.",
+    "A typed confirmation doesn't show what will actually change."
+   ],
+   "answer": 0,
+   "explanation": "Plain-language instructions can be interpreted in unexpected ways, such as which items count as 'winter'. A preview of exact changes lets the merchant catch mistakes before they affect customers, while keeping the speed of bulk editing.",
+   "interview_tip": "For AI agents that take bulk actions, describe showing the plan before running it. It's a common pattern interviewers expect you to know."
+  },
+  {
+   "id": "2026-12-10-23",
+   "topic": "AI Product",
+   "concept": "Favouring precision for AI-extracted action items with named owners",
+   "difficulty": "medium",
+   "question": "Your AI meeting notes tool extracts action items and assigns owners. Users trust it less when it assigns them tasks they never agreed to. You can tune the model to find more action items or to be more certain about each one. What should you prioritise?",
+   "options": [
+    "Higher precision: list fewer items, but only ones clearly agreed, with owners as suggestions the team confirms",
+    "Higher recall: catch every possible action item so nothing is missed",
+    "Let the model assign owners based on job titles when unclear",
+    "Remove owner assignment and list only meeting topics"
+   ],
+   "rationales": [
+    "Correct: it reduces the most damaging error and keeps people in control of commitments.",
+    "More items means more wrong assignments, which is exactly what hurts trust.",
+    "Guessing from job titles creates more wrongly assigned tasks.",
+    "This removes most of the value instead of fixing the error."
+   ],
+   "answer": 0,
+   "explanation": "A wrongly assigned task costs more trust than a missed one, since it puts words in someone's mouth. Favouring precision and making owners confirmable keeps the feature useful while keeping errors visible and correctable.",
+   "interview_tip": "When discussing precision and recall, tie the choice to which error costs more for users. That reasoning matters more than the definitions."
+  },
+  {
+   "id": "2026-12-10-24",
+   "topic": "AI Product",
+   "concept": "AI-edited product photos must not alter the product itself",
+   "difficulty": "medium",
+   "question": "You're adding AI photo enhancement for sellers on a fashion marketplace. Early tests show it sometimes changes fabric colour or texture to look more appealing. Conversions rise slightly. What should you do?",
+   "options": [
+    "Restrict edits to background and lighting and check that the product's colour and shape stay unchanged",
+    "Let sellers choose whether to enable it, with no restrictions",
+    "Ship it, since conversions are up",
+    "Add a small 'AI-enhanced' label and ship as is"
+   ],
+   "rationales": [
+    "Correct: it keeps the photo honest while still improving presentation.",
+    "Unrestricted edits still mislead buyers, whoever turns them on.",
+    "A small conversion gain likely hides later returns and lost trust.",
+    "A label doesn't fix a misleading picture; buyers still receive a different item."
+   ],
+   "answer": 0,
+   "explanation": "Changing how the product looks misleads buyers and will drive returns and complaints later, even if conversions rise now. Limiting edits to the background and lighting and checking product fidelity keeps the benefit without the deception.",
+   "interview_tip": "For AI features in commerce, look beyond the first conversion. Returns, complaints and trust are the guardrails interviewers expect you to mention."
+  },
+  {
+   "id": "2026-12-10-25",
+   "topic": "AI Product",
+   "concept": "Model upgrade lengthening outputs and silently raising cost",
+   "difficulty": "medium",
+   "question": "You switched your support assistant to a newer model. Quality scores rose slightly, but your monthly bill rose 45% with the same traffic, and some replies now overflow the chat widget. What's the most likely cause and best response?",
+   "options": [
+    "Traffic was miscounted; ask finance to recheck the bill",
+    "Quality gains always cost more; accept the bill",
+    "The new model writes much longer replies; set a target length and output limit, then re-check quality and cost together",
+    "The new model is down-weighting cached prompts; turn off prompt caching"
+   ],
+   "rationales": [
+    "Traffic was unchanged; the widget overflow points to reply length.",
+    "The quality gain may come mostly from length and could be kept more cheaply.",
+    "Correct: longer outputs explain both symptoms, and the fix tests quality and cost together.",
+    "Turning off caching would raise cost, and nothing here points to caching."
+   ],
+   "answer": 2,
+   "explanation": "Output tokens usually cost more than input tokens, and newer models are often more verbose. Longer replies explain both the cost jump and the overflowing widget. Setting length guidance and limits, then re-running evals, tells you whether the quality gain survives at a sensible cost.",
+   "interview_tip": "When a model change shifts cost, check tokens per request, not just price per token. Mentioning that output length affects both cost and UX shows hands-on experience."
+  },
+  {
+   "id": "2026-12-10-26",
+   "topic": "AI Product",
+   "concept": "WhatsApp 24-hour customer service window for AI agent follow-ups",
+   "difficulty": "easy",
+   "question": "Your AI sales agent chats with customers on the WhatsApp Business Platform. You want it to follow up with a customer three days after their last message. What must it use?",
+   "options": [
+    "A plain-text message under 100 characters",
+    "A message sent from a personal WhatsApp number instead",
+    "Any free-form message, as long as it's written by the AI",
+    "A pre-approved message template, since the 24-hour customer service window has closed"
+   ],
+   "rationales": [
+    "There's no length exception to the rule.",
+    "Using a personal number breaks platform rules and loses business features.",
+    "Who writes the message doesn't matter; free-form isn't allowed outside the window.",
+    "Correct: outside the 24-hour window, only approved templates can be sent."
+   ],
+   "answer": 3,
+   "explanation": "On the WhatsApp Business Platform, businesses can send free-form replies only within 24 hours of the customer's last message. After that, they must start the conversation with an approved template. An AI agent's follow-up logic has to respect this.",
+   "interview_tip": "For AI agents on messaging platforms, know the platform's rules. It shows you can turn an AI idea into something that actually ships."
+  },
+  {
+   "id": "2026-12-10-27",
+   "topic": "Technology",
+   "concept": "Time-based retention (TTL) policy for raw event logs",
+   "difficulty": "medium",
+   "question": "Your product stores every raw click event forever. Storage costs are rising, and the privacy team worries about keeping personal data longer than needed. Analysts mostly use daily summary tables. What's the best approach?",
+   "options": [
+    "Delete everything older than a week, including summaries",
+    "Move all raw events to cheaper storage and keep them forever",
+    "Delete raw events after a set period (for example 90 days) and keep aggregated summaries longer",
+    "Stop collecting click events entirely"
+   ],
+   "rationales": [
+    "Deleting summaries destroys the long-term trend data analysts rely on.",
+    "Cheaper storage helps cost but doesn't address keeping personal data too long.",
+    "Correct: it reduces both cost and privacy exposure while keeping useful aggregated data.",
+    "Stopping collection loses data that's still needed."
+   ],
+   "answer": 2,
+   "explanation": "A retention period on raw data cuts cost and privacy risk, while summaries keep the trends analysts actually use. It's a common way to balance data value with data minimisation.",
+   "interview_tip": "When data questions come up, mention both cost and privacy. PMs who think about how long data should exist stand out."
+  },
+  {
+   "id": "2026-12-10-28",
+   "topic": "Technology",
+   "concept": "Calling a paid LLM API through your backend instead of embedding the key in the app",
+   "difficulty": "easy",
+   "question": "An engineer suggests putting the LLM provider's API key directly in your mobile app so it can call the model without a server. What's the main problem?",
+   "options": [
+    "App stores don't allow apps to make network calls",
+    "The app will be slower because keys add latency",
+    "Anyone can extract the key from the app and run up your bill or misuse it, so calls should go through your backend",
+    "The model will give lower-quality answers without a server"
+   ],
+   "rationales": [
+    "Apps make network calls all the time.",
+    "Keys don't add meaningful latency; the issue is security.",
+    "Correct: keys in client apps can be extracted, so a backend should hold them.",
+    "Answer quality doesn't depend on where the call comes from."
+   ],
+   "answer": 2,
+   "explanation": "Anything shipped inside an app can be extracted. A stolen key lets others use your account at your expense. Routing calls through your own backend keeps the key secret and lets you add per-user limits and abuse checks.",
+   "interview_tip": "Technical fluency questions often test whether you spot security risks. Naming the risk and the simple fix is enough."
+  },
+  {
+   "id": "2026-12-10-29",
+   "topic": "Growth",
+   "concept": "Template gallery to shorten time to first value for new users",
+   "difficulty": "easy",
+   "question": "New users of your project-management tool sign up, see an empty board and often leave without creating anything. What's the best first change to improve activation?",
+   "options": [
+    "Send a welcome email with a link to the help centre",
+    "Ask users to invite three teammates before they can create a board",
+    "Add a tour of every feature before users can start",
+    "Offer ready-made templates for common uses (product launch, hiring plan) that create a filled-in board in one click"
+   ],
+   "rationales": [
+    "An email takes users out of the product and adds reading before doing.",
+    "Forcing invites adds friction before users know the product is worth it.",
+    "A long tour delays value and is usually skipped.",
+    "Correct: it removes the blank-page problem and shows value immediately."
+   ],
+   "answer": 3,
+   "explanation": "An empty board makes users do the hard thinking before they see any value. Templates give a useful, filled-in starting point right away, so users experience the product's value in minutes.",
+   "interview_tip": "In activation questions, talk about time to first value. Interviewers like answers that cut effort before users have seen why the product matters."
+  },
+  {
+   "id": "2026-12-10-30",
+   "topic": "Current Events",
+   "concept": "Scoping an AI finance feature to estimating, not filing or paying (ChatGPT Tax Checkup, Dec 2026)",
+   "difficulty": "medium",
+   "question": "On 3 December 2026, OpenAI began rolling out Tax Checkup in ChatGPT for eligible US users. It estimates what users may owe or get back and lets them start without tax documents or a linked bank account, but it does not file returns or make payments. What's the strongest product reason for this scope?",
+   "options": [
+    "Filing returns is technically impossible for an AI model",
+    "Users prefer not to know their tax position until they file",
+    "It delivers useful value with low setup effort while staying out of high-stakes actions where errors are costly and hard to undo",
+    "Estimates are cheaper to compute than filings, so it saves inference cost"
+   ],
+   "rationales": [
+    "Software already files taxes; the choice is about risk and trust, not technical limits.",
+    "People actively seek tax estimates; that's why the feature exists.",
+    "Correct: it balances value with risk by avoiding irreversible, high-stakes actions while lowering the barrier to start.",
+    "Cost is a minor factor compared with the risk of wrong filings or payments."
+   ],
+   "answer": 2,
+   "explanation": "An estimate is useful, low-risk and easy to start, since no documents or bank links are needed up front. Filing and paying are irreversible, regulated actions where a mistake has real consequences. Starting with the estimate lets the product build trust and learn about accuracy before taking on higher-stakes steps.",
+   "interview_tip": "When discussing AI features in regulated areas, explain how scope choices manage risk. Separating advice and estimates from irreversible actions is a pattern interviewers like to hear.",
+   "source": "https://fourweekmba.com/ai-chatgpt-adds-tax-checkup-to-estimate-what-us-users-owe/"
+  }
+ ]
+}
