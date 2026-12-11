@@ -1,6 +1,11 @@
 {
  "quizzes": [
   {
+   "date": "2026-12-11",
+   "theme": "Shared spaces: group carts, shared agents and the last 50 metres",
+   "count": 30
+  },
+  {
    "date": "2026-12-10",
    "theme": "Where the job ends: who decides, who pays and what you're really counting",
    "count": 30
