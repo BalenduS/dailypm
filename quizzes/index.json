@@ -1,6 +1,11 @@
 {
  "quizzes": [
   {
+   "date": "2026-12-12",
+   "theme": "Playing the long game: persistent agents, wave migrations and cluster maths",
+   "count": 30
+  },
+  {
    "date": "2026-12-11",
    "theme": "Shared spaces: group carts, shared agents and the last 50 metres",
    "count": 30

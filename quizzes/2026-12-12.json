@@ -1,0 +1,667 @@
+{
+ "date": "2026-12-12",
+ "theme": "Playing the long game: persistent agents, wave migrations and cluster maths",
+ "questions": [
+  {
+   "id": "2026-12-12-01",
+   "topic": "Product Sense",
+   "concept": "Step-by-step visit tracker for multi-counter hospital outpatient visits",
+   "difficulty": "hard",
+   "question": "You're a PM at a hospital chain in India. Outpatient visitors say the visit is 'exhausting', but average consultation wait is only 25 minutes. Observation shows patients go through 5-7 counters (registration, billing, doctor, lab, pharmacy, rebilling) and often ask staff where to go next or queue at the wrong one. What should you build first?",
+   "options": [
+    "A post-visit satisfaction survey sent by SMS to measure which counter is slowest",
+    "A live visit tracker on the patient's phone or printed slip showing their next counter, its location and its current queue",
+    "More signage and a larger help desk staffed near the main hospital entrance",
+    "A doctor-booking app feature that guarantees a fixed consultation time slot"
+   ],
+   "rationales": [
+    "A survey measures the problem after the fact; the observation research already shows what's wrong.",
+    "Correct: it targets the real problem (not knowing the next step) at every stage, for each patient individually.",
+    "Generic signs help a little, but they can't tell a specific patient which of many counters is their next step or how busy it is.",
+    "Consultation wait is only one of 5-7 stages and already modest; fixing it ignores where patients actually lose time and energy."
+   ],
+   "answer": 1,
+   "explanation": "The pain isn't the single longest wait, it's the uncertainty and wasted steps across a multi-stage journey. A personal tracker that tells each patient exactly where to go next and how long it will take removes wrong queues and repeated questions. It fixes the end-to-end journey rather than the one stage everyone measures.",
+   "interview_tip": "Product-sense interviewers reward candidates who reframe the problem from the metric everyone watches (wait time) to the user's whole journey. Say why the obvious fix misses the real pain before proposing yours."
+  },
+  {
+   "id": "2026-12-12-02",
+   "topic": "Product Sense",
+   "concept": "Saved family numbers with plan-expiry reminders for recharging relatives' phones",
+   "difficulty": "easy",
+   "question": "On a payments app in India, many users recharge prepaid mobile plans for parents and relatives, often only after the relative calls to say their phone stopped working. Which feature best addresses this?",
+   "options": [
+    "Saved family contacts with their current plan and a reminder a few days before it expires",
+    "A cashback offer on every third recharge made in the same month",
+    "A shareable link so relatives can pay for their own recharge",
+    "A cheaper plan catalogue sorted by price per gigabyte of data"
+   ],
+   "rationales": [
+    "Correct: it removes the surprise by alerting the payer before the relative loses service.",
+    "Cashback may drive frequency but does nothing about knowing when a relative's plan runs out.",
+    "The relatives depend on the user to pay; a link back to them misses why the user is paying in the first place.",
+    "Cheaper plans help price, but the complaint is about lapses, not cost."
+   ],
+   "answer": 0,
+   "explanation": "The pain is that the user only learns about the expiry after the relative is cut off. Saving family numbers with their plan details lets the app remind the user before expiry, turning a reactive scramble into a one-tap renewal. It solves the timing problem, which is the real job.",
+   "interview_tip": "Interviewers look for the core job behind a behaviour. Spotting that the user is acting for someone else (a proxy user) and designing for their timing problem shows strong user empathy."
+  },
+  {
+   "id": "2026-12-12-03",
+   "topic": "Product Sense",
+   "concept": "Matching used textbooks by syllabus edition between school seniors and juniors",
+   "difficulty": "medium",
+   "question": "You're building a used-textbook exchange for Indian school students, where seniors pass books to the next year's class. Pilot data shows many matched buyers return books because their school changed the syllabus edition. What's the best fix?",
+   "options": [
+    "Match books by school, class and the edition on the current booklist, captured by scanning the ISBN when listing",
+    "Lower prices so the cost of a mismatch matters less to buyers",
+    "Let buyers rate sellers so careless sellers become less visible",
+    "Show a disclaimer asking buyers to check the edition before paying"
+   ],
+   "rationales": [
+    "Correct: it fixes the root cause by matching on the attribute that actually matters, at low effort for sellers.",
+    "Cheaper books still go unused if they're the wrong edition, and returns still cost everyone time.",
+    "Sellers aren't being careless; they're selling the edition they used, so ratings punish the wrong thing.",
+    "A disclaimer pushes the work onto buyers, who often don't know which edition is current."
+   ],
+   "answer": 0,
+   "explanation": "Returns come from a data problem: listings don't record which edition the buyer's school now requires. Capturing the exact edition (an ISBN scan is quick for the seller) and matching it to each school's current booklist prevents wrong matches instead of handling them after the fact. Fixing the matching logic is better than shifting the burden to users.",
+   "interview_tip": "When pilot data shows a failure, strong candidates trace it to a missing attribute in the matching model rather than adding warnings or ratings. It shows you design systems, not just screens."
+  },
+  {
+   "id": "2026-12-12-04",
+   "topic": "Product Sense",
+   "concept": "Photo-based meter reading submission to replace estimated electricity bills",
+   "difficulty": "hard",
+   "question": "An electricity distribution company's app gets thousands of complaints a month about 'estimated' bills, issued when the meter reader couldn't access the meter. Disputes take weeks and customers distrust the next bill too. As PM, what's the strongest first feature?",
+   "options": [
+    "Add an in-app complaint form so disputes reach the billing team faster",
+    "Let customers submit a photo of their meter during the billing window, read automatically and checked before the bill is issued",
+    "Send a monthly SMS explaining how estimated bills are calculated",
+    "Offer a discount on the next bill whenever an estimated bill is disputed"
+   ],
+   "rationales": [
+    "Faster disputes still leave customers with a wrong bill and the hassle of complaining.",
+    "Correct: it removes the cause of estimated bills by letting the person with access to the meter provide the reading.",
+    "Explaining the estimate doesn't make it accurate, so distrust remains.",
+    "Discounts reward complaints and cost money without stopping estimated bills."
+   ],
+   "answer": 1,
+   "explanation": "The root cause is a missing reading, and the customer can supply it in seconds. A photo submission, read automatically and sanity-checked against past usage, prevents estimated bills instead of speeding up disputes about them. Prevention beats better complaint handling when the user already holds the missing data.",
+   "interview_tip": "Root-cause product questions test whether you prevent the problem rather than handle it better. Name the root cause in one line, then show your solution removes it, including a check against bad input."
+  },
+  {
+   "id": "2026-12-12-05",
+   "topic": "Metrics",
+   "concept": "Per-order metric falling when a new mode splits purchases into more, smaller orders",
+   "difficulty": "hard",
+   "question": "A grocery app launched a 15-minute express mode. Over the next month, average order value fell 12% and orders per user rose 15%, while weekly spend per user stayed flat. Leadership is worried about the AOV drop. What's the best read?",
+   "options": [
+    "Users are splitting the same spend into extra small top-up orders, so look at spend and delivery cost per user, not AOV",
+    "Express mode is failing because order values are lower",
+    "Users are trading down to cheaper brands, so the assortment needs fixing",
+    "The AOV drop is likely noise that will reverse on its own next month"
+   ],
+   "rationales": [
+    "Correct: it explains all three numbers together and moves the focus to cost per user.",
+    "Lower AOV is expected when users add small top-up orders; it doesn't mean the mode is failing.",
+    "Trading down would lower spend per user, but spend stayed flat.",
+    "A 12% drop that lines up with the launch and the rise in orders isn't random noise."
+   ],
+   "answer": 0,
+   "explanation": "Flat spend per user plus more orders means the same basket is now spread across more, smaller orders. AOV fell because of how orders are split, not because demand dropped. The real question is profitability: more orders means more delivery and picking cost per user, so track contribution margin per user.",
+   "interview_tip": "In metric-change questions, check whether the numbers fit together before blaming the product. Strong answers decompose revenue into users × orders × order value and then ask about unit economics."
+  },
+  {
+   "id": "2026-12-12-06",
+   "topic": "Metrics",
+   "concept": "Customer retention rate excludes customers acquired during the period",
+   "difficulty": "easy",
+   "question": "A SaaS company started the quarter with 1,000 customers, gained 200 new customers during the quarter, and ended with 1,050. What is its customer retention rate for the quarter?",
+   "options": [
+    "105%",
+    "80%",
+    "81%",
+    "85%"
+   ],
+   "rationales": [
+    "105% is just end ÷ start, which mixes in new customers and hides the 150 who left.",
+    "80% assumes the 200 new customers equal the number lost, but 150 customers were actually lost.",
+    "81% divides retained customers by the ending base instead of the starting base.",
+    "Correct: (1,050 − 200) ÷ 1,000 = 85%."
+   ],
+   "answer": 3,
+   "explanation": "Customer retention rate = (customers at end − new customers acquired) ÷ customers at start = (1,050 − 200) ÷ 1,000 = 85%. Subtracting new customers isolates how many of the original customers stayed. Growth from new sales must not hide churn among existing customers.",
+   "interview_tip": "Interviewers check that you separate new from existing customers in any retention metric. Say the formula out loud before calculating."
+  },
+  {
+   "id": "2026-12-12-07",
+   "topic": "Metrics",
+   "concept": "Share of orders using a discount as a measure of promo dependence",
+   "difficulty": "medium",
+   "question": "An Indian D2C skincare brand grew orders 40% year over year. You notice 78% of orders now use a discount code, up from 35%. Which metric should you put next to order growth in the board review?",
+   "options": [
+    "Website conversion rate from all traffic sources combined",
+    "Average order value before discounts are applied",
+    "Share of orders using a discount, along with contribution margin per order",
+    "Total number of discount codes issued across all channels"
+   ],
+   "rationales": [
+    "Overall conversion could rise because of discounts, so it doesn't reveal the dependence.",
+    "Pre-discount AOV ignores the discount, so it hides exactly the problem you found.",
+    "Correct: it exposes promo dependence and its cost to margin.",
+    "Codes issued measures marketing activity, not how many orders needed a discount to happen."
+   ],
+   "answer": 2,
+   "explanation": "Growth driven by discounts may not last, and it may lose money on each order. Showing the share of discounted orders shows how dependent demand is on promotions, and contribution margin per order shows whether those orders make money. Together they tell the board whether the growth is healthy.",
+   "interview_tip": "When asked about a growth number, strong candidates check the quality of that growth: is it bought with discounts, and does it make money? Pair growth with a margin or quality metric."
+  },
+  {
+   "id": "2026-12-12-08",
+   "topic": "Metrics",
+   "concept": "Zero-view listing share as a marketplace discovery health metric",
+   "difficulty": "medium",
+   "question": "On a used-goods marketplace, new seller listings are growing fast, but sellers increasingly complain they 'never get any buyers'. Which metric best captures this problem?",
+   "options": [
+    "Share of listings that got zero views in their first 14 days",
+    "Number of new sellers who signed up this month",
+    "Average number of views per listing across the marketplace",
+    "Total number of active listings on the marketplace"
+   ],
+   "rationales": [
+    "Correct: it directly measures listings that buyers never see.",
+    "New sign-ups measure supply growth, not whether that supply is being seen.",
+    "An average can stay healthy while many listings get nothing, because a few popular listings pull it up.",
+    "Total listings is growing, which is the cause of the problem, not a measure of it."
+   ],
+   "answer": 0,
+   "explanation": "Seller complaints point to listings that never reach buyers. The share of listings with zero views in a fixed early window directly counts these 'invisible' listings, and it isn't distorted by a few popular listings. If it rises as supply grows, discovery isn't keeping up with supply.",
+   "interview_tip": "Marketplace metric questions test whether you look at both sides. Choosing a distribution-aware metric like 'share with zero views' instead of an average signals analytical maturity."
+  },
+  {
+   "id": "2026-12-12-09",
+   "topic": "Experimentation",
+   "concept": "Internal test accounts contaminating a small B2B experiment",
+   "difficulty": "medium",
+   "question": "A B2B SaaS team tested a new reporting page on 400 customer accounts. Treatment shows a large, significant lift in reports created. You find that 6 heavy-usage accounts in treatment belong to your own QA and sales demo teams. What should you do?",
+   "options": [
+    "Keep them, since randomization should balance them out across arms",
+    "Exclude internal and demo accounts from both arms and re-run the analysis",
+    "Remove only those 6 accounts from treatment and keep the control unchanged",
+    "Add more internal accounts to control so the two arms are balanced"
+   ],
+   "rationales": [
+    "Randomization balances on average, but with small samples a few extreme accounts can land in one arm and swing the result.",
+    "Correct: apply the same exclusion rule to both arms so the comparison stays fair.",
+    "Removing accounts from one arm only breaks the comparison between arms.",
+    "Adding more non-customer accounts makes the test even less about real customers."
+   ],
+   "answer": 1,
+   "explanation": "Internal and demo accounts don't behave like customers, and with only 400 accounts a few heavy users can drive the whole result. They should be excluded from both arms using a rule decided independently of the outcome, ideally before the test. Then re-check whether the lift holds for real customers.",
+   "interview_tip": "Strong candidates check who is in the test before trusting a result, especially in B2B with small samples. Mention applying exclusions to both arms and defining them before seeing results."
+  },
+  {
+   "id": "2026-12-12-10",
+   "topic": "Experimentation",
+   "concept": "Design effect from intra-cluster correlation inflating required sample size",
+   "difficulty": "hard",
+   "question": "An edtech test must randomize by class (50 students each) because students share materials. A student-level test would need 10,000 students. The intra-class correlation on the outcome is 0.02. Roughly how many students do you need with class-level randomization?",
+   "options": [
+    "500,000",
+    "10,980",
+    "10,000",
+    "19,800"
+   ],
+   "rationales": [
+    "500,000 multiplies by class size, treating each class as if it counted as a single student.",
+    "10,980 uses only the ICC term once (10,000 × 1.098), not the full (m − 1) × ICC factor.",
+    "10,000 ignores that students in the same class have correlated outcomes.",
+    "Correct: 10,000 × (1 + 49 × 0.02) ≈ 19,800."
+   ],
+   "answer": 3,
+   "explanation": "Design effect = 1 + (m − 1) × ICC = 1 + 49 × 0.02 = 1.98. Multiply the student-level sample by it: 10,000 × 1.98 ≈ 19,800 students, or about 396 classes. Students in a class resemble each other, so each one adds less independent information.",
+   "interview_tip": "When randomizing by group, interviewers want you to say that power drops and explain why. Quoting the design-effect formula shows real experimentation depth."
+  },
+  {
+   "id": "2026-12-12-11",
+   "topic": "Estimation",
+   "concept": "Annual gas stove unit sales in India via installed base and replacement",
+   "difficulty": "medium",
+   "question": "Estimate the number of kitchen gas stoves (LPG or piped gas) sold in India per year.",
+   "options": [
+    "About 3 million",
+    "About 250 million",
+    "About 28 million",
+    "About 110 million"
+   ],
+   "rationales": [
+    "3 million would mean stoves last about 75 years, far longer than real life.",
+    "250 million is roughly the entire installed base, as if every household bought a stove every year.",
+    "Correct: installed base ÷ lifespan plus new households gives about 28 million.",
+    "110 million would mean replacing every stove about every two years."
+   ],
+   "answer": 2,
+   "explanation": "India has about 300 million households; assume about 75% cook mainly on gas, giving roughly 225 million stoves in use. With a life of about 9 years, replacements are about 25 million a year. Add 2-4 million first-time buyers from new households and new gas connections, giving roughly 27-29 million a year.",
+   "interview_tip": "For durable goods, use installed base ÷ replacement cycle plus new buyers. State each assumption and sanity-check the final number against the base."
+  },
+  {
+   "id": "2026-12-12-12",
+   "topic": "Estimation",
+   "concept": "Vector index memory from chunk count and embedding dimensions",
+   "difficulty": "easy",
+   "question": "You're scoping a RAG feature. The corpus has 2 million documents, about 25 chunks each, embedded at 1,024 dimensions stored as 4-byte floats. Roughly how much raw storage do the vectors need?",
+   "options": [
+    "About 20 GB",
+    "About 200 MB",
+    "About 2 TB",
+    "About 200 GB"
+   ],
+   "rationales": [
+    "20 GB is off by 10x, as if there were only 5 million chunks.",
+    "200 MB is off by a factor of 1,000, as if each vector were 4 bytes rather than 4 KB.",
+    "2 TB is 10x too high, as if there were 250 chunks per document.",
+    "Correct: 50 million vectors × about 4 KB ≈ 200 GB."
+   ],
+   "answer": 3,
+   "explanation": "Vectors = 2 million × 25 = 50 million. Each vector is 1,024 × 4 bytes ≈ 4 KB. Total ≈ 50 million × 4 KB ≈ 200 GB, before index overhead and metadata. This size decides whether the index fits in memory, and it can be reduced with smaller dimensions or quantization.",
+   "interview_tip": "AI PMs are expected to size infrastructure roughly. Breaking it into count × size per item, then naming levers like quantization, shows technical fluency."
+  },
+  {
+   "id": "2026-12-12-13",
+   "topic": "Strategy",
+   "concept": "Employer-sponsored B2B2C distribution for a consumer health app",
+   "difficulty": "medium",
+   "question": "A mental-wellness app in India has strong retention among paying users, but CAC from paid social keeps rising and consumers resist paying monthly. What's the most promising distribution strategy?",
+   "options": [
+    "Spend more on influencer marketing to reach new audiences",
+    "Add a lifetime plan with a large one-time payment for loyal users",
+    "Cut the subscription price in half to improve consumer conversion",
+    "Sell to employers as an employee benefit, so the company pays and staff get it free"
+   ],
+   "rationales": [
+    "Influencers are another paid channel with the same rising-cost problem.",
+    "A lifetime plan targets users who already pay and doesn't help acquisition.",
+    "Halving price lowers revenue per user and doesn't fix rising acquisition costs.",
+    "Correct: it changes who pays and acquires users in bulk through one channel."
+   ],
+   "answer": 3,
+   "explanation": "A B2B2C model shifts payment to an employer, who has budget and a reason to buy (staff wellbeing and retention), while employees get the product free. One sale brings many users at once, lowering acquisition cost per user. It fits a product whose value is proven but whose buyers won't pay individually.",
+   "interview_tip": "Strategy interviewers like it when you separate the user from the buyer. Suggesting a different payer and channel, and explaining the unit economics, shows business-model thinking."
+  },
+  {
+   "id": "2026-12-12-14",
+   "topic": "Strategy",
+   "concept": "Accepting retailer exclusivity trades reach and leverage for volume",
+   "difficulty": "hard",
+   "question": "India's largest e-commerce marketplace offers your consumer electronics brand prime placement and guaranteed volume if you sell exclusively on its platform for two years. The deal would double next year's sales. What's the biggest strategic risk?",
+   "options": [
+    "Your brand might sell out of inventory during big sale events",
+    "You become dependent on one channel that controls your customers and pricing, and you lose leverage when renewal comes",
+    "Customers on other platforms might buy from competitors in the short term",
+    "Marketplace commission rates are usually higher than on your own site"
+   ],
+   "rationales": [
+    "Stockouts are an operational issue you can plan for, not the strategic risk.",
+    "Correct: dependence on one channel weakens your negotiating position and your customer access.",
+    "Losing some shoppers elsewhere is real but is part of the larger risk of dependence.",
+    "Commission matters, but it's a cost you know now, not the bigger long-term risk."
+   ],
+   "answer": 1,
+   "explanation": "Exclusivity gives short-term volume but concentrates your business in one partner. During the term you build no other channels or direct customer relationships, so at renewal the partner can demand better terms. The key question is the bargaining power you'll have in two years, not this year's sales.",
+   "interview_tip": "For partnership questions, strong candidates think about bargaining power at renewal, not just the first-year upside. Mention ways to reduce risk, like a shorter term or carve-outs for your own channels."
+  },
+  {
+   "id": "2026-12-12-15",
+   "topic": "Strategy",
+   "concept": "Countercyclical investment when rivals cut spending in a downturn",
+   "difficulty": "easy",
+   "question": "During a downturn, competitors in your B2B software category cut marketing and freeze hiring. Your company has strong cash reserves. What's the classic strategic opportunity?",
+   "options": [
+    "Invest selectively in acquisition and talent while they're cheaper, to gain share",
+    "Cut spending to match competitors and protect your margins",
+    "Raise prices, since competitors won't be able to respond",
+    "Pause product development until the market recovers"
+   ],
+   "rationales": [
+    "Correct: lower costs and less competition make this a good time to gain share.",
+    "Matching competitors gives up the advantage your cash provides.",
+    "Customers are also cutting budgets, so price rises in a downturn often increase churn.",
+    "Pausing development lets you fall behind just as you could be pulling ahead."
+   ],
+   "answer": 0,
+   "explanation": "When rivals pull back, ad costs and hiring costs often fall and share of attention is easier to win. A company with cash can invest selectively to gain customers and talent that will be harder to get later. The key is spending where returns are clear, not spending everywhere.",
+   "interview_tip": "Strategy questions often test whether you see an advantage in a bad situation. Pair the bold move with discipline, such as which investments you'd make and how you'd measure them."
+  },
+  {
+   "id": "2026-12-12-16",
+   "topic": "Execution",
+   "concept": "Pre-agreed amber and red escalation triggers for project status",
+   "difficulty": "medium",
+   "question": "Your cross-team program has been reported 'green' for weeks, then suddenly turns 'red' two weeks before launch. Leadership asks how to prevent this next time. What's the best mechanism?",
+   "options": [
+    "Have the PM personally approve every status colour before it's shared",
+    "Agree upfront on objective triggers, such as a milestone slipping over 5 days, that automatically set amber or red and require escalation",
+    "Ask teams to send more detailed weekly status emails",
+    "Report only red or green, so teams can't hide behind amber"
+   ],
+   "rationales": [
+    "One person's approval adds a bottleneck and is still subjective.",
+    "Correct: objective triggers remove subjectivity and surface problems early.",
+    "Longer emails add detail but don't fix optimistic judgement about colour.",
+    "Removing amber takes away the early-warning stage you need most."
+   ],
+   "answer": 1,
+   "explanation": "Status flips late when the colour depends on people's optimism. Defining objective thresholds in advance, like slipped milestones or blocked dependencies, makes status change as soon as facts change and makes escalation routine rather than embarrassing. Problems surface while there's still time to act.",
+   "interview_tip": "Execution interviewers want mechanisms, not good intentions. Describe how status is set by objective criteria and what action each colour triggers."
+  },
+  {
+   "id": "2026-12-12-17",
+   "topic": "Execution",
+   "concept": "Migrating customers in waves starting with low-risk accounts",
+   "difficulty": "easy",
+   "question": "You must move 5,000 B2B customers to a new billing system. What's the best way to sequence the migration?",
+   "options": [
+    "Move the largest customers first, since they matter most",
+    "Let each customer choose when to migrate over the next year",
+    "Move all customers in one weekend to avoid running two systems",
+    "Move in waves, starting with a small group of simple, low-risk accounts, and expand after each wave checks out"
+   ],
+   "rationales": [
+    "Starting with the biggest accounts exposes your most valuable customers to the earliest, least-tested process.",
+    "An open-ended, customer-led timeline means running two systems for a long time with no control.",
+    "A one-weekend move puts all 5,000 customers at risk if there's a bug.",
+    "Correct: small, low-risk waves catch problems early when they're cheap to fix."
+   ],
+   "answer": 3,
+   "explanation": "Migrating in waves limits the damage if something goes wrong. Starting with simple, low-risk accounts lets you find and fix problems before they reach complex or high-value customers. Each wave's results decide whether to expand.",
+   "interview_tip": "Interviewers listen for risk-ordered rollouts. Mention what you check between waves, such as invoice accuracy, before expanding."
+  },
+  {
+   "id": "2026-12-12-18",
+   "topic": "Execution",
+   "concept": "Flat sprint burndown signalling work stuck in progress",
+   "difficulty": "easy",
+   "question": "Midway through a two-week sprint, the burndown chart has stayed flat for five days, yet the team says everyone is busy. What does this most likely mean?",
+   "options": [
+    "The team underestimated its total capacity for the sprint",
+    "The chart is broken and should be ignored until the sprint ends",
+    "Lots of work is started but not finished, such as stories stuck in review or testing",
+    "The sprint has too few stories and the team needs more work"
+   ],
+   "rationales": [
+    "Underestimating capacity would make the line drop faster, not stay flat.",
+    "Assuming the tool is broken skips a real warning sign.",
+    "Correct: busy people plus no completed items points to work stuck in progress.",
+    "Too little work would make the line drop quickly to zero, not stay flat."
+   ],
+   "answer": 2,
+   "explanation": "A burndown only drops when work is completed. A flat line with a busy team usually means many items are in progress but none finished, often stuck in code review, testing or waiting on dependencies. The fix is to limit work in progress and swarm to finish items.",
+   "interview_tip": "Agile basics come up in execution rounds. Explaining what the chart measures and what you'd do about it shows practical delivery experience."
+  },
+  {
+   "id": "2026-12-12-19",
+   "topic": "Behavioural",
+   "concept": "Resisting pressure to clone a competitor's launch without evidence",
+   "difficulty": "hard",
+   "question": "A competitor launches a social feed and gets press coverage. Your VP wants a 'feed like theirs' on your roadmap this quarter, displacing a retention project with strong evidence. What's the best response?",
+   "options": [
+    "Add the feed immediately, since the VP sets priorities",
+    "Refuse, explaining that copying competitors is always a bad strategy",
+    "Agree on what would prove the feed matters, like your users' needs or the competitor's real traction, run a cheap test, and show the trade-off against the retention project",
+    "Quietly keep building the retention project and revisit the feed next quarter"
+   ],
+   "rationales": [
+    "Complying without question may swap a proven project for an unproven copy.",
+    "Saying no on principle dismisses a legitimate concern and damages trust.",
+    "Correct: it turns the concern into a testable question and makes the trade-off explicit.",
+    "Ignoring the VP's request is a lack of transparency that will backfire."
+   ],
+   "answer": 2,
+   "explanation": "A strong PM takes the competitive concern seriously without reacting to press coverage alone. Defining what evidence would justify the feed, testing cheaply and making the trade-off visible lets the VP decide with facts. It keeps the relationship collaborative while protecting a proven project.",
+   "interview_tip": "Behavioural interviewers look for 'disagree with data, not opinion'. Show you respected the concern, proposed a quick test, and let the evidence and trade-off drive the decision."
+  },
+  {
+   "id": "2026-12-12-20",
+   "topic": "Behavioural",
+   "concept": "Running a joint loss review with sales after losing a major deal",
+   "difficulty": "hard",
+   "question": "Your company loses its biggest deal of the year to a competitor. Sales leadership blames 'missing features'; your team thinks sales misread the buyer. What should you do?",
+   "options": [
+    "Build the features sales listed, so this doesn't happen again",
+    "Move on, since one lost deal isn't enough data to act on",
+    "Send leadership your analysis showing sales mishandled the deal",
+    "Run a joint loss review with sales, including a call with the buyer, to find out why you actually lost and agree on actions"
+   ],
+   "rationales": [
+    "Building features on one side's guess may solve the wrong problem.",
+    "A major loss is worth learning from, especially if patterns repeat.",
+    "Blaming sales in front of leadership damages the partnership and may be wrong.",
+    "Correct: it gets the buyer's real reasons and makes the fix a shared one."
+   ],
+   "answer": 3,
+   "explanation": "Both sides are guessing. A joint review that includes the buyer's own reasons replaces blame with facts and builds shared ownership of what to change. The result might be product gaps, positioning or sales process, and both teams will trust the conclusion.",
+   "interview_tip": "Interviewers want to see you look for the truth across teams instead of defending your own. Describing a blameless, customer-informed review signals strong cross-functional leadership."
+  },
+  {
+   "id": "2026-12-12-21",
+   "topic": "Behavioural",
+   "concept": "Auditing your calendar to protect time for highest-leverage work",
+   "difficulty": "medium",
+   "question": "You're a PM spending 32 hours a week in meetings, and strategy docs and customer calls keep slipping. What's the best first step?",
+   "options": [
+    "Ask your manager to reduce your scope of responsibilities",
+    "Work evenings to catch up on writing and research",
+    "Review every recurring meeting, then drop, delegate or shorten those where you aren't needed, and block time for top-priority work",
+    "Decline all new meeting invites for the next month"
+   ],
+   "rationales": [
+    "Reducing scope may be needed later, but try fixing your own time use first.",
+    "Working evenings isn't sustainable and doesn't solve the cause.",
+    "Correct: it removes low-value meetings and protects time for high-value work.",
+    "Declining everything is blunt and may miss important new conversations."
+   ],
+   "answer": 2,
+   "explanation": "Overload usually comes from meetings that have outlived their purpose or don't need you. Reviewing each one, then deciding to drop, delegate, shorten or keep it, frees time for strategy and customers, and protecting that time with blocks keeps it free. It fixes the system rather than adding hours.",
+   "interview_tip": "Prioritising your own time is a common behavioural theme. A strong answer shows clear criteria for what you dropped and the result it produced."
+  },
+  {
+   "id": "2026-12-12-22",
+   "topic": "AI Product",
+   "concept": "Recommendation explanations ('because you watched X') to build trust and control",
+   "difficulty": "easy",
+   "question": "Users of a streaming app say recommendations feel 'random'. Which change most directly increases trust in them?",
+   "options": [
+    "Show a short reason with each row, such as 'Because you watched X'",
+    "Increase how often the recommendation model is retrained",
+    "Remove recommendations and show only trending titles",
+    "Show more recommendations on the home screen"
+   ],
+   "rationales": [
+    "Correct: a visible reason makes suggestions understandable and easier to trust.",
+    "Retraining might improve accuracy, but users still won't know why items appear.",
+    "Trending titles drop personalization altogether, which is a step backwards.",
+    "More recommendations of the same kind can feel even more random."
+   ],
+   "answer": 0,
+   "explanation": "When people can see why something was suggested, the suggestion feels less random, and they learn how their actions shape the feed. Reasons also open a path to control, like removing a title that skews suggestions. Explanations build trust even if the model doesn't change.",
+   "interview_tip": "AI product questions often test trust and transparency. Linking explanations to user control shows you think about both understanding and agency."
+  },
+  {
+   "id": "2026-12-12-23",
+   "topic": "AI Product",
+   "concept": "Canary tokens in the system prompt to detect prompt leakage",
+   "difficulty": "medium",
+   "question": "Your AI assistant's system prompt contains proprietary instructions. You want to know quickly if users manage to get the model to reveal it. What's a practical detection method?",
+   "options": [
+    "Make the system prompt shorter so there's less to leak",
+    "Review a random sample of conversations each month",
+    "Put a unique random string in the system prompt and flag any response that contains it",
+    "Tell the model in the prompt never to reveal its instructions"
+   ],
+   "rationales": [
+    "A shorter prompt reduces what leaks but doesn't detect leaking at all.",
+    "Monthly sampling is slow and would likely miss rare leaks.",
+    "Correct: an output check for a unique string detects leaks reliably and automatically.",
+    "Instructions help but can be bypassed by clever prompts, and they don't tell you when a leak happens."
+   ],
+   "answer": 2,
+   "explanation": "A canary token is a random string that would never appear in a normal reply. Checking each output for it catches leaks automatically and in real time, so you can block the reply and study the attack. Instructions alone can be bypassed, so detection adds a second layer.",
+   "interview_tip": "Security questions for AI PMs reward layered defences. Pairing prevention (instructions, keeping secrets out of prompts) with detection signals mature thinking."
+  },
+  {
+   "id": "2026-12-12-24",
+   "topic": "AI Product",
+   "concept": "Averaging a user's item embeddings blurs multiple distinct interests",
+   "difficulty": "hard",
+   "question": "A recommender represents each user as the average of the embeddings of items they've liked. A user who loves both cooking videos and heavy-metal music gets bland, generic suggestions that fit neither. What's the best fix?",
+   "options": [
+    "Train a larger embedding model with more dimensions",
+    "Represent the user with several interest vectors, such as clusters of their history, and retrieve for each one",
+    "Weight recent items more heavily in the average",
+    "Ask the user to choose one main interest during onboarding"
+   ],
+   "rationales": [
+    "More dimensions don't stop an average from landing between two interests.",
+    "Correct: separate interest vectors preserve each taste instead of blending them.",
+    "Recency weighting changes the balance but still produces one blended point.",
+    "Forcing one interest ignores how people actually have several tastes."
+   ],
+   "answer": 1,
+   "explanation": "Averaging two distant interests lands in between them, close to neither. Using several vectors per user, one per interest cluster, keeps each taste distinct and lets the system retrieve good items for each, then blend them. This is the multi-interest approach used by large recommenders.",
+   "interview_tip": "Interviewers like candidates who can explain a model failure in plain terms. Showing why the average fails and how multi-interest retrieval fixes it shows strong ML intuition."
+  },
+  {
+   "id": "2026-12-12-25",
+   "topic": "AI Product",
+   "concept": "Showing several AI variants side by side for subjective creative tasks",
+   "difficulty": "medium",
+   "question": "An AI tool writes Instagram captions for small businesses. Users often regenerate 4-5 times before they're happy, and many give up. What design change best helps?",
+   "options": [
+    "Add a longer form asking users for more details up front",
+    "Show three distinct caption options at once so users can pick or combine",
+    "Limit regenerations to save inference costs",
+    "Lower the temperature so captions are more consistent"
+   ],
+   "rationales": [
+    "Long forms add friction before users see any value.",
+    "Correct: side-by-side options fit subjective tasks and cut repeated regenerations.",
+    "Limiting regeneration saves money but makes the frustration worse.",
+    "Lower temperature makes outputs more similar, which hurts a task where users want variety."
+   ],
+   "answer": 1,
+   "explanation": "Taste is subjective, and users often recognize what they want when they see it. Showing several different options at once turns repeated regeneration into one choice and helps users steer. A small extra generation cost per request is worth it if it saves several regenerations and stops users giving up.",
+   "interview_tip": "AI UX questions test whether you design for how users judge outputs. Tie your answer to a metric, such as regenerations per accepted caption or drop-off."
+  },
+  {
+   "id": "2026-12-12-26",
+   "topic": "AI Product",
+   "concept": "Detecting agent loops by repeated identical tool calls",
+   "difficulty": "medium",
+   "question": "Your coding agent sometimes keeps running the same failing test command again and again until it hits its step limit, burning cost. What's the best product fix?",
+   "options": [
+    "Switch to a larger model for all agent tasks",
+    "Lower the temperature so the agent behaves more consistently",
+    "Raise the step limit so the agent has more chances to succeed",
+    "Detect repeated identical actions, then make the agent change approach or stop and report what it's stuck on"
+   ],
+   "rationales": [
+    "A larger model costs more and may still loop.",
+    "Lower temperature can make repetition even more likely.",
+    "A higher limit just makes loops more expensive.",
+    "Correct: it catches loops early and turns them into a change of approach or a clear report."
+   ],
+   "answer": 3,
+   "explanation": "Repeating the same action with the same result is a clear loop signal. Detecting it early lets the agent try something different or stop and explain the blocker to the user, saving cost and giving useful information instead of a silent failure. Step limits are a backstop, not a diagnosis.",
+   "interview_tip": "Agent reliability questions reward specific guardrails. Naming the signal, the response, and how you'd measure loops per task shows practical agent experience."
+  },
+  {
+   "id": "2026-12-12-27",
+   "topic": "Technology",
+   "concept": "Orders of magnitude: memory vs SSD vs cross-region network latency",
+   "difficulty": "easy",
+   "question": "An engineer says a feature is slow because each request makes a call to a database in another continent. Roughly how do these latencies compare: reading from memory, reading from a local SSD, and a cross-continent network round trip?",
+   "options": [
+    "SSD is slowest, followed by the network, then memory",
+    "Memory and SSD take milliseconds, and network takes seconds",
+    "Memory takes about 100 nanoseconds, SSD about 100 microseconds, cross-continent about 100+ milliseconds",
+    "All three take about the same time on modern hardware"
+   ],
+   "rationales": [
+    "A cross-continent network trip is far slower than an SSD read.",
+    "These figures are far too slow for memory and SSD.",
+    "Correct: each tier is roughly a thousand times slower than the one before.",
+    "They differ by about a million times between memory and the network."
+   ],
+   "answer": 2,
+   "explanation": "Each step is roughly a thousand times slower: memory in about 100 nanoseconds, SSD in about 100 microseconds, and a cross-continent round trip in about 100-200 milliseconds, limited by the speed of light. That's why moving data closer to users, or caching it, is often the biggest speed win.",
+   "interview_tip": "PMs don't need exact numbers but should know the relative scale. It helps you judge when caching or moving data closer to users will make a big difference."
+  },
+  {
+   "id": "2026-12-12-28",
+   "topic": "Technology",
+   "concept": "Active-active vs active-passive multi-region deployment",
+   "difficulty": "medium",
+   "question": "Your payments product needs to survive a full cloud-region outage. Engineering proposes either an active-passive setup (a standby region takes over) or active-active (both regions serve traffic). What's the key trade-off?",
+   "options": [
+    "Active-active gives faster failover and uses both regions, but keeping data consistent across regions is much harder",
+    "There's no real difference; both recover in the same time",
+    "Active-active is always cheaper because the load is split",
+    "Active-passive is faster for users everywhere because traffic goes to one region"
+   ],
+   "rationales": [
+    "Correct: faster recovery and better use of capacity, at the cost of harder consistency.",
+    "Failover times differ significantly between the two approaches.",
+    "Running both regions fully usually costs more, not less.",
+    "Sending all traffic to one region makes users far from it slower, not faster."
+   ],
+   "answer": 0,
+   "explanation": "Active-active serves users from both regions, so a region failure causes little or no downtime, but writes must be kept in sync across regions, which is hard for something like balances. Active-passive is simpler and keeps data in one place, but failover takes longer and the standby may lag. The right choice depends on your recovery targets and data needs.",
+   "interview_tip": "System-design questions test whether you link architecture to business needs. Tie the choice to recovery time, data consistency and cost."
+  },
+  {
+   "id": "2026-12-12-29",
+   "topic": "Growth",
+   "concept": "Lifetime vs monthly-resetting free limits in freemium",
+   "difficulty": "medium",
+   "question": "A freemium PDF editor gives free users 5 exports per month. Most free users export 1-2 files a month and rarely hit the limit, so few upgrade. What change best increases upgrades while keeping new users engaged?",
+   "options": [
+    "Replace the monthly limit with a lifetime allowance, such as 10 free exports in total, after which regular users must upgrade",
+    "Show an upgrade pop-up every time a free user opens the app",
+    "Raise the monthly limit to 20 exports to build goodwill",
+    "Remove the free plan and require payment from day one"
+   ],
+   "rationales": [
+    "Correct: it gives a real taste but makes regular users reach the upgrade point.",
+    "Constant pop-ups annoy users without giving them a real reason to pay.",
+    "A higher limit makes the problem worse since even fewer users hit it.",
+    "Removing free access cuts off trial and acquisition before users see value."
+   ],
+   "answer": 0,
+   "explanation": "A monthly limit that most users never reach gives them no reason to pay. A lifetime allowance still lets new users experience value, but anyone who keeps using the product eventually hits the limit, at a moment when they already rely on it. The limit should match how often people actually use the product.",
+   "interview_tip": "Monetization questions reward matching the free limit to usage frequency. Show that you know where real users sit relative to the limit."
+  },
+  {
+   "id": "2026-12-12-30",
+   "topic": "Current Events",
+   "concept": "Reserving day-long persistent mode for hard tasks where extra compute pays off (GPT-6.3 Astra, Dec 2026)",
+   "difficulty": "medium",
+   "question": "On 11 December 2026, OpenAI launched GPT-6.3 Astra with a 'persistent mode' in Codex and the API that can work on one request for hours or over a day. OpenAI's tests showed big gains on open math research problems, but Artificial Analysis found it cost about 3x more than Max effort and didn't improve its general intelligence score. How should a PM use it?",
+   "options": [
+    "Avoid it entirely, since independent testing showed it doesn't help",
+    "Use it only for hard, long-horizon tasks where the extra results are worth the cost and wait, and keep normal effort as the default",
+    "Use it only for short chat replies, where the extra time isn't noticed",
+    "Turn it on for every request, since more thinking time is always better"
+   ],
+   "rationales": [
+    "Ignoring it misses real gains on the hardest tasks.",
+    "Correct: reserve it for tasks where the extra time clearly helps.",
+    "Short replies are exactly where hours-long runs add the least value.",
+    "General tests showed no improvement at triple the cost, so a default would waste money and time."
+   ],
+   "answer": 1,
+   "explanation": "The evidence points both ways: large gains on hard research and engineering tasks, but no gain on a general benchmark at about three times the cost. So persistent mode pays off for selected tasks, not as a default. Matching compute to task difficulty keeps costs and wait times under control.",
+   "interview_tip": "News-based AI questions test whether you weigh capability against cost and latency. Strong answers base the decision on evidence and specify when to use the feature.",
+   "source": "https://the-decoder.com/openai-launches-gpt-6-3-astra-with-direct-audio-video-processing-and-a-day-long-persistent-mode/"
+  }
+ ]
+}
