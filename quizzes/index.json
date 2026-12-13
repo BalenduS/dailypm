@@ -1,6 +1,11 @@
 {
  "quizzes": [
   {
+   "date": "2026-12-13",
+   "theme": "Honest signals: AI referrals, ad blindness and hidden costs",
+   "count": 30
+  },
+  {
    "date": "2026-12-12",
    "theme": "Playing the long game: persistent agents, wave migrations and cluster maths",
    "count": 30

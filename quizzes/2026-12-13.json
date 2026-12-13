@@ -1,0 +1,668 @@
+{
+ "date": "2026-12-13",
+ "theme": "Honest signals: AI referrals, ad blindness and hidden costs",
+ "questions": [
+  {
+   "id": "2026-12-13-01",
+   "topic": "Product Sense",
+   "concept": "Live machine status and cycle-done alerts for shared hostel laundry rooms",
+   "difficulty": "hard",
+   "question": "You're a PM for a facilities app used by large university hostels in India. Students rate laundry as their top complaint. Research shows 20 machines per 400 students. Students walk down three floors to find every machine busy, and many finished loads sit in machines for an hour because owners forget them. Leadership suggests buying more machines. What should you build first?",
+   "options": [
+    "Live machine status in the app, a cycle-done alert to the owner, and a short pickup window before others may unload",
+    "A request form so hostel wardens can justify a budget for ten more machines next year",
+    "A slot-booking calendar that lets students reserve a machine up to a week in advance",
+    "A rating feature that lets students flag machines that are broken or dirty"
+   ],
+   "rationales": [
+    "Correct: it targets both observed causes (blind trips and idle finished loads) and raises usable capacity immediately.",
+    "More machines is expensive and slow, and if an hour of idle time per load persists, capacity is still wasted.",
+    "Advance booking adds planning overhead and no-shows still leave machines idle; it doesn't address finished loads blocking machines.",
+    "Broken-machine reports are useful but research points to busy and blocked machines, not broken ones."
+   ],
+   "answer": 0,
+   "explanation": "The pain is wasted trips and machines blocked by finished loads, not raw capacity. Live status removes blind trips, and a done-alert plus a fair pickup window frees idle machines, raising effective capacity without new hardware. Fixing utilisation first is cheaper and tells you whether more machines are truly needed.",
+   "interview_tip": "Interviewers like candidates who separate capacity problems from utilisation problems. Quantify how much capacity is lost to idle time before agreeing to the expensive fix."
+  },
+  {
+   "id": "2026-12-13-02",
+   "topic": "Product Sense",
+   "concept": "Live boarding-point tracking for intercity private bus pickups",
+   "difficulty": "hard",
+   "question": "You're a PM at an Indian bus-ticketing app. Night sleeper buses pick passengers up at roadside points across a city. Top complaints: 'missed my bus' and 'waited 50 minutes at the wrong spot'. Data shows buses often run late and boarding points are informal landmarks. Which solution best addresses the core problem?",
+   "options": [
+    "Show the bus's live location and ETA to the boarding point, plus a landmark photo and the conductor's number, starting an hour before pickup",
+    "Refund the fare automatically to any passenger who reports missing the bus",
+    "Send an SMS reminder 24 hours before departure with the scheduled pickup time",
+    "Add a feature to rate operators on punctuality so travellers can pick more reliable buses"
+   ],
+   "rationales": [
+    "Correct: it solves both causes in the research (unpredictable timing and ambiguous location) at the moment of need.",
+    "Refunds compensate after the failure but the traveller still misses the trip, and they invite abuse.",
+    "A reminder of the scheduled time is the wrong data when buses run late, and it doesn't help find the spot.",
+    "Ratings help future choices but do nothing for tonight's late bus or confusing pickup spot."
+   ],
+   "answer": 0,
+   "explanation": "The core pain is uncertainty about where exactly to stand and when the bus will really arrive. Live ETA handles lateness, the landmark photo handles the informal location, and a direct contact covers last-minute changes. It reduces both missed buses and long waits at the moment the user needs it.",
+   "interview_tip": "Strong product-sense answers tie each part of the solution to a specific root cause from the research. Name the causes first, then show the solution covers each one."
+  },
+  {
+   "id": "2026-12-13-03",
+   "topic": "Product Sense",
+   "concept": "Showing nearby mandi prices before farmers transport produce",
+   "difficulty": "medium",
+   "question": "You're building an app for small farmers in Maharashtra. Farmers say they often take a tractor-load of onions to the nearest mandi only to find prices crashed that morning, and can't afford to haul it elsewhere. Which feature matters most?",
+   "options": [
+    "Today's prices and arrival volumes at nearby mandis, with net earnings after transport cost, shown before the farmer loads the truck",
+    "Crop advisory videos on which varieties fetch the best prices",
+    "Weekly price trend charts for each crop over the last five years",
+    "A marketplace where farmers can list produce for buyers anywhere in India"
+   ],
+   "rationales": [
+    "Correct: it supports the specific, time-sensitive decision before transport and accounts for the real trade-off of hauling cost.",
+    "Variety advice is a separate, seasonal decision and doesn't prevent today's price shock.",
+    "Historical trends help long-term planning but don't tell a farmer where to go this morning.",
+    "A national marketplace is a big behaviour and logistics change; it doesn't help the farmer's immediate choice of mandi."
+   ],
+   "answer": 0,
+   "explanation": "The decision that goes wrong is which mandi to take a load to, today. Showing same-day prices and arrivals at several nearby mandis, net of transport, supports exactly that decision before the costly, irreversible step of hauling. Designing around the decision point beats giving more general information.",
+   "interview_tip": "Identify the moment where the user makes a costly, hard-to-reverse decision and design for it. Interviewers reward candidates who anchor on that moment instead of adding generic information."
+  },
+  {
+   "id": "2026-12-13-04",
+   "topic": "Product Sense",
+   "concept": "Standardised line-item quote format to compare home-renovation contractors",
+   "difficulty": "medium",
+   "question": "You run a home-renovation marketplace. Homeowners get three contractor quotes but say they 'can't compare them': one is a lump sum, one lists materials only, one excludes debris removal. Many abandon the decision. What should you build?",
+   "options": [
+    "Sort quotes by lowest total price so homeowners see the cheapest first",
+    "A required quote template with standard line items (labour, materials by grade, removal, timeline), so quotes appear side by side and gaps are flagged",
+    "A chat feature so homeowners can ask each contractor follow-up questions",
+    "Contractor star ratings next to each quote"
+   ],
+   "rationales": [
+    "Sorting by total rewards whoever leaves the most out, making the comparison problem worse.",
+    "Correct: it fixes the root cause by making quotes structurally comparable and showing what each excludes.",
+    "Chat lets homeowners dig, but puts the work on them across three contractors; most will still give up.",
+    "Ratings signal quality but don't explain why quoted prices differ."
+   ],
+   "answer": 1,
+   "explanation": "Quotes aren't comparable because they use different structures and scopes. A shared template makes like-for-like comparison possible and exposes missing items, which removes the confusion causing drop-off. It also helps fair contractors who quote everything up front.",
+   "interview_tip": "When users say they can't decide, check whether options are actually comparable. Making options comparable is often a stronger answer than adding more information."
+  },
+  {
+   "id": "2026-12-13-05",
+   "topic": "Metrics",
+   "concept": "Colour-inaccurate product images raising 'looks different' returns",
+   "difficulty": "hard",
+   "question": "A fashion marketplace's return rate for kurtas rose from 14% to 21% over six weeks. Other categories are flat. Return reasons show the jump is almost entirely 'colour looks different from photos'. Sizes, prices and sellers are unchanged. What's the most likely cause to investigate first?",
+   "options": [
+    "A new courier partner damaging packages in transit",
+    "A competitor offering a better return policy",
+    "Festive-season shoppers being more likely to return items",
+    "A recent change in how kurta photos are shot or edited, such as a new studio or brighter auto-enhancement"
+   ],
+   "rationales": [
+    "Transit damage would show as 'damaged' returns and would hit other categories using the same courier.",
+    "A rival's policy wouldn't change why your customers say colour is wrong.",
+    "Seasonal shoppers would raise returns across categories and reasons, not only colour complaints for kurtas.",
+    "Correct: it explains the single category, the specific 'colour' reason and the timing."
+   ],
+   "answer": 3,
+   "explanation": "The signal is narrow: one category, one return reason, a recent start date. 'Colour looks different' points at the product images themselves. A change to photo production or an automatic enhancement filter fits all three facts, so check when imaging changed for that category.",
+   "interview_tip": "In root-cause questions, use every clue: which segment, which reason, which time. Strong candidates rule hypotheses in or out by checking whether they explain all the facts."
+  },
+  {
+   "id": "2026-12-13-06",
+   "topic": "Metrics",
+   "concept": "Cumulative revenue per original cohort member for LTV curves",
+   "difficulty": "medium",
+   "question": "A January cohort of 10,000 subscribers has generated ₹30 lakh in cumulative revenue after six months. 2,000 are still active. You want a six-month LTV figure to compare against acquisition cost. Which number should you use?",
+   "options": [
+    "₹500 — monthly revenue per original user",
+    "₹3,000 — revenue per active user projected to 12 months",
+    "₹300 — cumulative revenue divided by all 10,000 users who started",
+    "₹1,500 — revenue divided by the 2,000 users still active"
+   ],
+   "rationales": [
+    "₹500 is ₹30 lakh divided by six months and by 1,000, a mixed-up calculation, not per-user lifetime value.",
+    "Projecting survivors' revenue forward double-counts the bias and isn't a six-month figure.",
+    "Correct: it matches the denominator to who you paid to acquire.",
+    "Dividing by survivors ignores churned users you still paid to acquire, inflating LTV."
+   ],
+   "answer": 2,
+   "explanation": "CAC is paid for every acquired user, including the ones who churned. So LTV must be revenue per original cohort member: ₹30,00,000 / 10,000 = ₹300. Dividing by survivors overstates value five-fold.",
+   "interview_tip": "Interviewers check that your denominators match the decision. Say out loud who the metric is 'per' and why that matches the cost you're comparing against."
+  },
+  {
+   "id": "2026-12-13-07",
+   "topic": "Metrics",
+   "concept": "North Star for an identity-verification (KYC) API provider",
+   "difficulty": "easy",
+   "question": "You're the PM for a B2B API that fintechs call to verify customers' identity documents during onboarding. Which is the best North Star metric?",
+   "options": [
+    "Average API response time",
+    "Number of fintech customers signed",
+    "Number of API calls per month",
+    "Number of verifications successfully completed per month"
+   ],
+   "rationales": [
+    "Latency matters but is a health or guardrail metric, not the measure of value.",
+    "Customer count misses how much value each customer gets and can grow while usage stalls.",
+    "Calls include retries and failures, so they can rise when the product is worse.",
+    "Correct: it measures delivered value, grows with customers' success and links to revenue."
+   ],
+   "answer": 3,
+   "explanation": "Customers get value when a real person is verified so onboarding can continue. Successful verifications capture value to customers, scale with their growth and track revenue. Raw calls include retries and failures, which aren't value.",
+   "interview_tip": "A good North Star measures value delivered, not activity. Explain why the obvious usage count can mislead."
+  },
+  {
+   "id": "2026-12-13-08",
+   "topic": "Metrics",
+   "concept": "Average revenue per daily active user (ARPDAU) calculation",
+   "difficulty": "easy",
+   "question": "A mobile game earns ₹18 lakh per day from ads and in-app purchases. It has 6 lakh daily active users, 24 lakh monthly active users and 60,000 daily paying users. What is its ARPDAU?",
+   "options": [
+    "₹1.50",
+    "₹0.75",
+    "₹30",
+    "₹3"
+   ],
+   "rationales": [
+    "₹1.50 halves the right answer with no basis.",
+    "₹0.75 divides daily revenue by MAU, mixing a daily numerator with a monthly denominator.",
+    "₹30 divides by paying users, which is ARPPU, not ARPDAU.",
+    "Correct: daily revenue divided by daily active users."
+   ],
+   "answer": 3,
+   "explanation": "ARPDAU = daily revenue / DAU = ₹18,00,000 / 6,00,000 = ₹3. Games use it to compare monetisation across days and versions, combined with retention to estimate lifetime value.",
+   "interview_tip": "Expect to be asked about monetisation ratios. Name the numerator and denominator and keep the time windows the same."
+  },
+  {
+   "id": "2026-12-13-09",
+   "topic": "Experimentation",
+   "concept": "Long-running cohort to measure ad blindness from higher ad load",
+   "difficulty": "medium",
+   "question": "A 2-week test of showing one extra ad per 10 feed posts shows +6% ad revenue and no drop in sessions. Leadership wants to ship. What concern should you raise first?",
+   "options": [
+    "Ad revenue isn't a valid metric for a feed experiment",
+    "Users may learn to ignore ads and slowly use the app less, effects that a 2-week test can't show; keep a long-running holdout to measure them",
+    "The sample may be too large, making small effects falsely significant",
+    "The test should have run on 50% of users instead of 5%"
+   ],
+   "rationales": [
+    "Ad revenue is a central metric here; the problem is its time horizon, not validity.",
+    "Correct: the key risk is slow user learning and engagement decay invisible in a short test.",
+    "Large samples detect small true effects; they don't make effects fake.",
+    "Allocation size affects power, not whether you can see effects that take months to appear."
+   ],
+   "answer": 1,
+   "explanation": "Higher ad load often looks good short-term because users haven't adapted yet. Over months, click rates on ads can decay and engagement can erode slowly. A long-running holdout at the old ad load measures the true long-term trade-off before it's locked in.",
+   "interview_tip": "For ads and notifications, interviewers expect you to discuss short-term gain versus long-term user learning. Propose a long-term holdout as the way to measure it."
+  },
+  {
+   "id": "2026-12-13-10",
+   "topic": "Experimentation",
+   "concept": "Overlapping confidence intervals don't imply a non-significant difference",
+   "difficulty": "medium",
+   "question": "Control conversion is 10.0% (95% CI 9.6%-10.4%). Treatment is 10.6% (95% CI 10.2%-11.0%). An analyst says 'the intervals overlap, so the difference isn't significant'. What's the right response?",
+   "options": [
+    "Disagree: the treatment CI is higher, so the result is always significant",
+    "Agree: overlapping intervals mean the difference is not significant",
+    "Disagree: test the difference directly; here its CI is roughly +0.03 to +1.17 points, which excludes zero",
+    "Agree, and extend the test until the intervals stop overlapping"
+   ],
+   "rationales": [
+    "Non-overlap or a higher point estimate isn't how significance is judged; you must test the difference.",
+    "Overlap is a too-strict test; it misses many real differences.",
+    "Correct: computing the CI of the difference is the right test, and it excludes zero here.",
+    "Extending the test based on a wrong rule wastes time and risks peeking problems."
+   ],
+   "answer": 2,
+   "explanation": "The standard error of a difference is smaller than the sum of the two standard errors, so intervals can overlap even when the difference is significant. Each SE is about 0.2 points; the difference's SE is about 0.29, so 0.6 ± 0.57 excludes zero. Always build the interval for the difference itself.",
+   "interview_tip": "Interviewers use this to check stats fluency. Say you'd compute the interval for the difference, not compare two separate intervals."
+  },
+  {
+   "id": "2026-12-13-11",
+   "topic": "Estimation",
+   "concept": "Annual toothpaste tubes sold in India",
+   "difficulty": "easy",
+   "question": "Estimate annual toothpaste sales in India in 100g-tube equivalents. Assume 1.4 billion people, 80% use toothpaste, an average household of 4, and one 100g tube per household per month.",
+   "options": [
+    "About 1.1 billion tubes",
+    "About 340 million tubes",
+    "About 13 billion tubes",
+    "About 3.4 billion tubes"
+   ],
+   "rationales": [
+    "1.1B confuses the number of users with tubes sold.",
+    "340M is off by 10x, roughly one tube per household per year.",
+    "13B assumes one tube per person per month, ignoring household sharing.",
+    "Correct: 1.12B users / 4 per household × 12 tubes a year ≈ 3.4B."
+   ],
+   "answer": 3,
+   "explanation": "Users = 1.4B × 0.8 = 1.12B. Households = 1.12B / 4 = 280M. Tubes = 280M × 12 = 3.36B, about 3.4 billion. Stating the household unit clearly is what makes the estimate easy to check.",
+   "interview_tip": "Pick the unit that drives buying (household, not person) and state it. Interviewers care about clean structure and sanity checks more than the exact number."
+  },
+  {
+   "id": "2026-12-13-12",
+   "topic": "Estimation",
+   "concept": "Peak concurrent users for a live-TV quiz companion app",
+   "difficulty": "medium",
+   "question": "A live TV quiz show has 50 million viewers. You estimate 60% own smartphones, 20% of those play along in the companion app, and 80% of players are online at the same time during the peak question. How many peak concurrent users should the backend be sized for (before safety margin)?",
+   "options": [
+    "About 6 million",
+    "About 1.2 million",
+    "About 4.8 million",
+    "About 30 million"
+   ],
+   "rationales": [
+    "6M stops before applying the 80% concurrency factor.",
+    "1.2M applies an extra factor of 0.25 that isn't in the assumptions.",
+    "Correct: multiply viewers by smartphone share, play-along rate and peak concurrency.",
+    "30M counts every smartphone owner as a player."
+   ],
+   "answer": 2,
+   "explanation": "Concurrent = 50M × 0.6 × 0.2 × 0.8 = 4.8M. You would then add headroom (often 1.5-2x) because live events produce synchronised spikes and retries.",
+   "interview_tip": "For capacity estimates, chain the filters clearly and then mention a safety margin for spikes. That shows you think like someone who will be paged if it breaks."
+  },
+  {
+   "id": "2026-12-13-13",
+   "topic": "Strategy",
+   "concept": "Take-or-pay compute commitments vs on-demand flexibility for an AI startup",
+   "difficulty": "medium",
+   "question": "Your AI startup can sign a 2-year committed GPU contract at 45% below on-demand rates, but you pay for the full capacity whether you use it or not. Usage is growing fast but is hard to forecast. What's the soundest approach?",
+   "options": [
+    "Commit to the average of the best and worst forecasts",
+    "Commit only to a baseline you're very confident of using, and buy demand above it on-demand",
+    "Stay fully on-demand because commitments are always risky",
+    "Commit to your highest forecast to lock in the largest discount"
+   ],
+   "rationales": [
+    "An average still risks heavy waste in the downside case and isn't tied to what you're confident of.",
+    "Correct: it captures savings on predictable load while keeping flexibility for uncertain demand.",
+    "Fully on-demand gives up a large saving on load you're sure to use.",
+    "If growth falls short, you pay for unused capacity, and the discount can turn into a loss."
+   ],
+   "answer": 1,
+   "explanation": "Committed capacity is cheap only if used. Committing to a confident floor captures most of the discount on steady load, while on-demand covers uncertain growth. This limits the downside of paying for idle capacity if growth or prices change.",
+   "interview_tip": "Strategy interviewers like to see risk-based reasoning. Frame commitments as covering the predictable floor and flexibility as covering uncertainty."
+  },
+  {
+   "id": "2026-12-13-14",
+   "topic": "Strategy",
+   "concept": "Offering seller fulfilment services to control delivery quality and lift take rate",
+   "difficulty": "hard",
+   "question": "Your marketplace lets sellers ship themselves. Delivery speed varies widely, and late deliveries are the top reason buyers don't return. You're considering offering a paid warehousing-and-delivery service to sellers. What's the strongest strategic case for it?",
+   "options": [
+    "It guarantees sellers can't list on other marketplaces",
+    "It removes all operational costs from the marketplace",
+    "It lets you control the buyer experience and earn more per order, and you can reward fulfilled listings in ranking",
+    "It lets you stop recruiting new sellers because existing ones will sell more"
+   ],
+   "rationales": [
+    "Fulfilment doesn't legally block multi-homing; at most it raises switching costs.",
+    "Running warehouses adds large operational costs rather than removing them.",
+    "Correct: it fixes the key quality problem, adds revenue per order and creates an incentive for sellers to join.",
+    "Seller recruitment still matters for selection; fulfilment doesn't replace it."
+   ],
+   "answer": 2,
+   "explanation": "Fulfilment services turn delivery quality, the main driver of buyer return visits, into something you control. They add service revenue on top of commission, and faster delivery badges improve conversion for sellers who opt in. The trade-off is heavy fixed costs and operational complexity.",
+   "interview_tip": "When discussing vertical integration, name the specific problem it fixes and the cost it adds. Interviewers want both sides, not just the upside."
+  },
+  {
+   "id": "2026-12-13-15",
+   "topic": "Strategy",
+   "concept": "Stable API terms to keep third-party developers investing in a platform",
+   "difficulty": "medium",
+   "question": "Your platform's public API is used by thousands of third-party apps. An exec proposes suddenly restricting key endpoints so you can launch your own competing features. What's the main long-term strategic risk?",
+   "options": [
+    "Regulators will force you to keep the API unchanged forever",
+    "Users will immediately switch to a competing platform",
+    "Developers lose trust that the platform's rules are stable and stop investing in it, weakening the ecosystem that makes it valuable",
+    "Engineering cost of changing the API"
+   ],
+   "rationales": [
+    "Regulatory action is possible but uncertain; it isn't the main strategic risk.",
+    "Users rarely leave instantly; the damage shows up slowly as fewer and worse third-party apps.",
+    "Correct: developer confidence is the asset at risk, and once lost it's slow to rebuild.",
+    "The change itself may be cheap; the real cost is to ecosystem trust."
+   ],
+   "answer": 2,
+   "explanation": "A platform's value depends on others building on it. Sudden, self-serving rule changes tell every developer that their investment can be taken away, so fewer build new things. Platforms that change terms usually give notice, migration paths and clear reasons to keep trust.",
+   "interview_tip": "Platform questions test whether you value the ecosystem as a strategic asset. Mention notice periods and migration paths as ways to change terms responsibly."
+  },
+  {
+   "id": "2026-12-13-16",
+   "topic": "Execution",
+   "concept": "Planning a launch around app-store review slowdowns in the holiday period",
+   "difficulty": "easy",
+   "question": "Your mobile team plans to submit a major release on December 22 for a January 2 launch. What's the main execution risk to plan for?",
+   "options": [
+    "App stores reject all submissions in late December",
+    "Holiday traffic makes A/B tests invalid",
+    "App-store review can be slower and the team thinner over the holidays, so submit earlier and keep the feature behind a server-side flag",
+    "Users don't download updates in December"
+   ],
+   "rationales": [
+    "Stores don't reject all submissions; reviews may just be slower or paused briefly.",
+    "Holiday traffic can affect tests, but the release isn't an experiment question.",
+    "Correct: it reduces dependence on uncertain review timing and thin staffing over the holidays.",
+    "Users still update; adoption timing is not the main risk here."
+   ],
+   "answer": 2,
+   "explanation": "Review times and team availability are less predictable around year-end. Submitting early with the feature flagged off decouples app approval from the launch date, so the launch happens on time with a server-side switch.",
+   "interview_tip": "Interviewers like seeing calendar-aware planning. Mention decoupling app release from feature release as your default for date-locked launches."
+  },
+  {
+   "id": "2026-12-13-17",
+   "topic": "Execution",
+   "concept": "Change freeze around customers' month-end close for a B2B finance product",
+   "difficulty": "medium",
+   "question": "You're the PM for accounting software used by finance teams. A big workflow redesign is ready. Engineering wants to release it on the 30th, the day most customers start month-end close. What should you do?",
+   "options": [
+    "Release on the 30th because the redesign is ready and tested",
+    "Hold the release until next quarter's planning cycle",
+    "Release after the close window, and tell customers in advance with a short guide",
+    "Release on the 30th but only to customers who haven't complained recently"
+   ],
+   "rationales": [
+    "Readiness isn't the only criterion; timing relative to customers' critical period matters.",
+    "Waiting a whole quarter is unnecessary; a short delay past close solves the problem.",
+    "Correct: it avoids changing a workflow during customers' busiest, highest-stakes days.",
+    "Complaint history isn't a good proxy for who is closing books that day."
+   ],
+   "answer": 2,
+   "explanation": "Month-end close is when finance users are under the most pressure and least tolerant of change. Shipping a workflow change then risks errors and support spikes. Releasing just after close, with advance notice, gets the improvement out at the lowest-risk moment.",
+   "interview_tip": "Show you know your customers' calendar. Interviewers reward PMs who time launches around customer risk, not just team readiness."
+  },
+  {
+   "id": "2026-12-13-18",
+   "topic": "Execution",
+   "concept": "Partner's quarterly release window as the real deadline for a bank integration",
+   "difficulty": "medium",
+   "question": "You're integrating your payments app with a large bank's API. The bank only deploys changes in quarterly release windows; the next closes in five weeks. Your team estimates eight weeks of work, but only two weeks of it touches the bank's side. What's the best plan?",
+   "options": [
+    "Ask the bank to make an exception for your release",
+    "Start everything in parallel and hope to finish in five weeks",
+    "Wait for the following window to avoid any risk",
+    "Do the bank-dependent part first and get it into the bank's window, then finish your own side afterwards"
+   ],
+   "rationales": [
+    "Exceptions at large banks are rare; planning shouldn't rely on one.",
+    "Spreading effort across everything risks missing the window for the part that actually needs it.",
+    "Waiting adds three months when a resequenced plan can make this window.",
+    "Correct: it reorders work around the external constraint and protects the timeline."
+   ],
+   "answer": 3,
+   "explanation": "The partner's window is the real constraint. Sequencing the two weeks of bank-side work first makes the window, avoiding a three-month slip, while the rest happens on your own schedule. Missing the window delays everything a whole quarter.",
+   "interview_tip": "Interviewers look for candidates who find the true constraint on the critical path. Say how you'd reorder work around it."
+  },
+  {
+   "id": "2026-12-13-19",
+   "topic": "Behavioural",
+   "concept": "Calibrating escalations from a customer success manager who marks everything urgent",
+   "difficulty": "hard",
+   "question": "A customer success manager (CSM) marks nearly every customer request as 'P0 urgent' and messages your engineers directly. Your team is losing focus, and real urgent issues get buried. What's the best approach?",
+   "options": [
+    "Escalate to the CSM's manager to ask them to stop",
+    "Meet the CSM to understand what pressures drive this, then agree clear urgency criteria and a single intake path, and review a few past cases together",
+    "Treat all of the CSM's requests as P0 to keep the account happy",
+    "Tell engineers to ignore the CSM's messages"
+   ],
+   "rationales": [
+    "Escalating first skips a direct conversation and can create resentment.",
+    "Correct: it addresses the root cause, sets shared rules and keeps the partnership.",
+    "Treating everything as P0 means nothing is prioritised and real emergencies still get buried.",
+    "Ignoring messages risks missing a real emergency and damages the relationship."
+   ],
+   "answer": 1,
+   "explanation": "Over-escalation usually comes from pressure: customers pushing the CSM or past urgent issues being ignored. Understanding the cause, agreeing shared criteria and one intake path fixes the system and keeps the relationship. Reviewing past cases makes the criteria concrete.",
+   "interview_tip": "In behavioural answers, show curiosity about why the other person acts that way before setting process. Strong answers end with a mechanism, not just a conversation."
+  },
+  {
+   "id": "2026-12-13-20",
+   "topic": "Behavioural",
+   "concept": "Unblocking a team's request for an unapproved AI tool through a security-reviewed pilot",
+   "difficulty": "hard",
+   "question": "Your engineers want an AI coding assistant that security hasn't approved. Some have started using it on personal accounts. Security says no until it can review data handling. What do you do?",
+   "options": [
+    "Escalate to the CTO to overrule security",
+    "Accept the 'no' and drop the topic",
+    "Let the engineers keep using it quietly since productivity matters",
+    "Ask the engineers to stop personal use now, then work with security on a time-boxed pilot with clear data rules and success measures"
+   ],
+   "rationales": [
+    "Going over security's head damages the relationship when a collaborative path exists.",
+    "Dropping it leaves the need unmet, so hidden use is likely to continue.",
+    "Ignoring an active data risk breaks trust with security and can expose company code.",
+    "Correct: it stops the risk immediately and creates a path to a sanctioned solution."
+   ],
+   "answer": 3,
+   "explanation": "Personal-account use risks leaking source code, so it must stop. But a flat no leaves a real productivity need unmet and encourages more hidden use. Partnering with security on a scoped pilot meets the need safely and gives security what it needs to decide.",
+   "interview_tip": "Interviewers look for ownership that respects guardrails. Show that you stop the risk first and then turn a 'no' into a 'how'."
+  },
+  {
+   "id": "2026-12-13-21",
+   "topic": "Behavioural",
+   "concept": "Discovering a peer team quietly building the same feature",
+   "difficulty": "hard",
+   "question": "Three weeks into building a bulk-export feature, you learn a peer team has been building nearly the same thing for their users. Neither team told the other. What should you do?",
+   "options": [
+    "Talk to the other PM directly, compare scope and progress, and agree on one owner, raising it with your managers only if you can't agree",
+    "Speed up so your version ships first and becomes the standard",
+    "Escalate to leadership to decide which team is right",
+    "Stop your work immediately and let them finish"
+   ],
+   "rationales": [
+    "Correct: it resolves the overlap at the lowest level, based on facts, and keeps the relationship.",
+    "Racing to ship turns a coordination problem into a rivalry and still leaves duplicate features.",
+    "Escalating first suggests you can't handle peer coordination.",
+    "Stopping without discussion may abandon the better approach and ignores your users' needs."
+   ],
+   "answer": 0,
+   "explanation": "Duplicate work wastes effort and creates two inconsistent features. A direct, no-blame conversation can usually decide one owner based on scope, users and progress, with the other team contributing requirements. Escalating only if needed keeps trust between peers.",
+   "interview_tip": "Interviewers want to hear that you start with a direct peer conversation and decide based on customer impact. Mention a mechanism to prevent future overlap."
+  },
+  {
+   "id": "2026-12-13-22",
+   "topic": "AI Product",
+   "concept": "Deferred loading of tool definitions to cut per-request agent context cost",
+   "difficulty": "medium",
+   "question": "Your coding agent has access to 100+ tools. Every request includes all tool definitions, adding about 60,000 tokens before the user's task. Cost per session is too high. What's the most direct fix?",
+   "options": [
+    "Load only a short tool index up front and fetch full tool definitions when the agent needs them",
+    "Raise the output-token limit so tasks finish faster",
+    "Switch to a model with a larger context window",
+    "Remove the system prompt to save tokens"
+   ],
+   "rationales": [
+    "Correct: it removes most of the fixed per-request overhead while keeping tools available.",
+    "Output limits don't affect the input cost of tool definitions.",
+    "A larger window lets you fit more tokens but doesn't reduce what you pay for them.",
+    "The system prompt is small compared with 60k tokens of tools and is needed for behaviour."
+   ],
+   "answer": 0,
+   "explanation": "Input tokens are paid on every request, so a large fixed block of tool definitions multiplies cost across every turn. Loading definitions on demand keeps the fixed prefix small. Uber reported tool definitions for 100+ tools could use 50,000-70,000 tokens and stopped loading them at startup.",
+   "interview_tip": "AI PM interviews increasingly test unit economics. Show that you know where tokens go and which costs repeat on every call.",
+   "source": "https://venturebeat.com/infrastructure/uber-blew-through-its-ai-budget-then-dialed-back-context-and-reasoning-in-its-ai-coding-tools"
+  },
+  {
+   "id": "2026-12-13-23",
+   "topic": "AI Product",
+   "concept": "Model collapse risk from training on unfiltered AI-generated data",
+   "difficulty": "medium",
+   "question": "Your team plans to fine-tune your next model mostly on text scraped from the web this year, much of which is now AI-generated. What's the main quality risk?",
+   "options": [
+    "The model will refuse more requests",
+    "The model will become too large to serve",
+    "AI-generated text can't be tokenized",
+    "Training on unfiltered model-generated text can narrow diversity and amplify errors over generations, so the model loses rare knowledge"
+   ],
+   "rationales": [
+    "Refusal behaviour comes from safety training, not from web text origin.",
+    "Training data source doesn't change model size.",
+    "AI text tokenizes like any other text.",
+    "Correct: synthetic-heavy, unfiltered data reduces diversity and compounds mistakes."
+   ],
+   "answer": 3,
+   "explanation": "Repeatedly training on model outputs reinforces common patterns and loses the tails of the real distribution, a degradation called model collapse. Mixing in verified human data, filtering and tracking data sources reduces the risk.",
+   "interview_tip": "Show awareness that data quality and provenance are product decisions. Mention filtering and keeping a human-data share as mitigations."
+  },
+  {
+   "id": "2026-12-13-24",
+   "topic": "AI Product",
+   "concept": "Frozen snapshots of web content for reproducible browsing-agent evals",
+   "difficulty": "hard",
+   "question": "Your browsing agent's eval pass rate swings by 8 points between nightly runs, with no change to the agent. Tasks run against live websites. What's the best fix for the eval setup?",
+   "options": [
+    "Drop the tasks that fail most often",
+    "Run evals against recorded or frozen snapshots of the sites, and test on live sites separately",
+    "Lower the temperature to zero to remove all variation",
+    "Run each task once more and report the higher score"
+   ],
+   "rationales": [
+    "Dropping hard tasks makes the eval easier and less useful, not more reliable.",
+    "Correct: it isolates agent changes from environment changes, making the eval reproducible.",
+    "Temperature zero doesn't stop websites from changing, and LLM outputs can still vary.",
+    "Taking the best of repeated runs hides variance and inflates results."
+   ],
+   "answer": 1,
+   "explanation": "Live websites change their content, layout and availability, so scores move even when the agent doesn't. Frozen snapshots make runs comparable so you can trust regressions and improvements. A separate live suite still checks real-world robustness.",
+   "interview_tip": "Strong AI PMs separate model variance from environment variance. Say how you'd make evals reproducible while still testing real-world conditions."
+  },
+  {
+   "id": "2026-12-13-25",
+   "topic": "AI Product",
+   "concept": "Blocking photorealistic edits of real people's photos without consent",
+   "difficulty": "medium",
+   "question": "You're launching an AI photo-editing feature that can change clothing and backgrounds in any uploaded photo. Which safeguard is most important before launch?",
+   "options": [
+    "Limit edits to 10 per day for free users",
+    "Block sexualised or deceptive edits of real people, add provenance labels to edited images, and give a fast way to report misuse",
+    "Require users to accept the terms of service once",
+    "A watermark on the app's home screen"
+   ],
+   "rationales": [
+    "Rate limits reduce volume but don't stop a single harmful edit.",
+    "Correct: it targets the highest-harm misuse with prevention, labelling and response.",
+    "Terms acceptance doesn't prevent harm and is easily ignored.",
+    "A home-screen watermark doesn't follow the image when it's shared."
+   ],
+   "answer": 1,
+   "explanation": "The main harm is non-consensual intimate or deceptive images of real people. Blocking those edit types prevents the worst harm, provenance labels help others spot edited images, and reporting catches what slips through. Quotas and terms do little against determined misuse.",
+   "interview_tip": "For AI safety questions, name the worst realistic misuse and match safeguards to it. Layered defences (prevent, label, respond) show mature thinking."
+  },
+  {
+   "id": "2026-12-13-26",
+   "topic": "AI Product",
+   "concept": "Overfitting: strong training accuracy but weak held-out accuracy",
+   "difficulty": "easy",
+   "question": "Your data scientist reports a fraud model with 99% accuracy on training data but 78% on a held-out test set. What does this most likely indicate?",
+   "options": [
+    "The model is overfitting: it memorised patterns in the training data that don't generalise",
+    "The test set is too large",
+    "The model is ready to launch",
+    "The model is underfitting"
+   ],
+   "rationales": [
+    "Correct: high training but much lower test accuracy means poor generalisation.",
+    "A large test set gives a more reliable estimate, not a misleading one.",
+    "Held-out performance is what predicts real-world results, and 78% needs work.",
+    "Underfitting means poor performance on both training and test data."
+   ],
+   "answer": 0,
+   "explanation": "A big gap between training and held-out performance is the classic sign of overfitting. The model learned noise specific to its training data. Fixes include more data, simpler models, regularisation and checking for leakage.",
+   "interview_tip": "Basic ML literacy is expected of AI PMs. Explain that you trust held-out results and ask about the size of the gap."
+  },
+  {
+   "id": "2026-12-13-27",
+   "topic": "Technology",
+   "concept": "Returning errors with HTTP 200 hides failures from monitoring and clients",
+   "difficulty": "easy",
+   "question": "Your API returns HTTP 200 for every response, putting errors in the body like {status: 'failed'}. Dashboards show 100% success. Why is this a problem?",
+   "options": [
+    "Monitoring, retries and client libraries rely on status codes, so failures look like successes",
+    "It makes the API less secure",
+    "HTTP 200 can't include a response body",
+    "HTTP 200 responses are slower"
+   ],
+   "rationales": [
+    "Correct: tools and clients depend on status codes, so errors become invisible.",
+    "The main issue is reliability and observability, not security.",
+    "A 200 response can carry any body.",
+    "Status codes don't affect speed."
+   ],
+   "answer": 0,
+   "explanation": "Status codes are how load balancers, monitoring and client code tell success from failure. Using 200 for errors hides outages from alerts and stops clients from retrying correctly. Use 4xx for client errors and 5xx for server errors.",
+   "interview_tip": "Technical questions for PMs often test whether you understand how systems surface failures. Link the design choice to monitoring and customer impact."
+  },
+  {
+   "id": "2026-12-13-28",
+   "topic": "Technology",
+   "concept": "Passkeys resist phishing because credentials are bound to the site's domain",
+   "difficulty": "easy",
+   "question": "Your security team wants to add passkeys as a login option. Why are passkeys more resistant to phishing than passwords?",
+   "options": [
+    "The private key never leaves the device and the browser only uses it for the real site's domain, so a fake site can't capture or use it",
+    "Passkeys are sent by SMS",
+    "Passkeys are longer than passwords",
+    "Passkeys expire every 30 days"
+   ],
+   "rationales": [
+    "Correct: domain binding and keys that never leave the device block phishing.",
+    "SMS codes are a different, weaker method that can be phished.",
+    "Length isn't the point; there's no secret the user types.",
+    "Passkeys don't expire on a fixed schedule."
+   ],
+   "answer": 0,
+   "explanation": "With passkeys, the device signs a challenge with a private key that stays on the device, and the credential is tied to the legitimate domain. A look-alike phishing site can't trigger it or steal a reusable secret.",
+   "interview_tip": "Show you can explain a security benefit in simple terms and connect it to user outcomes like fewer account takeovers."
+  },
+  {
+   "id": "2026-12-13-29",
+   "topic": "Growth",
+   "concept": "Spreading a welcome discount across the first three orders to build a repeat habit",
+   "difficulty": "easy",
+   "question": "A grocery app gives new users 50% off their first order. Many users never order again. What's a better alternative using the same budget?",
+   "options": [
+    "Give the discount only to users referred by friends",
+    "Split the offer across the first three orders, such as 25% off each, to encourage repeat use",
+    "Increase the first-order discount to 70%",
+    "Remove all new-user discounts"
+   ],
+   "rationales": [
+    "Referral-only limits reach and doesn't address the one-and-done problem.",
+    "Correct: it ties incentive to repeat orders, the real goal.",
+    "A bigger single discount attracts even more one-time deal hunters.",
+    "Removing discounts may hurt acquisition without fixing retention."
+   ],
+   "answer": 1,
+   "explanation": "A single large discount attracts one-time deal seekers. Spreading the value across several orders rewards the behaviour you want, repeat ordering, and helps users form a habit. Measure retention at order three, not first-order conversion.",
+   "interview_tip": "Growth answers should link incentives to the behaviour that drives long-term value. Say which metric you'd watch to confirm it works."
+  },
+  {
+   "id": "2026-12-13-30",
+   "topic": "Current Events",
+   "concept": "AI-referred shoppers converting better reflects intent mix, not proven causal lift (Adobe Cyber Monday, Dec 2026)",
+   "difficulty": "medium",
+   "question": "Adobe reported that on Cyber Monday 2026, US retail traffic from AI sources rose 91% year over year and converted 72% better than non-AI traffic. Your CMO wants to move budget from paid search into 'AI visibility' based on this. What's the key caution?",
+   "options": [
+    "Conversion doesn't matter on Cyber Monday",
+    "The comparison is across channels, so it shows AI visitors arrive with higher intent, not how many extra sales more AI visibility would cause; test incrementality first",
+    "AI traffic is too small to ever matter",
+    "The data is wrong because AI tools don't send shoppers to retailers"
+   ],
+   "rationales": [
+    "Conversion is central to Cyber Monday performance.",
+    "Correct: a cross-channel conversion gap reflects who arrives, not proof of incremental return on investment.",
+    "AI traffic is growing quickly; dismissing it ignores the trend.",
+    "Adobe's data shows AI sources do refer shoppers; the issue is how to interpret it, not whether it exists."
+   ],
+   "answer": 1,
+   "explanation": "Adobe compares AI-referred visitors with all non-AI traffic. AI visitors may have researched before clicking, so they convert better, but that doesn't tell you what extra spend on AI visibility would add. Before shifting budget, measure incremental sales, for example with a geo or holdout test.",
+   "interview_tip": "When given an impressive industry stat, separate correlation from causation and propose a test. Interviewers reward candidates who don't move budget on a headline alone.",
+   "source": "https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record"
+  }
+ ]
+}
