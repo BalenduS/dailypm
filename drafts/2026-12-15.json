@@ -1,0 +1,542 @@
+{"date": "2026-12-15", "theme": "Designing for users you don't picture first: screen readers, elders, agents and Hinglish", "questions": [
+{"topic": "Product Sense", "concept": "Announcing only meaningful status changes on a live delivery tracker for screen-reader users", "difficulty": "hard",
+ "question": "A food-delivery app's order-tracking screen is a live map with a moving rider icon. Blind users say the screen is either silent or, after a quick accessibility fix, reads out the rider's coordinates every few seconds. What is the best design direction?",
+ "options": [
+  "Add a text status line that announces only meaningful changes (picked up, ETA moved by several minutes, arriving now) and lets users ask for the current ETA on demand",
+  "Make the map fully explorable by touch so screen-reader users can drag a finger to find the rider icon and hear the street name beneath it",
+  "Keep reading the rider's position every few seconds but slow the speech rate so it feels less overwhelming",
+  "Hide the tracking screen for screen-reader users and send them a single SMS when the order is delivered"
+ ],
+ "answer": 0,
+ "explanation": "The job of the tracker is to answer 'when will my food arrive and do I need to act?', not to show a moving dot. For screen-reader users, the right translation is a text-first status that speaks up only when something decision-relevant changes, plus an on-demand way to check. Announcing every tick is noise; hiding the screen removes the value. Good accessible design translates the underlying job, not the visual artefact.",
+ "rationales": [
+  "Correct: it maps the visual into the decision-relevant events, avoids announcement fatigue, and keeps the user in control with on-demand ETA.",
+  "Wrong: an explorable map recreates the visual metaphor at high effort; it doesn't answer 'when will it arrive' any faster.",
+  "Wrong: slowing the speech keeps the core problem — constant, low-value announcements that drown out everything else on the phone.",
+  "Wrong: removing live status takes away information sighted users get and can't help with handoff moments like 'rider is at your gate'."
+ ],
+ "interview_tip": "Accessibility prompts test whether you design for the job rather than port the visual UI. Strong answers name the user's actual question, then decide what deserves an interruption and what should be available on demand."},
+
+{"topic": "Product Sense", "concept": "Opt-in family alert before an elderly parent pays a large amount to a first-time UPI payee", "difficulty": "hard",
+ "question": "A UPI payments app sees that older users lose money to scams where a caller pressures them into paying a new payee a large sum quickly. Adult children want a safety net, but older users value their independence. Which feature best balances both?",
+ "options": [
+  "An opt-in setting, enabled by the older user, that pauses first-time payments above a chosen amount for a short cooling-off period and notifies a trusted family contact who can call them",
+  "Require the adult child to approve every payment the parent makes, regardless of amount or payee",
+  "Show a generic 'Beware of fraud' banner on every payment screen for users above 60",
+  "Block all payments to new payees for users above 60 unless they visit a bank branch to whitelist them"
+ ],
+ "answer": 0,
+ "explanation": "Scams of this kind rely on urgency, a new payee and a large amount. A targeted friction — only on that risky combination — adds a cooling-off window and a human check without monitoring everyday spending. Making it opt-in and controlled by the older user preserves dignity and autonomy. Good safety design concentrates friction where the risk is and leaves the common path untouched.",
+ "rationales": [
+  "Correct: it targets the scam pattern (new payee, large amount, urgency), keeps autonomy through opt-in, and adds a trusted human at the moment of risk.",
+  "Wrong: approving every payment is surveillance; it slows routine spending and many parents would refuse or abandon the app.",
+  "Wrong: blanket banners become wallpaper within days and do nothing at the moment a scammer is on the phone.",
+  "Wrong: branch-visit whitelisting is heavy-handed and age-based, blocking legitimate payments and pushing users to other apps."
+ ],
+ "interview_tip": "Safety questions reward candidates who identify the specific risk pattern and put friction only there. Mentioning user autonomy and who controls the setting signals mature judgement about vulnerable users."},
+
+{"topic": "Product Sense", "concept": "WhatsApp payment reminders for a kirana store's customer credit ledger that keep the relationship intact", "difficulty": "medium",
+ "question": "You are building a digital credit ledger for neighbourhood kirana stores, where regular customers buy on credit and settle later. Shopkeepers say chasing dues is awkward because the customers are also neighbours. Which feature best addresses this pain?",
+ "options": [
+  "Let the shopkeeper send a neutral, app-branded WhatsApp statement of the running balance with a UPI pay link, on a schedule the shopkeeper sets per customer",
+  "Automatically charge late fees to customers who haven't paid within 30 days",
+  "Report overdue customers to a shared blacklist visible to other stores in the area",
+  "Add a dashboard ranking customers by outstanding amount so the shopkeeper knows whom to call first"
+ ],
+ "answer": 0,
+ "explanation": "The pain is social, not informational: the shopkeeper knows who owes money but doesn't want to be the one asking. A neutral, system-sent statement shifts the 'ask' from the person to the tool, and a pay link removes friction for the customer. Per-customer scheduling lets the shopkeeper stay gentle with long-standing relationships.",
+ "rationales": [
+  "Correct: it depersonalises the reminder, makes paying a single tap, and leaves the shopkeeper in control of tone and timing.",
+  "Wrong: late fees damage exactly the neighbourly relationship the shopkeeper is trying to protect.",
+  "Wrong: a public blacklist is punitive, risky legally and would scare customers away from the store.",
+  "Wrong: ranking dues is information the shopkeeper already has; the hard part is the awkward conversation, which this doesn't solve."
+ ],
+ "interview_tip": "Interviewers look for whether you diagnose the real pain behind a stated need. Saying 'the problem is social awkwardness, not lack of data' shows you listened before you built."},
+
+{"topic": "Product Sense", "concept": "Prescription-validity tracking for chronic medicine refills on an e-pharmacy", "difficulty": "medium",
+ "question": "An e-pharmacy finds that diabetic and hypertensive patients often have refill orders rejected because their uploaded prescription has expired, causing gaps in medication. What is the most effective product change?",
+ "options": [
+  "Track each prescription's validity, remind the patient well before it lapses, and offer a teleconsult booking to renew it within the refill flow",
+  "Relax pharmacist checks so refills of chronic medicines go through even with an expired prescription",
+  "Show an error message explaining why the order was rejected and ask the patient to upload a new prescription",
+  "Offer a discount on the next order to patients whose refill was rejected"
+ ],
+ "answer": 0,
+ "explanation": "The failure happens at refill time, but its cause — an expiring prescription — is predictable weeks in advance. Tracking validity and prompting renewal early, with a built-in path to get a new prescription, prevents the gap instead of explaining it afterwards. The fix respects regulation while removing the surprise.",
+ "rationales": [
+  "Correct: it moves the intervention upstream to when the problem can still be prevented and bundles the solution into the flow.",
+  "Wrong: bypassing prescription checks breaks pharmacy regulation and creates patient-safety risk.",
+  "Wrong: a clearer error is better than a vague one, but it still arrives after the patient has already run short.",
+  "Wrong: a discount compensates for frustration but leaves the patient without medicine and doesn't stop it recurring."
+ ],
+ "interview_tip": "Look for the moment a problem becomes predictable and intervene there. In interviews, pointing out that a failure is foreseeable — and moving the fix upstream — is a strong product-sense signal."},
+
+{"topic": "Metrics", "concept": "Push reach drop in new installs after an OS made notification permission opt-in", "difficulty": "hard",
+ "question": "A grocery app's push-attributed reorders fall 18% over two months. The drop comes entirely from users who installed recently on newer Android versions; older cohorts are flat. Push send volume and open rates among reachable users are unchanged. What is the most likely cause?",
+ "options": [
+  "Newer Android versions ask users to grant notification permission, and many recent installers declined, so fewer users are reachable by push",
+  "The push copy became less engaging, so recent users are ignoring the messages",
+  "Recent installers are lower-intent users acquired from a cheaper channel, so they reorder less overall",
+  "A delivery-time regression in recent weeks is making all users reorder less"
+ ],
+ "answer": 0,
+ "explanation": "The fingerprint matters: the drop is confined to new installs on newer OS versions, while open rates among reachable users are steady. That points to a shrinking reachable audience, not worse messages or worse service. Android 13 and later require apps to request notification permission at runtime, so opt-in rate becomes a new funnel step. The fix is to track notification opt-in rate by cohort and design a better permission ask.",
+ "rationales": [
+  "Correct: it explains why only new installs on newer OS versions are affected while engagement among reachable users is unchanged.",
+  "Wrong: worse copy would lower open rates among reachable users, which are flat.",
+  "Wrong: a weaker acquisition mix is plausible in general, but it wouldn't line up so neatly with OS version, and it would hit non-push reorders too.",
+  "Wrong: a delivery regression would affect all cohorts, including older ones, which are flat."
+ ],
+ "interview_tip": "Root-cause questions reward reading the 'shape' of a drop: which segments moved and which didn't. Naming the platform change and proposing a new metric (opt-in rate by cohort) shows you think in funnels."},
+
+{"topic": "Metrics", "concept": "Block-and-report rate as a guardrail for WhatsApp marketing broadcasts", "difficulty": "easy",
+ "question": "A D2C brand's growth team wants to double the frequency of its WhatsApp marketing broadcasts because each one drives sales. Which guardrail metric matters most to track alongside revenue per broadcast?",
+ "options": [
+  "Rate at which recipients block or report the business number",
+  "Message delivery rate to recipients' phones",
+  "Number of new subscribers added to the broadcast list each week",
+  "Average character length of each broadcast message"
+ ],
+ "answer": 0,
+ "explanation": "On WhatsApp, recipients blocking or reporting a business is the clearest sign of message fatigue, and it can affect the business's messaging quality and limits. Revenue per broadcast can look fine while the audience quietly turns against the channel. A guardrail should catch the harm the main metric hides.",
+ "rationales": [
+  "Correct: it directly measures audience annoyance and the risk of losing the channel, which more frequency could cause.",
+  "Wrong: delivery rate is a technical health metric; it can stay high even as people grow annoyed.",
+  "Wrong: list growth is an input metric and says nothing about whether existing recipients are being over-messaged.",
+  "Wrong: message length is a content attribute, not an outcome, and doesn't capture user harm."
+ ],
+ "interview_tip": "When a team wants 'more of what works', interviewers want the counter-metric that catches the cost. Naming a channel-specific harm signal shows practical knowledge, not just theory."},
+
+{"topic": "Metrics", "concept": "Time to first successful API call as a developer onboarding metric", "difficulty": "medium",
+ "question": "You own onboarding for a payments API. Sign-ups are healthy, but few accounts ever process a live payment. Which single metric best captures whether onboarding is working for developers?",
+ "options": [
+  "Median time from sign-up to the first successful API call that returns a valid response",
+  "Number of documentation page views per new developer in their first week",
+  "Percentage of new sign-ups who create an API key",
+  "Number of support tickets filed by new developers"
+ ],
+ "answer": 0,
+ "explanation": "For developer products, the first moment of value is when the code actually works. A successful API call proves the developer got through keys, authentication, request format and errors. Measuring time to that moment, and the share who reach it, shows where onboarding breaks down. Page views and key creation are steps along the way, not proof of success.",
+ "rationales": [
+  "Correct: it measures the earliest real outcome and is sensitive to every friction point that blocks developers.",
+  "Wrong: more doc views can mean developers are stuck, so the metric can rise as onboarding gets worse.",
+  "Wrong: creating a key is an early step; many developers who create keys still fail at authentication or request format.",
+  "Wrong: ticket volume is a lagging, noisy signal and falls if developers simply give up quietly."
+ ],
+ "interview_tip": "For API and platform products, interviewers expect activation to be defined as 'the code worked', not a setup step. Explaining why page views can be a negative signal shows metric maturity."},
+
+{"topic": "Metrics", "concept": "Zero-result spike for Hinglish queries after a transliteration change", "difficulty": "hard",
+ "question": "An Indian grocery app's zero-result search rate triples overnight. Breaking it down, the spike is entirely in Hindi words typed in Latin script (for example 'atta', 'dahi', 'jeera'); English and Devanagari queries are normal. Yesterday the search team shipped a new spelling-normalisation step. What should you check first?",
+ "options": [
+  "Whether the new normalisation 'corrects' romanised Hindi words into English dictionary words, so they no longer match catalogue terms",
+  "Whether the catalogue team removed staple products like atta and dahi from the inventory overnight",
+  "Whether a competitor launched a campaign that brought in users with unusual queries",
+  "Whether the search servers ran out of capacity and returned empty results under load"
+ ],
+ "answer": 0,
+ "explanation": "The spike is limited to one query type and coincides with a change to how query text is processed. Spelling correctors trained on English often treat romanised Hindi as typos and change them, which breaks matching. Capacity problems or catalogue removals would affect all query types or specific products, not a script pattern. Start with the change that matches the segment fingerprint.",
+ "rationales": [
+  "Correct: it fits the timing and the exact segment affected, and it's a known failure mode of English-centric spell correction.",
+  "Wrong: removing products would hit those items in every script, including Devanagari and English names.",
+  "Wrong: a marketing campaign wouldn't change how existing queries like 'atta' match, and the timing points to the deploy.",
+  "Wrong: capacity failures would produce empty results across all languages, not only romanised Hindi."
+ ],
+ "interview_tip": "In metric-debugging rounds, show that you segment first and then match the segment to a recent change. Mentioning code-mixed language behaviour signals you understand Indian user realities."},
+
+{"topic": "Experimentation", "concept": "Verifying the treatment was actually delivered before interpreting a flat result", "difficulty": "medium",
+ "question": "An A/B test of a redesigned checkout shows no difference after two weeks. Before concluding that the redesign has no effect, what is the most important thing to check?",
+ "options": [
+  "Whether treatment users actually saw the new checkout, using exposure logs, since a broken flag or cached page could mean both arms saw the old design",
+  "Whether the result becomes significant if you run the test for another two weeks",
+  "Whether any individual country shows a significant lift",
+  "Whether the redesign team believes the new checkout is better"
+ ],
+ "answer": 0,
+ "explanation": "A flat result is only informative if the treatment was delivered. Feature flags misfire, caches serve old pages, and some app versions may not support the change. Checking exposure logs confirms that the arms actually differed. Only then is 'no effect' a finding rather than a bug.",
+ "rationales": [
+  "Correct: validating delivery is the first sanity check; without it, the test may have compared the old design to itself.",
+  "Wrong: extending a test that may be broken just collects more meaningless data and invites peeking.",
+  "Wrong: hunting for a significant country after a flat result is post-hoc slicing and inflates false positives.",
+  "Wrong: the team's belief is not evidence and doesn't explain the result."
+ ],
+ "interview_tip": "Strong candidates sanity-check the experiment before interpreting it. Mentioning exposure logs and sample ratio checks shows you've seen real tests go wrong."},
+
+{"topic": "Experimentation", "concept": "Opposite effects in new and tenured users cancelling to a flat average", "difficulty": "hard",
+ "question": "You test a simplified home screen for a B2B project-management tool. You pre-registered tenure (new vs. tenured accounts) as a key segment. Overall task completion is flat, but new accounts show +6% and tenured accounts show −5%, both significant. What is the best interpretation and next step?",
+ "options": [
+  "The redesign helps new users and hurts power users; consider shipping it for new accounts while keeping or adapting the old layout for tenured ones",
+  "The overall result is flat, so the redesign has no effect and should be dropped",
+  "The segment results are just noise because the overall effect is not significant",
+  "Ship the redesign to everyone, since new users matter more for growth than tenured ones"
+ ],
+ "answer": 0,
+ "explanation": "A flat average can hide two real effects pulling in opposite directions. Because the segment was pre-registered and both effects are significant, this is not p-hacking; it's evidence that the design suits novices and slows experts. The product decision is about targeting or adapting the experience for each group, not choosing one average.",
+ "rationales": [
+  "Correct: it treats both pre-registered effects as real and turns them into a targeted product decision.",
+  "Wrong: concluding 'no effect' ignores two significant, opposing effects that cancel out.",
+  "Wrong: pre-registered segments with significant results are not noise just because the blended average is flat.",
+  "Wrong: hurting tenured accounts in a B2B tool risks churn among the customers who pay the most."
+ ],
+ "interview_tip": "Interviewers like candidates who distinguish pre-registered segments from post-hoc fishing. Turning a mixed result into a targeted rollout shows you can move from statistics to a product call."},
+
+{"topic": "Estimation", "concept": "Annual school-uniform sets bought in Maharashtra", "difficulty": "easy",
+ "question": "Estimate the number of school-uniform sets bought per year in Maharashtra. Assume about 2.2 crore (22 million) school students and that each student needs about two sets a year.",
+ "options": [
+  "About 40-50 million sets",
+  "About 4-5 million sets",
+  "About 400-500 million sets",
+  "About 1-2 million sets"
+ ],
+ "answer": 0,
+ "explanation": "Students × sets per student: 22 million × 2 ≈ 44 million sets a year. In practice some students reuse uniforms and some buy more, and government schools often supply uniforms, but the order of magnitude is tens of millions. The method is to start from the population of users, then multiply by usage rate.",
+ "rationales": [
+  "Correct: 22 million students × about 2 sets each ≈ 44 million.",
+  "Wrong: this is off by a factor of 10, which would mean only one in five students gets a single set a year.",
+  "Wrong: this would mean about 20 sets per student per year, far above real usage.",
+  "Wrong: this implies only a small fraction of students buy any uniform, which doesn't match mandatory uniform policies."
+ ],
+ "interview_tip": "In guesstimates, say your population and rate assumptions out loud, then sanity-check against everyday experience. Interviewers care more about structure and checks than the exact number."},
+
+{"topic": "Estimation", "concept": "Monthly call-centre audio hours for costing speech-to-text", "difficulty": "medium",
+ "question": "A telecom wants to transcribe every customer call with speech-to-text. Its call centre has 1,500 agents, each logged in about 6.5 hours a day with roughly 75% of that time on calls, working 26 days a month. About how many hours of audio need transcribing per month?",
+ "options": [
+  "About 190,000 hours",
+  "About 19,000 hours",
+  "About 1.9 million hours",
+  "About 250,000 hours"
+ ],
+ "answer": 0,
+ "explanation": "Talk time per agent per day is 6.5 × 0.75 ≈ 4.9 hours. Across 1,500 agents that's about 7,300 hours a day, and over 26 days about 190,000 hours a month. Forgetting the occupancy factor gives about 250,000, which would overestimate the cost by a third. Once you have hours, multiply by the per-minute price to get the transcription bill.",
+ "rationales": [
+  "Correct: 1,500 × 6.5 × 0.75 × 26 ≈ 190,000 hours.",
+  "Wrong: this is off by a factor of 10, as if only 150 agents were on calls.",
+  "Wrong: this is 10 times too high, as if each agent produced about 49 hours of audio a day.",
+  "Wrong: this ignores the 75% occupancy factor and counts all logged-in time as call time."
+ ],
+ "interview_tip": "Cost estimates for AI features usually start with volume. Interviewers reward candidates who include utilisation factors like occupancy rather than assuming 100% usage."},
+
+{"topic": "Strategy", "concept": "Supplier forward-integrating into your market", "difficulty": "medium",
+ "question": "Your meal-kit startup sources most of its sauces and spice mixes from one large FMCG company. That company has just announced its own direct-to-consumer meal-kit brand. What is the strongest strategic response?",
+ "options": [
+  "Diversify suppliers for critical inputs and invest in what the supplier can't easily copy, such as your recipes, personalisation and customer relationships",
+  "Cut prices sharply to make it uneconomic for the supplier to compete in meal kits",
+  "Sign a longer exclusive contract with the same supplier to lock in supply",
+  "Ignore the move, because large FMCG companies rarely succeed in D2C"
+ ],
+ "answer": 0,
+ "explanation": "When a supplier moves into your market, it gains both a competing product and leverage over your inputs. The response is to reduce dependence (multiple suppliers or in-house production for key items) and to compete on assets the supplier lacks. A price war plays to the bigger company's strengths, and deepening the dependency increases the risk.",
+ "rationales": [
+  "Correct: it addresses both the supply risk and the competitive threat by building differentiation the supplier lacks.",
+  "Wrong: a price war against a larger, better-funded company that also controls your costs is likely to lose.",
+  "Wrong: deepening exclusivity with a new competitor increases your exposure to them.",
+  "Wrong: dismissing a well-resourced entrant without a plan is complacent, regardless of base rates."
+ ],
+ "interview_tip": "Strategy questions often test whether you see both sides of a relationship. Naming the supply-risk side as well as the competition side shows you think in terms of leverage."},
+
+{"topic": "Strategy", "concept": "Placing the free-plan limit on the value metric", "difficulty": "easy",
+ "question": "A B2B invoicing SaaS is designing its free plan. Customers get more value the more invoices they send and get paid on. Which free-plan limit best supports upgrades?",
+ "options": [
+  "Cap the number of invoices sent per month, so customers upgrade as their business and value grow",
+  "Cap the number of logins per month",
+  "Limit the free plan to a 7-day trial for all features",
+  "Remove the company logo from free-plan invoices but leave everything else unlimited"
+ ],
+ "answer": 0,
+ "explanation": "A good free-plan limit sits on the metric that grows with the value a customer gets. Invoices sent tracks business growth, so customers hit the limit exactly when paying makes sense to them. Limits on unrelated dimensions frustrate users without linking price to value.",
+ "rationales": [
+  "Correct: it ties the upgrade moment to growing value, which feels fair and scales with willingness to pay.",
+  "Wrong: login caps punish engagement, not value, and feel arbitrary.",
+  "Wrong: a short trial is a different model; it doesn't give a lasting free tier that grows with customers.",
+  "Wrong: a logo gate may drive a few upgrades, but it doesn't scale with value and leaves heavy users on free."
+ ],
+ "interview_tip": "Pricing questions often come down to 'what is your value metric?'. Stating it clearly and tying limits to it signals strong monetisation instincts."},
+
+{"topic": "Strategy", "concept": "Owning the customer relationship when selling through an AI assistant's checkout", "difficulty": "medium",
+ "question": "A mid-sized D2C skincare brand can now let shoppers buy its products directly inside a major AI assistant's chat, with checkout handled by the platform. What is the key strategic trade-off the brand should weigh?",
+ "options": [
+  "New reach and lower purchase friction versus less control over the customer relationship, data and repeat-purchase journey",
+  "Higher product margins versus lower manufacturing quality",
+  "Faster website load times versus better search engine rankings",
+  "More retail store visits versus fewer online orders"
+ ],
+ "answer": 0,
+ "explanation": "Selling through an AI assistant's checkout puts the brand in front of buyers at the moment of intent, but the platform owns the interface where the shopper discovers, compares and pays. That can weaken the brand's direct relationship, its first-party data and its ability to drive repeat purchases. The classic aggregator trade-off is distribution versus ownership of demand.",
+ "rationales": [
+  "Correct: it names the core trade-off between reach and owning the customer relationship.",
+  "Wrong: the channel decision doesn't change manufacturing quality.",
+  "Wrong: website speed and SEO are separate concerns from selling inside an assistant.",
+  "Wrong: this channel is online; the trade-off isn't about physical stores."
+ ],
+ "interview_tip": "Expect questions on whether to join a platform or aggregator. Strong answers name what you gain (reach), what you give up (customer data, relationship), and how you'd keep some ownership, such as post-purchase engagement."},
+
+{"topic": "Execution", "concept": "Designing a manual fallback for a partner API that isn't ready by launch", "difficulty": "medium",
+ "question": "Your festive-season launch depends on a logistics partner's new API for live tracking. Two weeks out, the partner says the API might slip. The launch date is tied to a marketing campaign. What is the best plan?",
+ "options": [
+  "Agree on a go/no-go date for the API and prepare a fallback, such as tracking-page updates from the partner's existing batch file, so the launch can go ahead with reduced functionality",
+  "Delay the entire launch until the partner confirms the API is ready",
+  "Launch anyway and plan to fix tracking issues as customer complaints come in",
+  "Ask your engineers to build their own logistics tracking system in two weeks"
+ ],
+ "answer": 0,
+ "explanation": "When a dependency is uncertain, set a decision date and prepare a degraded but acceptable path. A fallback based on existing partner data keeps the campaign on track while making the trade-off explicit. Delaying everything wastes the campaign; launching without a plan creates support pain; building in-house in two weeks is unrealistic.",
+ "rationales": [
+  "Correct: it separates the launch from the risky dependency with a clear decision point and a workable fallback.",
+  "Wrong: delaying everything gives the partner control of your launch and may miss the festive window.",
+  "Wrong: launching with no plan for tracking failures creates avoidable customer and support pain.",
+  "Wrong: building a logistics system in two weeks is unrealistic and puts the whole launch at risk."
+ ],
+ "interview_tip": "Execution rounds test how you manage dependencies you don't control. Naming a decision date and a degraded-mode plan shows you de-risk launches rather than hope."},
+
+{"topic": "Execution", "concept": "Treating a regulatory compliance date as a fixed constraint in roadmap planning", "difficulty": "easy",
+ "question": "Your consumer app must update its consent flows to meet a new data-protection regulation by a fixed legal deadline six months away. How should this be treated in roadmap planning?",
+ "options": [
+  "As a fixed-date commitment planned first, with time for legal review and testing, and other items scheduled around it",
+  "As a normal backlog item that competes on impact with other features each sprint",
+  "As something to start one month before the deadline, since requirements may change",
+  "As a task for the legal team alone, with no engineering or product planning needed"
+ ],
+ "answer": 0,
+ "explanation": "Regulatory deadlines are not negotiable and missing them can mean penalties or forced changes. They should be scheduled first with buffer for legal review, testing and edge cases, and discretionary work fits around them. Waiting until the last month leaves no room for surprises.",
+ "rationales": [
+  "Correct: it treats the deadline as a fixed constraint and builds in time for review and testing.",
+  "Wrong: compliance work doesn't compete on impact like features; missing it has legal consequences.",
+  "Wrong: starting late leaves no buffer for review cycles, bugs or rollout.",
+  "Wrong: consent flows are product and engineering work; legal defines requirements but can't build them."
+ ],
+ "interview_tip": "When asked about prioritisation, show you know which items aren't up for debate. Separating fixed constraints from discretionary bets signals mature roadmap thinking."},
+
+{"topic": "Execution", "concept": "Load-testing at a multiple of forecast peak before a sale event", "difficulty": "medium",
+ "question": "Your e-commerce app expects record traffic during a festive sale. Engineering has forecast peak traffic at 4x a normal day. How should you approach load testing before the event?",
+ "options": [
+  "Load test at well above the forecast peak, such as 2x the forecast, including critical paths like search, cart and payments, and fix the first bottlenecks found",
+  "Load test at exactly the forecast peak, since that is the expected traffic",
+  "Skip load testing and rely on autoscaling to handle any spike",
+  "Load test only the home page, because it gets the most traffic"
+ ],
+ "answer": 0,
+ "explanation": "Forecasts are often wrong, and sale traffic tends to arrive in sharp bursts. Testing well above the forecast reveals the next bottleneck before customers hit it. Focusing on critical paths ensures the money-making steps hold up. Autoscaling helps, but databases, third-party payment gateways and rate limits often don't scale automatically.",
+ "rationales": [
+  "Correct: it builds headroom for forecast error and covers the paths that matter most.",
+  "Wrong: testing only at the forecast leaves no margin for error or sudden spikes.",
+  "Wrong: autoscaling doesn't fix bottlenecks in databases, third-party services or locks.",
+  "Wrong: the home page is rarely where failures hurt most; checkout and payments are."
+ ],
+ "interview_tip": "Launch-readiness questions reward candidates who plan for being wrong. Talking about headroom and critical paths shows operational maturity."},
+
+{"topic": "Behavioural", "concept": "Holding a conference announcement until an AI feature clears its quality bar", "difficulty": "hard",
+ "question": "Your VP of Sales wants to announce your team's AI contract-review feature at a big industry conference in three weeks. Your evals show it misses important clauses 12% of the time, against an agreed launch bar of 3%. Sales says competitors will announce first. What do you do?",
+ "options": [
+  "Share the eval results and the risk with the VP, propose announcing a limited preview with named design partners and clear caveats, and commit to a date for meeting the quality bar",
+  "Agree to the full announcement, since being first to market matters more than accuracy",
+  "Refuse to discuss it and escalate to the CEO to block the announcement",
+  "Quietly lower the launch bar to 12% so the feature technically qualifies"
+ ],
+ "answer": 0,
+ "explanation": "The goal is to protect customers and the company's credibility while still addressing a real business concern. Being transparent about the data, then offering a middle path — a limited preview with caveats — gives Sales a story without promising something the product can't deliver. Committing to a date shows ownership of the quality gap.",
+ "rationales": [
+  "Correct: it uses evidence, addresses the business need, and keeps customers from relying on a feature that misses key clauses.",
+  "Wrong: a general announcement of an underperforming legal feature risks customer harm and lasting trust damage.",
+  "Wrong: escalating without first engaging the VP damages the relationship and skips collaborative problem-solving.",
+  "Wrong: moving the bar to fit the result is dishonest and defeats the point of having a bar."
+ ],
+ "interview_tip": "Use STAR and show both backbone and flexibility. Interviewers want to see you hold a quality line with data while still finding a way to meet the stakeholder's underlying goal."},
+
+{"topic": "Behavioural", "concept": "Owning it when your team's launch broke another team's metric", "difficulty": "hard",
+ "question": "A week after your team launched a new onboarding flow, a peer PM tells you their referral sign-ups dropped 20%. You investigate and find your flow accidentally removed the referral-code field. What is the best way to handle it?",
+ "options": [
+  "Acknowledge the mistake to the peer PM, restore the field quickly, estimate the lost referrals together, and add a cross-team check to your launch process",
+  "Fix the field quietly and tell the peer PM the drop was probably seasonal",
+  "Explain that the onboarding flow was approved by leadership, so the issue isn't your responsibility",
+  "Ask the peer PM to rebuild referral entry somewhere else in the app"
+ ],
+ "answer": 0,
+ "explanation": "Ownership means acknowledging the impact openly, fixing it fast, helping quantify the damage and preventing it from happening again. Being transparent builds trust with peer teams, and a process fix shows you learned from the incident.",
+ "rationales": [
+  "Correct: it combines honesty, a fast fix, shared impact assessment and a lasting process improvement.",
+  "Wrong: hiding the cause damages trust and leaves the peer team chasing a false explanation.",
+  "Wrong: leadership approval doesn't remove your responsibility for what your team shipped.",
+  "Wrong: pushing the fix onto the affected team shifts the cost of your mistake to them."
+ ],
+ "interview_tip": "Amazon's 'Ownership' and 'Earn Trust' principles fit this story. Interviewers look for quick acknowledgement, a concrete fix and a systemic change, not defensiveness."},
+
+{"topic": "Behavioural", "concept": "Telling your team that a feature they built is being sunset", "difficulty": "hard",
+ "question": "Usage data shows that a feature your team spent six months building is used by under 1% of users and adds maintenance cost. Leadership agrees to sunset it. Several engineers are proud of the work and upset. How do you communicate the decision?",
+ "options": [
+  "Explain the data and reasoning openly, recognise the quality of the work and what was learned, and involve the team in planning a respectful wind-down for affected users",
+  "Announce the sunset in a short message and move the team quickly to the next project",
+  "Tell the team leadership forced the decision and you disagreed with it",
+  "Keep the feature running quietly to avoid upsetting the team"
+ ],
+ "answer": 0,
+ "explanation": "People accept hard decisions better when they understand the reasoning and feel their effort was valued. Sharing the data, naming what was learned and involving the team in the wind-down turns a loss into ownership. Blaming leadership or avoiding the decision erodes trust and credibility.",
+ "rationales": [
+  "Correct: it combines transparency, recognition and involvement, which helps the team move on with trust intact.",
+  "Wrong: a brief announcement without context feels dismissive and lowers morale.",
+  "Wrong: distancing yourself from a decision you agreed with undermines leadership alignment and your own credibility.",
+  "Wrong: keeping an unused feature running wastes resources and delays a decision that's already made."
+ ],
+ "interview_tip": "Behavioural answers on sunsetting work show whether you can lead through disappointment. Strong answers combine data, empathy and a concrete next step for the team."},
+
+{"topic": "AI Product", "concept": "Higher token counts for Indic-language text raising per-conversation cost", "difficulty": "easy",
+ "question": "Your AI customer-support assistant is launching in Hindi and Tamil. The cost model assumed the same number of tokens per conversation as in English. Why might actual costs be higher?",
+ "options": [
+  "Many tokenizers split Indic-script text into more tokens per word than English, so the same conversation uses more tokens",
+  "Hindi and Tamil conversations are always twice as long as English ones",
+  "Models charge a language surcharge for non-English requests",
+  "Indic-language requests must be translated into English before the model can read them"
+ ],
+ "answer": 0,
+ "explanation": "Tokenizers are often trained on English-heavy data, so text in other scripts can be split into many more tokens for the same meaning. Since pricing is per token, cost per conversation can rise noticeably. Teams should measure token counts on real local-language samples before setting budgets.",
+ "rationales": [
+  "Correct: token inflation for non-Latin scripts is a well-known cost and context-length effect.",
+  "Wrong: conversation length varies by user and task, not fixed by language.",
+  "Wrong: major model APIs price by tokens, not by a language surcharge.",
+  "Wrong: modern multilingual models handle Indic scripts directly; translation is not required."
+ ],
+ "interview_tip": "AI PM interviews often probe unit economics. Mentioning tokenization differences across languages shows you think about cost in real markets, not just English demos."},
+
+{"topic": "AI Product", "concept": "Scoring tone separately from factual correctness in support-bot evals", "difficulty": "medium",
+ "question": "You are evaluating an AI support assistant. Some replies are factually correct but curt; others are warm but give wrong refund information. How should the eval rubric handle this?",
+ "options": [
+  "Score correctness and tone as separate dimensions, with correctness as a hard gate and tone as a quality score",
+  "Use one overall 1-10 score that blends correctness and tone",
+  "Score only tone, since customers mostly remember how they felt",
+  "Score only whether the conversation ended without escalation"
+ ],
+ "answer": 0,
+ "explanation": "Mixing correctness and tone into one score hides important failures: a polite answer with wrong refund information could score well. Separating them lets you block wrong answers outright while improving tone. Gating on correctness reflects that wrong information causes real harm, while tone affects experience.",
+ "rationales": [
+  "Correct: separate dimensions make failures visible and let you treat accuracy as non-negotiable.",
+  "Wrong: a blended score lets warm but wrong answers pass and makes results hard to act on.",
+  "Wrong: tone alone would reward confident, friendly misinformation.",
+  "Wrong: no escalation can mean the customer gave up or accepted wrong information."
+ ],
+ "interview_tip": "Interviewers like candidates who design evals with multiple dimensions and clear gates. Saying which failures are non-negotiable signals product judgement, not just measurement."},
+
+{"topic": "AI Product", "concept": "Defining explicit completion criteria so an agent knows when a task is done", "difficulty": "medium",
+ "question": "Your research agent sometimes stops after one search with a thin answer, and other times keeps searching for dozens of steps. What is the most effective product fix?",
+ "options": [
+  "Give the agent explicit completion criteria for each task type, such as the questions that must be answered and the evidence required, and check them before it finishes",
+  "Always force the agent to run exactly 10 searches",
+  "Switch to the largest available model and hope it learns when to stop",
+  "Let users press a button to stop the agent whenever they want"
+ ],
+ "answer": 0,
+ "explanation": "Agents need a clear definition of 'done'. Without it, they stop too early or keep going. Writing completion criteria per task type — and having the agent check them — makes behaviour more consistent and easier to evaluate. Fixed step counts are arbitrary, and a stop button helps but doesn't fix the cause.",
+ "rationales": [
+  "Correct: clear completion criteria address both early stopping and runaway searching.",
+  "Wrong: a fixed number of steps wastes effort on easy tasks and may cut hard ones short.",
+  "Wrong: a bigger model may help a little, but without clear criteria it can still misjudge when to stop.",
+  "Wrong: a stop button is a useful control, but it moves the burden to the user and doesn't fix early stopping."
+ ],
+ "interview_tip": "When discussing agents, talk about how you define success for the agent itself. Interviewers want to hear specifics, not just 'better prompts'."},
+
+{"topic": "AI Product", "concept": "Redacting PII from LLM conversation logs before using them for evals", "difficulty": "easy",
+ "question": "Your team wants to build an eval set from real production conversations with your AI banking assistant. What should happen before these logs are used?",
+ "options": [
+  "Redact or mask personal data like account numbers, names and phone numbers, and check that this use is covered by your privacy terms",
+  "Nothing, since the logs are already stored on company servers",
+  "Share the raw logs with an external labelling vendor to speed things up",
+  "Only use conversations from employees, since they've agreed to everything"
+ ],
+ "answer": 0,
+ "explanation": "Production logs from a banking assistant contain sensitive personal and financial data. Redacting it before reuse reduces privacy risk, and checking privacy terms confirms the use is allowed. Employee-only data would make the eval set unrepresentative.",
+ "rationales": [
+  "Correct: redaction plus a consent or policy check is the responsible baseline for reusing production data.",
+  "Wrong: being stored internally doesn't make sensitive data safe to copy into eval sets.",
+  "Wrong: sending raw financial data to a vendor increases exposure and may break privacy obligations.",
+  "Wrong: employee conversations won't reflect real customer queries, so the eval set would be biased."
+ ],
+ "interview_tip": "Privacy questions test whether you think about data handling by default. Naming redaction and policy checks shows you'd be trusted with sensitive AI products."},
+
+{"topic": "AI Product", "concept": "Intent classifier drift after launching a new product category", "difficulty": "medium",
+ "question": "An e-commerce chatbot routes messages using an intent classifier. After the company launches electronics (previously it sold only fashion), misrouted messages double, mostly electronics warranty questions landing in 'returns'. What is the best response?",
+ "options": [
+  "Add the new intents, label recent electronics messages, retrain or update the classifier, and monitor accuracy by category going forward",
+  "Raise the confidence threshold so fewer messages are classified at all",
+  "Tell customers to use specific keywords for electronics questions",
+  "Accept the misroutes, since agents can manually move tickets"
+ ],
+ "answer": 0,
+ "explanation": "The input data changed: new kinds of questions arrived that the classifier never learned. The fix is to update the label set, gather fresh examples and retrain, then monitor by category so future launches are caught early. Raising thresholds just sends more messages to a fallback without teaching the model.",
+ "rationales": [
+  "Correct: it fixes the root cause — missing intents and training data — and adds monitoring for future shifts.",
+  "Wrong: a higher threshold reduces wrong routes but sends more messages to fallback, without fixing the gap.",
+  "Wrong: asking customers to learn keywords shifts the burden to users and rarely works.",
+  "Wrong: manual rerouting adds cost and delay, and the problem will grow as electronics sales grow."
+ ],
+ "interview_tip": "ML product questions often involve data drift. Linking a business change (new category) to model drift, then proposing monitoring, shows you understand models as living systems."},
+
+{"topic": "Technology", "concept": "Fetching the latest object state on a webhook instead of trusting the event payload", "difficulty": "medium",
+ "question": "Your app listens to payment webhooks. Occasionally an older 'payment pending' event arrives after a newer 'payment succeeded' event, and orders get stuck as pending. What is the most robust fix?",
+ "options": [
+  "Treat the webhook as a signal and fetch the payment's current status from the provider's API before updating the order",
+  "Process webhooks in the order they arrive and hope the delays are rare",
+  "Ignore all 'pending' events",
+  "Ask the payment provider to stop sending events out of order"
+ ],
+ "answer": 0,
+ "explanation": "Webhooks can arrive late, be retried or come out of order. Using them as a trigger to look up the current state from the source of truth avoids acting on stale data. This makes the system correct even when delivery order is messy.",
+ "rationales": [
+  "Correct: reading the latest state from the provider makes order of arrival irrelevant.",
+  "Wrong: arrival order isn't guaranteed, so this leaves the bug in place.",
+  "Wrong: pending events can carry useful information, and other event types can also arrive out of order.",
+  "Wrong: most providers don't guarantee ordering; you can't rely on them changing this."
+ ],
+ "interview_tip": "Technical fluency questions reward practical patterns. Explaining that webhooks are 'something changed, go check' rather than the truth shows you understand distributed systems in practice."},
+
+{"topic": "Technology", "concept": "Circuit breaker for a slow third-party dependency", "difficulty": "easy",
+ "question": "Your checkout page calls a third-party address-validation service. When that service slows down, your whole checkout gets slow because requests pile up waiting. What pattern helps most?",
+ "options": [
+  "A circuit breaker that stops calling the service for a while after repeated failures or timeouts and falls back to skipping validation",
+  "Increasing the timeout so requests have more time to finish",
+  "Retrying each failed request immediately several times",
+  "Calling the service twice in parallel for every request"
+ ],
+ "answer": 0,
+ "explanation": "A circuit breaker detects that a dependency is failing and temporarily stops sending it requests, using a fallback instead. This prevents a slow service from dragging down the whole page. Longer timeouts and instant retries make pile-ups worse.",
+ "rationales": [
+  "Correct: it isolates the failing dependency and keeps checkout responsive with a graceful fallback.",
+  "Wrong: longer timeouts keep more requests waiting, making the slowdown worse.",
+  "Wrong: immediate retries add more load to a struggling service.",
+  "Wrong: doubling calls doubles the load and doesn't solve the slowdown."
+ ],
+ "interview_tip": "When asked about reliability, show you understand how failures spread. Naming circuit breakers and fallbacks signals you can talk confidently with engineers about trade-offs."},
+
+{"topic": "Growth", "concept": "Engineering a reason to return on day 1 (second-session trigger)", "difficulty": "easy",
+ "question": "A language-learning app finds that users who return for a second session within 24 hours are far more likely to stay active after a month. What is the best growth tactic to act on this?",
+ "options": [
+  "Design an end-of-first-session hook, such as a short lesson unlocked tomorrow and a reminder at the time the user chose, so new users have a reason to come back on day 1",
+  "Send new users five push notifications on their first day",
+  "Give everyone a free month of premium on sign-up",
+  "Ask new users to rate the app at the end of their first session"
+ ],
+ "answer": 0,
+ "explanation": "The correlation suggests that an early return habit matters. A natural hook — something waiting tomorrow at a time the user picked — creates a reason to come back without spamming. You should still test it, since correlation doesn't prove that pushing more second sessions causes retention.",
+ "rationales": [
+  "Correct: it creates a relevant reason to return and respects the user's chosen timing.",
+  "Wrong: heavy notifications on day one feel spammy and often lead to opt-outs or uninstalls.",
+  "Wrong: a free month changes pricing but doesn't create a reason to return tomorrow.",
+  "Wrong: asking for a rating doesn't encourage a second session and can annoy new users."
+ ],
+ "interview_tip": "Growth questions often start with a correlation. Strong candidates act on it with a reasonable tactic but also say they'd test whether it causes the retention lift."},
+
+{"topic": "Current Events", "concept": "Coding agents outnumbering humans in developer-docs traffic (Mintlify data, Dec 2026)", "difficulty": "medium",
+ "question": "In December 2026, research from Profound cited Mintlify data showing that coding agents made about 471 million requests to developer docs in October 2026, compared with about 134 million human page loads. If you own developer documentation for an API, what is the most sensible response?",
+ "options": [
+  "Treat agents as a primary docs audience: publish clean, machine-readable docs with complete code examples, and track whether agent-written integrations actually succeed",
+  "Block agent traffic to the docs so human page-view metrics stay accurate",
+  "Focus on adding more marketing banners to docs pages, since traffic is growing",
+  "Ignore the data because only human visitors can become paying customers"
+ ],
+ "answer": 0,
+ "explanation": "If most docs traffic now comes from coding agents, then agents are reading the docs and writing code on the developer's behalf. Making docs easy for machines to parse, with complete examples, helps those integrations succeed. Measuring integration success — not page views — captures whether the docs are doing their job.",
+ "rationales": [
+  "Correct: it adapts the product to the new main audience and focuses on outcomes, not page views.",
+  "Wrong: blocking agents would hurt developers who rely on them, pushing them toward competitors whose docs agents can read.",
+  "Wrong: agents don't respond to marketing banners, and more banners would clutter the docs for humans.",
+  "Wrong: agents act for paying developers; poor agent experience leads to failed integrations and lost customers."
+ ],
+ "interview_tip": "Interviewers increasingly ask how AI agents change product audiences. Showing you'd redesign for agent consumers and measure outcomes signals you're thinking ahead.",
+ "source": "https://agilebrandguide.com/yesterdays-marketing-technology-ai-news-december-11-2026/"}
+]}

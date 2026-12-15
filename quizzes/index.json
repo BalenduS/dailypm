@@ -1,6 +1,11 @@
 {
  "quizzes": [
   {
+   "date": "2026-12-15",
+   "theme": "Designing for users you don't picture first: screen readers, elders, agents and Hinglish",
+   "count": 30
+  },
+  {
    "date": "2026-12-14",
    "theme": "Who's really in charge: family seats, borrowed allowances and tenant walls",
    "count": 30
