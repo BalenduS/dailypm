@@ -1,0 +1,637 @@
+{
+ "date": "2026-12-16",
+ "theme": "What you don't control: platforms, partners and the last train home",
+ "questions": [
+  {
+   "topic": "Product Sense",
+   "concept": "Last-departure warning for night commuters on a transit app",
+   "difficulty": "hard",
+   "question": "A metro-and-bus journey-planner app learns from support tickets that late-night users regularly get stranded: they plan a route at 10:45 pm, linger, and reach the station after the last connecting bus has gone. Which product change best addresses the real problem?",
+   "options": [
+    "A 'leave by' warning for saved or recent trips that counts down to the last feasible departure and alerts the user before it passes, with a fallback (cab or night bus) once it does",
+    "A bigger, bolder last-departure time printed at the top of every route result so users can't miss it when they plan the trip",
+    "A full timetable screen for every line so users can check the last train and last bus themselves before heading out",
+    "A cab-booking button added to every late-night route result so stranded users always have a way home"
+   ],
+   "answer": 0,
+   "explanation": "The failure isn't that the information is missing at planning time; it's that the deadline arrives later, while the user is doing something else. The job is 'get me home without thinking about it', so the product should hold the deadline on the user's behalf and interrupt at the right moment, then offer a fallback once the window closes. Showing the time more prominently still relies on the user remembering it 40 minutes later.",
+   "rationales": [
+    "Correct: it moves the deadline from the user's memory to the product, fires at the moment of decision, and still helps after the last option is gone.",
+    "Wrong: users already saw the time when they planned; the problem is forgetting it while lingering, which a bolder label doesn't fix.",
+    "Wrong: it adds more information to read at planning time and does nothing at the moment the user needs to leave.",
+    "Wrong: it treats the symptom (being stranded) with a costlier option and does nothing to help users catch the cheaper last connection."
+   ],
+   "interview_tip": "Strong product-sense answers separate 'when the user decides' from 'when the consequence hits'. Naming that timing gap and designing for the second moment shows you understood the pain, not just the screen."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Scheduled sitter check-ins with photos as part of a pet-sitting booking",
+   "difficulty": "medium",
+   "question": "A pet-sitting marketplace sees that first-time owners message their sitter 10+ times a day while travelling, sitters find it exhausting, and many owners don't rebook. What is the best product response?",
+   "options": [
+    "Build check-ins into the booking: owner and sitter agree times upfront, and the sitter posts a short photo-and-note update at each one",
+    "Cap the number of messages an owner can send per day so sitters aren't overwhelmed by constant questions",
+    "Add a live camera-streaming integration so owners can watch their pet at any time without messaging the sitter",
+    "Show each sitter's average response time on their profile so owners pick sitters who reply quickly"
+   ],
+   "answer": 0,
+   "explanation": "The messages are a symptom of anxiety: the owner doesn't know if their pet is fine and has no idea when they'll next hear. Predictable, agreed updates answer the underlying question before it is asked, cutting message volume for sitters and building the trust that drives rebooking. Fixing the anxiety serves both sides; restricting or surveilling serves one at the other's expense.",
+   "rationales": [
+    "Correct: it addresses the uncertainty behind the messages, sets expectations for both sides, and creates a reassuring artefact owners remember.",
+    "Wrong: capping messages leaves the anxiety in place and makes owners feel shut out, which hurts rebooking further.",
+    "Wrong: cameras need hardware, raise sitter-privacy concerns, and don't fit homes without them; they also miss the 'how was the walk' context.",
+    "Wrong: faster replies reward sitters for absorbing the burden rather than removing the reason for the messages."
+   ],
+   "interview_tip": "In two-sided product questions, interviewers look for a fix that helps both sides at once. Calling out 'the message volume is a symptom of uncertainty' is the insight that earns credit."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Story-so-far recap when resuming an audiobook after a long gap",
+   "difficulty": "medium",
+   "question": "An audiobook app finds that listeners who pause a novel for more than two weeks rarely finish it. Exit surveys say 'I forgot who everyone was and didn't want to restart.' Which feature most directly targets this?",
+   "options": [
+    "When a listener returns after a long gap, offer a short spoiler-free recap of the story so far, ending exactly where they stopped",
+    "Send reminder notifications after three days of inactivity so listeners don't drift away from the book in the first place",
+    "Raise the default playback speed for returning listeners so they can re-listen to earlier chapters more quickly",
+    "Recommend shorter books to listeners who have paused before, since they seem to struggle with long novels"
+   ],
+   "answer": 0,
+   "explanation": "Users named the barrier: re-entry cost after forgetting context. A recap that stops at the listener's position lowers that cost at the moment they come back, without asking them to restart. Reminders and recommendations address different problems (drifting away, picking books) and leave the stated barrier untouched.",
+   "rationales": [
+    "Correct: it removes the exact barrier users described, at the moment of return, without spoiling what comes next.",
+    "Wrong: some gaps are unavoidable (travel, busy weeks); reminders don't help the listener who returns and feels lost.",
+    "Wrong: it still asks people to re-listen to hours of audio, which is the effort they said they want to avoid.",
+    "Wrong: it gives up on the book they already chose and may lower satisfaction among people who like long novels."
+   ],
+   "interview_tip": "When the prompt gives you the user's own words, anchor on them. Interviewers reward candidates who design for the stated barrier rather than jumping to generic engagement tactics."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Delivery-path size check before buying large furniture online",
+   "difficulty": "hard",
+   "question": "An online furniture retailer's biggest return reason for sofas is 'couldn't get it into the flat' — through the lift, a narrow staircase, or a door. Returns of bulky items are very expensive. What is the strongest product fix?",
+   "options": [
+    "Before checkout, ask for the narrowest point on the delivery path (lift, stair turn, doorway) and flag sofas that won't fit, suggesting models that come in parts",
+    "Show the sofa's exact dimensions in a larger font and add an augmented-reality view so buyers can see how it looks in their living room",
+    "Charge a restocking fee on size-related returns so buyers take more care when measuring their homes before ordering",
+    "Offer a free on-site measurement visit for every sofa order above a certain price before the item is dispatched"
+   ],
+   "answer": 0,
+   "explanation": "The failure is not 'will it look right in the room' but 'can it physically travel from the street to the room'. Buyers don't think to measure the lift or stair turn, so the product should prompt for the constraint that actually decides fit and route them to fitting options (modular or flat-packed) before the purchase. AR answers a different question; fees punish buyers for a gap the product could close.",
+   "rationales": [
+    "Correct: it captures the real constraint at the decision point and turns a likely return into a sale of a model that fits.",
+    "Wrong: AR helps with room fit and style, but the returns come from the delivery path, which AR in the living room never checks.",
+    "Wrong: it shifts cost to buyers without preventing the mistake, and will likely reduce conversion and trust.",
+    "Wrong: it might work, but a visit for every order is slow and expensive compared with asking for one measurement."
+   ],
+   "interview_tip": "A strong product-sense answer pins down the precise failure mode before solutioning. Here, distinguishing 'room fit' from 'path fit' is what separates a sharp answer from a generic AR pitch."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Group orders lowering orders per user while people served rises",
+   "difficulty": "hard",
+   "question": "A food-delivery app launches group ordering for offices. A month later, 'orders per weekly active user' is down 6% and the leadership dashboard is red. Total meals delivered and revenue are up. What is the most likely explanation and next step?",
+   "options": [
+    "One person now places a single order for several colleagues, so fewer people place orders; track meals or people served per week alongside orders per user",
+    "Group ordering is cannibalising individual orders, so the feature should be limited to large teams to protect the core metric",
+    "Office users are less engaged than consumers, so their arrival has lowered the average; exclude office accounts from the metric",
+    "The metric is noisy week to week, so wait another month before drawing any conclusion about the feature"
+   ],
+   "answer": 0,
+   "explanation": "Group ordering changes the unit: many eaters, one orderer. Orders per user falls by design even as more people are fed and revenue grows. The fix is to measure the outcome the business cares about (meals or diners served) and keep orders per user only as a diagnostic. Treating the dip as harm risks killing a feature that grows the business.",
+   "rationales": [
+    "Correct: it names the mechanism (consolidated ordering) and adds a metric that reflects the value created.",
+    "Wrong: it misreads consolidation as cannibalisation and would restrict a feature that raised total meals and revenue.",
+    "Wrong: excluding a segment hides the effect instead of measuring it properly, and the mix story doesn't fit rising totals.",
+    "Wrong: the drop is structural, not noise; waiting won't change what the metric counts."
+   ],
+   "interview_tip": "Root-cause questions reward checking whether a feature changed what the metric counts. Saying 'the denominator's unit changed' and proposing the right outcome metric is a strong signal."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Shared dashboard viewed by a second teammate as activation for a team analytics tool",
+   "difficulty": "easy",
+   "question": "A B2B analytics startup sells to teams, and accounts that renew almost always have several people looking at the same dashboards. Which activation event best fits?",
+   "options": [
+    "A dashboard built by one user is opened by at least one other teammate within the first 14 days",
+    "The first user connects a data source within their first session",
+    "The first user creates three or more charts during the trial",
+    "The account invites at least five teammates in the first week"
+   ],
+   "answer": 0,
+   "explanation": "Activation should mark the moment the customer first gets the value that predicts retention. Here value is shared insight, so the event should require another person to actually consume a dashboard. Setup steps and invites are earlier and weaker: they can happen without anyone using the result.",
+   "rationales": [
+    "Correct: it captures real team value — work created by one person and used by another — which matches what renewing accounts look like.",
+    "Wrong: connecting data is a necessary setup step, but many accounts do it and never get value.",
+    "Wrong: a single user making charts is solo activity; it doesn't show the team usage that predicts renewal.",
+    "Wrong: invites can be sent and ignored; they measure intent, not use."
+   ],
+   "interview_tip": "Interviewers want activation tied to the value behind retention, not to setup steps. Explain why the event you pick predicts renewal better than earlier ones."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Post-order item cancellations at picking as a catalog-accuracy metric for quick commerce",
+   "difficulty": "medium",
+   "question": "A 10-minute grocery app shows items as 'in stock', but pickers in the dark store often can't find them, so items are removed from orders after payment. The ops team only tracks 'orders delivered on time'. Which metric best captures this problem?",
+   "options": [
+    "Share of ordered items cancelled at picking because they weren't on the shelf, tracked by store and category",
+    "Average number of items per order, since missing items will lower basket size",
+    "Percentage of orders delivered within 10 minutes, broken down by store",
+    "App-store rating for the grocery app, tracked weekly"
+   ],
+   "answer": 0,
+   "explanation": "The failure sits between the catalog and the shelf: the app promised something the store didn't have. Measuring items cancelled at picking directly shows how often stock data is wrong, and slicing by store and category points to the cause (sync delays, misplaced stock). On-time delivery can look perfect while customers quietly receive incomplete orders.",
+   "rationales": [
+    "Correct: it measures the exact broken promise and is actionable at store and category level.",
+    "Wrong: basket size moves for many reasons (promotions, mix) and won't isolate stock-data errors.",
+    "Wrong: speed can stay high even when items are missing; it measures a different promise.",
+    "Wrong: ratings are slow, noisy and blend many issues, so they can't diagnose this one."
+   ],
+   "interview_tip": "For operations metrics, interviewers like candidates who find the specific broken promise and measure it at the level where someone can fix it."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Delivered units, not ordered units, as the denominator for return rate",
+   "difficulty": "easy",
+   "question": "A fashion e-commerce team reports 'return rate = items returned ÷ items ordered'. Many orders are cancelled before shipping. What is the problem with this definition?",
+   "options": [
+    "Cancelled items were never delivered so couldn't be returned; dividing by ordered items understates the true return rate",
+    "Returns should be divided by revenue instead of items so the metric reflects the money lost",
+    "The metric should only count returns made within seven days of delivery",
+    "Ordered items is the right denominator because it reflects total customer demand"
+   ],
+   "answer": 0,
+   "explanation": "A rate's denominator should be the population that could have had the outcome. Only delivered items can be returned, so including cancelled items inflates the denominator and makes returns look smaller than they are. If cancellations rise, the return rate would appear to fall even with no real change.",
+   "rationales": [
+    "Correct: it matches the denominator to the items eligible to be returned.",
+    "Wrong: a value-weighted version can be useful too, but it doesn't fix the eligibility problem in the item count.",
+    "Wrong: a time window is a separate design choice and doesn't address cancelled items in the denominator.",
+    "Wrong: demand is a different question; a return rate should measure what happens to delivered items."
+   ],
+   "interview_tip": "Interviewers often probe definitions. Asking 'who could have had this outcome?' to pick a denominator is a quick way to show rigour."
+  },
+  {
+   "topic": "Experimentation",
+   "concept": "Testing a new default on new users only because existing users keep their saved setting",
+   "difficulty": "easy",
+   "question": "A photo app wants to test turning on 'auto-backup over mobile data' by default. Existing users already chose a setting when they installed the app. How should the experiment be scoped?",
+   "options": [
+    "Run it on new installs, since a default only affects people who haven't chosen yet",
+    "Run it on all users and flip existing users' setting to on in the treatment group",
+    "Run it on existing users only, because they have more history to measure against",
+    "Skip the test and ship, because defaults are known to raise adoption"
+   ],
+   "answer": 0,
+   "explanation": "A default matters only at the moment a user hasn't decided. Testing on new installs measures exactly that. Flipping existing users' choices isn't testing a default; it overrides a decision they made, which raises trust (and data-cost) problems and measures a different intervention.",
+   "rationales": [
+    "Correct: the eligible population for a default is people who haven't set it yet.",
+    "Wrong: overriding a saved choice is a different and riskier change, especially when it spends users' mobile data.",
+    "Wrong: existing users already made a choice, so a new default won't reach them.",
+    "Wrong: adoption may rise, but so may data-cost complaints and uninstalls; the test exists to measure that trade-off."
+   ],
+   "interview_tip": "Scoping the eligible population is a common experiment-design probe. Showing you know what the treatment actually changes, and for whom, signals clear thinking."
+  },
+  {
+   "topic": "Experimentation",
+   "concept": "Send-time test that shifts when users open emails without adding opens",
+   "difficulty": "hard",
+   "question": "A team tests sending a weekly digest email at 'each user's predicted best time' versus a fixed 9 am. Treatment shows 18% more opens within 2 hours of sending. Over the full week, opens per user and clicks per user are the same in both groups. What is the right conclusion?",
+   "options": [
+    "The change mostly shifted when people open, not whether they open; judge it on weekly opens and clicks per user, which show no gain",
+    "The test is a success because opens within the send window rose by a large, significant amount",
+    "The weekly numbers must be wrong because they contradict the strong 2-hour result",
+    "The predicted send time works, so it should be extended to all push notifications too"
+   ],
+   "answer": 0,
+   "explanation": "A 2-hour window rewards emails that are opened sooner, even if they would have been opened later anyway. The outcome that matters is whether users engage more in total, and the weekly per-user numbers say they don't. The lift is a timing shift, not new engagement — useful only if speed itself matters (for time-sensitive content).",
+   "rationales": [
+    "Correct: it uses the user-level total that captures real behaviour change and explains the window effect.",
+    "Wrong: the window metric counts the same opens arriving earlier, which isn't new value.",
+    "Wrong: the two results are consistent: earlier opens, same total.",
+    "Wrong: it scales a change that hasn't shown real impact to a different channel."
+   ],
+   "interview_tip": "Interviewers probe whether your metric window can be gamed by timing. Spotting a 'pulled-forward' effect and choosing a per-user total is a strong signal."
+  },
+  {
+   "topic": "Estimation",
+   "concept": "Daily parcels handled by a single urban pincode delivery hub",
+   "difficulty": "medium",
+   "question": "Estimate how many e-commerce parcels a single delivery hub serving one urban Indian pincode of about 1 lakh people handles per day. Assume 30% of residents shop online and each such shopper receives about 2 parcels a month.",
+   "options": [
+    "About 2,000 parcels a day",
+    "About 200 parcels a day",
+    "About 20,000 parcels a day",
+    "About 6,000 parcels a day"
+   ],
+   "answer": 0,
+   "explanation": "Online shoppers = 1,00,000 × 30% = 30,000. Parcels per month = 30,000 × 2 = 60,000. Per day = 60,000 ÷ 30 ≈ 2,000. In an interview you'd then sanity-check (festive peaks may double it) and note that multiple carriers may split this volume across hubs.",
+   "rationales": [
+    "Correct: 1 lakh × 30% × 2 per month ÷ 30 days ≈ 2,000 a day.",
+    "Wrong: this is ten times too low, like assuming only 3% shop online.",
+    "Wrong: this is ten times too high, like counting 20 parcels per shopper a month.",
+    "Wrong: this is roughly the monthly figure divided by 10 instead of 30, or a festive-peak number rather than an average day."
+   ],
+   "interview_tip": "Interviewers care about the structure: population, penetration, frequency, time unit. Say the assumptions out loud and do a quick sanity check on the final number."
+  },
+  {
+   "topic": "Estimation",
+   "concept": "Annual storage for AI assistant chat history including replication",
+   "difficulty": "medium",
+   "question": "An AI assistant has 5 million daily active users. Each user exchanges about 8 messages a day, and each message with metadata takes about 2 KB. The data is stored with 3 copies for durability. Roughly how much storage does one year of chat history need?",
+   "options": [
+    "About 90 TB",
+    "About 30 TB",
+    "About 9 TB",
+    "About 900 TB"
+   ],
+   "answer": 0,
+   "explanation": "Per day: 5,000,000 × 8 × 2 KB = 80,000,000 KB ≈ 80 GB. Per year: 80 GB × 365 ≈ 29 TB. With 3 copies: ≈ 88 TB, about 90 TB. A common mistake is forgetting replication, which gives ~30 TB.",
+   "rationales": [
+    "Correct: 80 GB a day × 365 ≈ 29 TB, × 3 copies ≈ 90 TB.",
+    "Wrong: this is the single-copy figure; it forgets the stated 3× replication.",
+    "Wrong: this is off by 10×, like using 0.2 KB per message.",
+    "Wrong: this is 10× too high, like using 20 KB per message or 80 messages a day."
+   ],
+   "interview_tip": "In technical estimates, interviewers watch for the multipliers people forget: replication, indexes, peak factors. Calling them out explicitly earns credit."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Star-creator supplier power on a content platform with concentrated listening",
+   "difficulty": "medium",
+   "question": "An Indian podcast app gets 60% of its listening from its top 10 shows. Several of those creators now demand a much bigger revenue share and hint at moving to a rival. What is the strongest long-term strategic response?",
+   "options": [
+    "Agree fair terms with the key shows where it pays off, while investing in discovery and creator tools that grow mid-tier shows to reduce dependence on a few",
+    "Agree to every demand, because losing any top show would be fatal to the platform",
+    "Refuse all demands to show strength, since creators need the platform's audience more than it needs them",
+    "Launch the platform's own shows to replace the top creators within the next quarter"
+   ],
+   "answer": 0,
+   "explanation": "When a few suppliers drive most of the value, they hold bargaining power and can capture the platform's margin. The durable fix is to reduce that concentration by helping the long tail and mid-tier grow, while keeping the stars on terms that make economic sense. Caving entirely hands over margin; refusing everything risks losing listening overnight; in-house shows take years and rarely replace stars quickly.",
+   "rationales": [
+    "Correct: it manages the immediate negotiation and fixes the structural cause of the creators' power.",
+    "Wrong: it accepts permanently weaker economics and invites further demands.",
+    "Wrong: with 60% of listening concentrated, the stars have real leverage; bluffing is risky.",
+    "Wrong: original content may help eventually, but it can't replace established audiences within a quarter."
+   ],
+   "interview_tip": "Strategy questions on supplier power reward a two-part answer: handle today's negotiation, and change the structure that created the leverage."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Adding a second payment gateway for resilience and negotiating leverage",
+   "difficulty": "easy",
+   "question": "An Indian D2C brand routes 100% of its online payments through one gateway. Last month a two-hour gateway outage during a sale cost a lot of revenue. What is the main strategic benefit of integrating a second gateway?",
+   "options": [
+    "It removes a single point of failure and gives the brand leverage when negotiating fees",
+    "It lowers fees immediately because two gateways always charge less than one",
+    "It increases conversion because customers prefer having a choice of gateway at checkout",
+    "It removes the need to monitor payment success rates because one gateway will always work"
+   ],
+   "answer": 0,
+   "explanation": "Depending on one supplier for a critical step creates both operational risk (an outage stops all revenue) and commercial weakness (they know you can't leave). A second gateway, with traffic routing on failure, addresses both. It doesn't automatically lower fees or remove the need for monitoring.",
+   "rationales": [
+    "Correct: resilience plus bargaining power are the two benefits of reducing supplier concentration.",
+    "Wrong: fees may improve through negotiation, but adding a gateway doesn't lower them automatically.",
+    "Wrong: customers choose a payment method (UPI, card), not a gateway; most never see which gateway is used.",
+    "Wrong: you still need monitoring, especially to detect failures and route traffic between gateways."
+   ],
+   "interview_tip": "Supplier-dependency questions test whether you see both the operational and the commercial side. Mentioning failover and negotiating power together makes a crisp answer."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Brand-extension risk when a focused D2C brand enters an adjacent category",
+   "difficulty": "medium",
+   "question": "A D2C skincare brand is known for one promise: 'gentle products for sensitive skin'. Leadership wants to launch hair colour under the same brand because the market is large. What is the biggest strategic risk to raise?",
+   "options": [
+    "Hair colour is chemically harsh by nature, so it clashes with the brand's 'gentle' promise and could weaken what customers trust it for",
+    "Hair colour has more competitors, so the brand's paid marketing costs will be slightly higher",
+    "Customers may not want to buy skincare and haircare from the same website",
+    "The brand will need new suppliers, which takes time to set up"
+   ],
+   "answer": 0,
+   "explanation": "Extensions work when the brand's core promise carries over to the new category. A brand built on gentleness launching a category associated with harsh chemicals risks confusing customers and diluting the promise that drives its core sales. Competition, operations and cross-shopping are real but smaller, solvable concerns.",
+   "rationales": [
+    "Correct: the clash between the brand promise and the new category's nature is the strategic risk.",
+    "Wrong: higher acquisition cost is a tactical issue, not the main strategic risk.",
+    "Wrong: many brands sell across beauty categories successfully; cross-shopping isn't the core problem.",
+    "Wrong: suppliers are an operational task that can be planned; they don't threaten the brand."
+   ],
+   "interview_tip": "For expansion questions, start with 'does our right to win carry over?'. Testing the new category against the brand's core promise shows strategic thinking, not just market sizing."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Advance notice to B2B admins before a visible UI change",
+   "difficulty": "easy",
+   "question": "Your B2B HR software is moving the 'Approve leave' button to a new menu next month. Large customers have trained thousands of managers on the current layout. What is the most important execution step?",
+   "options": [
+    "Tell customer admins in advance with screenshots and the date, so they can update training materials before the change",
+    "Ship the change quietly and fix any confusion through support tickets afterward",
+    "Ask each customer to vote on whether they want the change before deciding",
+    "Delay the change until every customer confirms they are ready"
+   ],
+   "answer": 0,
+   "explanation": "In B2B, admins own internal training and get blamed when things move unexpectedly. Advance notice with clear visuals lets them prepare, which prevents a flood of tickets and protects trust. Voting or waiting for everyone gives a few customers a veto over the roadmap.",
+   "rationales": [
+    "Correct: it serves the admins who must manage the change and prevents avoidable confusion.",
+    "Wrong: surprising admins creates support load and damages trust with the people who renew the contract.",
+    "Wrong: voting on every UI change is slow and hands roadmap decisions to customers.",
+    "Wrong: waiting for unanimous readiness can stall the change indefinitely."
+   ],
+   "interview_tip": "B2B execution questions often hinge on remembering who the buyer and admin are. Mentioning change management for admins is a quick way to sound experienced."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Checking whether a new feature's entry point is discoverable before killing it",
+   "difficulty": "medium",
+   "question": "Six weeks after launch, only 2% of users have tried a new 'split payment' feature in a wallet app. Leadership is ready to remove it. The feature lives in the '...' menu on the payment screen. What should the PM do first?",
+   "options": [
+    "Check how many users opened the menu and saw the option; if few did, test a more visible entry point before judging the feature",
+    "Remove it now, since 2% adoption after six weeks shows users don't want it",
+    "Run a survey asking users whether they would like to split payments",
+    "Add a tutorial screen for all users explaining how to find the feature"
+   ],
+   "answer": 0,
+   "explanation": "Low adoption can mean low demand or low exposure. If the feature is hidden behind a menu few people open, the data says little about demand. Measuring exposure first, then testing a better entry point, separates the two explanations cheaply before an irreversible decision.",
+   "rationales": [
+    "Correct: it separates 'didn't want it' from 'never saw it' before killing the feature.",
+    "Wrong: it assumes low demand without checking whether users ever saw the option.",
+    "Wrong: stated interest is a weak predictor of behaviour and doesn't test discoverability.",
+    "Wrong: tutorials for everyone are heavy-handed; first confirm exposure is the problem."
+   ],
+   "interview_tip": "Interviewers like candidates who break 'adoption' into exposure × conversion. It shows you diagnose before you decide."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Reusable security and compliance pack to stop procurement reviews stalling enterprise deals",
+   "difficulty": "medium",
+   "question": "Your B2B SaaS keeps losing 6–8 weeks on enterprise deals because each buyer's IT team sends a long security questionnaire, and engineers answer it from scratch every time. What is the best execution fix?",
+   "options": [
+    "Build a maintained pack of standard answers, policies and certifications (with an owner) that sales can share early in the deal",
+    "Ask sales to stop pursuing customers that require security questionnaires",
+    "Have engineers prioritise questionnaires above roadmap work so they're answered faster",
+    "Offer large discounts to buyers who agree to skip their security review"
+   ],
+   "answer": 0,
+   "explanation": "The same questions repeat across buyers, so the work should be done once and reused. A maintained pack, shared early, removes most of the delay and frees engineers for product work; only the unusual questions need custom answers. Skipping reviews isn't realistic in enterprise sales, and pulling engineers onto every questionnaire doesn't scale.",
+   "rationales": [
+    "Correct: it turns repeated one-off work into a reusable asset and starts the review earlier in the cycle.",
+    "Wrong: it gives up the most valuable segment instead of fixing a process problem.",
+    "Wrong: it trades roadmap progress for speed and still repeats the same work.",
+    "Wrong: buyers' IT teams rarely can skip reviews, and discounts don't address the cause."
+   ],
+   "interview_tip": "B2B execution questions reward spotting repeated toil in the sales cycle. Proposing a reusable asset with a clear owner shows operational maturity."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Re-making the case for a project to a new executive sponsor",
+   "difficulty": "hard",
+   "question": "The VP who championed your project leaves. The new VP, in her first week, asks why your team is working on it at all. The project is halfway done. What is the best response?",
+   "options": [
+    "Ask for time to walk her through the problem, the evidence, results so far and remaining cost, and be open to her deciding to change course",
+    "Tell her the previous VP approved it and the team is too far in to stop now",
+    "Quietly speed up so the project ships before she can review it",
+    "Offer to pause the project straight away so she can set her own priorities"
+   ],
+   "answer": 0,
+   "explanation": "A new leader has every right to question priorities. The strongest move is to rebuild the case on its merits — the user problem, evidence, progress and what's left — and treat it as a decision she owns. Appealing to the previous approval or sunk cost is weak; hurrying to avoid review undermines trust; pausing without discussion throws away value.",
+   "rationales": [
+    "Correct: it earns the new sponsor's support with evidence and respects her authority to decide.",
+    "Wrong: past approval and sunk cost aren't reasons; this framing invites the project's cancellation.",
+    "Wrong: avoiding review damages trust with your new boss.",
+    "Wrong: it gives up without making the case, which may waste work that is still valuable."
+   ],
+   "interview_tip": "Leadership-principle questions reward ownership and respect for authority at the same time. Show that you can re-sell the 'why' with data and accept a different outcome."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Declining a peer's request to keep quiet about a bug they shipped",
+   "difficulty": "hard",
+   "question": "A fellow engineer privately tells you a change they shipped last week has been showing some customers the wrong delivery fee. They've fixed it, and ask you not to mention it so it doesn't hurt their review. Some customers were overcharged. What do you do?",
+   "options": [
+    "Tell them you can't keep it quiet because customers were affected, offer to raise it together, and push for working out who was overcharged and refunding them",
+    "Keep it quiet, since the bug is already fixed and reporting it would only harm a colleague",
+    "Report the engineer to their manager immediately without talking to them first",
+    "Quietly refund the customers you can identify and say nothing to anyone"
+   ],
+   "answer": 0,
+   "explanation": "Customers paid money they shouldn't have, so the issue isn't closed just because the code is fixed. The right move protects customers (find and refund them) and treats the colleague fairly by raising it together and framing it as a learning, not a blame exercise. Silence, quiet fixes or going over their head each fail either customers or trust within the team.",
+   "rationales": [
+    "Correct: it puts customers first, is transparent, and supports the colleague instead of exposing them.",
+    "Wrong: affected customers stay overcharged and the team never learns from the incident.",
+    "Wrong: escalating without a conversation damages trust when a joint approach is possible.",
+    "Wrong: a hidden fix avoids accountability and may miss affected customers you can't see."
+   ],
+   "interview_tip": "Behavioural questions on integrity look for customer obsession plus fairness to colleagues. Showing how you'd handle the conversation, not just the decision, is what stands out."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Responding when your engineer contradicts your timeline in front of a customer",
+   "difficulty": "hard",
+   "question": "On a call with a key customer, you say a requested integration will ship 'next month'. Your engineering lead cuts in: 'Realistically it's more like next quarter.' The customer looks confused. What is the best way to handle it?",
+   "options": [
+    "Acknowledge it on the call, say you'll confirm a firm date after checking with the team, follow up in writing, and later discuss with the lead how to align before customer calls",
+    "Correct the engineering lead on the call and restate that it will ship next month",
+    "Move on quickly to another topic and hope the customer forgets the disagreement",
+    "Apologise for the engineering lead and tell the customer engineers are usually too cautious"
+   ],
+   "answer": 0,
+   "explanation": "In front of the customer, the priority is credibility: admit the uncertainty and commit to a confirmed date rather than arguing. Privately, the real issue is that you and engineering weren't aligned before the call, which is yours to fix. The engineer may well be right; the customer is better served by an honest date than a defended one.",
+   "rationales": [
+    "Correct: it protects trust with the customer, gets to an accurate date, and fixes the alignment problem behind the moment.",
+    "Wrong: arguing in public looks disorganised, and you may be promising a date the team can't meet.",
+    "Wrong: leaving confusion unresolved damages trust and sets up a broken promise.",
+    "Wrong: undermining a colleague in front of a customer hurts the team and your own credibility."
+   ],
+   "interview_tip": "Interviewers want to see composure, honesty with customers and ownership of the misalignment. Saying 'this was my prep gap' is a strong move."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Displayed model reasoning not guaranteed to reflect how the answer was produced",
+   "difficulty": "easy",
+   "question": "Your AI loan-eligibility helper shows users a 'Here's how I reasoned' explanation next to each answer. A compliance reviewer asks whether that text proves why the model gave the answer. What is the accurate reply?",
+   "options": [
+    "No; model-written explanations can sound convincing without reflecting what actually drove the output, so they shouldn't be treated as an audit trail",
+    "Yes; the explanation is generated by the same model, so it must match the real reasoning",
+    "Yes, as long as the temperature is set to zero so the explanation is consistent",
+    "No, but only because explanations are always shorter than the full reasoning"
+   ],
+   "answer": 0,
+   "explanation": "A model's stated reasoning is itself generated text. It can be plausible yet not faithful to what led to the answer. For regulated decisions you need traceable inputs and rules (which data, which policy, which thresholds), not just a narrative. The explanation can help users, but it isn't proof.",
+   "rationales": [
+    "Correct: stated reasoning may not be faithful, so it can't serve as an audit trail on its own.",
+    "Wrong: being produced by the same model doesn't guarantee it matches how the answer was formed.",
+    "Wrong: temperature zero makes output more repeatable, not more faithful.",
+    "Wrong: length isn't the issue; the problem is that the text may not reflect the real cause."
+   ],
+   "interview_tip": "For AI in regulated settings, interviewers check that you don't confuse 'explainable-sounding' with 'auditable'. Mentioning traceable inputs and rules is a strong addition."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Keeping sponsored placements separate from an AI shopping assistant's own recommendations",
+   "difficulty": "hard",
+   "question": "An e-commerce company's AI shopping assistant answers 'which running shoes should I buy?'. Sales proposes letting brands pay to be mentioned in the assistant's answers. What is the best approach?",
+   "options": [
+    "Keep the assistant's recommendations based only on fit for the user, and show any paid placements separately and clearly labelled as sponsored",
+    "Let paying brands appear in answers but only when they are reasonably relevant to the question",
+    "Allow paid mentions without labels, since users already expect ads on shopping sites",
+    "Refuse all advertising in the assistant permanently, since any ads will destroy user trust"
+   ],
+   "answer": 0,
+   "explanation": "An assistant's value depends on users trusting that its advice is for them. Mixing payment into the advice itself — even 'when relevant' — makes every answer suspect, and unlabelled paid content may breach advertising rules. Separating clearly labelled sponsored units keeps the revenue option while protecting the integrity of the recommendation.",
+   "rationales": [
+    "Correct: it protects trust in the advice and keeps monetisation honest and visible.",
+    "Wrong: 'relevant enough' still lets money change the advice, and users can't tell which answers were paid.",
+    "Wrong: hidden paid content in advice is deceptive and risks regulatory trouble.",
+    "Wrong: too absolute; clearly separated, labelled ads can coexist with trusted recommendations."
+   ],
+   "interview_tip": "AI monetisation questions test whether you protect the core trust of the product. Proposing a clear separation, not a blanket yes or no, shows balanced judgement."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Clustering thumbs-down conversations into new eval cases",
+   "difficulty": "medium",
+   "question": "Your AI writing assistant gets thousands of thumbs-down ratings a week. The team currently reads a few at random. What is the most useful way to turn this feedback into product improvement?",
+   "options": [
+    "Group the thumbs-down conversations into failure themes, size each theme, and add representative examples to the eval set so fixes can be measured",
+    "Fine-tune the model on all thumbs-down conversations so it learns to avoid those answers",
+    "Track the overall thumbs-down rate weekly and treat a falling rate as proof of improvement",
+    "Show users a longer feedback form so every thumbs-down includes a written explanation"
+   ],
+   "answer": 0,
+   "explanation": "Raw negative feedback is most valuable when turned into named, sized failure modes that become regression tests. That tells you what to fix first and lets you prove a fix worked without breaking other things. Training directly on thumbs-down data is noisy; a single rate hides which problems changed; longer forms reduce how many people give feedback.",
+   "rationales": [
+    "Correct: it creates a prioritised, measurable loop from user pain to tested fixes.",
+    "Wrong: thumbs-down labels are noisy and say what was bad, not what good looks like, so training on them directly is unreliable.",
+    "Wrong: the rate can move for many reasons (who rates, UI changes) and doesn't show which failures improved.",
+    "Wrong: more friction means fewer ratings, and the people who still write may not be typical."
+   ],
+   "interview_tip": "Interviewers like hearing a concrete loop: feedback → themes → eval cases → fixes → measured improvement. It shows you can run an AI product, not just launch one."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Higher hallucination risk for obscure entities with little training data",
+   "difficulty": "easy",
+   "question": "A travel AI assistant gives accurate facts about famous landmarks but often invents details about small local guesthouses. Why is this pattern expected?",
+   "options": [
+    "Models know less about rarely mentioned things, so they are more likely to fill gaps with plausible-sounding guesses",
+    "Small guesthouses change prices often, so the model's information is simply out of date",
+    "The model is told to be brief, so it skips details about smaller places",
+    "Famous landmarks are easier to describe because they have shorter names"
+   ],
+   "answer": 0,
+   "explanation": "A model's knowledge reflects how often things appear in its training data. For rarely mentioned places it has little to go on but still produces fluent text, which shows up as confident made-up details. The fix is to ground answers about long-tail entities in retrieved, current data (listings, reviews) and admit when nothing is found.",
+   "rationales": [
+    "Correct: sparse training data on rare entities leads to confident guessing.",
+    "Wrong: staleness is a real issue, but it doesn't explain invented details like amenities that never existed.",
+    "Wrong: brevity would cause missing details, not invented ones.",
+    "Wrong: name length has nothing to do with factual accuracy."
+   ],
+   "interview_tip": "Knowing where models are weak (rare entities, fresh facts, arithmetic) and pairing each with a fix like retrieval is a basic AI PM fluency check."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Confusion between overlapping categories in an LLM ticket classifier traced to unclear label definitions",
+   "difficulty": "medium",
+   "question": "An LLM sorts incoming support tickets into categories. Accuracy is good overall, but tickets are often swapped between 'Refund request' and 'Payment issue'. Human reviewers also disagree on these two about 30% of the time. What should you fix first?",
+   "options": [
+    "The category definitions: clarify or merge the two labels with clear rules and examples, since even humans can't separate them reliably",
+    "The model: switch to a larger LLM that can better tell the two categories apart",
+    "The prompt: add more examples of each category so the model learns the difference",
+    "The reviewers: retrain the human reviewers so their labels match the model's"
+   ],
+   "answer": 0,
+   "explanation": "When trained humans disagree as often as the model errs, the problem is the taxonomy, not the classifier. No model can reliably learn a boundary that isn't clearly defined. Tightening definitions, or merging categories that route to the same team, raises both human agreement and model accuracy; examples help only once the boundary is clear.",
+   "rationales": [
+    "Correct: high human disagreement signals ambiguous labels, which must be fixed before model work pays off.",
+    "Wrong: a bigger model can't learn a distinction humans themselves can't make consistently.",
+    "Wrong: examples of a fuzzy boundary will be inconsistent, and so will the model's learning from them.",
+    "Wrong: matching humans to the model hides the problem instead of defining the categories properly."
+   ],
+   "interview_tip": "Interviewers like candidates who check human agreement before blaming the model. Treating label design as a product decision is a mark of an experienced AI PM."
+  },
+  {
+   "topic": "Technology",
+   "concept": "Translating uptime percentages into allowed downtime per month",
+   "difficulty": "easy",
+   "question": "A vendor promises 99.9% monthly uptime for an API your checkout depends on. About how much downtime does that allow in a 30-day month?",
+   "options": [
+    "About 43 minutes",
+    "About 4 minutes",
+    "About 7 hours",
+    "About 1 minute"
+   ],
+   "answer": 0,
+   "explanation": "A 30-day month has 43,200 minutes. 0.1% of that is about 43 minutes. Each extra '9' cuts allowed downtime by 10×: 99.99% allows about 4 minutes. PMs should check whether that much checkout downtime is acceptable and what credits or fallbacks apply.",
+   "rationales": [
+    "Correct: 43,200 minutes × 0.1% ≈ 43 minutes.",
+    "Wrong: about 4 minutes corresponds to 99.99%, one more nine.",
+    "Wrong: about 7 hours is roughly 99% uptime.",
+    "Wrong: one minute is far stricter than 99.9%; it's closer to 99.998%."
+   ],
+   "interview_tip": "Converting 'nines' into minutes makes reliability concrete. Interviewers like candidates who then ask what that downtime would cost the business."
+  },
+  {
+   "topic": "Technology",
+   "concept": "GPS drift in dense areas triggering false 'arrived' events and using dwell time to confirm",
+   "difficulty": "medium",
+   "question": "A delivery app auto-marks 'rider arrived' when the rider's phone enters a 50-metre circle around the customer's address. In dense city areas with tall buildings, customers often get 'arrived' alerts while the rider is still streets away. What is the best fix?",
+   "options": [
+    "Require the rider to stay inside the area for a short time and, in dense areas, combine it with a tap to confirm instead of relying on one GPS reading",
+    "Shrink the circle to 5 metres so only riders exactly at the door trigger the alert",
+    "Remove the automatic alert and let customers call the rider to ask where they are",
+    "Ask customers to switch on high-accuracy location on their own phones"
+   ],
+   "answer": 0,
+   "explanation": "GPS readings can jump tens of metres near tall buildings, so a single point crossing a boundary is unreliable. Requiring the position to stay inside for a short time filters out jumps, and adding a light confirmation where signals are poor keeps accuracy without removing automation. Shrinking the circle makes things worse because real arrivals may never register.",
+   "rationales": [
+    "Correct: dwell time filters GPS jumps, and a fallback confirmation covers areas with poor signal.",
+    "Wrong: a 5-metre circle is smaller than typical GPS error, so true arrivals would be missed.",
+    "Wrong: it removes a useful feature and moves the work to customers and riders.",
+    "Wrong: the bad readings come from the rider's phone, not the customer's."
+   ],
+   "interview_tip": "Technical-fluency questions often check whether you know sensor data is noisy. Proposing filtering plus a human fallback shows practical systems thinking."
+  },
+  {
+   "topic": "Growth",
+   "concept": "Click-to-WhatsApp ads versus a landing page for an Indian D2C brand",
+   "difficulty": "easy",
+   "question": "An Indian D2C brand sells high-consideration products (₹5,000+ mattresses). Its ads drive traffic to a landing page, where most visitors leave without buying. Why might ads that open a WhatsApp chat instead perform better?",
+   "options": [
+    "Buyers with questions can ask them right away in a channel they already use, and the brand can follow up later in the same thread",
+    "WhatsApp ads are always cheaper per click than ads leading to websites",
+    "Customers trust products more simply because they are sold through WhatsApp",
+    "WhatsApp chats remove the need for a payment step"
+   ],
+   "answer": 0,
+   "explanation": "Expensive products raise questions (size, firmness, returns). A chat lets buyers ask in a familiar app and gives the brand a thread to follow up on, which a bounced landing-page visit doesn't. Cost and trust effects vary; the core advantage is conversation plus a re-engagement channel.",
+   "rationales": [
+    "Correct: it matches a high-consideration purchase with real-time answers and keeps a channel for follow-up.",
+    "Wrong: click prices vary by audience and auction; they are not always lower.",
+    "Wrong: the channel alone doesn't create trust; the conversation does.",
+    "Wrong: payment still happens, through a link or in-chat flow."
+   ],
+   "interview_tip": "Growth answers are stronger when they tie the channel to the buyer's journey. Explaining why a conversation suits a high-consideration purchase shows customer understanding."
+  },
+  {
+   "topic": "Current Events",
+   "concept": "UK CMA investigation into WhatsApp restricting rival AI agents while promoting Meta's own (Dec 2026)",
+   "difficulty": "medium",
+   "question": "On 9 December 2026 the UK's Competition and Markets Authority opened an investigation into whether Meta is abusing a dominant position by stopping rival AI agents from reaching users on WhatsApp, while placing its own agent, Muse, prominently. The CMA said it is minded to impose interim measures restoring previous access terms. If you were PM at an AI startup that had relied on WhatsApp for distribution, what is the soundest takeaway?",
+   "options": [
+    "Treat any restored access as temporary — no ruling on wrongdoing has been made — and use it while building channels and customer relationships you control",
+    "Treat the investigation as proof Meta will be forced to reopen WhatsApp permanently, and double down on WhatsApp as the only channel",
+    "Abandon WhatsApp immediately, since a platform under investigation will block all third-party agents",
+    "Ignore it, since UK regulatory action has no effect on how platforms treat AI agents"
+   ],
+   "answer": 0,
+   "explanation": "The CMA stated that no decision has been made on whether Meta broke the law, and interim measures only apply while the investigation runs. Platform access that depends on a gatekeeper's terms — or a regulator's interim order — can change. The prudent strategy is to use the access available while investing in owned channels and direct customer relationships, so the business survives either outcome.",
+   "rationales": [
+    "Correct: it reflects the uncertain, interim status and reduces dependence on a channel you don't control.",
+    "Wrong: an investigation is not a ruling; permanent reopening is not guaranteed.",
+    "Wrong: overreacts; access may be restored, and the channel can still be valuable while it lasts.",
+    "Wrong: competition regulators' actions directly affect platform terms, as this case shows."
+   ],
+   "interview_tip": "Strategy interviews often probe platform risk. Separating 'what's decided' from 'what's being investigated' and planning for both outcomes shows mature judgement.",
+   "source": "https://www.gov.uk/government/news/cma-launches-investigation-into-meta-preventing-rival-ai-agents-being-used-via-whatsapp"
+  }
+ ]
+}

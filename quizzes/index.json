@@ -1,6 +1,11 @@
 {
  "quizzes": [
   {
+   "date": "2026-12-16",
+   "theme": "What you don't control: platforms, partners and the last train home",
+   "count": 30
+  },
+  {
    "date": "2026-12-15",
    "theme": "Designing for users you don't picture first: screen readers, elders, agents and Hinglish",
    "count": 30
