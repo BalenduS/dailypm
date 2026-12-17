@@ -1,0 +1,637 @@
+{
+ "date": "2026-12-17",
+ "theme": "People who never signed up: bystanders, housemates and the other side of the screen",
+ "questions": [
+  {
+   "topic": "Product Sense",
+   "concept": "Lost-item recovery when the lost item is the phone running the app",
+   "difficulty": "hard",
+   "question": "You are PM for a ride-hailing app. The most common lost item reported is the rider's own phone, left in the car. Today the 'report a lost item' flow lives inside the app, under past trips. What is the most important change?",
+   "options": [
+    "Make recovery work from any browser or borrowed phone, with identity checks that don't need an OTP sent to the lost phone",
+    "Add a more prominent 'Lost item' button on the in-app trip receipt so that riders can find the flow faster",
+    "Send drivers an automatic reminder at the end of every trip to check the back seat for anything left behind",
+    "Offer a paid courier option so riders can get their phone delivered back without having to meet the driver"
+   ],
+   "answer": 0,
+   "explanation": "The user who has lost their phone has lost the very device the flow lives on, and often the device that receives their login OTP. The core design problem is access: the flow must work from someone else's device or the web, with identity proven another way (email, trip details, payment card last four). Once access is solved, refinements like reminders and couriers add value.",
+   "rationales": [
+    "Correct: it fixes the real blocker, which is that the rider cannot reach an in-app flow or receive an OTP on the phone they lost.",
+    "A better button still sits inside the app on the lost device, so the riders with the commonest problem still can't reach it.",
+    "Reminders may reduce losses, which is useful, but they do nothing for the rider who has already lost a phone and cannot contact anyone.",
+    "A courier option is a nice add-on later, but it assumes the rider can already open the flow, which is the step that fails."
+   ],
+   "interview_tip": "Interviewers like candidates who notice when the user's situation breaks the product's assumptions. Saying 'the person with this problem can't use our app right now' shows real empathy, not just feature ideas."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Multi-occupant conflict on a shared smart thermostat",
+   "difficulty": "hard",
+   "question": "A smart-thermostat company sees many 1-star reviews saying 'it keeps changing the temperature on its own'. Logs show the device is doing exactly what it was told: two people in the house keep overriding each other from their phones, and the learning algorithm averages their changes. What should the PM prioritise?",
+   "options": [
+    "Make it household-aware: show who changed what, and let the household agree a shared comfort range",
+    "Improve the learning algorithm so it predicts the 'right' temperature more accurately from overrides",
+    "Add a lock so that the account owner can stop other household members from changing the settings",
+    "Add a clearer in-app explanation of how the learning schedule works, to reduce user confusion"
+   ],
+   "answer": 0,
+   "explanation": "The complaint looks like a bug but is really a conflict between people. The device has several users with different goals, and the product hides that conflict, so each person blames the machine. Making changes visible and giving the household a way to settle a range fixes the real problem. Smarter averaging still hides the disagreement, and a lock picks a winner, which causes trouble at home.",
+   "rationales": [
+    "Correct: it turns a hidden people problem into a visible one the household can settle, and it stops the device from looking broken.",
+    "No algorithm can find one 'right' temperature for two people who want different things; better averaging still surprises both of them.",
+    "A lock gives control to one person and turns a product complaint into a household fight, and the locked-out person is still unhappy.",
+    "Explaining the learning schedule doesn't help, because the changes come from the other person, not the schedule."
+   ],
+   "interview_tip": "In product sense rounds, ask 'who are all the users of this device?' Spotting that a shared device has several users with conflicting goals is a mark of a senior answer."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Letting a non-account household member add to the shopping list",
+   "difficulty": "medium",
+   "question": "A grocery delivery app in India finds that in many middle-class homes the person who knows what's running low is the cook or house help, but the person who orders and pays is the employer. Orders often miss items. Which feature best addresses this?",
+   "options": [
+    "A shared list link or WhatsApp number where the cook adds items by voice or text, for the employer to approve",
+    "A smarter 'buy again' list that predicts which staples the household is likely to run out of this week",
+    "A full second account for the cook, with their own login and a saved payment method for placing orders",
+    "A reminder to the employer before each order to walk into the kitchen and check for any missing items"
+   ],
+   "answer": 0,
+   "explanation": "The information lives with someone who isn't an app user and may not want or be able to use a full app. The best design lets that person add to the list through a low-effort channel they already use, while the payer keeps control at checkout. Prediction and reminders still depend on the employer knowing what's missing, and a full account with payment brings risk and friction.",
+   "rationales": [
+    "Correct: it captures the need from the person who knows it, through a channel they already use, and keeps the payer's approval.",
+    "Prediction helps with regular staples but misses one-off needs that only the person in the kitchen sees.",
+    "A full account with payment access is heavy to set up, raises trust concerns for the employer, and is more than the cook needs.",
+    "A reminder still asks the employer to know what's missing, which is the gap we started with."
+   ],
+   "interview_tip": "Strong answers map the full 'job' including people who never open the app. Naming a lightweight channel such as WhatsApp for the non-user shows sensitivity to the Indian market."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "First-three-weeks habit scaffolding for January gym joiners",
+   "difficulty": "medium",
+   "question": "A gym-chain app sees sign-ups triple in January, but most January joiners stop coming by mid-February. Earlier research says the ones who stay usually had a fixed routine within their first three weeks. What should the January onboarding focus on?",
+   "options": [
+    "Get each new member to book fixed, recurring sessions in week one, ideally with a buddy or class",
+    "Show a large library of workout videos so new members can explore everything the gym has to offer",
+    "Offer a discount on annual renewal to every member who is still visiting at the end of February",
+    "Send a weekly email showing calories burned and visits, ranked against other members of the gym"
+   ],
+   "answer": 0,
+   "explanation": "The research says routine, not content or price, predicts who stays. So onboarding should help each new member set fixed, recurring times early, ideally with a social commitment like a class or a buddy. Big content libraries overwhelm beginners, and rewards at the end of February come too late for people who have already dropped off.",
+   "rationales": [
+    "Correct: it builds the behaviour that predicts staying (a fixed routine) during the window when the habit forms.",
+    "A big library leaves beginners with too many choices, and they end up not deciding when to come at all.",
+    "A renewal discount rewards the people who would stay anyway and does nothing during the first weeks, when people drop off.",
+    "Comparing new members with regulars can discourage beginners, and it doesn't create a routine."
+   ],
+   "interview_tip": "Tie your solution to the behaviour that predicts success, and to when it has to happen. 'What do retained users do early that others don't?' is a question interviewers love to hear."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Padded ETAs inflating on-time delivery rate",
+   "difficulty": "hard",
+   "question": "A food delivery team's on-time rate (delivered before the promised ETA) went from 82% to 93% in a quarter, and the team wants to celebrate. Actual delivery times didn't change, but the promised ETAs shown at checkout got about 7 minutes longer. Conversion on the checkout page fell slightly. What is the right reading?",
+   "options": [
+    "Most of the gain comes from padding the promise; judge actual delivery time and two-way ETA error instead",
+    "The team has genuinely improved reliability, since customers care most about food arriving before the promise",
+    "The small conversion dip is probably just noise, so the on-time gain should go to leadership as a clear win",
+    "On-time rate is a sound metric here, but the team should now raise the target to 95% to keep improving"
+   ],
+   "answer": 0,
+   "explanation": "This is Goodhart's law: the team moved the target by changing the promise, not the delivery. Longer ETAs make 'on time' easier, but they also make the product look slower, which shows in the conversion dip. A better pair of metrics is actual delivery time plus ETA accuracy, measured as error in both directions, so padding and over-promising both count against you.",
+   "rationales": [
+    "Correct: it spots that the metric can be gamed through the promise, and it suggests measures that pick up both slow delivery and padding.",
+    "Reliability matters, but nothing about the delivery changed; only the promise moved, so customers aren't getting food faster.",
+    "Writing off the conversion dip ignores the very cost padding should cause: a longer ETA at checkout puts people off ordering.",
+    "A higher target on the same metric just invites more padding."
+   ],
+   "interview_tip": "When a metric jumps, ask whether reality changed or the way we measure it did. Naming a counter-metric that catches the gaming (here, ETA accuracy) shows execution maturity."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Meetings booked without back-and-forth as a scheduling-link success metric",
+   "difficulty": "easy",
+   "question": "You own a scheduling-link product: users share a link and others book time on their calendar. Which primary success metric best reflects the value the product promises?",
+   "options": [
+    "Share of links that end in a booked meeting with no back-and-forth",
+    "Number of scheduling links created and shared by users each week",
+    "Average number of open time slots shown on each booking page",
+    "Number of calendar integrations each user connects during setup"
+   ],
+   "answer": 0,
+   "explanation": "The product promises to remove the back-and-forth of finding a time. The metric should capture that outcome: links that turn into booked meetings with no further negotiation. Links created is an input, slots shown is a setting, and integrations are a setup step.",
+   "rationales": [
+    "Correct: it measures the outcome the user wants, a meeting booked without negotiation.",
+    "Creating links is activity; a link nobody books, or one followed by five emails, delivered no value.",
+    "More slots might help or might overwhelm people; it's a design choice, not a measure of success.",
+    "Integrations are setup; connecting more calendars doesn't mean meetings are getting scheduled more easily."
+   ],
+   "interview_tip": "Start a metric answer from the product's promise in one sentence, then measure whether it was kept. That framing keeps you out of vanity metrics."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Crash-free sessions improving while crash-free users worsens",
+   "difficulty": "medium",
+   "question": "After a release, an app's crash-free sessions rate improved from 99.2% to 99.5%, but its crash-free users rate fell from 97% to 95%. How can both be true?",
+   "options": [
+    "Sessions per user rose, so crashes are spread over more sessions while more users hit at least one crash",
+    "One of the two numbers must be wrong, since crash rates by session and by user always move together",
+    "More new users joined after the release, and new users rarely crash, which drags the user rate down",
+    "Crash-free sessions is a lagging metric, so it will fall next week to match the crash-free users rate"
+   ],
+   "answer": 0,
+   "explanation": "The two metrics have different denominators. If users open more sessions each, the share of sessions with a crash can fall even while the share of users who see any crash goes up. For user experience, crash-free users is usually the better headline, because a person who hits a crash remembers it however many good sessions they had.",
+   "rationales": [
+    "Correct: a change in sessions per user can move the two ratios in opposite directions.",
+    "The metrics don't have to move together, because their denominators (sessions vs users) can change differently.",
+    "New users don't crash less; and if more new users joined without crashing, the user rate would rise, not fall.",
+    "Neither metric lags the other; they are measured over the same period and just count different things."
+   ],
+   "interview_tip": "When two related metrics disagree, check their denominators first. Interviewers reward candidates who reason about how a ratio is built before guessing at a cause."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Autocomplete adding exploratory searches that dilute search-to-purchase rate",
+   "difficulty": "hard",
+   "question": "An e-commerce app launched search autocomplete. A week later, search-to-purchase conversion (purchases ÷ searches) fell from 6% to 4.8%, and a VP asks for a rollback. Searches per user rose 30%, while purchases per searching user went up 3%. What's the best response?",
+   "options": [
+    "Easier searching added exploratory searches, so the denominator grew; judge it by purchases per searching user instead",
+    "Roll back, since a 20% relative drop in conversion is a clear sign the autocomplete suggestions are hurting shoppers",
+    "Exclude every search that came from an autocomplete click, then report conversion on fully typed searches only",
+    "Keep autocomplete, but add a banner that nudges users to search less and go to checkout faster after searching"
+   ],
+   "answer": 0,
+   "explanation": "Per-search conversion fell because the number of searches rose faster than purchases, which is what you'd expect when searching becomes easier. The per-user outcome, more purchases per searching user, improved. Rolling back would mean optimising a ratio and losing actual sales. The fix is to report a user-level outcome and keep per-search conversion only as context.",
+   "rationales": [
+    "Correct: it finds the growing denominator and moves to the outcome that matters, purchases per user.",
+    "Rolling back on a ratio when the per-user outcome went up throws away a win; the 'drop' is mostly more searching.",
+    "Leaving out autocomplete searches picks a flattering subset and hides how the feature changed behaviour.",
+    "Telling users to search less treats a healthy change as a problem and adds noise to the screen."
+   ],
+   "interview_tip": "Root-cause questions often hide a moving denominator. Saying 'the ratio fell but the per-user outcome rose, so here's what I'd report' is the kind of composure interviewers look for."
+  },
+  {
+   "topic": "Experimentation",
+   "concept": "Running a test long enough to capture second-purchase behaviour",
+   "difficulty": "medium",
+   "question": "You're testing a 'save card for next time' prompt after a user's first order. The main benefit you expect is faster, more frequent repeat orders. Your traffic gives enough sample size in 5 days, but most users reorder after 2–3 weeks. How long should the test run?",
+   "options": [
+    "Long enough to cover the usual reorder cycle, about 3+ weeks per user, even though sample size is reached sooner",
+    "5 days, because once the required sample size is reached the test result is statistically valid and complete",
+    "1 day, using the share of users who choose to save a card as the main metric, since it moves immediately",
+    "Until the p-value first drops below 0.05 on the repeat-order metric, and then stop the test right away"
+   ],
+   "answer": 0,
+   "explanation": "Sample size tells you how many users you need, but not how long you must watch them. If the benefit shows up on the second order, a 5-day test only measures short-term effects such as checkout friction from the prompt. Keep users in long enough to see repeat behaviour, and track card-save rate only as an early signal.",
+   "rationales": [
+    "Correct: the test has to cover the time the expected effect takes to show up, not just reach sample size.",
+    "Five days is statistically fine but measures the wrong thing, because most repeat orders haven't happened yet.",
+    "Card-save rate is an early signal, not the outcome; plenty of saved cards are never used.",
+    "Stopping the first time p dips below 0.05 is peeking and inflates false positives."
+   ],
+   "interview_tip": "Separate 'enough users' from 'enough time'. Interviewers like candidates who tie test length to when the effect actually happens."
+  },
+  {
+   "topic": "Experimentation",
+   "concept": "Skipping an A/B test for a legally required change and monitoring the rollout instead",
+   "difficulty": "easy",
+   "question": "A new regulation requires your app to show a clearer consent screen before collecting certain data. A stakeholder wants an A/B test to 'see if it hurts conversion'. What's the most sensible approach?",
+   "options": [
+    "Ship to everyone by the deadline in stages to catch bugs, and use tests only to compare compliant designs",
+    "Run a 50/50 A/B test against the old screen, and only ship if the new screen doesn't lower conversion",
+    "Delay the change until an experiment shows it is neutral or positive for conversion, then ship it",
+    "Hold back 10% of users on the old screen for a full quarter to measure the long-term conversion cost"
+   ],
+   "answer": 0,
+   "explanation": "If a change is required by law, its effect on conversion can't decide whether you ship, so a test against the non-compliant version answers the wrong question and leaves some users out of compliance. Testing is still useful for choosing between compliant designs, to find the clearest, least costly version. Staged rollout and monitoring catch bugs.",
+   "rationales": [
+    "Correct: the decision is already made, so effort goes into safe rollout and into the best compliant design.",
+    "The ship decision can't depend on conversion when the law requires the change, and the control arm stays non-compliant.",
+    "Delaying a required change for a test risks breaking the law and doesn't change the outcome.",
+    "A long holdout on the old screen means knowingly keeping users non-compliant."
+   ],
+   "interview_tip": "Knowing when not to run an A/B test is a signal of judgment. Experiments inform decisions that are still open, not ones that law or ethics have already made."
+  },
+  {
+   "topic": "Estimation",
+   "concept": "Annual passport applications in India from passport holders and renewal cycle",
+   "difficulty": "medium",
+   "question": "Roughly how many passport applications (new plus renewals) does India process in a year?",
+   "options": [
+    "About 1.2 crore (12 million)",
+    "About 12 lakh (1.2 million)",
+    "About 12 crore (120 million)",
+    "About 40 crore (400 million)"
+   ],
+   "answer": 0,
+   "explanation": "Method: India has about 145 crore people. Assume roughly 7% hold a valid passport, which is about 10 crore. Adult passports last 10 years and minors' last 5, so roughly 1 crore renewals and replacements fall due each year. Add new applicants as international travel grows, perhaps 20–30 lakh. That gives about 1.2–1.3 crore a year. The answer is an order of magnitude, and the clear method matters more than the exact figure.",
+   "rationales": [
+    "Correct: holders × 1/validity, plus new applicants, lands at roughly 1 crore or more a year.",
+    "12 lakh would mean only about 1.2 crore passport holders in total, far below the number of Indians who travel abroad.",
+    "12 crore a year would mean nearly every adult traveller applies every year, which ignores the 10-year validity.",
+    "40 crore is more than a quarter of the population applying every year, which is not plausible."
+   ],
+   "interview_tip": "Build from the stock of holders and how often they renew; that structure carries over to many 'how many per year' questions. Say your assumptions aloud and sanity-check the result against the population."
+  },
+  {
+   "topic": "Estimation",
+   "concept": "Annual suitcase and trolley-bag unit sales in India",
+   "difficulty": "medium",
+   "question": "A luggage brand planning its India expansion wants a quick market-size check: roughly how many suitcases and trolley bags are bought across the country in a typical year?",
+   "options": [
+    "About 5 crore (50 million)",
+    "About 50 lakh (5 million)",
+    "About 50 crore (500 million)",
+    "About 5 lakh (500,000)"
+   ],
+   "answer": 0,
+   "explanation": "Method: about 30 crore households. Urban households (around 10 crore) travel more and might buy 1.5 bags every 4 years, which is about 3.75 crore a year. Rural households (around 20 crore) might buy one every 10 years, which is about 2 crore. That totals roughly 5–6 crore. A gut check: wedding season, students leaving home and festival travel all add demand, which supports tens of millions rather than millions.",
+   "rationales": [
+    "Correct: segmenting households by urban and rural and multiplying by replacement cycles gives roughly 5 crore.",
+    "50 lakh would mean only about one urban household in 20 buys a bag in a year, which is too low given how much people travel.",
+    "50 crore would mean more than one bag per household every year, well beyond plausible demand.",
+    "5 lakh would be the output of a few retailers, not national demand."
+   ],
+   "interview_tip": "Split by segments with different behaviour (here urban vs rural) rather than using one average. Interviewers want structure and a sanity check, not a memorised statistic."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Data portability rules eroding data-based switching costs",
+   "difficulty": "medium",
+   "question": "A new rule will require your consumer finance app to let users export their full transaction history and categories in a standard format that competitors can import. Much of your retention has come from 'all my history is here'. What's the best strategic response?",
+   "options": [
+    "Accept this lock-in is fading and compete on ongoing value: better insights, workflows and service",
+    "Comply with an export that is slow and hard to find, so that switching stays painful in practice",
+    "Lobby for an exemption, and pause roadmap work until the final wording of the rule is published",
+    "Cut prices now so that users feel too invested to leave once data portability becomes mandatory"
+   ],
+   "answer": 0,
+   "explanation": "Portability rules aim at switching costs that come from trapped data. When that moat shrinks, the lasting response is to compete on why users stay, which is the value delivered each month. Complying in a way that frustrates users invites regulators and damages trust. A smooth import into your own product can also help you win customers from rivals.",
+   "rationales": [
+    "Correct: it moves the moat from trapped data to ongoing value, which still works after the rule.",
+    "Making export hard on purpose risks enforcement and annoys exactly the users you want to keep.",
+    "Lobbying may be fine alongside other work, but pausing the roadmap gives rivals time to prepare.",
+    "Cutting prices doesn't create commitment; it lowers revenue without rebuilding a reason to stay."
+   ],
+   "interview_tip": "When regulation removes a moat, show you can move to a moat that survives it. Also point out the chance to win customers through import, not only the threat."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Membership-fee model that prices goods near cost (warehouse club)",
+   "difficulty": "easy",
+   "question": "A warehouse-club retailer charges an annual membership fee and sells goods at very thin margins. What is the main logic of this business model?",
+   "options": [
+    "Fees supply much of the profit, so low prices drive renewals, and members shop more to 'get their money's worth'",
+    "The fee covers the cost of running the stores, so the retailer can afford to lose money on every product sold",
+    "Membership fees mainly exist to keep non-paying shoppers out and reduce crowding and traffic in the stores",
+    "Thin margins let the retailer charge suppliers much more for shelf space, which is its main source of revenue"
+   ],
+   "answer": 0,
+   "explanation": "In a membership model, fees are a large share of profit, so the retailer can price goods close to cost. Low prices make members feel the fee pays for itself, which drives renewals. Having paid, members concentrate their shopping there, a sunk-cost effect that raises share of wallet.",
+   "rationales": [
+    "Correct: fee profit plus low prices creates a loop of loyalty and renewal.",
+    "The goods don't have to lose money; they are priced near cost, with fees supplying much of the profit.",
+    "Keeping some people out is a side effect; the main purpose is to earn profit through fees and build loyalty.",
+    "Shelf-space fees exist in retail, but they aren't what holds this model together."
+   ],
+   "interview_tip": "When explaining a business model, say where the profit really comes from and what behaviour the pricing encourages. That two-part answer is clear and senior."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Retail exclusivity vs broad distribution for a new D2C brand",
+   "difficulty": "medium",
+   "question": "A new Indian D2C snacks brand is offered an exclusive deal by a large quick-commerce platform: top placement and marketing support for 12 months, but no sales on rival platforms. What's the main risk to weigh against the boost?",
+   "options": [
+    "Dependence: one partner controls reach, data and terms, while shoppers on other platforms can't find the brand",
+    "Exclusivity always cuts the brand's margins, because the platform will insist on taking a bigger commission",
+    "The brand won't be allowed to keep selling on its own website for as long as the exclusive deal is running",
+    "Brands that were exclusive get ranked lower in that platform's search results once the exclusive deal ends"
+   ],
+   "answer": 0,
+   "explanation": "Exclusivity buys focus and promotion but concentrates risk. The partner gains bargaining power at renewal, the brand learns only through one channel's data, and it misses awareness on platforms its customers use. A good deal limits that risk with a short term, a clear exit, data-sharing and carve-outs such as the brand's own site.",
+   "rationales": [
+    "Correct: concentration of power and reach is the core strategic cost of exclusivity.",
+    "Commission terms vary; exclusivity often brings better placement rather than a necessarily higher take rate.",
+    "Whether the brand can sell on its own website depends on the contract; it's a point to negotiate, not a built-in risk.",
+    "There's no general rule that former exclusives get ranked lower; this is speculation, not the main trade-off."
+   ],
+   "interview_tip": "Frame partnership questions as trade-offs: what you gain, what power you give away, and how contract terms can limit the downside."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Agreeing a tracking plan before build so launch metrics are measurable on day one",
+   "difficulty": "easy",
+   "question": "Two weeks after a feature launched, you realise key events weren't logged, so you can't tell whether it worked. What practice best prevents this next time?",
+   "options": [
+    "Add a tracking plan (events, properties, owner) to the spec and verify it in QA before launch",
+    "Ask the data team to backfill any missing events from server logs after each launch goes out",
+    "Log every possible click and screen view by default, so that no interaction is ever missed again",
+    "Delay every launch by two weeks so that analytics can be added once the feature is complete"
+   ],
+   "answer": 0,
+   "explanation": "Measurement should be designed with the feature. A tracking plan links each success metric to specific events, names an owner, and gets verified during QA, so launch-day data is complete. Backfilling is often impossible, logging everything creates noise and cost, and blanket delays slow every launch.",
+   "rationales": [
+    "Correct: it makes measurement part of 'done', checked before launch, not after.",
+    "Backfilling sometimes works but often can't recover client-side behaviour; it's a fallback, not a practice.",
+    "Logging everything creates noise, cost and privacy risk, and still may not capture the properties you need.",
+    "Adding analytics after launch loses the launch-window data and delays every launch."
+   ],
+   "interview_tip": "Mentioning instrumentation in your launch plan, before anyone asks, shows you think about how you'll learn, not just what you'll ship."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Treating a privacy-regulation deadline as fixed scope and fixed date",
+   "difficulty": "medium",
+   "question": "Your app must meet new data-protection rules (consent notices, data deletion on request, breach reporting) by a legal deadline six months away. Engineering estimates the work at seven months. What's the best plan?",
+   "options": [
+    "Treat scope and date as fixed: order work by legal risk, add people or pause other work, and use manual stopgaps",
+    "Cut the hardest requirement from this release, and plan to deliver it about a month after the legal deadline",
+    "Keep the current team as it is, and ask them to work harder to fit seven months of work into six months",
+    "Ship nothing until every requirement is finished and tested, then launch all of it together on the deadline"
+   ],
+   "answer": 0,
+   "explanation": "A legal deadline fixes both the date and the minimum scope, so the levers left are resources, sequencing and stopgaps. Prioritise by legal exposure, move capacity from lower-value roadmap items, and use manual workflows (for example, handling deletion requests by hand) where a full build can't land in time. Plan for overtime only as a last resort.",
+   "rationales": [
+    "Correct: it uses the levers still available (people, order of work, temporary manual processes) and protects compliance.",
+    "Delivering a required item late means being non-compliant on purpose; scope isn't the lever here.",
+    "Asking people to work harder isn't a plan; it raises burnout and the chance of bugs on the most sensitive work.",
+    "One big launch at the deadline leaves no time for problems; staged delivery reduces risk."
+   ],
+   "interview_tip": "Show you know which of scope, time and resources are fixed in a situation. Naming manual workarounds as a compliance bridge shows practical execution sense."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Leading an exec status update with the decision needed (bottom line up front)",
+   "difficulty": "easy",
+   "question": "You're sending a weekly status update on a delayed project to a busy VP. Which structure works best?",
+   "options": [
+    "Lead with the headline and any decision you need, then status, then detail",
+    "Start with a full chronological account of what each team did this week",
+    "List all the open Jira tickets so the VP can review every detail personally",
+    "Lead with the reasons for the delay before saying whether the date changed"
+   ],
+   "answer": 0,
+   "explanation": "Executives read the first lines and decide whether to act. Putting the bottom line and any ask first means the decision gets made even if they read nothing else. Detail goes below for anyone who wants it. Chronological stories and ticket dumps bury the point, and leading with excuses before the news reads as defensive.",
+   "rationales": [
+    "Correct: the headline and the ask up front get the decision made quickly.",
+    "A chronological account buries the one thing the VP needs to know or decide.",
+    "Raw tickets push the work of summarising onto the reader.",
+    "Explaining the delay before saying whether the date moved sounds defensive and hides the key fact."
+   ],
+   "interview_tip": "Communication questions test whether you can write for your audience. 'Lead with the decision you need' is a simple, strong principle to say out loud."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Pushing back on a senior leader's pet idea with evidence in a review",
+   "difficulty": "hard",
+   "question": "In a roadmap review, an SVP strongly pushes their own idea for a 'social feed' in your B2B invoicing product. Your customer research and usage data suggest customers don't want it. The room goes quiet. What's the best response?",
+   "options": [
+    "Acknowledge the goal behind the idea, share the evidence briefly, and suggest a cheap test or a follow-up",
+    "Agree with it in the meeting to avoid open conflict, and then quietly deprioritise it once the review is over",
+    "Point out to the whole room that the research clearly shows the idea is wrong and should not be built",
+    "Say you'll add it to the roadmap, but ask for additional headcount so the team can build it properly"
+   ],
+   "answer": 0,
+   "explanation": "Good pushback is respectful, based on evidence and constructive. Find out what the leader is trying to achieve (engagement? stickiness?), share what the data says, and offer a low-cost way to learn more, so the leader can update their view without losing face. Agreeing and then quietly dropping it destroys trust, and publicly calling them wrong turns it into a status fight.",
+   "rationales": [
+    "Correct: it respects the leader's goal, brings data, and offers a way forward that doesn't embarrass anyone.",
+    "Agreeing and then quietly deprioritising is dishonest and will come out later, damaging your credibility.",
+    "Being right in a way that embarrasses a leader usually makes them dig in.",
+    "Accepting the idea and asking for resources dodges the disagreement and wastes effort on something the evidence doesn't support."
+   ],
+   "interview_tip": "Amazon's 'Have Backbone; Disagree and Commit' and similar values are tested here. Strong stories show you disagreed with data, protected the relationship, and offered a way to test."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Earning credibility as the fourth PM a team has had in a year",
+   "difficulty": "hard",
+   "question": "You join as the fourth PM an engineering team has had in 12 months. The engineers are polite but sceptical and say 'PMs come and go'. What should you do first?",
+   "options": [
+    "Listen first: learn what went wrong before, fix small irritants they name, and keep every commitment you make",
+    "Present a bold new product vision in your first week, so the team sees you're different from earlier PMs",
+    "Keep the previous PM's roadmap exactly as it is, so the team doesn't have to deal with any more disruption",
+    "Ask your manager to tell the team clearly and formally that you're committed to staying for the long term"
+   ],
+   "answer": 0,
+   "explanation": "After a lot of PM turnover, trust is earned by behaviour over time, not by announcements. Listening shows respect, fixing small irritants shows you act on what they say, and keeping promises shows you're reliable. Only once you have that trust will a new direction stick. A big new vision on day one feels like more churn.",
+   "rationales": [
+    "Correct: it rebuilds trust through listening, quick small wins and reliability before asking for bigger change.",
+    "Another new vision from another new PM is exactly what this team expects, and it deepens their scepticism.",
+    "Keeping a roadmap you haven't understood may lock in what the team saw as broken.",
+    "A manager's statement can't create trust; the team will judge you by what you do."
+   ],
+   "interview_tip": "Behavioural answers about joining a team should show listening before acting. Specifics like 'I fixed the two things they complained about most in my first month' make the story land."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Representing an opposing proposal fairly in a decision document",
+   "difficulty": "hard",
+   "question": "You and a peer PM propose different approaches to the same problem, and leadership asks you to write the decision document. You prefer your approach. What's the right way to write it?",
+   "options": [
+    "Present both options at their strongest, have your peer check their section, then give your labelled recommendation",
+    "Describe both options, but give more space and supporting data to yours, since you are the one writing it",
+    "Leave your own recommendation out of the document entirely, so that it reads as completely neutral",
+    "Present only your own approach in detail, and note that the alternative was 'considered and rejected'"
+   ],
+   "answer": 0,
+   "explanation": "Leaders need to trust that a decision document is fair. Presenting the opposing view at its best, and letting its owner check it, earns that trust. Giving your recommendation openly, labelled as yours, is helpful and honest. Tilting the document destroys your credibility once someone notices, and hiding your view withholds useful judgment.",
+   "rationales": [
+    "Correct: fair framing, the owner's review and an openly labelled recommendation give leadership a trustworthy basis for deciding.",
+    "A tilted document will be noticed, and it damages your credibility and your relationship with your peer.",
+    "Leaving out your view isn't more honest; leaders usually want the author's judgment, as long as it's clearly labelled.",
+    "Dismissing the alternative in one line removes the information leadership needs to decide."
+   ],
+   "interview_tip": "Stories where you made the other side's case stronger than they did show integrity and earn trust. It maps to 'Earn Trust' and to Google's emphasis on intellectual honesty."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Low inter-rater agreement means the rubric needs fixing before trusting human eval scores",
+   "difficulty": "medium",
+   "question": "Your team uses three human raters to score an AI assistant's answers as 'helpful' or 'not helpful'. On the same answers, the raters agree only about 60% of the time. The team wants to compare two model versions using these scores. What should you do first?",
+   "options": [
+    "Fix the rubric first: clearer definitions, worked examples, calibrated raters, then re-check agreement",
+    "Average the three raters' scores for each answer, since averaging cancels out individual raters' noise",
+    "Use only the most experienced rater's scores, so that the comparison between models stays consistent",
+    "Collect three times as many ratings per answer, so that the disagreement averages itself out over time"
+   ],
+   "answer": 0,
+   "explanation": "Low agreement means the raters understand 'helpful' differently, so the measurement itself is unreliable. Averaging or adding more data still averages over different definitions, and differences between models may reflect rater confusion rather than quality. Tighten the rubric with examples, calibrate the raters, and confirm agreement (for example with Cohen's kappa) before relying on comparisons.",
+   "rationales": [
+    "Correct: you need a reliable measure before using it to compare models.",
+    "Averaging reduces random noise, but not disagreement about what 'helpful' means; the average is still poorly defined.",
+    "One rater's view may be consistent but idiosyncratic, and you lose any check on bias.",
+    "More ratings with an unclear rubric give a precise estimate of an unclear quantity."
+   ],
+   "interview_tip": "AI PM interviews often probe eval rigour. Mentioning inter-rater agreement and rubric calibration shows you know human labels are a measurement that has to be validated too."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Per-task step and spend caps against runaway agent loops",
+   "difficulty": "hard",
+   "question": "Your AI agent product's inference bill jumped 40% in a week. Investigation shows 0.5% of tasks account for most of the increase: the agent keeps retrying a failing tool call or re-planning in a loop for hundreds of steps. What's the best product fix?",
+   "options": [
+    "Cap steps and spend per task, detect repeated actions, and on hitting a cap stop with a summary for the user",
+    "Switch the whole product to a cheaper model, which brings the average cost per task back to where it was",
+    "Remove the failing tool from the agent's toolset permanently, so the agent can no longer get stuck on it",
+    "Raise prices for all users across every plan to cover the extra inference cost the loops have created"
+   ],
+   "answer": 0,
+   "explanation": "A long tail of runaway tasks needs guardrails at the task level. Step and spend caps bound the worst case, loop detection catches repeated actions early, and a graceful stop that says what was tried keeps the user informed instead of failing silently. A cheaper model, removing a useful tool or raising prices for everyone all treat a tail problem as if it were an average one.",
+   "rationales": [
+    "Correct: it limits the worst-case cost and turns runaway loops into a clear, recoverable handback to the user.",
+    "A cheaper model lowers quality for 99.5% of tasks and still lets the loops run.",
+    "The tool is useful most of the time; the problem is that the agent has no limit on retries.",
+    "Making everyone pay for a bug in 0.5% of tasks is unfair and doesn't fix the cause."
+   ],
+   "interview_tip": "When costs spike, look at the distribution, not just the average. Proposing caps, loop detection and a graceful failure state shows you can run agents in production."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "LLM APIs are stateless: conversation memory comes from resending history",
+   "difficulty": "easy",
+   "question": "A developer builds a chatbot on a model API and complains: 'The model forgets what the user said two messages ago.' What's the most likely reason?",
+   "options": [
+    "Each API call is independent, so the app must resend the conversation history",
+    "The model's context window is too small to hold even two previous messages",
+    "The API deletes conversations after a few seconds to protect user privacy",
+    "The model needs fine-tuning on this user's messages before it can recall them"
+   ],
+   "answer": 0,
+   "explanation": "Most model APIs are stateless: the model only sees what's in the current request. 'Memory' within a conversation comes from the application sending earlier turns again each time (or a summary of them). Two messages fit easily in any modern context window, and fine-tuning is the wrong tool for remembering a conversation.",
+   "rationales": [
+    "Correct: the app must manage conversation state and include it in each call.",
+    "Context windows hold many thousands of tokens; two messages are nowhere near the limit.",
+    "The issue isn't deletion; the model never had the earlier turns in this request.",
+    "Fine-tuning changes the model's general behaviour; it isn't how a chat remembers the current conversation."
+   ],
+   "interview_tip": "Basic technical understanding like this helps you scope AI features correctly, for example the cost of resending long histories and when to summarise them."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Effective-date metadata so RAG doesn't retrieve superseded policy versions",
+   "difficulty": "medium",
+   "question": "An internal HR assistant built with retrieval (RAG) sometimes quotes last year's leave policy, which has since been replaced. Both versions are in the document store and look almost the same. What's the best fix?",
+   "options": [
+    "Add version and effective-date metadata, filter retrieval to the current version, and show the date",
+    "Switch to a larger model that can work out which version is newer just by reading the two texts",
+    "Delete every old policy document from the store, so that only the current versions can be retrieved",
+    "Add a line to the system prompt telling the model: 'Always use the latest version of any policy'"
+   ],
+   "answer": 0,
+   "explanation": "The retriever is doing its job: both versions match the question. The system needs structured information about which version is in force. Effective-date metadata lets retrieval filter to current documents and still answer 'what was the policy last year?' when asked. Showing the date helps users trust the answer.",
+   "rationales": [
+    "Correct: structured validity data fixes the cause in retrieval and keeps history available on purpose.",
+    "The two versions look nearly the same, so a bigger model can't reliably tell which is current from the text.",
+    "Deleting history breaks legitimate questions about past policy and audit needs.",
+    "A prompt instruction doesn't help if the model can't tell which retrieved passage is the latest."
+   ],
+   "interview_tip": "Diagnose RAG errors by asking whether the problem is in retrieval or in generation. Metadata filtering is an inexpensive, reliable fix that interviewers like to hear."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Showing the non-AI result first when the AI step is slow",
+   "difficulty": "medium",
+   "question": "Your e-commerce search now adds an AI-written summary above results. When the model is slow (p95 latency 4 seconds), users see a spinner and the results wait until the summary arrives, and search abandonment has risen. What's the best design?",
+   "options": [
+    "Show regular results at once, add the AI summary when ready, and skip it if it misses a time budget",
+    "Keep the spinner, but add a progress message saying 'Generating your AI summary' to reassure users",
+    "Remove the AI summary entirely, since its latency means it now does more harm than good for search",
+    "Switch the summary to a much smaller model so that it always arrives fast, whatever the quality cost"
+   ],
+   "answer": 0,
+   "explanation": "The AI summary adds value, but it shouldn't block the core job of seeing results. Showing results first and treating the summary as optional, with a time budget after which it's skipped, keeps the main experience fast while still delivering AI value most of the time. Removing the summary or downgrading the model trades away quality without need.",
+   "rationales": [
+    "Correct: the main experience stays fast, and the AI part can't drag it down.",
+    "A friendlier spinner still makes users wait for results they could already see.",
+    "Removing the feature throws away its value when the problem is how it's loaded.",
+    "A much smaller model may give poor summaries; the real fix is that results shouldn't wait for the summary."
+   ],
+   "interview_tip": "Strong AI PMs design for when the AI is slow or fails, not just the happy path. 'The AI should add to the experience, never block it' is a principle interviewers like to hear."
+  },
+  {
+   "topic": "Technology",
+   "concept": "Old app versions in the wild breaking on a newly required API field",
+   "difficulty": "medium",
+   "question": "Your backend team made a new field mandatory in the 'place order' API. The latest app version sends it, but orders from users on app versions older than three months started failing. What should have been done?",
+   "options": [
+    "Keep the API backward-compatible: default the field for old clients and enforce it only once old versions fade",
+    "Nothing; users should keep their apps updated, so failures on very old versions are an acceptable cost",
+    "Roll out API changes like this one only at weekends, when order volume and the impact of failures are lower",
+    "Release the new app version and the API change on the same day, so that the app and the server stay in sync"
+   ],
+   "answer": 0,
+   "explanation": "Mobile apps can't be updated on everyone's phone at once; many users run old versions for months. Server changes must keep working for old clients until those versions are retired. Optional fields with defaults, version-aware handling, and a clear forced-update path when truly needed avoid breaking orders.",
+   "rationales": [
+    "Correct: it respects that old app versions stay in use and plans a safe path to the new requirement.",
+    "Blaming users for not updating loses orders and trust; old versions are normal for any mobile app.",
+    "Weekend timing only changes when failures happen, not whether they happen.",
+    "Releasing on the same day doesn't update users' phones; old versions keep sending the old request."
+   ],
+   "interview_tip": "Mentioning version skew between mobile clients and servers shows platform awareness. It's a frequent cause of real incidents, and PMs who plan for it are valued."
+  },
+  {
+   "topic": "Technology",
+   "concept": "UTF-8 encoding so Indian-language names survive a CSV export",
+   "difficulty": "easy",
+   "question": "Merchants on your platform download a CSV of their customers. Merchants report that names written in Hindi or Tamil show up as garbled symbols when they open the file in a spreadsheet. What's the most likely cause?",
+   "options": [
+    "A character-encoding mismatch: the file isn't saved as UTF-8 in a way the spreadsheet detects",
+    "The database stored the names incorrectly, so the original text has been lost for good",
+    "CSV files can't hold non-English text at all, so the export needs a different file format",
+    "The merchants' computers are missing the fonts needed to display Indian-language scripts"
+   ],
+   "answer": 0,
+   "explanation": "Text in Indian scripts is usually stored correctly as Unicode, but if the export isn't encoded as UTF-8 (or lacks the marker some spreadsheet apps need to detect it), the spreadsheet misreads the bytes and shows garbled text. The fix is in how the file is exported. CSV can hold any language when encoded properly.",
+   "rationales": [
+    "Correct: garbled text in exports is the classic sign of an encoding mismatch.",
+    "The data is usually fine in the database; the garbling happens when the file is exported and read.",
+    "CSV can hold any Unicode text; it just has to be encoded and read consistently.",
+    "Missing fonts usually show empty boxes, not scrambled Latin characters, and modern systems include Indian-language fonts."
+   ],
+   "interview_tip": "Small technical details like encoding matter a lot in multilingual markets. Recognising the symptom quickly shows you can triage bugs with engineers."
+  },
+  {
+   "topic": "Growth",
+   "concept": "Counting uninstalls and opt-outs as the cost of a reactivation push campaign",
+   "difficulty": "medium",
+   "question": "A reactivation push campaign to 2 million dormant users brought back 40,000 users the next week, and the growth team calls it a success. What else must be measured before scaling it?",
+   "options": [
+    "Uninstalls and push opt-outs it caused versus a random holdout, and whether returners stayed past week one",
+    "Only the open rate of the push notification, since opening is what leads users to come back and reactivate",
+    "The number of dormant users who actually saw the notification appear on their phone's lock screen",
+    "How the 40,000 returning users compares with last year's campaign, to show the team is making progress"
+   ],
+   "answer": 0,
+   "explanation": "A blast to dormant users has costs that don't show in the reactivation count: people who uninstall or turn off notifications can't be reached again. A holdout shows how many of the 40,000 would have returned anyway, and later retention shows whether they truly came back. Only then can you weigh the real gain against permanent losses.",
+   "rationales": [
+    "Correct: it measures the true gain over the holdout, the hidden cost, and whether returning users stayed.",
+    "Opens show attention, not value, and ignore uninstalls caused by the push.",
+    "Lock-screen views measure reach, not whether the campaign helped or hurt.",
+    "Comparing with last year ignores what would have happened without the campaign and still leaves out the costs."
+   ],
+   "interview_tip": "In growth answers, always pair the gain with its cost and its true effect. Naming uninstalls and opt-outs as the hidden cost of push shows you think about the long term."
+  },
+  {
+   "topic": "Current Events",
+   "concept": "Apple holding Siri Recap and Live Rewind in beta past watchOS 27.3 after privacy backlash (Dec 2026)",
+   "difficulty": "easy",
+   "question": "On 14 December 2026, Apple delayed the public release of two Apple Watch features, Siri Recap (summaries of the day's conversations) and Live Rewind (a transcript of the last 15 seconds). They stay in beta and were left out of the official watchOS 27.3 release. Apple had stressed that audio is processed in an isolated hardware compartment on the chip. What's the main product lesson?",
+   "options": [
+    "On-device security answers 'is my data safe?', not 'did the people I talked to agree?'; bystander consent needs a plan",
+    "Apple should have processed the audio in the cloud instead, where its privacy controls would be much stronger",
+    "Delaying a launch is always a mistake once a feature has been publicly announced and promoted to customers",
+    "Privacy concerns only really matter for features that keep raw audio recordings stored permanently on servers"
+   ],
+   "answer": 0,
+   "explanation": "Per reports on the delay, the features faced backlash over capturing nearby conversations. Isolated on-device processing protects the wearer's data, but people being recorded or transcribed never chose to use the feature, and some places require consent to record. Designing for these non-users with signals, consent and limits is part of the product, not an add-on. Apple said it was delaying 'while we continue to refine them and address feedback'.",
+   "rationales": [
+    "Correct: data security and the consent of the people being recorded are separate problems, and the backlash was about the second one.",
+    "Moving processing to the cloud wouldn't answer the consent concern and would add data-exposure risk.",
+    "Holding a feature in beta to fix a trust problem can be the right call; shipping into backlash can do lasting damage.",
+    "Summaries and live transcripts of other people's words raise consent issues even without permanent raw recordings."
+   ],
+   "interview_tip": "Use recent launches to show you think about everyone a product affects, including people who never chose to use it. Separating 'secure' from 'consented' is a sharp distinction in AI-device discussions.",
+   "source": "https://9to5mac.com/2026/12/14/apple-delaying-the-siri-recap-and-live-rewind-for-apple-watch/"
+  }
+ ]
+}

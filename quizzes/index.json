@@ -1,6 +1,11 @@
 {
  "quizzes": [
   {
+   "date": "2026-12-17",
+   "theme": "People who never signed up: bystanders, housemates and the other side of the screen",
+   "count": 30
+  },
+  {
    "date": "2026-12-16",
    "theme": "What you don't control: platforms, partners and the last train home",
    "count": 30
