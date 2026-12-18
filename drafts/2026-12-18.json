@@ -1,0 +1,637 @@
+{
+ "date": "2026-12-18",
+ "theme": "Peak season and background agents: cut-offs, freezes and agents on their own screen",
+ "questions": [
+  {
+   "topic": "Product Sense",
+   "concept": "Pre-dispatch handover preferences to cut failed first delivery attempts",
+   "difficulty": "hard",
+   "question": "You are PM for an Indian D2C apparel brand. 14% of orders fail on the first delivery attempt, mostly because nobody is home, and each re-attempt costs money and often turns into a return-to-origin. What is the strongest product change?",
+   "options": [
+    "Before dispatch, ask the buyer on WhatsApp how to hand over: a delivery slot, a neighbour or guard, or a safe place",
+    "Have the courier call the buyer when they reach the building so the buyer can come down or ask a neighbour to collect",
+    "Add a free re-delivery promise to the order page so buyers worry less about missing the first delivery attempt",
+    "Give couriers a bonus for each successful first attempt so they try harder to find the buyer before marking it failed"
+   ],
+   "answer": 0,
+   "explanation": "The root cause is that the handover is planned at the door, when it is too late to fix. Asking before dispatch, on the channel buyers already use, lets them choose a slot, an alternate recipient or a safe place while they still can. This changes the plan instead of hoping the courier gets lucky, and it also flags buyers who never respond, which is an early RTO risk signal.",
+   "rationales": [
+    "Correct: it moves the handover decision upstream, to a moment when the buyer can still arrange it, on a channel they will actually see.",
+    "Calling at the door is the current fallback and it fails when the buyer is at work or away; it happens too late to change anything.",
+    "A free re-delivery makes the failure cheaper for the buyer but more expensive for the brand, and it does nothing to prevent the first failure.",
+    "Couriers can't make an absent buyer appear; the incentive may also push them to fake attempts or leave parcels in unsafe places."
+   ],
+   "interview_tip": "Strong candidates look for the moment where a failure becomes inevitable and move the fix earlier. Naming the buyer's channel (WhatsApp in India) shows you design for real behaviour, not an idealised app user."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Generic lock-screen previews for sensitive pharmacy orders",
+   "difficulty": "hard",
+   "question": "You run an online pharmacy app. Users complain that push notifications like 'Your order of [medicine name] is out for delivery' show on the lock screen, where family or colleagues can read them. What should you change first?",
+   "options": [
+    "Make order notifications generic by default ('Your order is on the way') and show item names only inside the app",
+    "Add a setting deep in the profile menu that lets users turn off item names in notifications if they want privacy",
+    "Stop sending push notifications for pharmacy orders and rely on SMS updates for delivery status instead",
+    "Show item names only for medicines that are not on a list of sensitive categories that the team maintains"
+   ],
+   "answer": 0,
+   "explanation": "Privacy should be the default for health purchases, because the people harmed are exactly those who won't think to dig into settings before the first leak. Generic previews keep the useful part (the order is coming) while removing the sensitive part. Users who want detail can opt in, and the in-app view still has full information.",
+   "rationales": [
+    "Correct: it protects everyone by default, keeps the delivery update useful and puts the sensitive detail behind the phone unlock.",
+    "An opt-out setting helps only users who find it after they have already been exposed; defaults decide what most people get.",
+    "SMS previews also show on lock screens, often more visibly, so this moves the problem to another channel and loses push.",
+    "A team-maintained list will miss cases, and what counts as sensitive is personal; even a vitamin order can reveal a condition."
+   ],
+   "interview_tip": "Interviewers test whether you treat defaults as the main design lever and think about bystanders. Saying 'the user who needs this protection won't find the setting in time' is a strong signal."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Dual time-zone display when scheduling calls with family abroad",
+   "difficulty": "easy",
+   "question": "A video-calling app in India finds that many users schedule calls with children studying abroad, and missed calls often happen because someone got the time conversion wrong. What is the simplest effective fix?",
+   "options": [
+    "When scheduling, show the time in both people's local time zones side by side, taken from each person's device",
+    "Add a time-zone converter tool in the app's settings menu so users can check the conversion before scheduling",
+    "Send a reminder 24 hours before every scheduled call so that both people have time to notice and adjust",
+    "Default all scheduled calls to Indian Standard Time and add a note asking the other person to convert it"
+   ],
+   "answer": 0,
+   "explanation": "The error happens at the moment of choosing a time, so the fix belongs there. Showing both local times, using each device's own zone, removes the mental arithmetic entirely. It also handles daylight-saving shifts abroad that users often forget.",
+   "rationales": [
+    "Correct: it removes the conversion step at the exact moment the mistake is made and handles daylight-saving changes automatically.",
+    "A separate converter still relies on the user remembering to use it and doing it right; it adds a step instead of removing one.",
+    "Reminders help people remember a call, but if the time was converted wrongly the reminder fires at the wrong time too.",
+    "This pushes the conversion onto the person abroad, so the same error happens on the other side instead of being removed."
+   ],
+   "interview_tip": "A good answer fixes the problem where it happens instead of adding a tool or reminder. Interviewers like candidates who spot the 'mental arithmetic' users are forced to do and design it away."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Proactive delayed-baggage status instead of making passengers file a claim",
+   "difficulty": "medium",
+   "question": "You are PM for an airline app. When a bag misses a connection, passengers learn about it only at the belt, then queue to file a report. The airline already knows from bag-scan data that the bag missed the flight. What is the best improvement?",
+   "options": [
+    "Notify the passenger before landing that the bag is delayed, with the next flight it is on and a pre-filled delivery form",
+    "Add a 'report missing bag' form in the app so passengers can file from their phone instead of queuing at the desk",
+    "Show live bag-scan events in the app so that passengers can check for themselves where their bag is at any time",
+    "Put more staff at the baggage desk during peak hours so the queue to file a missing-bag report moves faster"
+   ],
+   "answer": 0,
+   "explanation": "The airline already has the information, so the passenger shouldn't have to discover the problem and then report it back. Telling them before landing, with the new flight and a delivery form already filled in, saves the wait at the belt and the queue. It turns a bad moment into evidence that the airline is on top of it.",
+   "rationales": [
+    "Correct: it uses data the airline already has to tell the passenger first and turns a report into a one-tap delivery choice.",
+    "An in-app form is better than a queue, but it still makes the passenger find out at the belt and report what the airline knows.",
+    "Raw scan events are useful to some, but they make the passenger interpret logistics codes and still don't arrange delivery.",
+    "More desk staff shortens the queue but keeps the whole broken flow in place: discover at the belt, queue, then report."
+   ],
+   "interview_tip": "Look for cases where the company knows something the user is about to discover painfully. Strong answers say 'we already have this data, so the user shouldn't have to tell us'."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Pre-holiday shipping cutoff behind a late-December order drop",
+   "difficulty": "hard",
+   "question": "You are PM for a US gifting marketplace. On December 20, daily orders fall 35% overnight, while traffic falls only 5%. Nothing shipped in the product that day. What is the most likely explanation to check first?",
+   "options": [
+    "The last date for standard shipping to arrive by Christmas passed, so shoppers stopped buying gifts that would arrive late",
+    "A payment provider outage started that day, blocking some checkouts and causing shoppers to abandon their carts",
+    "A competitor launched a large promotion that day, pulling shoppers who would have bought on the marketplace",
+    "A tracking bug stopped logging orders from one app version, so the drop is in the data rather than real orders"
+   ],
+   "answer": 0,
+   "explanation": "In gifting, the 'arrives by Christmas' cutoff is a hard deadline for demand. Once it passes, visitors still browse but stop buying items that can't arrive in time, so conversion falls sharply while traffic barely moves. Check order volume by delivery promise and compare with the same cutoff date last year before chasing bugs or outages.",
+   "rationales": [
+    "Correct: it fits the pattern of steady traffic but collapsing conversion on a known date, and it is quick to check against last year.",
+    "Outages are worth checking, but they usually show up as payment errors and a partial-day dip, not a clean overnight step.",
+    "A rival promotion would usually also cut traffic, not just conversion; and a 35% drop on one date is large for that cause.",
+    "Logging bugs are a real cause of drops, but one app version rarely explains 35%, and nothing shipped that day to cause it."
+   ],
+   "interview_tip": "In root-cause questions, interviewers reward candidates who check calendar and seasonal factors before assuming bugs. Naming the specific seasonal cause and how to verify it (compare to last year's cutoff) shows real experience."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "January returns spike from holiday gift orders: attribute returns to the order month",
+   "difficulty": "medium",
+   "question": "An e-commerce PM sees the January return rate (returns logged in January divided by January orders) jump to 22% from a normal 9%. Leadership asks if product quality dropped. What is the best first step?",
+   "options": [
+    "Recompute the return rate by order month, linking each return to when it was bought, so December gift orders are counted correctly",
+    "Survey January customers about product quality and compare their answers with surveys from earlier months",
+    "Pause the categories with the most January returns until the quality team can inspect the latest stock batches",
+    "Compare the January return rate with the same metric in July, a month without major holidays, as a baseline"
+   ],
+   "answer": 0,
+   "explanation": "The metric divides January returns, many of which are December gifts being returned or exchanged, by January orders, which are lower after the holidays. That mismatch inflates the rate. Linking each return to its order month gives a true return rate per cohort, which tells you if quality actually changed.",
+   "rationales": [
+    "Correct: it fixes the numerator and denominator mismatch so you can see whether any order cohort really has more returns.",
+    "Surveys might help later, but they won't fix a metric that is mixing December orders into a January rate.",
+    "Pausing categories is costly and premature when the spike can be explained by how the metric is built.",
+    "July is a poor baseline for January; you want last January or, better, a cohort-based rate that removes timing effects."
+   ],
+   "interview_tip": "Interviewers like candidates who question the metric's construction before blaming the product. Saying 'the numerator and denominator come from different populations' is a crisp, senior signal."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "AI shopping agents as a new visitor class diluting conversion rate",
+   "difficulty": "medium",
+   "question": "A retailer's site conversion rate fell from 3.1% to 2.6% over two months while revenue held steady. Logs show growing traffic from AI assistants that browse product pages to answer user questions. What is the best way to report conversion now?",
+   "options": [
+    "Separate AI-agent sessions from human sessions and track human conversion and agent-referred orders as distinct metrics",
+    "Block all AI-agent traffic at the CDN so that conversion is measured only on human shoppers like it was before",
+    "Keep the blended conversion rate and set a new lower target, since agent traffic is now part of normal traffic",
+    "Switch the headline metric to page views per session, which is less affected by changes in the mix of visitors"
+   ],
+   "answer": 0,
+   "explanation": "AI agents add visits that rarely convert on the spot, so they dilute a blended rate even when human behaviour is unchanged. Splitting the traffic shows the true human conversion trend and lets you track the new channel (orders that came via an agent) on its own terms. Blocking it could cut off a growing source of demand.",
+   "rationales": [
+    "Correct: it separates a mix change from a behaviour change and treats agent traffic as a channel worth measuring.",
+    "Blocking agents restores the old metric but may lose sales that agents recommend, and it hides a trend you need to understand.",
+    "A blended rate with a new target hides whether human conversion is actually getting worse; the mix will keep shifting.",
+    "Page views per session is also distorted by agents and isn't a business outcome; it swaps one confused metric for another."
+   ],
+   "interview_tip": "This is a mix-shift question in modern clothes. Strong candidates split the population before judging the trend and suggest a metric for the new segment rather than ignoring it."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Year-end budget flush pulling B2B bookings into Q4",
+   "difficulty": "medium",
+   "question": "A B2B SaaS company sees new bookings jump 40% in Q4 and then fall 30% in Q1, every year. A new VP wants to treat Q1 as a sales performance problem. What is the most likely cause?",
+   "options": [
+    "Customers spend leftover annual budget before it expires in December, pulling deals that would have closed in Q1 into Q4",
+    "Sales reps lose motivation in Q1 after hitting their annual targets, so pipeline building slows down in January",
+    "The product has a seasonal usage pattern, so customers need it less in Q1 and delay buying until later in the year",
+    "Marketing spend is usually cut in Q1 after the new budget is set, so fewer leads come in at the start of the year"
+   ],
+   "answer": 0,
+   "explanation": "Many companies run 'use it or lose it' budgets that end in December, so buyers rush to sign before year-end. Those deals are pulled forward rather than created, which leaves Q1 thin. Comparing Q4 plus Q1 together, or looking at pipeline creation dates, separates timing from real demand.",
+   "rationales": [
+    "Correct: it explains both the Q4 spike and the Q1 drop with one mechanism, and it is common in B2B buying.",
+    "Rep motivation may play a small part, but it doesn't explain why Q4 is so high or why the pattern repeats like clockwork.",
+    "If usage were seasonal you'd see it in product data, and B2B purchase timing usually follows budgets more than usage.",
+    "Lower Q1 marketing could reduce leads, but the effect would show in Q2 bookings given B2B sales cycles, not right away."
+   ],
+   "interview_tip": "Good answers explain the spike and the dip together. Mentioning that you'd look at the two quarters combined, or at pipeline created, shows you know how to separate timing from real change."
+  },
+  {
+   "topic": "Experimentation",
+   "concept": "Measuring category-shifting recommendations on total basket, not the promoted category",
+   "difficulty": "medium",
+   "question": "A grocery app tests a 'pair it with' widget that recommends snacks at checkout. Snack revenue in treatment is up 18%. What should the primary success metric have been?",
+   "options": [
+    "Total revenue or margin per user across all categories, because snack sales may have replaced other purchases",
+    "Click-through rate on the widget, because it shows directly how many users found the recommendations relevant",
+    "Snack revenue per user, because that is the category the widget was designed to grow in the first place",
+    "Number of items per basket, because a bigger basket shows the widget is adding to what users buy"
+   ],
+   "answer": 0,
+   "explanation": "Recommendations often shift spending between categories rather than adding to it. Users might buy the recommended chips instead of the biscuits they would have bought anyway. Total revenue or margin per user captures the net effect, and category metrics can be secondary diagnostics.",
+   "rationales": [
+    "Correct: it measures the net effect on the business, including any cannibalisation from other categories.",
+    "Clicks show interest, not value; a widget can get lots of clicks while total spend stays flat.",
+    "This is the metric that looks great here but can hide that users simply moved spend from other aisles.",
+    "Item count can rise if users swap one big item for two small ones, so it doesn't tell you if spend or margin grew."
+   ],
+   "interview_tip": "Interviewers look for whether you pick a metric at the level where the decision pays off. Saying 'measure the whole basket, not the promoted slice' shows you think about substitution."
+  },
+  {
+   "topic": "Experimentation",
+   "concept": "Fake-urgency countdown timers: conversion win vs returns and repeat-rate guardrails",
+   "difficulty": "medium",
+   "question": "A D2C brand tests a countdown timer saying 'Offer ends in 10:00' on product pages; the timer resets for each visitor. Treatment lifts checkout conversion 6% over a two-week test. What is the right call?",
+   "options": [
+    "Hold off: check returns and 60-day repeat rate, and avoid a resetting timer because it misleads buyers and risks trust",
+    "Ship it: a 6% lift in conversion over two weeks is a clear win, and timers are a common practice across e-commerce",
+    "Extend the test by another two weeks to confirm the conversion lift is stable before rolling the timer out",
+    "Ship it to new visitors only, since returning customers are more likely to notice that the timer keeps resetting"
+   ],
+   "answer": 0,
+   "explanation": "Fake urgency can win a short test while hurting what matters later: impulse buys get returned and tricked customers don't come back. The lift needs guardrails measured over a longer window. A timer that resets for each visitor is also deceptive, which brings trust and regulatory risk regardless of the numbers.",
+   "rationales": [
+    "Correct: it checks the costs a short test can't see and refuses a deceptive design even if it converts.",
+    "Common practice doesn't make a misleading claim acceptable, and the test window misses returns and repeat purchases.",
+    "A longer test of the same metric confirms the lift but still ignores the harm, which shows up in other metrics.",
+    "Targeting new visitors limits detection, not deception; it still misleads the people least able to tell."
+   ],
+   "interview_tip": "Interviewers want to see that you pair a goal metric with guardrails and that you will say no to dark patterns. Stating both the measurement fix and the ethical line is the strong answer."
+  },
+  {
+   "topic": "Estimation",
+   "concept": "Annual real Christmas tree sales in the US",
+   "difficulty": "easy",
+   "question": "Roughly how many real (cut) Christmas trees are sold in the US each year?",
+   "options": [
+    "About 25 million",
+    "About 2.5 million",
+    "About 100 million",
+    "About 250 million"
+   ],
+   "answer": 0,
+   "explanation": "Start with about 130 million US households. Roughly 75% put up a tree (about 95 million), but most of those use artificial trees they reuse; maybe 20-25% buy a real tree each year. That gives around 20-25 million real trees, which matches industry estimates in the 20-30 million range.",
+   "rationales": [
+    "Correct: households × share with a tree × share choosing real lands in the low tens of millions.",
+    "This would mean only about 2% of households buy a real tree, far below how common real trees are.",
+    "This would mean most households buy a real tree each year, ignoring how many use artificial trees.",
+    "This is more than the number of US households, so it would need several real trees per home every year."
+   ],
+   "interview_tip": "In estimation rounds, show the chain (households, share who decorate, share who buy real) and sanity-check against a known anchor. Interviewers care about structure and checks more than the exact number."
+  },
+  {
+   "topic": "Estimation",
+   "concept": "Diwali mithai volume in a metro",
+   "difficulty": "medium",
+   "question": "Estimate how much mithai (Indian sweets) is bought in Delhi during the Diwali week.",
+   "options": [
+    "About 10,000 tonnes",
+    "About 1,000 tonnes",
+    "About 100,000 tonnes",
+    "About 1,000,000 tonnes"
+   ],
+   "answer": 0,
+   "explanation": "Delhi has about 20 million people, or roughly 5 million households. Say 70% celebrate and buy mithai (3.5 million). Each buys about 1 kg for home and 2 kg for gifting and visits, about 3 kg in total. 3.5 million × 3 kg ≈ 10 million kg, or about 10,000 tonnes. Corporate and shop gifting adds some, but the order of magnitude stays the same.",
+   "rationales": [
+    "Correct: households × share buying × kg per household gives about 10 million kg.",
+    "This is about 300 g per buying household, which is less than a single gift box; too low for the main gifting festival.",
+    "This needs about 30 kg per buying household, far beyond what a family buys even with heavy gifting.",
+    "This is about 50 kg per person in Delhi in one week, which is clearly impossible."
+   ],
+   "interview_tip": "Strong answers state each assumption out loud and check the per-household number against everyday sense. Converting units cleanly (kg to tonnes) avoids an easy, costly slip."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Making a premium AI feature free in high-growth markets to win habit before rivals",
+   "difficulty": "medium",
+   "question": "Your AI assistant has a costly agent feature that is currently paid-only. Leadership proposes making it free in India and other fast-growing markets, even though each use costs real compute. What is the strongest strategic case for doing so?",
+   "options": [
+    "Early free use builds the habit and default status in markets where rivals are fighting for users, and compute costs fall over time",
+    "Free features always convert to paid at a higher rate, so the move will pay for itself within the first quarter",
+    "Making it free lets the company stop investing in improving the feature, since free users expect less quality",
+    "Charging in these markets would break local pricing laws, so making it free avoids regulatory problems"
+   ],
+   "answer": 0,
+   "explanation": "In markets where users are forming habits now and competitors are well funded, being the default tool can be worth more than short-term revenue. The bet works if the cost per task keeps falling and usage leads to paid upgrades or other monetisation later. It needs limits on usage and a clear plan to watch costs.",
+   "rationales": [
+    "Correct: it names the real trade, near-term cost for long-term habit and position, plus the falling-cost assumption it depends on.",
+    "Free-to-paid conversion is not guaranteed and often low; a strategy that assumes quick payback is fragile.",
+    "Free users still churn if quality is poor, and a weak free experience damages the brand you're trying to build.",
+    "There's no general law against charging in these markets; this confuses pricing strategy with regulation."
+   ],
+   "interview_tip": "Interviewers want to hear both the upside and the conditions that make the bet work. Naming the key assumption (costs falling, usage turning into revenue) and how you'd monitor it shows strategic maturity."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Corporate-gifting B2B line to smooth seasonal D2C demand",
+   "difficulty": "medium",
+   "question": "An Indian D2C chocolate brand makes 45% of its annual revenue in the Diwali-to-New-Year window, leaving the factory and team underused for much of the year. Which move best fixes the underlying problem?",
+   "options": [
+    "Build a corporate-gifting line for company events like onboarding, client gifts and work anniversaries that happen year-round",
+    "Run heavier discounts in off-peak months to pull consumer orders forward and keep the factory busy all year",
+    "Raise prices during the festive window to capture more profit from peak demand and fund the slow months",
+    "Cut production capacity so the factory is sized for average demand, and outsource the festive overflow"
+   ],
+   "answer": 0,
+   "explanation": "The issue is that demand comes from one occasion. Corporate gifting uses the same products and factory but follows company calendars (onboarding, client events, milestones) that run all year. It adds demand in the slow months instead of just shifting or squeezing existing demand.",
+   "rationales": [
+    "Correct: it adds a new, less seasonal demand source that fits the brand's existing products and production.",
+    "Off-peak discounts may lift sales slightly but train customers to wait for deals and cut margins.",
+    "Higher peak prices improve margins but don't fix the empty months, which is the actual problem.",
+    "Right-sizing the factory reduces waste but leaves the brand dependent on one season and on outside suppliers at peak."
+   ],
+   "interview_tip": "Good strategy answers fix the cause rather than the symptom. Interviewers like candidates who look for a segment with a different demand pattern that existing assets can serve."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Dual-sourcing a single contract manufacturer before peak season",
+   "difficulty": "easy",
+   "question": "A fast-growing D2C skincare brand relies on one contract manufacturer for all its products. What is the main strategic risk, and the usual fix?",
+   "options": [
+    "One disruption or dispute could halt all supply, so qualify a second manufacturer for the bestselling products",
+    "The manufacturer may raise prices, so the brand should sign a five-year fixed-price contract to lock costs in",
+    "The manufacturer may copy the formulas, so the brand should move all production in-house straight away",
+    "Quality may slip as volumes grow, so the brand should add more inspections at its own warehouse"
+   ],
+   "answer": 0,
+   "explanation": "With a single supplier, any outage, capacity crunch or dispute stops the whole business, and the supplier gains bargaining power. Qualifying a second source for the top products costs some effort and volume discounts but removes the single point of failure, especially before peak seasons.",
+   "rationales": [
+    "Correct: it names the single point of failure and the standard, proportionate fix for the products that matter most.",
+    "A long fixed-price deal can help with cost but deepens dependence on one supplier and does nothing for supply disruption.",
+    "Copying is a risk for some brands, but going fully in-house at once is costly and slow; it's an overreaction.",
+    "Inspections catch quality problems but don't address the bigger risk that supply stops completely."
+   ],
+   "interview_tip": "Supplier concentration comes up in strategy and execution rounds. A strong answer balances resilience with cost, protecting the products that drive most revenue first."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Freeze-exception process for fixes during a peak-season code freeze",
+   "difficulty": "medium",
+   "question": "Your e-commerce team is in a code freeze for the holiday sale. A bug is found that shows the wrong delivery date to 3% of users. The fix is small. How should you handle it?",
+   "options": [
+    "Use a pre-agreed exception process: weigh impact against risk with the on-call lead, and ship with a tested rollback if approved",
+    "Ship the fix right away, since it is small and wrong delivery dates hurt customer trust during the sale",
+    "Wait until the freeze ends, because the whole point of a freeze is that no changes go out for any reason",
+    "Ask the engineer who wrote the fix to decide, since they understand the code and the risk best"
+   ],
+   "answer": 0,
+   "explanation": "A freeze reduces risk but can't be absolute; some fixes are worth shipping. A good freeze has a defined exception path: who approves, what evidence is needed (impact, test coverage, rollback plan) and how it is monitored. That keeps the decision deliberate instead of ad hoc.",
+   "rationales": [
+    "Correct: it treats the decision as a risk trade-off with clear owners and a safety net, which is what an exception process is for.",
+    "Small changes still cause outages; shipping without review during peak traffic skips the safeguards the freeze exists for.",
+    "Some bugs cost more than the risk of fixing them; a rigid freeze can leave a real customer problem live through the peak.",
+    "The author is too close to the change to judge its risk alone; peak-time decisions need a second, accountable view."
+   ],
+   "interview_tip": "Interviewers look for judgment over rules. Saying 'have the exception process defined before the freeze starts' shows you plan for the cases that will come up."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Launch war room with one channel and one decision owner",
+   "difficulty": "easy",
+   "question": "Your team is launching a major feature during a high-traffic sale. What is the most important thing to set up for launch day?",
+   "options": [
+    "One shared channel for launch updates and one named decision owner who can call a rollback",
+    "A dashboard showing every metric the team tracks, so everyone can watch all aspects of the launch",
+    "A schedule of hourly status emails to leadership so they stay informed throughout the launch day",
+    "A rule that only engineers join the launch call, to keep the discussion technical and focused"
+   ],
+   "answer": 0,
+   "explanation": "On launch day, confusion costs more than missing data. A single channel keeps information in one place, and a named owner means decisions like rollback happen fast instead of by committee. Dashboards and updates matter, but they work only when someone is clearly in charge.",
+   "rationales": [
+    "Correct: it removes the two biggest launch-day failures, scattered information and unclear decision rights.",
+    "Too many metrics create noise; you need a few pre-chosen health metrics and someone empowered to act on them.",
+    "Hourly emails add work and lag behind events; leadership can follow the shared channel instead.",
+    "Support, ops and comms often spot problems first, so excluding them slows detection and response."
+   ],
+   "interview_tip": "Interviewers like candidates who think about roles and communication, not just checklists. Naming who can roll back, and how fast, is a strong signal."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Last responsible moment for deciding irreversible choices",
+   "difficulty": "medium",
+   "question": "Your team must pick a payments partner for a launch in five months. Integration takes eight weeks. Two partners are still negotiating terms and one may change its pricing next month. When should you decide?",
+   "options": [
+    "At the latest point that still leaves time for integration and buffer, gathering pricing and terms until then",
+    "Right away, because making decisions early always reduces risk and lets the team start planning with certainty",
+    "After launch, by starting with a temporary partner and switching once all the facts are known",
+    "When the team reaches consensus, however long that takes, since a payments partner is a long-term choice"
+   ],
+   "answer": 0,
+   "explanation": "For a decision that is costly to reverse, deciding too early locks you in before key facts arrive, while deciding too late squeezes the work. The 'last responsible moment' is the latest date that still leaves time for the work plus a buffer. Until then, you keep collecting the information that matters.",
+   "rationales": [
+    "Correct: it balances learning more against the time the work needs, which is the right approach for a costly-to-reverse choice.",
+    "Early decisions feel safe but can lock you into worse terms just before better information arrives.",
+    "A temporary partner means two integrations and a risky migration; that's more costly than waiting a few weeks.",
+    "Consensus without a deadline can drift past the point where integration can still finish on time."
+   ],
+   "interview_tip": "Interviewers want to see that you match decision speed to how reversible the choice is. Naming the date when you must decide, and working back from it, shows good execution judgment."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Volunteering for a stretch assignment outside your expertise",
+   "difficulty": "hard",
+   "question": "In a behavioural interview you're asked: 'Tell me about a time you took on something outside your expertise.' Which answer structure is strongest?",
+   "options": [
+    "Explain why you took it on, how you learned fast (experts, docs, small bets), a mistake you corrected and the result",
+    "Show that you were the most qualified person available and that the project went smoothly from start to finish",
+    "Focus on how much the work stretched you personally and how much you grew, without many details on the result",
+    "Describe how you passed the work to a specialist once you saw it was outside your skills, to protect the outcome"
+   ],
+   "answer": 0,
+   "explanation": "This question tests learning ability and ownership. The best answers show why you chose to step in, a concrete learning method, an honest mistake and how you fixed it, and a measurable result. That shows you can be effective quickly in unfamiliar territory without pretending it was easy.",
+   "rationales": [
+    "Correct: it covers motive, learning method, honest correction and impact, which is what 'learn and be curious' questions probe.",
+    "Saying it went perfectly sounds rehearsed and hides how you learn, which is the point of the question.",
+    "Growth matters, but without a concrete outcome the interviewer can't judge if you delivered.",
+    "Handing off can be right sometimes, but it doesn't answer the question about taking on something new yourself."
+   ],
+   "interview_tip": "Amazon's 'Learn and Be Curious' and Google's 'comfort with ambiguity' map to this. A specific learning tactic and an admitted misstep are what make the story credible."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Challenging a data scientist's analysis without pulling rank",
+   "difficulty": "hard",
+   "question": "A data scientist presents an analysis showing your new onboarding flow caused a 12% retention lift. You suspect the comparison group signed up in a different season. How do you handle it?",
+   "options": [
+    "Ask privately about how the groups were chosen, suggest a check together, and agree on what to share before the review",
+    "Accept the result as is, since the data scientist is the expert and questioning them could damage the relationship",
+    "Raise the seasonality concern in the leadership review so the group can judge the analysis openly",
+    "Redo the analysis yourself with a different comparison group and present your version to leadership instead"
+   ],
+   "answer": 0,
+   "explanation": "Your concern may be valid, but the goal is a correct answer, not winning. Asking privately and framing it as a shared check respects their expertise and gives them a chance to fix it. Agreeing on what goes to leadership protects both of you from presenting a flawed claim.",
+   "rationales": [
+    "Correct: it raises the issue early and privately, treats the analysis as joint work and protects the decision quality.",
+    "Staying quiet when you see a likely flaw risks a bad decision based on an inflated result; expertise doesn't mean no review.",
+    "Raising it first in public embarrasses a colleague and puts them on the defensive, making a fix less likely.",
+    "Going around them damages trust and may introduce your own errors; it turns a technical question into a power struggle."
+   ],
+   "interview_tip": "Interviewers test whether you can disagree on substance while keeping trust. A strong answer shows curiosity first ('how were the groups picked?') rather than accusation."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Unsticking a stalled decision by proposing a default with a deadline",
+   "difficulty": "hard",
+   "question": "A decision about whether to support guest checkout has been debated for six weeks between marketing and risk teams. No one is clearly accountable, and your launch depends on it. What should you do?",
+   "options": [
+    "Write a short decision memo with options and a recommended default, name the decider, and set a date after which the default stands",
+    "Escalate to your VP immediately and ask them to make the decision so your team can move forward",
+    "Build both versions so the team is ready whichever way the decision goes, and keep the launch on track",
+    "Hold more meetings with both teams until they reach agreement, since a forced decision will not stick"
+   ],
+   "answer": 0,
+   "explanation": "Stalled decisions often lack a clear framing and an owner, not more debate. A memo that sets out options and trade-offs, recommends a default, names who decides and sets a deadline turns a loop into a decision. Escalation stays available if the deadline passes without agreement.",
+   "rationales": [
+    "Correct: it supplies the missing structure (options, owner, deadline) and keeps the project moving with a sensible default.",
+    "Escalating without framing hands your VP the same unclear debate; leaders expect you to bring options and a recommendation.",
+    "Building both wastes engineering time and delays the real decision; it treats the symptom, not the stall.",
+    "Six weeks of talks hasn't worked; more meetings without a deadline or owner is likely to repeat the pattern."
+   ],
+   "interview_tip": "This shows ownership and influence without authority. Interviewers listen for whether you create clarity (who decides, by when) rather than just escalating or waiting."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Personalised AI answers on shared links: show what the recipient will see",
+   "difficulty": "hard",
+   "question": "Your AI assistant personalises answers using each user's memory and connected data. Users can share a conversation link. Recipients say shared answers look different from what the sender saw, and some links exposed the sender's personal details. What is the best design?",
+   "options": [
+    "Share a fixed snapshot of the answer, show the sender a preview of exactly what recipients will see, and remove personal context",
+    "Re-run the conversation for each recipient using their own memory, so the answer is personalised for whoever opens it",
+    "Turn off sharing for any conversation that used memory or connected data, to remove the privacy risk entirely",
+    "Add a warning on the share button that shared conversations may contain personal information"
+   ],
+   "answer": 0,
+   "explanation": "A shared link should show what the sender saw and approved. Snapshotting the answer fixes the inconsistency, a preview lets the sender check before sharing, and stripping personal context prevents leaks. Re-running per recipient breaks the purpose of sharing and can expose data in new ways.",
+   "rationales": [
+    "Correct: it makes sharing predictable (a snapshot), gives the sender control (a preview) and protects private context.",
+    "Re-running changes the content the sender meant to share and can mix in the recipient's private context unexpectedly.",
+    "Blocking sharing removes a valued feature for most conversations; a safe sharing design is better than none.",
+    "Warnings are often ignored and leave the burden on users; the design should prevent leaks by default."
+   ],
+   "interview_tip": "AI product interviews often probe how personalisation interacts with sharing and privacy. Strong answers protect both consistency and the sender's data, rather than picking one."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Screenshot retention privacy for computer-use agents",
+   "difficulty": "medium",
+   "question": "Your computer-use agent takes screenshots of the user's screen to decide where to click. Legal asks what you should do with these screenshots. What is the best default?",
+   "options": [
+    "Keep them only as long as needed for the task, tell users clearly, and don't use them for training without opt-in",
+    "Store all screenshots permanently so the team can debug failures and improve the model with real examples",
+    "Delete screenshots immediately after each click, even if this makes it impossible to resume a paused task",
+    "Let each user choose a retention period from a settings page, with permanent storage as the default option"
+   ],
+   "answer": 0,
+   "explanation": "Screenshots can capture anything on screen: messages, bank balances, health data, other people's information. The safe default is to keep them only as long as the task needs, explain this clearly, and require opt-in for any training use. That balances what the agent needs with what users would reasonably expect.",
+   "rationales": [
+    "Correct: it limits retention to purpose, is transparent and keeps training use under user control.",
+    "Permanent storage of everything on users' screens creates large privacy and breach risk well beyond debugging needs.",
+    "Deleting after every click is safe but can break legitimate needs such as resuming a task; minimisation shouldn't kill the feature.",
+    "User choice is good, but defaulting to permanent storage puts the most sensitive option on users who never change settings."
+   ],
+   "interview_tip": "Interviewers check if you know that agents see far more than the task requires. Pointing out bystander data (other people's messages on screen) and data minimisation is a strong signal."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Grounding a shopping assistant on live inventory to avoid out-of-stock recommendations",
+   "difficulty": "easy",
+   "question": "Your e-commerce AI assistant often recommends products that are out of stock, frustrating users. What is the most effective fix?",
+   "options": [
+    "Check live stock through a tool call before recommending, and only suggest items that are available",
+    "Add a line to the system prompt telling the model not to recommend products that are out of stock",
+    "Fine-tune the model on last month's catalogue so it knows which products are usually in stock",
+    "Add a note under each recommendation telling users to check stock levels before they decide"
+   ],
+   "answer": 0,
+   "explanation": "The model has no way of knowing current stock unless you give it that data at the time of the answer. A tool call or filter against live inventory makes recommendations accurate. Prompts and fine-tuning can't supply facts that change every hour.",
+   "rationales": [
+    "Correct: it gives the model live data so its recommendations match what can actually be bought.",
+    "The model can't follow this instruction because it doesn't know what's in stock; the prompt has no data to act on.",
+    "Fine-tuning bakes in old data; stock changes constantly, so the model would still recommend sold-out items.",
+    "A disclaimer pushes the problem onto users and keeps the frustrating experience in place."
+   ],
+   "interview_tip": "A common interview check: do you know when to use retrieval or tools instead of prompting or fine-tuning? Fast-changing facts call for live data."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Accessibility-tree grounding vs pixel-only clicking for computer-use agents",
+   "difficulty": "hard",
+   "question": "Your computer-use agent decides where to click purely from screenshots. It often clicks the wrong button after small layout changes. What is the most robust improvement?",
+   "options": [
+    "Also give the agent the app's accessibility tree, so it can target buttons by role and label rather than pixel position",
+    "Increase screenshot resolution so the model can see the buttons more clearly and click more precisely",
+    "Add a fixed delay before each click so the page has time to finish loading before the agent acts",
+    "Record the pixel positions of common buttons for each app and have the agent use them when available"
+   ],
+   "answer": 0,
+   "explanation": "Screenshots alone make the agent guess positions from pixels, which breaks when layouts shift. The accessibility tree describes each element's role, label and state, so the agent can target 'the Submit button' directly. Combining it with screenshots makes actions far more reliable.",
+   "rationales": [
+    "Correct: it gives the agent structured, stable targets that survive layout changes.",
+    "Higher resolution can help a little, but the agent is still guessing positions and will break when layouts change.",
+    "Delays help with loading issues but don't fix the core problem of identifying the right element.",
+    "Fixed positions break as soon as an app updates or the window resizes; it makes the agent more brittle, not less."
+   ],
+   "interview_tip": "Strong AI PM candidates understand the technical levers behind reliability. Mentioning accessibility data also shows awareness that good accessibility helps agents and people alike."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Agents identifying themselves to websites they act on",
+   "difficulty": "medium",
+   "question": "Your AI agent books restaurants and buys items on websites on users' behalf. Several sites are blocking it as suspected bot traffic. What is the best long-term approach?",
+   "options": [
+    "Have the agent identify itself clearly and work with sites on agent access, so they can trust and support it",
+    "Make the agent mimic human browsing more closely so it avoids detection by the sites' bot filters",
+    "Route agent traffic through many residential IP addresses so that blocks on any single address stop mattering",
+    "Ask users to log in to each site manually first so the agent runs inside a normal human session"
+   ],
+   "answer": 0,
+   "explanation": "Sites block unknown automated traffic to protect themselves from fraud and scraping. An agent that declares itself and works with sites (agreed access, rate limits, accountability) can earn trust and stable access. Evasion may work briefly but leads to an arms race and serious trust and legal risk.",
+   "rationales": [
+    "Correct: it builds durable access through transparency and cooperation rather than evasion.",
+    "Disguising the agent is evasion; sites will keep updating defences and may take legal or contractual action.",
+    "Rotating IPs to avoid blocks is a classic evasion tactic, with the same trust and legal problems.",
+    "Manual login helps with authentication but doesn't change that the site sees and may block the automated actions."
+   ],
+   "interview_tip": "Interviewers like candidates who think about the whole ecosystem: the user, the agent and the third-party site. Choosing transparency over evasion shows long-term product judgment."
+  },
+  {
+   "topic": "Technology",
+   "concept": "Pre-scaling before a known traffic spike because autoscaling lags",
+   "difficulty": "easy",
+   "question": "Your app's traffic will jump tenfold at 8 pm when a flash sale starts. Autoscaling is turned on. Why do engineers still recommend adding servers before 8 pm?",
+   "options": [
+    "Autoscaling reacts after load rises and new servers take minutes to start, so a sudden spike can overwhelm the system first",
+    "Autoscaling only works during business hours, so it may not respond to an evening spike as expected",
+    "Adding servers in advance is cheaper than autoscaling, because providers charge more for servers added automatically",
+    "Autoscaling can only add a fixed number of servers per day, which won't be enough for a tenfold spike"
+   ],
+   "answer": 0,
+   "explanation": "Autoscaling responds to metrics such as CPU after they rise, and new servers need time to boot and warm up. With a sudden, known spike, the system can be overloaded before new capacity arrives. Scaling up in advance avoids that gap.",
+   "rationales": [
+    "Correct: it explains the reaction delay that makes autoscaling unreliable for sharp, predictable spikes.",
+    "Autoscaling doesn't depend on business hours; it reacts to metrics whenever they change.",
+    "Pricing is generally the same either way; the reason is timing, not cost.",
+    "Limits exist, but they are configurable; the main issue is how fast capacity arrives, not a daily cap."
+   ],
+   "interview_tip": "PMs don't need to configure scaling, but knowing that autoscaling lags helps you plan launches and sales with engineering. It's a good signal of technical fluency."
+  },
+  {
+   "topic": "Technology",
+   "concept": "CDN cache purge after a price correction",
+   "difficulty": "easy",
+   "question": "Your team fixed a wrong product price in the database, but some users still see the old price for the next hour. What is the most likely reason?",
+   "options": [
+    "The product page is cached on a CDN, so users get the stored copy until the cache expires or is cleared",
+    "The database takes an hour to save changes, so the new price isn't stored until the update finishes",
+    "Users' phones store the price permanently in the app, so they only see changes after reinstalling the app",
+    "The payment provider still has the old price and sends it back to the product page until it refreshes"
+   ],
+   "answer": 0,
+   "explanation": "CDNs store copies of pages near users to make them load faster. Until a cached copy expires or is cleared (purged), users keep getting the old version. For urgent fixes like prices, teams purge the cache after the change.",
+   "rationales": [
+    "Correct: cached pages keep serving old content until they expire or are purged.",
+    "Database writes usually take effect in milliseconds; an hour-long delay isn't how databases normally work.",
+    "Apps can cache data, but not permanently, and the issue affects web users too; reinstalling isn't required.",
+    "Payment providers don't supply product page prices; this mixes up the checkout and catalogue systems."
+   ],
+   "interview_tip": "Understanding caching helps PMs plan launches and fixes. Knowing to ask 'do we need to purge the cache?' saves real incidents."
+  },
+  {
+   "topic": "Growth",
+   "concept": "Shifting to owned channels when Q4 ad auctions inflate CAC",
+   "difficulty": "medium",
+   "question": "A D2C brand's paid social cost per acquisition doubles every November and December as big retailers bid up ad prices. What is the best growth response?",
+   "options": [
+    "Build owned channels during the year (email, WhatsApp lists, referrals) and lean on them during the costly peak",
+    "Increase the paid budget during the peak, since that's when shoppers are most ready to buy",
+    "Pause all marketing in November and December and resume in January when ad prices fall",
+    "Switch the whole paid budget to a different social platform where ad prices are lower in Q4"
+   ],
+   "answer": 0,
+   "explanation": "Paid ad prices rise in Q4 for everyone because many advertisers compete for the same shoppers. Owned channels like email lists, WhatsApp opt-ins and referrals let you reach past customers and their friends without paying auction prices. Building them before the peak gives cheaper reach when paid is most expensive.",
+   "rationales": [
+    "Correct: it reduces dependence on the auction at its most expensive time, using channels built in advance.",
+    "More spend at doubled prices may still be worth some return, but it worsens margins and doesn't fix the dependence.",
+    "Going dark in the biggest buying season gives up sales and leaves room for competitors.",
+    "Other platforms also get more expensive in Q4, and moving all spend at once is risky and untested."
+   ],
+   "interview_tip": "Growth questions reward candidates who think about channel mix over time, not just spending more. Mentioning when to build owned channels (before you need them) is a strong signal."
+  },
+  {
+   "topic": "Current Events",
+   "concept": "Agent working in its own virtual display so the user's screen stays free (Gemini for Mac computer use, Dec 2026)",
+   "difficulty": "easy",
+   "question": "In December 2026, Google made computer use in the Gemini Mac app free for personal accounts in the US, India, Japan and South Korea, after launching it for paid AI Plus, Pro and Ultra subscribers. Gemini works in its own virtual display, so the user's screen and cursor stay free. What is the main product benefit of that design?",
+   "options": [
+    "Users can keep working while the agent runs, so a slow multi-step task becomes delegation instead of waiting and watching",
+    "Running in a separate display makes the agent finish tasks faster than it could on the user's own screen",
+    "A separate display means the agent no longer needs users to confirm sensitive actions before it takes them",
+    "Running in a virtual display lowers compute costs, which is what allowed Google to make the feature free"
+   ],
+   "answer": 0,
+   "explanation": "Computer-use agents are slow compared with a person clicking, so if the agent takes over the user's screen, the user must sit and watch. Running in its own virtual display lets the user keep using their Mac while the task runs, which is what makes delegation worthwhile. Google still lets users choose which apps Gemini can use, watch its progress, stop it in one click, and requires confirmation for sensitive actions.",
+   "rationales": [
+    "Correct: it removes the conflict over the screen and cursor, so the user's time is freed while the agent works.",
+    "The benefit is about the user's time, not the agent's speed; nothing suggests a separate display makes it faster.",
+    "Google says users must still confirm sensitive actions; the separate display doesn't remove that safeguard.",
+    "The reports don't link the free rollout to a cost saving from the virtual display; this invents a cause."
+   ],
+   "interview_tip": "Interviewers like candidates who read launches as product decisions. Here, the key insight is that an agent is only worth delegating to if it doesn't block the user while it works.",
+   "source": "https://thenextweb.com/news/google-gemini-mac-computer-use-free-four-countries"
+  }
+ ]
+}
