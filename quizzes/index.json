@@ -1,6 +1,11 @@
 {
  "quizzes": [
   {
+   "date": "2026-12-19",
+   "theme": "Signals and side effects: churn maths, agent permissions and owning the downstream cost",
+   "count": 30
+  },
+  {
    "date": "2026-12-18",
    "theme": "Peak season and background agents: cut-offs, freezes and agents on their own screen",
    "count": 30

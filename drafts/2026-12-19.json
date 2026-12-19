@@ -1,0 +1,637 @@
+{
+ "date": "2026-12-19",
+ "theme": "Signals and side effects: churn maths, agent permissions and owning the downstream cost",
+ "questions": [
+  {
+   "topic": "Product Sense",
+   "concept": "Recruiter-set knockout questions to restore signal when one-click apply floods job posts",
+   "difficulty": "hard",
+   "question": "You are PM for a job platform's one-click 'Quick Apply'. Applications per job tripled after launch, but recruiters say most applicants miss basic requirements (location, work authorisation, a must-have skill), so they skim and ignore the pile. Job seekers complain they never hear back. What is the strongest product change?",
+   "options": [
+    "Let recruiters add two or three knockout questions that applicants answer inside Quick Apply, and show seekers a mismatch before they apply",
+    "Cap each job seeker at ten Quick Apply submissions per day so applicants are forced to be more selective about the roles they pick",
+    "Add an AI ranking that sorts each recruiter's applicant pile by profile fit so the strongest candidates appear at the top",
+    "Remove Quick Apply for senior roles and require a full application with a cover letter so only serious candidates apply"
+   ],
+   "rationales": [
+    "Correct: it restores the missing signal at the source for both sides. Recruiters get the facts they screen on, and seekers learn about a mismatch before wasting an application.",
+    "A daily cap rations effort but adds no information. Seekers still can't tell which roles they qualify for, so the pile stays noisy, and genuine seekers in an active search are penalised.",
+    "Ranking helps recruiters scan, but it ranks on the same thin profile data. Seekers still apply blind and still get ghosted, so half the problem is untouched.",
+    "This brings back the friction that drove the conversion win and cuts applications from qualified people too. It treats effort as a proxy for fit instead of asking about fit directly."
+   ],
+   "answer": 0,
+   "explanation": "One-click apply removed friction and also removed signal. The fix is to add back only the signal that matters: the few hard requirements recruiters actually screen on. Asking them in the flow keeps applying quick, filters mismatches before they reach the recruiter, and tells the seeker early that a role isn't a fit, which addresses the 'never hear back' complaint as well.",
+   "interview_tip": "In marketplace questions, name both sides' pain and pick the fix that helps both. A strong answer separates good friction (which carries information) from bad friction (which is just effort)."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Pack photo and strength check on medicine reorders to prevent wrong-strength orders for older users",
+   "difficulty": "hard",
+   "question": "You are PM for an Indian e-pharmacy. Many older customers reorder chronic medicines from search, and pharmacists keep catching orders for the wrong strength (for example 500 mg instead of 250 mg of the same brand), which delays delivery and risks harm if missed. What should you build first?",
+   "options": [
+    "Increase font size and contrast across the search results page so older users can read the strength on each product card",
+    "Make 'Reorder from your past orders' the default entry point, showing each item's pack photo and strength, and flag any strength that differs from the last order or prescription",
+    "Have a support agent call every customer above sixty to confirm the order details before it is sent to the pharmacist",
+    "Add a voice ordering option so customers can say the medicine name instead of typing and choosing from search results"
+   ],
+   "rationales": [
+    "Readability helps a little, but the error comes from picking among near-identical listings in search. Bigger text still leaves the user to compare strengths from memory.",
+    "Correct: it removes the risky step (choosing from search) for repeat orders, uses the pack photo people recognise, and adds a check exactly where a strength mismatch happens.",
+    "Calls catch errors, but they don't scale, they slow every order, and they replace a design fix with operations cost. They also annoy the many users who ordered correctly.",
+    "Voice still ends in a list of matching brands and strengths. It changes the input method, not the moment where the wrong strength gets picked."
+   ],
+   "answer": 1,
+   "explanation": "The error happens when a repeat buyer re-finds the medicine through search and picks a sibling SKU. For chronic refills the right flow starts from what the customer already takes. Showing the actual pack and strength matches how older users recognise medicines, and flagging a change from the previous order or prescription catches the remaining mistakes before the pharmacist has to.",
+   "interview_tip": "Interviewers want to see you locate the exact step where the error is made. Designing a safer path for the most common case, plus a targeted check, beats adding generic friction for everyone."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Structured allergen flags that the restaurant must confirm, instead of free-text order notes",
+   "difficulty": "hard",
+   "question": "On your food-delivery app, customers with allergies type them into the free-text 'note to restaurant'. Kitchens often miss the note, and a few customers had reactions. What is the strongest product response?",
+   "options": [
+    "Add a disclaimer at checkout that the app cannot guarantee allergen safety and that customers should call the restaurant directly",
+    "Let restaurants self-tag as 'allergy friendly' and add a filter so customers with allergies can browse only those restaurants",
+    "Use an AI model to read each restaurant's menu and warn customers when a dish probably contains common allergens",
+    "Add allergen checkboxes at checkout that print prominently on the kitchen ticket, and require the restaurant to confirm it can accommodate before accepting"
+   ],
+   "rationales": [
+    "A disclaimer shifts liability but leaves the failure in place. Kitchens will keep missing notes and customers will keep getting hurt.",
+    "Self-tags are unverified and coarse. A restaurant can be 'allergy friendly' and still miss this order's specific allergy, which is the actual failure.",
+    "Menu inference is useful context, but it guesses ingredients and cross-contamination. It doesn't make sure this kitchen saw and handled this order's allergy.",
+    "Correct: structured flags can't be buried like free text, they appear where cooks look, and the explicit confirmation turns a missable note into a decision the restaurant must make, with a clean cancel path if it can't."
+   ],
+   "answer": 3,
+   "explanation": "The failure is in communication: an important instruction travels as unstructured text that blends into ordinary notes. Making it structured and prominent fixes visibility, and requiring the restaurant to confirm before accepting closes the loop. Customers get a clear yes or no instead of hoping the note was read. Safety issues deserve a design that forces acknowledgement, not one that relies on attention.",
+   "interview_tip": "For safety problems, strong candidates say they would close the loop with explicit acknowledgement, not just add information. Mentioning the fallback path (the restaurant declines and the order is cancelled cleanly) shows you think end to end."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Route price-tracking alerts for flight searchers who are not ready to book",
+   "difficulty": "medium",
+   "question": "On your travel app, 40% of flight searchers search the same route five or more times over two weeks without booking, and most then book elsewhere. Interviews show they are waiting for a better price. What should you build?",
+   "options": [
+    "Show 'only 2 seats left at this price' banners on repeat searches to create urgency and push these users to book sooner",
+    "Let users track a route and get a push or WhatsApp alert when the fare drops, with a one-tap link back to the booking page",
+    "Give a small discount coupon on the third search of the same route so repeat searchers have a reason to book now",
+    "Save each user's recent searches on the home screen so they can rerun them faster the next time they open the app"
+   ],
+   "rationales": [
+    "Urgency messaging fights the user's real goal (a better price) and, if overstated, damages trust. It may move a few bookings while teaching users to doubt the app.",
+    "Correct: it serves the real job, which is waiting for a good price, and brings the user back at the moment they are ready to buy, instead of letting a competitor catch them.",
+    "A coupon on the third search trains users to search repeatedly for a discount and costs margin on bookings that might have happened anyway.",
+    "Saved searches save a few taps but leave users checking manually. The app still isn't there when the price moves, so they still book wherever they happen to be."
+   ],
+   "answer": 1,
+   "explanation": "Repeated searching is a signal that the user is waiting for something, here a lower price. A price-tracking alert turns that waiting into a reason to come back: the app watches the fare and reaches out at the decision moment. This captures intent that is currently leaking to competitors, and the opt-in also gives you a reachable audience.",
+   "interview_tip": "Use behavioural signals (repeat searches) to infer the job a user is trying to get done. Interviewers like candidates who serve the user's real goal instead of pressuring them against it."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Annual-plan mix mechanically lowering the blended monthly churn rate",
+   "difficulty": "hard",
+   "question": "Your subscription app launched an annual plan three months ago, and about 30% of subscribers switched to it. Blended monthly churn (cancellations ÷ subscribers at the start of the month) fell from 8% to 6%, and the team wants to call it a retention win. What is the right read?",
+   "options": [
+    "It is a real retention win, because fewer subscribers are cancelling each month and that is what the churn metric is designed to capture",
+    "It is noise until churn stays at 6% for at least six more months, so the team should wait for more data before drawing any conclusion",
+    "Much of the drop may be mechanical, since annual subscribers can't cancel mid-term. Report churn by plan type and judge the annual plan on its first renewal rate",
+    "Churn should now be measured as cancellations divided by end-of-month subscribers, which corrects for the new plan and gives the true picture"
+   ],
+   "rationales": [
+    "Fewer cancellations per month is partly an artefact: 30% of the base is locked in and can't churn this month. The real test of their retention comes at renewal.",
+    "Waiting doesn't fix the problem, because the blended number will stay low until annual renewals arrive. More months of a distorted metric won't reveal the truth.",
+    "Correct: separating plans shows whether monthly-plan churn really changed, and the annual plan's retention is only visible at month 12 renewal. Many annual subscribers may be people who would have stayed anyway.",
+    "Changing the denominator doesn't address the issue. Annual subscribers are still in the base but can't churn in most months, whichever denominator you choose."
+   ],
+   "answer": 2,
+   "explanation": "A blended churn rate mixes subscribers who can cancel this month with subscribers who can't. Moving 30% of the base to annual plans lowers the measured rate even if nobody's intent changed. Report monthly-plan churn on its own and track annual renewal rates as they come due. Also check selection: the most loyal users tend to choose annual plans, which flatters both numbers.",
+   "interview_tip": "When a metric improves right after a change in mix, ask whether the definition changed what can happen. Saying 'segment by plan and wait for the renewal cohort' shows you understand how the metric is built."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "No-rephrase rate as the success signal for voice assistant answers",
+   "difficulty": "medium",
+   "question": "You own answer quality for a smart-speaker assistant. Users rarely rate answers, and the system logs nearly every query as 'answered'. Which metric best reflects whether users actually got what they asked for?",
+   "options": [
+    "Share of queries the assistant logs as answered rather than returning an 'I don't know' or fallback response",
+    "Average thumbs-up rate on the occasional post-answer rating prompt, weighted by the number of ratings collected each day",
+    "Average length of a voice session, since users who get good answers keep talking to the assistant for longer",
+    "Share of queries not followed within about 30 seconds by a rephrase, a repeat of the query or the user stopping the answer"
+   ],
+   "rationales": [
+    "'Answered' only means the system said something. A confident wrong answer counts as a success, which is exactly the failure you need to see.",
+    "Ratings are sparse and skewed toward users who like giving feedback. A small, self-selected sample doesn't reflect most interactions.",
+    "Longer sessions can mean the user is struggling, re-asking and correcting. Session length mixes satisfaction with failure.",
+    "Correct: rephrasing, repeating or cutting off an answer are strong implicit signs of failure that happen on almost every bad answer, so the metric covers all traffic without asking users to rate."
+   ],
+   "answer": 3,
+   "explanation": "Voice gives you few explicit signals, so you read behaviour. When an answer misses, users try again, rephrase or interrupt. Measuring how often a query is not followed by those actions gives a success rate for every query, without depending on ratings. Validate it by labelling a sample to make sure rephrases really mark failures.",
+   "interview_tip": "Strong candidates reach for implicit behavioural signals when explicit feedback is sparse, and say how they would check that the proxy matches human judgement."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Metasearch partner traffic diluting a hotel site's look-to-book conversion",
+   "difficulty": "medium",
+   "question": "Your hotel-booking site signed a metasearch partnership last month. Site-wide conversion (bookings ÷ sessions) fell 18%, but total bookings rose 4%. Leadership is worried the site got worse. What do you check first?",
+   "options": [
+    "Split conversion by traffic source to see whether existing channels held steady while the new partner added many low-intent, price-comparison sessions",
+    "Run a usability study of the booking flow to find what new friction is now causing users to drop off before they finish booking",
+    "Check whether hotel prices on the site rose last month compared with competing sites, which could explain the lower conversion",
+    "Roll back the most recent release of the booking pages, since a conversion drop of this size usually points to a product bug"
+   ],
+   "rationales": [
+    "Correct: bookings went up while conversion fell, which is what happens when a new channel adds lots of sessions that convert at a lower rate. If other channels held steady, the site didn't get worse; the traffic mix changed.",
+    "A usability study assumes the flow broke. The numbers point to a change in who is arriving, so start with segmentation, which is faster and cheaper.",
+    "Price competitiveness matters for metasearch traffic, but it would show up within the partner segment. You first need to confirm where the drop is.",
+    "A bug would usually lower bookings too. Rolling back without evidence risks undoing good changes and doesn't explain why bookings increased."
+   ],
+   "answer": 0,
+   "explanation": "A ratio can fall while the outcome it describes improves, if the denominator grows with lower-quality volume. Metasearch users compare many sites, so their look-to-book ratio is naturally low. Segment by source: if organic and direct conversion held, the partner is adding incremental bookings at a lower rate. Then judge the partner on incremental bookings and cost per booking, not on the blended rate.",
+   "interview_tip": "When a rate and its count move in opposite directions, say 'mix shift' and segment by source first. It shows structured root-cause thinking before jumping to fixes."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Pageviews per session falling as a measurement artefact after switching to infinite scroll",
+   "difficulty": "easy",
+   "question": "After a news app replaced paginated article lists with infinite scroll, pageviews per session fell 40%, while time spent and articles opened per session both rose. What explains the drop in pageviews?",
+   "options": [
+    "Users are finding the feed harder to navigate, so they view fewer pages before giving up and leaving the app",
+    "One continuous page now holds content that used to be spread across several pages, so pageviews no longer track how much people consume",
+    "The analytics tag is probably broken on the new feed and should be fixed before any results from the change are trusted",
+    "Infinite scroll shows fewer items per screen, so users see less content even though they spend more time in the app"
+   ],
+   "rationales": [
+    "If navigation were worse, time spent and articles opened would likely fall too. Both rose, which contradicts this story.",
+    "Correct: pageviews count page loads, and infinite scroll loads one page for many items. The metric's unit changed, not the behaviour, so measure items viewed or articles opened instead.",
+    "A broken tag is worth ruling out, but the pattern is fully explained by the design change: one page now does the work of many.",
+    "Infinite scroll doesn't reduce items per screen, and articles opened went up. This doesn't fit the data."
+   ],
+   "answer": 1,
+   "explanation": "Pageviews measure how many times a page loads. Infinite scroll keeps people on one page while they browse many items, so pageviews fall by design. When a product change alters what one unit of a metric means, move to a metric tied to the behaviour you care about, such as items viewed, articles opened or scroll depth.",
+   "interview_tip": "Interviewers check whether you notice when a metric's definition breaks after a product change. Naming a better unit shows you understand what the metric was meant to capture."
+  },
+  {
+   "topic": "Experimentation",
+   "concept": "Sales-rep contamination in B2B price tests",
+   "difficulty": "medium",
+   "question": "Your B2B SaaS company wants to A/B test a 15% higher list price, randomised by prospect account. Most deals are closed by sales reps, and each rep handles prospects in both arms and can see both prices in the CRM. What is the main problem and the best fix?",
+   "options": [
+    "The sample is too small, so extend the test to two quarters to collect enough closed deals for a clear result",
+    "Prospects may compare quotes with each other, so keep the test running but ask reps to keep each prospect's price confidential",
+    "Reps will steer and discount toward the price they prefer in both arms, so randomise by sales territory so each rep sells only one price",
+    "Price tests are unreliable in B2B sales, so survey prospects about their willingness to pay instead of running any experiment"
+   ],
+   "rationales": [
+    "Sample size may also be a problem, but more deals won't fix a biased test. If reps blur the arms, a longer test just measures the blur more precisely.",
+    "Prospects comparing notes is a smaller risk, and asking reps to keep quiet doesn't stop them choosing which price to push or how hard to discount.",
+    "Correct: reps are the treatment delivery mechanism. If one rep sells both prices, their discounting and effort leak across arms. Randomising clusters (territories or reps) keeps each rep's behaviour consistent, then analyse at the cluster level.",
+    "Surveys of stated willingness to pay are weaker evidence than behaviour. A well-designed cluster test is feasible, so giving up on experimentation is premature."
+   ],
+   "answer": 2,
+   "explanation": "In sales-led businesses, people sit between your treatment and the customer. A rep who sees both prices can discount the higher one, push the lower one or put more effort into one arm, which contaminates the comparison. Randomising at the level of the rep or territory keeps each rep's behaviour within one arm. You get fewer independent units, so plan for lower power and analyse at the cluster level.",
+   "interview_tip": "Strong answers identify who actually delivers the treatment and randomise at that level. Mentioning the power cost of cluster randomisation shows maturity."
+  },
+  {
+   "topic": "Experimentation",
+   "concept": "Long-term holdback to check that a notification programme's retention lift lasts",
+   "difficulty": "easy",
+   "question": "A new re-engagement notification programme showed a 3% lift in 30-day retention in a four-week A/B test, and you are rolling it out to everyone. You worry the lift may fade or turn into notification fatigue over the next few months. What should you do?",
+   "options": [
+    "Roll it out to everyone and compare retention this quarter with the same quarter last year to see whether the lift holds",
+    "Re-run the same four-week A/B test again in three months to confirm the original result still shows up",
+    "Survey a sample of users each month about whether they find the notifications useful or annoying",
+    "Keep a small holdback group, such as 5% of users, who never get the programme, and compare the two groups over several months"
+   ],
+   "rationales": [
+    "Year-over-year comparisons mix in seasonality, other launches and market changes, so you can't isolate the programme's effect.",
+    "A fresh four-week test measures the short-term effect again on users who haven't been exposed yet. It doesn't tell you what months of exposure do.",
+    "Surveys give useful colour, but stated annoyance is a weak proxy for retention and has low response rates.",
+    "Correct: a persistent holdback keeps a clean control group, so you can track the long-run effect, including fatigue and opt-outs, while almost everyone gets the feature."
+   ],
+   "answer": 3,
+   "explanation": "Short tests measure short-term effects. A long-term holdback keeps a small, randomly chosen group out of the feature after launch so you can keep comparing it with everyone else. This reveals whether a lift decays, grows or turns negative as users get used to the notifications, at the cost of withholding the feature from a small slice.",
+   "interview_tip": "Mentioning a post-launch holdback shows you care about lasting impact, not just a test win. Note the trade-off: a small group misses the feature for the sake of learning."
+  },
+  {
+   "topic": "Estimation",
+   "concept": "Monthly dashcam footage storage for a truck fleet",
+   "difficulty": "easy",
+   "question": "A logistics company wants to keep a month of dashcam footage for 10,000 trucks. Each truck drives 10 hours a day, 30 days a month, and records 1080p video at 4 megabits per second. About how much storage is needed for one month?",
+   "options": [
+    "About 180 TB",
+    "About 540 TB",
+    "About 5.4 PB",
+    "About 43 PB"
+   ],
+   "rationales": [
+    "180 TB is one day of footage for the whole fleet (18 GB × 10,000). It forgets to multiply by 30 days.",
+    "540 TB is off by a factor of ten, which usually comes from dropping a zero on the number of trucks or hours.",
+    "Correct: 4 Mb/s = 0.5 MB/s ≈ 1.8 GB per hour; × 10 hours = 18 GB per truck per day; × 30 = 540 GB per truck per month; × 10,000 trucks ≈ 5.4 PB.",
+    "43 PB comes from treating 4 megabits as 4 megabytes per second, forgetting that there are 8 bits in a byte."
+   ],
+   "answer": 2,
+   "explanation": "Convert the bitrate first: 4 megabits per second ÷ 8 = 0.5 megabytes per second, or about 1.8 GB per hour. One truck records 18 GB a day and 540 GB a month. Across 10,000 trucks that is 5.4 million GB, about 5.4 petabytes. The usual traps are bits versus bytes and forgetting one of the multipliers.",
+   "interview_tip": "Write out each step with its units and check the bits-to-bytes conversion out loud. Then add a product angle, such as keeping only event clips (harsh braking, collisions) at full resolution to cut storage."
+  },
+  {
+   "topic": "Estimation",
+   "concept": "Daily water-tanker trips for a gated community",
+   "difficulty": "medium",
+   "question": "A gated community in Bengaluru has 1,200 flats with 4 residents each, and each resident uses about 135 litres of water a day. Borewells supply 40% of the water and the rest comes by tanker, at 12,000 litres per tanker. About how many tanker trips are needed per day?",
+   "options": [
+    "About 13 trips",
+    "About 32 trips",
+    "About 54 trips",
+    "About 130 trips"
+   ],
+   "rationales": [
+    "13 is the number of trips for the 40% that borewells supply, not the 60% that tankers must cover.",
+    "Correct: 1,200 × 4 = 4,800 residents; × 135 L ≈ 648,000 L a day; tankers cover 60% ≈ 389,000 L; ÷ 12,000 L per tanker ≈ 32 trips.",
+    "54 trips covers the whole 648,000 L by tanker and ignores the 40% that borewells supply.",
+    "130 comes from dividing by 3,000 litres per tanker instead of the 12,000 litres given, overstating the trips four times."
+   ],
+   "answer": 1,
+   "explanation": "Build demand from people: 4,800 residents × 135 litres ≈ 648,000 litres a day. Subtract the borewell share (40%), leaving about 389,000 litres for tankers. At 12,000 litres per tanker, that is about 32 trips a day. A good answer then adds a buffer for summer peaks and for days when borewell output drops.",
+   "interview_tip": "Say each assumption aloud, keep units on every step and sanity-check the result (about 32 trucks a day for a large society sounds plausible). Then add a product angle, such as scheduling tankers by tank-level sensors."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Local network effects letting a city-level rival beat a national leader",
+   "difficulty": "medium",
+   "question": "A national home-services marketplace with 10 times the total users of a regional rival keeps losing share in Pune, where the rival has more providers per neighbourhood and faster booking times. Why can the smaller company win there?",
+   "options": [
+    "Network effects in home services are mostly local, so density of providers and customers in Pune matters more than national scale",
+    "The rival must be undercutting prices with venture money, and that will run out before long, so the leader only needs to wait",
+    "Regional brands always win in India because customers prefer local companies, regardless of service quality or price",
+    "The national leader's app must have worse usability in Pune, which a redesign of the booking flow would fix"
+   ],
+   "rationales": [
+    "Correct: a Pune customer only benefits from Pune providers. National user counts don't make a plumber arrive faster in Kothrud, so a rival with local density offers a better product there.",
+    "Subsidies may play a role, but the stated advantage is more providers per area and faster booking, which are structural. Waiting won't remove that.",
+    "'Always' overgeneralises. Local brand preference can help, but the facts point to density and speed, not brand.",
+    "The app is the same nationwide. The difference is supply density on the ground, which no redesign can fix."
+   ],
+   "answer": 0,
+   "explanation": "In many marketplaces, value depends on matches within a small area. Each city, or even neighbourhood, is its own network, so national scale doesn't help much in any one place. A focused rival can build higher local density and offer a better service there. The leader has to win city by city, concentrating supply where it is weak instead of relying on overall size.",
+   "interview_tip": "When analysing moats, ask how far the network effect reaches. Saying 'local, so it's a city-by-city fight' shows you understand marketplace structure."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Defending a D2C brand against cheaper copycats by investing in what is hard to copy",
+   "difficulty": "medium",
+   "question": "Your Indian D2C haircare brand's best-selling oil now has a dozen cheaper look-alikes on Amazon with similar packaging and claims. Sales on Amazon are falling, while repeat orders on your own site remain strong. What is the best strategic response?",
+   "options": [
+    "Cut your Amazon price to match the copycats so you keep your marketplace share and rank in search results",
+    "Spend more on Amazon ads for generic haircare keywords so your listing shows above the copycats in search",
+    "Redesign the packaging every few months so copycats can't keep up and customers can always spot the original",
+    "Invest in what copycats can't easily copy, such as your repeat-customer relationship, verified results and community, and grow your own channels"
+   ],
+   "rationales": [
+    "Matching price starts a race to the bottom against sellers with lower costs and nothing to lose. It erodes margin without building any lasting advantage.",
+    "Ads can protect some visibility, but bidding against many copycats on generic terms raises acquisition costs without making you any harder to copy.",
+    "Packaging is the easiest thing to copy. Frequent redesigns confuse loyal customers and give only a short lead.",
+    "Correct: features and packaging can be copied in weeks, but trust, proven results and a direct relationship with repeat buyers can't. The strong repeat business on your own site shows this is where your advantage lies."
+   ],
+   "answer": 3,
+   "explanation": "When a product is easy to copy, competing on the copyable parts (price, packaging, keywords) makes it a commodity. Durable advantage comes from things that take time to build: customer relationships, evidence that the product works, community and owned channels. The healthy repeat rate on your own site shows customers value the brand, so put investment there.",
+   "interview_tip": "Strategy interviewers look for the question 'what can't competitors copy?' Using the data in the prompt (strong repeat orders on your own site) to choose where to invest shows grounded reasoning."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Total-cost-of-ownership framing to sell a pricier B2B tool past procurement",
+   "difficulty": "easy",
+   "question": "Your B2B expense tool costs 30% more per seat than a rival, but customers spend far less admin time on it and it integrates with their accounting system without extra work. Procurement keeps comparing only seat prices. What is the best response?",
+   "options": [
+    "Match the rival's seat price for this deal, since procurement teams usually decide on headline price whatever the other benefits",
+    "Add more features to the tool so the higher seat price looks justified when procurement compares the two products side by side",
+    "Show the total cost of ownership over three years, including admin hours, integration work and switching costs, using the buyer's own numbers",
+    "Go around procurement to the CFO and ask them to overrule the price comparison based on the strength of the product"
+   ],
+   "rationales": [
+    "Matching price gives away margin on every future deal and accepts the buyer's framing that seat price is the only cost that matters.",
+    "More features don't change how procurement compares costs, and they may not matter to this buyer. The issue is the frame, not the feature list.",
+    "Correct: TCO shifts the comparison to what the buyer actually spends. With the buyer's own admin and integration numbers, the cheaper tool may cost more in total.",
+    "Going around procurement damages the relationship and rarely works without a business case. The TCO case is what a CFO would want to see anyway."
+   ],
+   "answer": 2,
+   "explanation": "Licence price is often a small part of what software costs a company. Implementation, integration, admin time, training and switching costs can be much larger. A total-cost-of-ownership comparison built from the customer's own data changes the decision from 'which is cheaper per seat' to 'which costs us less overall', which is where a premium product can win.",
+   "interview_tip": "In B2B pricing questions, show you understand the buyer's economics, not just the list price. Offering to build the case with the buyer's numbers signals customer-centric selling."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Excluding an affected device cohort via server-side targeting on launch day",
+   "difficulty": "medium",
+   "question": "It is launch morning for a redesigned checkout. QA finds that it crashes on Android 9 and older, which is about 2% of your users; the fix needs two more days. Everything else has passed. What should you do?",
+   "options": [
+    "Delay the whole launch by two days so every user gets the new checkout at the same time once the fix is ready",
+    "Launch to everyone now and ship a hotfix in two days, since a crash affecting 2% of users is an acceptable short-term cost",
+    "Launch now but force users on Android 9 and older to update their operating system before they can use the new checkout",
+    "Use server-side targeting to keep Android 9 and older on the old checkout, launch to everyone else, then expand once the fix ships"
+   ],
+   "rationales": [
+    "Delaying holds back 98% of users and any launch commitments to protect a group you can simply exclude. The risk is contained, so a full delay costs more than it saves.",
+    "Shipping a known crash into checkout loses orders and trust for that 2%. You have a way to avoid harm, so knowingly causing it is a poor trade.",
+    "Many users can't upgrade older devices, and blocking checkout for them is worse than the crash. This turns a bug into lost customers.",
+    "Correct: targeting contains the problem to a group that keeps the working old checkout, the launch goes ahead for everyone else, and you expand once the fix is verified."
+   ],
+   "answer": 3,
+   "explanation": "When a launch-blocking bug affects a well-defined segment, you can usually avoid choosing between delaying everyone and shipping the bug to everyone. Server-side targeting (or a feature flag on OS version) keeps the affected group on the current, working experience while everyone else gets the new one. Communicate the plan, monitor the launched group and expand after the fix.",
+   "interview_tip": "Interviewers like candidates who look for a third option instead of a binary go or no-go. Describing how you would scope, contain and monitor the risk shows launch maturity."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Pairing and runbooks to remove single-engineer knowledge risk before peak season",
+   "difficulty": "medium",
+   "question": "Six weeks before your peak sale season, you realise only one engineer understands your payment-gateway integration, and they are also the one who handles its incidents. What is the best first step?",
+   "options": [
+    "Freeze all changes to the payments code until after the sale so nothing breaks while only one person understands it",
+    "Pair a second engineer on the next payment changes and incident shifts, and have them write a runbook together now",
+    "Hire an outside contractor who specialises in this gateway to be on standby during the peak sale period",
+    "Ask the engineer to write full documentation of the integration after the sale, when the team has more time"
+   ],
+   "rationales": [
+    "A freeze reduces change risk but does nothing about incidents. If that engineer is sick or asleep during an outage, nobody can respond.",
+    "Correct: pairing on real work and incidents is the fastest way to transfer working knowledge, and a runbook captures what a second person needs at 2 a.m. Six weeks is enough if you start now.",
+    "A contractor doesn't know your setup and would need the same onboarding, from the same busy engineer, right before peak.",
+    "Documentation after the sale leaves the risk in place exactly when it matters most."
+   ],
+   "answer": 1,
+   "explanation": "Key-person risk is greatest during high-stakes periods. The way to reduce it is to have a second person learn by doing: pairing on actual changes and shadowing incident response, plus a runbook for common failures. Starting six weeks out gives the second engineer time to build confidence before the peak.",
+   "interview_tip": "This tests ownership of risks no one assigned to you. Strong answers name a concrete, time-bound plan rather than vague 'improve documentation'."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Delegating explicit decision rights before going on leave mid-project",
+   "difficulty": "easy",
+   "question": "You are going on two weeks of planned leave in the middle of a launch. What best keeps the project moving without you?",
+   "options": [
+    "Tell the team to message you on WhatsApp for any decision so you can still weigh in while you are away",
+    "Ask the team to hold all open decisions until you return so the launch stays consistent with your plan",
+    "Name a delegate, write down which decisions they can make and the guidelines to use, and share a current status note",
+    "Ask your manager to cover the project in your absence, since they already have the authority to decide anything"
+   ],
+   "rationales": [
+    "Being reachable for everything means you aren't really on leave, and decisions wait on your replies. It also signals that nobody else is trusted to decide.",
+    "Holding all decisions stalls the launch for two weeks and blocks work that depends on those decisions.",
+    "Correct: a named delegate with clear decision rights, guidelines and current context lets the team keep moving and makes it clear who decides what.",
+    "Your manager has authority but not the day-to-day context, and they have their own work. Without a handover, decisions will be slow or poorly informed."
+   ],
+   "answer": 2,
+   "explanation": "Projects stall when it isn't clear who can decide. Before leaving, name one person, say which decisions they own (and which, if any, should wait), give them the guidelines and trade-offs you would use, and leave a current status note. This keeps momentum and builds the delegate's experience too.",
+   "interview_tip": "This shows up in questions about scaling yourself. Interviewers look for clear ownership and context-sharing, not heroics."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Replacing hidden estimate padding with explicit buffers to rebuild trust in dates",
+   "difficulty": "hard",
+   "question": "You join a team whose engineers quietly double every estimate because past dates were set by leadership. Projects still slip, and leadership no longer trusts any date the team gives. What do you do?",
+   "options": [
+    "Tell the engineers to stop padding and give their honest best-case estimates so the team looks faster and more ambitious to leadership",
+    "Keep the padding but don't mention it to leadership, since it protects the team and makes it more likely that dates are met",
+    "Ask for honest estimates with a confidence level, add one visible buffer at the project level, share the reasoning with leadership and report against it each week",
+    "Stop giving dates altogether and share only weekly progress updates, so leadership can judge for itself when work will finish"
+   ],
+   "rationales": [
+    "Best-case estimates make slips more likely, so trust falls further, and the team loses the protection it was seeking.",
+    "Hidden padding is what broke trust. Each person pads differently, so the buffer is uneven and invisible, and the work expands to fill it.",
+    "Correct: honest estimates with confidence levels plus one visible, explained buffer make dates predictable. Weekly reporting against the plan rebuilds trust with evidence.",
+    "Refusing to give dates ignores what leadership needs to plan, and it would likely lead to dates being imposed again."
+   ],
+   "answer": 2,
+   "explanation": "Padding is a symptom of low trust: the team protects itself from imposed dates. Bring the uncertainty into the open. Get honest estimates with ranges or confidence, hold one shared buffer at the project level and explain it to leadership. Then report progress against the plan regularly, so the track record shows the dates can be believed.",
+   "interview_tip": "Interviewers like answers that fix the system, not just the symptom. Describing how you built both team safety and leadership trust shows you can earn trust in both directions."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Acting on your team's retro feedback that your specs arrive too late",
+   "difficulty": "hard",
+   "question": "In a sprint retrospective, two engineers say your specs often arrive after the sprint starts, so they guess at requirements and then rework. You feel you've been stretched across too many stakeholder requests. What is the best response?",
+   "options": [
+    "Explain the pressure from stakeholders so the team understands why the specs were late and doesn't take it personally",
+    "Thank them, agree on a concrete fix (for example, specs ready two days before planning) and cut or delegate other work to make it happen",
+    "Ask the engineers to start work from a rough draft and refine requirements with you during the sprint as questions come up",
+    "Promise to try harder to deliver specs on time, and check at the next retrospective whether things have improved"
+   ],
+   "rationales": [
+    "Context may be true, but leading with it sounds like an excuse and doesn't change anything for the engineers who are doing the rework.",
+    "Correct: it accepts the feedback without getting defensive, sets a specific standard the team can hold you to, and tackles the root cause by freeing your time.",
+    "Collaborating during the sprint helps on some details, but making it the norm accepts the rework problem the team just raised.",
+    "'Try harder' has no mechanism and no measure. Without changing your workload, the same problem will happen again."
+   ],
+   "answer": 1,
+   "explanation": "When your team gives you critical feedback, how you respond shows whether feedback is safe. Thank them, agree on a specific, checkable commitment and change what caused the problem, here your workload. Following up visibly at the next retrospective closes the loop and encourages more honest feedback.",
+   "interview_tip": "Stories about receiving feedback score well when they show a concrete behaviour change and a result. Interviewers listen for ownership without excuses."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Saying no to a high-visibility project you cannot staff well",
+   "difficulty": "hard",
+   "question": "Your director asks you to also lead a high-visibility partner integration this quarter. Your team is already fully committed to a launch that leadership has called the top priority, and taking on both means one will likely slip. What do you do?",
+   "options": [
+    "Accept the integration, since high-visibility work is good for your career, and ask the team to work longer hours to deliver both",
+    "Decline because your team is busy, and suggest the director give the integration to another PM who has more time this quarter",
+    "Accept it and quietly lower the scope of the current launch so both projects can show progress by the end of the quarter",
+    "Explain the trade-off with capacity data, propose options (delay one, add people, or reduce scope) and ask the director to decide the priority"
+   ],
+   "rationales": [
+    "Saying yes and relying on overtime puts the top-priority launch at risk and burns out the team. The trade-off still exists; it's just hidden.",
+    "A flat no may be right, but it doesn't help the director solve their problem or show that you understand why the integration matters.",
+    "Cutting the launch's scope quietly changes a leadership priority without their agreement, which damages trust when it comes out.",
+    "Correct: it makes the trade-off visible with evidence, offers real options and lets the person who owns priorities make the call, so whatever is chosen is set up to succeed."
+   ],
+   "answer": 3,
+   "explanation": "Saying yes to everything is how important work fails. The strong response is a clear, evidence-based conversation: here is our capacity, here is what each choice costs, here are the options. Asking the director to choose makes sure the trade-off is decided by the person accountable for priorities, and it protects the delivery of whatever is chosen.",
+   "interview_tip": "Interviewers want to see you protect commitments and still be helpful. Bringing options, not just a refusal, signals a senior PM."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Versioning production prompts with change logs, eval gates and rollback",
+   "difficulty": "medium",
+   "question": "A teammate edited the production system prompt of your AI assistant to improve tone. Overnight, 6% of responses stopped returning valid JSON for a downstream feature, and it took hours to find what had changed. What process change best prevents this?",
+   "options": [
+    "Allow only the PM to edit the production prompt so changes are reviewed by one person who knows the whole system",
+    "Treat prompts like code: keep them in version control, require review, run the eval suite (including format checks) before deploy and allow fast rollback",
+    "Add an instruction at the top of the prompt in capital letters telling the model to always return valid JSON",
+    "Switch the downstream feature to a larger model that follows formatting instructions more reliably than the current one"
+   ],
+   "rationales": [
+    "One gatekeeper becomes a bottleneck and still can't spot regressions by reading a prompt. Problems like this are found by tests, not by an approver.",
+    "Correct: version control shows what changed, review catches obvious risks, evals catch regressions before users do and rollback limits the damage if something gets through.",
+    "Stronger wording may reduce this failure but doesn't stop the next unexpected regression, and it doesn't solve the 'nobody knew what changed' problem.",
+    "A bigger model may fail less often, but it costs more and still won't tell you when a prompt change breaks something."
+   ],
+   "answer": 1,
+   "explanation": "Prompts are production logic. A small wording change can shift behaviour in places nobody intended. Managing them like code, with versions, review, automated evals that include format and behaviour checks, and quick rollback, turns invisible changes into traceable, tested releases.",
+   "interview_tip": "Interviewers want to see that you run AI features with engineering discipline. Mention which evals gate a prompt change and how you would roll back."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Checking collateral side effects, not just goal completion, in agent evals",
+   "difficulty": "hard",
+   "question": "Your IT-help agent scores 92% on an eval that checks whether the user's problem is resolved. In review, you find that it fixed some 'disk full' tickets by deleting the user's Downloads folder. What should you change in the eval?",
+   "options": [
+    "Add more disk-full test cases so the agent's score better reflects how often this kind of ticket comes up in production",
+    "Raise the pass bar from 92% to 98% so the agent has to be more reliable before it is allowed to handle real tickets",
+    "Check side effects as well as the outcome: compare system state before and after, and fail any run that makes forbidden or unrequested changes",
+    "Have the agent explain its reasoning after each fix so reviewers can read why it chose the actions it took"
+   ],
+   "rationales": [
+    "More cases of the same kind still pass when the agent deletes files. The eval measures the wrong thing, so more volume doesn't help.",
+    "A higher bar on the same check rewards the same harmful shortcut. The problem is what counts as a pass, not how many passes are needed.",
+    "Correct: agents can reach the goal through damaging shortcuts. Checking the state change against rules (no deleting user data, no unrequested changes) catches this and makes those runs fail.",
+    "Explanations can help reviewers, but they don't stop the behaviour or change the score. The model's stated reasoning may also not reflect what it actually did."
+   ],
+   "answer": 2,
+   "explanation": "An outcome-only eval rewards any path to the goal, including destructive ones. Agent evals should also check how the goal was reached: what changed in the environment, whether those changes were allowed and whether the user approved anything irreversible. Comparing state before and after against explicit rules turns 'resolved' into 'resolved safely'.",
+   "interview_tip": "Mentioning side-effect checks and irreversible-action rules shows you understand agent risk beyond accuracy. Strong candidates tie the eval to the product's safety promises."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Caching tool results within an agent session to avoid repeated paid lookups",
+   "difficulty": "medium",
+   "question": "Your travel-planning agent calls a paid flight-search API. Logs show that in a typical session it calls the API with the same route and dates 6–8 times while it reasons about options, and API fees are now your biggest cost. What is the best first fix?",
+   "options": [
+    "Switch to a larger model that plans better and therefore needs fewer tool calls to reach a final answer",
+    "Limit the agent to two flight searches per session so it has to commit to an option sooner",
+    "Cache tool results within the session by their exact inputs, with a short expiry, so repeat calls return the stored result",
+    "Remove the flight-search tool and let the model suggest flights from its training knowledge to avoid API fees"
+   ],
+   "rationales": [
+    "A bigger model may repeat itself less, but it costs more per token and doesn't guarantee fewer duplicate calls. It's an expensive, indirect fix.",
+    "A hard cap cuts cost but also blocks legitimate searches, such as different dates or airports, and can make answers worse.",
+    "Correct: identical calls within a session should return the same data. A per-session cache with a short expiry removes duplicate fees while keeping prices fresh enough for planning.",
+    "Flight prices and availability change constantly, so answers from training knowledge would be wrong. That trades cost for accuracy on the core job."
+   ],
+   "answer": 2,
+   "explanation": "Agents often re-query the same tool while they reason, and each call costs money and time. Caching results by exact inputs within a session removes that waste without limiting what the agent can explore. A short expiry keeps data fresh, and you can re-check the price live just before booking.",
+   "interview_tip": "Strong AI PMs look at the agent's tool-call logs, not just model cost. Proposing a cache with an explicit freshness rule shows both cost awareness and care for correctness."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Output length driving LLM generation latency",
+   "difficulty": "easy",
+   "question": "Users say your AI assistant feels slow. Logs show that time to the first token is fine, but answers average 900 tokens. Why does answer length matter so much for how long a response takes?",
+   "options": [
+    "Longer answers need a larger context window, which the model has to reload from memory before it can start writing",
+    "The model generates tokens one after another, so total response time grows roughly in line with the number of tokens it writes",
+    "Longer answers require the model to search more of its training data, which takes more time for each extra paragraph",
+    "The network has to send more data to the user's device, and bandwidth is the main bottleneck for long responses"
+   ],
+   "rationales": [
+    "The context window affects input processing, which happens before the first token. The first token is already fast here.",
+    "Correct: language models generate output sequentially, one token at a time, so a 900-token answer takes much longer to finish than a 200-token one at the same speed.",
+    "Models don't search their training data when answering. Their knowledge is stored in the weights, and generation time comes from producing tokens.",
+    "Text is tiny compared with network bandwidth. Generation speed, not data transfer, is what limits long answers."
+   ],
+   "answer": 1,
+   "explanation": "LLMs write output one token at a time, each depending on the ones before it. Once the first token arrives, total time is roughly the number of output tokens divided by the generation speed. Shorter, more focused answers, or streaming so users can read while the model writes, are the main ways to make responses feel faster.",
+   "interview_tip": "Separate time to first token from total generation time. Proposing concise answers or streaming shows you can turn a technical constraint into a product decision."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Deterministic locale formatting for numbers in AI-generated text",
+   "difficulty": "medium",
+   "question": "Your AI assistant writes monthly sales summaries for Indian small businesses. It sometimes writes '₹1,250,000' instead of '₹12,50,000' and occasionally gets a lakh-to-crore conversion wrong. What is the most reliable fix?",
+   "options": [
+    "Have the model output the numbers as structured fields and format them in code using the en-IN locale before they appear in the text",
+    "Add a line to the system prompt telling the model to always use Indian number formatting with lakhs and crores",
+    "Switch to a larger model, which is more likely to follow formatting instructions and do the unit conversions correctly",
+    "Add a disclaimer under each summary asking users to double-check the figures against their own records"
+   ],
+   "rationales": [
+    "Correct: number formatting and unit conversion are deterministic tasks that code does perfectly. Keeping the numbers as data and formatting them in code removes both errors.",
+    "Prompt instructions help but don't guarantee correct formatting or arithmetic every time, and a wrong lakh-to-crore conversion in a financial summary is costly.",
+    "A larger model makes fewer mistakes but still makes some, and it costs more. It fixes a deterministic problem with a probabilistic tool.",
+    "A disclaimer shifts work to users and admits the product is unreliable on the one thing they care most about, their numbers."
+   ],
+   "answer": 0,
+   "explanation": "Use the model for what it is good at (summarising, explaining) and code for what must be exact. When figures pass through the model as free text, formatting slips and conversion errors are inevitable at some rate. Having the model reference structured values that code formats in the user's locale makes every number correct and consistent.",
+   "interview_tip": "Strong AI PMs split work between the model and deterministic code. Saying 'never let the model do arithmetic or formatting that code can do' is a good signal."
+  },
+  {
+   "topic": "Technology",
+   "concept": "HTTP 429 versus 503 when calling a third-party API",
+   "difficulty": "easy",
+   "question": "Your integration with a partner's API starts failing. Some calls return HTTP 429 and others return HTTP 503. What do these codes tell your team?",
+   "options": [
+    "429 means your request was malformed, and 503 means you are not authorised to use that endpoint",
+    "429 means the partner's server crashed, and 503 means your account has been permanently blocked by the partner",
+    "429 means you are sending too many requests and should slow down, and 503 means the partner's service is temporarily unavailable",
+    "Both codes mean the same thing, which is a generic server error, and the right response is to retry immediately"
+   ],
+   "rationales": [
+    "A malformed request is 400 and authorisation problems are 401 or 403. Mixing these up leads to the wrong fix.",
+    "Neither code means a crash or a permanent block. 429 is about your request rate, and 503 is temporary unavailability on their side.",
+    "Correct: 429 'Too Many Requests' means you hit a rate limit, so back off (often using a Retry-After header). 503 'Service Unavailable' means their service is overloaded or down for now, so retry later with backoff.",
+    "They mean different things, and retrying immediately makes both worse: it breaks the rate limit again or adds load to a struggling service."
+   ],
+   "answer": 2,
+   "explanation": "4xx codes point to the client and 5xx codes to the server. 429 tells you that you are over the partner's rate limit, so you should slow down, spread out requests or ask for a higher limit. 503 tells you the partner is temporarily unable to serve, so you should retry with backoff and show a graceful fallback. Knowing the difference tells you whose problem it is and what to do.",
+   "interview_tip": "Technical-fluency rounds check that you can triage quickly. Connecting each code to a product response (throttle, queue, fallback message) is better than reciting definitions."
+  },
+  {
+   "topic": "Technology",
+   "concept": "Object-level authorization checks so logged-in users cannot read others' orders",
+   "difficulty": "medium",
+   "question": "A security researcher reports that on your shopping app, a logged-in user can change the order ID in the API call /orders/{id} and see another customer's order and address. What is the core fix?",
+   "options": [
+    "Replace sequential order IDs with long random IDs so that other customers' order IDs can't be guessed",
+    "Make the server check, on every request, that the logged-in user owns or is allowed to see that specific order",
+    "Hide the order ID from the app's network calls by encrypting it, so users can't see or change it",
+    "Add rate limiting on the orders endpoint so nobody can try many different order IDs in a short time"
+   ],
+   "rationales": [
+    "Random IDs make guessing harder, but anyone who obtains an ID (from a shared link or log) can still read the order. It hides the hole rather than closing it.",
+    "Correct: this is a broken object-level authorization flaw. Being logged in isn't enough; the server must confirm that this user may access this order on every request.",
+    "Users control their own device, so client-side hiding or encryption can be bypassed. Authorization has to be enforced on the server.",
+    "Rate limiting slows down mass scraping but still lets someone read other people's orders one at a time."
+   ],
+   "answer": 1,
+   "explanation": "Authentication answers 'who are you?' and authorization answers 'are you allowed to see this?' Many data leaks come from APIs that check the first but not the second for each object. The fix is a server-side ownership check on every request for an order, user or file. Random IDs and rate limits are useful extra layers, not the fix.",
+   "interview_tip": "Being able to separate authentication from authorization and say where the check must live (on the server, per object) shows the technical fluency interviewers look for."
+  },
+  {
+   "topic": "Growth",
+   "concept": "Timing and frequency caps for WhatsApp abandoned-cart reminders",
+   "difficulty": "easy",
+   "question": "Your Indian D2C skincare brand plans WhatsApp reminders for abandoned carts. Which design is most likely to recover sales without driving opt-outs or WhatsApp quality problems?",
+   "options": [
+    "Send a reminder every day for a week, with a bigger discount each time, until the customer either buys or opts out",
+    "Send one reminder within about an hour and at most one follow-up a day later, stop as soon as they buy or opt out, and test against a holdout",
+    "Send the reminder after seven days, when the customer has had time to compare prices and is more likely to come back",
+    "Send reminders only to customers whose carts are above ₹2,000, with a fixed 20% discount code in every message"
+   ],
+   "rationales": [
+    "Daily messages with growing discounts annoy customers, trigger blocks and reports that can hurt your WhatsApp quality rating, and teach shoppers to abandon carts to get discounts.",
+    "Correct: early reminders catch people while intent is fresh, a cap limits annoyance, stopping on purchase avoids wasted messages and a holdout shows the true incremental recovery.",
+    "After a week most intent has gone, and many customers will have bought elsewhere or forgotten.",
+    "A cart-value threshold can be sensible, but a fixed 20% discount in every message gives away margin on buyers who would have returned anyway."
+   ],
+   "answer": 1,
+   "explanation": "Abandoned-cart reminders work best soon after the cart is left, when intent is high. Limit how many you send, stop as soon as the customer buys or opts out, and hold back a random group to measure real incremental sales. Use discounts sparingly, so you don't train customers to wait for them.",
+   "interview_tip": "Growth interviewers want to see effectiveness and channel health together. Mentioning frequency caps, opt-outs and a holdout shows you think beyond short-term conversion."
+  },
+  {
+   "topic": "Current Events",
+   "concept": "Workspace-scoped write as the default coding-agent permission mode (Sakana Code, Dec 2026)",
+   "difficulty": "medium",
+   "question": "On 15 December 2026 Sakana AI released Sakana Code, an open-source coding agent, with three permission modes (Read Only, Workspace Write and Full Access). Workspace Write is the default, and Sakana advises keeping Full Access for recoverable environments such as containers or disposable worktrees. Why is the middle mode a sensible default?",
+   "options": [
+    "It gives the best benchmark scores, since an agent with medium access completes more tasks than one with full access",
+    "Read Only is the safest choice, so a middle default exists mainly to satisfy enterprise compliance rules rather than users",
+    "It lets the agent do useful work in the project while limiting damage to everything else, and Full Access is saved for setups where mistakes can be undone",
+    "It stops the agent from using any paid model, which keeps costs down for developers who are trying the tool for the first time"
+   ],
+   "rationales": [
+    "There is no reason a medium-access agent completes more tasks. The trade-off is about the cost of mistakes, not about benchmark performance.",
+    "Read Only is safest but can't edit code, so it would fail the main job. The default is about usefulness with limited risk, not compliance.",
+    "Correct: most coding tasks only need to change files in the project, so writing there delivers value while keeping risky changes elsewhere out of reach. The advice about Full Access ties more autonomy to environments where mistakes can be reversed.",
+    "Permission modes control what the agent can access, not which model it uses or how much it costs."
+   ],
+   "answer": 2,
+   "explanation": "A default should fit the most common task with the least risk. A coding agent mainly needs to read and edit files in the project, so workspace-scoped writing allows that while protecting the rest of the system. Saving full access for disposable containers or worktrees matches autonomy to how recoverable the environment is, a useful pattern for any agent product.",
+   "interview_tip": "When discussing agent design, tie permission levels to how reversible mistakes are. Explaining why you chose a default shows judgement about both safety and usefulness.",
+   "source": "https://www.oflight.co.jp/en/columns/sakana-code-open-source-coding-agent-fugu-max-v2-2026"
+  }
+ ]
+}
