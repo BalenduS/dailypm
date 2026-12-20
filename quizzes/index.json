@@ -1,6 +1,11 @@
 {
  "quizzes": [
   {
+   "date": "2026-12-20",
+   "theme": "True signals and hidden costs: escrow, good abandonment and cost per task",
+   "count": 30
+  },
+  {
    "date": "2026-12-19",
    "theme": "Signals and side effects: churn maths, agent permissions and owning the downstream cost",
    "count": 30
