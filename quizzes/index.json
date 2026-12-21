@@ -1,6 +1,11 @@
 {
  "quizzes": [
   {
+   "date": "2026-12-21",
+   "theme": "Moments of truth: boarding points, read-backs and background delegation",
+   "count": 30
+  },
+  {
    "date": "2026-12-20",
    "theme": "True signals and hidden costs: escrow, good abandonment and cost per task",
    "count": 30

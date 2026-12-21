@@ -1,0 +1,637 @@
+{
+ "date": "2026-12-21",
+ "theme": "Moments of truth: boarding points, read-backs and background delegation",
+ "questions": [
+  {
+   "topic": "Product Sense",
+   "concept": "Roadside boarding-point certainty for night intercity bus travellers",
+   "difficulty": "hard",
+   "question": "You are PM for an Indian intercity bus-booking app. Many passengers board at roadside points (a flyover, a petrol pump) late at night. Support data shows the top complaints are 'bus never came' (it passed while they waited at the wrong spot) and fear while waiting alone. What is the strongest product bet?",
+   "options": [
+    "Show the bus's live location and ETA to the boarding point, a photo and landmark of the exact pickup spot, and a one-tap call to the conductor",
+    "Offer a full refund to any passenger who reports that the bus did not stop at their boarding point, no questions asked",
+    "Add more boarding points along each route so that passengers can choose a spot closer to their homes",
+    "Send an SMS reminder with the scheduled boarding time two hours before departure so passengers arrive on time"
+   ],
+   "answer": 0,
+   "explanation": "The pain is uncertainty at a precise moment: where exactly to stand and when the bus will really arrive. Live tracking, a photo of the exact spot and a direct line to the conductor remove that uncertainty and also make the wait feel safer, because the passenger knows how long they will be alone. Refunds and reminders treat symptoms after or before the moment that actually fails.",
+   "rationales": [
+    "Correct: it attacks both root causes (wrong spot and unknown arrival) at the moment of failure, and shorter, predictable waits address the safety fear too.",
+    "Wrong: refunds compensate after the trip is already lost and can invite abuse; the traveller still misses the journey they needed.",
+    "Wrong: more points add choice but not certainty; each new roadside spot has the same 'which side of the flyover?' problem.",
+    "Wrong: scheduled times are exactly what is unreliable on long routes; reminding people of a wrong time can increase waiting alone at night."
+   ],
+   "interview_tip": "Product-sense interviewers reward candidates who locate the exact moment where the experience breaks and design for it. Naming emotional pain (safety) alongside functional pain signals real user empathy."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Guided timestamped photo walk-around at pickup and return for peer-to-peer car rentals",
+   "difficulty": "hard",
+   "question": "You run a peer-to-peer car rental marketplace. 'Who caused this dent?' disputes between owners and renters are the biggest driver of one-star reviews from both sides, and support cannot judge them because nobody has evidence. What should you build first?",
+   "options": [
+    "A guided in-app photo walk-around at both pickup and return, timestamped and location-tagged, that both parties confirm before the trip starts and ends",
+    "A mandatory damage-insurance add-on for every renter so that the platform pays for any dent and the dispute disappears",
+    "A rating system where owners and renters rate each other's honesty after every dispute so bad actors become visible",
+    "An escalation path to a senior support agent who calls both parties and decides who is right based on their accounts"
+   ],
+   "answer": 0,
+   "explanation": "Disputes are unresolvable because there is no shared record of the car's condition at handover. A structured, timestamped walk-around that both sides confirm creates that record at the two moments that matter, which prevents most disputes and makes the rest quick to settle. Insurance and better arbitration help, but they do not fix the missing evidence.",
+   "rationales": [
+    "Correct: it creates trusted evidence at handover, which both prevents disputes and makes the remaining ones easy to decide.",
+    "Wrong: insurance shifts the cost but raises price for everyone, and owners still feel cheated if claims are slow or capped.",
+    "Wrong: reputation helps in the long run, but it still leaves each individual dispute without evidence and lets one bad review punish an honest user.",
+    "Wrong: better arbitration still relies on conflicting memories; a senior agent cannot decide fairly without a record."
+   ],
+   "interview_tip": "Marketplace trust questions are common at Meta and Uber-style loops. Strong answers create shared truth between two sides rather than picking a side or throwing money at the problem."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Parking difficulty at the destination and park-and-walk suggestions in navigation",
+   "difficulty": "medium",
+   "question": "Maps research shows drivers in dense Indian city centres often arrive 'on time' but spend 15 minutes circling for parking, then arrive late. Which feature best addresses this?",
+   "options": [
+    "Show expected parking difficulty for the destination before the trip and suggest a nearby parking spot plus a walking route, folding that time into the ETA",
+    "Show a list of all paid parking lots within five kilometres of the destination once the driver has arrived there",
+    "Add a 'find parking' button that searches the web for parking near the destination when tapped",
+    "Let drivers rate the parking situation at a destination after the trip so future drivers can read reviews"
+   ],
+   "answer": 0,
+   "explanation": "The real journey ends when the driver is parked and walking in, not when the car reaches the pin. Warning about parking difficulty before departure, suggesting a specific place to park and including the walk in the ETA lets drivers plan, leave earlier or choose another mode. Information delivered only after arrival comes too late.",
+   "rationales": [
+    "Correct: it redefines the journey's end, warns early enough to change plans, and gives a concrete action instead of a list.",
+    "Wrong: arriving and then scanning a long list while driving is the circling problem itself, just with a list on top.",
+    "Wrong: a web search shifts the work to the driver at the worst moment and gives no ETA impact.",
+    "Wrong: crowd reviews could feed a difficulty score later, but on their own they give no help on today's trip."
+   ],
+   "interview_tip": "Interviewers like candidates who widen the definition of the job ('arrive at the meeting', not 'reach the pin'). Mention how you would get the data, for example from circling patterns in location traces."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Making 'entering your PIN means money leaves your account' unmistakable on UPI collect requests",
+   "difficulty": "hard",
+   "question": "On a UPI payments app, scammers send 'collect requests' and tell victims, often first-time or older users, that entering their PIN will let them receive a refund or prize. Losses are concentrated in this flow. What is the strongest product change?",
+   "options": [
+    "Redesign the collect-request screen to say in large text 'You are PAYING ₹X to [name]', flag unknown requesters, and add a pause before the PIN step for first-time payees",
+    "Show a general banner across the home screen warning users to beware of fraud and never share their OTP with anyone",
+    "Block all collect requests above ₹500 for every user so scammers can only steal small amounts from victims",
+    "Ask users to watch a two-minute fraud-awareness video the first time they install the app before they can pay"
+   ],
+   "answer": 0,
+   "explanation": "The scam works because users misread what the collect-request screen means. Fixing the mental model at the exact moment of action, with plain words that money is leaving, a warning for unknown senders and a short pause for risky first-time payees, targets the failure where it happens. Generic warnings are ignored and blanket blocks punish legitimate use.",
+   "rationales": [
+    "Correct: it corrects the misunderstanding at the moment of decision and adds friction only where risk is high.",
+    "Wrong: generic banners suffer from warning blindness, and this scam does not involve sharing an OTP at all.",
+    "Wrong: a blanket cap breaks legitimate collect flows such as merchant payments and still lets scammers repeat small thefts.",
+    "Wrong: one-time education at install is forgotten by the time the scam happens and adds friction for every new user."
+   ],
+   "interview_tip": "Fraud-prevention design questions test whether you put friction in the right place. Strong candidates say who is harmed, where the misunderstanding happens, and how they would measure losses avoided against honest users' completion rate."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Lower reporting friction inflating a complaint metric after a two-tap self-serve flow",
+   "difficulty": "hard",
+   "question": "A food-delivery app replaced 'chat with support to report a missing item' with a two-tap self-serve refund. The next week, missing-item claims per 1,000 orders rose 40%. Restaurant packing processes did not change. What is the best first read of this rise?",
+   "options": [
+    "Much of the rise is likely latent problems that were previously unreported; check whether claims rose evenly across restaurants and users or are concentrated in a few accounts",
+    "Restaurants have suddenly started missing more items, so the operations team should audit packing at the worst-performing restaurants",
+    "The new flow is clearly being abused by fraudsters, so it should be rolled back to the chat-based flow immediately",
+    "The rise is random weekly noise, so the team should wait a month before looking at the claims data again"
+   ],
+   "answer": 0,
+   "explanation": "When you remove friction from reporting, the reported rate rises even if the true rate does not. A broad, even rise suggests previously silent problems are now visible, which is useful data; a rise concentrated in a few accounts suggests abuse. Looking at the distribution separates the two before acting.",
+   "rationales": [
+    "Correct: it treats the metric as a measure of reporting, not just of reality, and uses concentration to tell honest reporting from abuse.",
+    "Wrong: with no change to packing, a sudden real deterioration is less likely than a change in measurement.",
+    "Wrong: abuse is possible, but rolling back without checking concentration throws away a better customer experience and good data.",
+    "Wrong: a 40% jump that lines up with a launch is not noise; waiting a month delays a decision you can make now."
+   ],
+   "interview_tip": "Root-cause questions reward candidates who ask 'did the thing change, or did how we measure it change?' Mentioning that some rise is a good outcome (customers can finally report) shows maturity."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Downstream engagement by non-native readers as the success metric for a see-translation button",
+   "difficulty": "medium",
+   "question": "A social app adds a 'See translation' button on posts written in a language different from the viewer's. What is the best primary success metric?",
+   "options": [
+    "Share of translated-post views that lead to a like, reply or follow from the viewer, compared with similar foreign-language posts before the feature",
+    "Total number of times the translate button is tapped per day across the whole app",
+    "Average translation quality score from an automated machine-translation metric on a sample of posts",
+    "Number of languages supported by the translation feature at launch and each quarter after"
+   ],
+   "answer": 0,
+   "explanation": "The goal is to let people engage with content they previously could not understand. Measuring whether translated views turn into real engagement, against a baseline, captures that value. Tap counts measure curiosity, quality scores measure the engine, and language counts measure output.",
+   "rationales": [
+    "Correct: it measures the user outcome the feature exists for and includes a baseline so you can see the change.",
+    "Wrong: taps show interest but not whether the translation helped; a confusing translation also gets tapped.",
+    "Wrong: translation quality is an important input and guardrail, but it does not show user value on its own.",
+    "Wrong: number of languages is an output of the team, not a measure of whether users benefit."
+   ],
+   "interview_tip": "For 'how would you measure X' questions, tie the metric to the job the feature does. Name one guardrail too, here for example reports of mistranslation."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Repeat-customer revenue share rising because new-customer acquisition fell",
+   "difficulty": "easy",
+   "question": "A D2C brand's dashboard celebrates that 'revenue from repeat customers' rose from 40% to 55% of total revenue this quarter. Total revenue was flat. What should you check first?",
+   "options": [
+    "Whether new-customer revenue dropped, because a share can rise simply when the other part of the total shrinks",
+    "Whether the loyalty programme was redesigned this quarter, since that must be the cause of the improvement",
+    "Whether the average order value of repeat customers rose, since that is the only way their share can increase",
+    "Whether more repeat customers left reviews this quarter, which would confirm they are more satisfied"
+   ],
+   "answer": 0,
+   "explanation": "A share is a ratio, so it can move because the numerator grew or because the rest of the total shrank. With flat total revenue, a rising repeat share may mean acquisition slowed, which is bad news. Always look at the absolute numbers behind a share.",
+   "rationales": [
+    "Correct: it checks the other side of the ratio, which is the most common reason a share moves when the total is flat.",
+    "Wrong: it assumes a cause before checking whether repeat revenue actually grew in absolute terms.",
+    "Wrong: repeat share can rise without any change in repeat order value, for example if new-customer revenue fell.",
+    "Wrong: reviews are a weak and unrelated signal; they do not explain the ratio."
+   ],
+   "interview_tip": "Interviewers often hide a ratio trap in a 'good news' metric. Saying 'show me the absolute numbers' is a quick signal of analytical discipline."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Forced re-logins inflating session counts after an auth change",
+   "difficulty": "medium",
+   "question": "After an app update changed how login tokens are refreshed, sessions per user rose 18% but time spent per user stayed flat and support tickets about 'being logged out' doubled. What most likely happened?",
+   "options": [
+    "The update is logging users out, and each forced re-login starts a new session, so sessions rose without any real increase in engagement",
+    "Users love the update and are opening the app more often, which is why sessions per user went up",
+    "The time-spent metric is broken, because more sessions should always produce more total time in the app",
+    "Support tickets rose because more people are using the app, so they are unrelated to the session increase"
+   ],
+   "answer": 0,
+   "explanation": "Session counts depend on how a session is defined in logging. If users are kicked out and log back in, one visit becomes two sessions. Flat time spent and a jump in logout complaints together point to an artifact, and a likely bug hurting users.",
+   "rationales": [
+    "Correct: it connects all three signals: more sessions, flat time and more logout tickets fit a session-splitting bug.",
+    "Wrong: real extra engagement would usually raise time spent, and it would not double logout complaints.",
+    "Wrong: total time can stay flat if each visit is just split into two sessions; nothing suggests the time metric is broken.",
+    "Wrong: active users did not jump, and the tickets are specifically about being logged out, which matches the update."
+   ],
+   "interview_tip": "In metric-change questions, triangulate with other metrics and qualitative signals. Calling out that the 'win' is actually a user-facing bug shows good judgement."
+  },
+  {
+   "topic": "Experimentation",
+   "concept": "Randomizing by store when staff share devices in a retail point-of-sale test",
+   "difficulty": "medium",
+   "question": "You want to A/B test a new checkout screen on a retail chain's point-of-sale tablets. Staff in each store share the tablets and often help each other at the counter. How should you randomize?",
+   "options": [
+    "By store, so every tablet in a store gets the same version, and analyse at store level with enough stores in each arm",
+    "By transaction, so each sale randomly gets the old or new screen, which gives the largest sample size",
+    "By tablet, so half the tablets in each store show the new screen and half show the old one",
+    "By staff member, so each cashier always sees the same version whichever tablet they use"
+   ],
+   "answer": 0,
+   "explanation": "When users share devices and learn from each other, units inside a store affect each other, and mixing versions in one store causes confusion and contamination. Randomizing by store keeps each unit clean, at the cost of fewer units, so you need enough stores and store-level analysis.",
+   "rationales": [
+    "Correct: the randomization unit matches the unit where interference happens, and the analysis respects that unit.",
+    "Wrong: switching screens on every sale confuses staff and contaminates both arms, even though the sample looks large.",
+    "Wrong: staff move between tablets and help each other, so both versions mix inside the same store.",
+    "Wrong: cashiers share tablets and coach each other, so a staff-level split still leaks between arms."
+   ],
+   "interview_tip": "Experiment-design questions often hinge on choosing the unit of randomization. Say where interference comes from, then pick the smallest unit that contains it."
+  },
+  {
+   "topic": "Experimentation",
+   "concept": "Shared seller inventory interference when testing a buyer-side ranking boost for new sellers",
+   "difficulty": "hard",
+   "question": "On a marketplace with limited stock per listing, you test a ranking boost for new sellers' items, randomized by buyer. Treatment buyers buy more from new sellers, and the readout shows +6% new-seller GMV. Why might this overstate the effect of launching to everyone?",
+   "options": [
+    "Treatment buyers may be buying up limited stock that control buyers would also have bought, so the test partly moves sales between arms rather than creating them",
+    "Because the test was randomized by buyer, new sellers in the treatment arm are different people from new sellers in control",
+    "Because a 6% lift is too small to be statistically meaningful on a marketplace of this size",
+    "Because new sellers are likely to raise their prices once they notice more demand, which would lower GMV"
+   ],
+   "answer": 0,
+   "explanation": "Buyers in both arms compete for the same limited inventory. When treatment buyers are steered to items, they can take stock that control buyers would have bought, making control look worse and treatment look better. At full launch there is no control group to take sales from, so the real gain is smaller. Seller-side or market-level designs reduce this bias.",
+   "rationales": [
+    "Correct: shared, limited supply links the two arms, so the measured lift includes sales moved from control, not just new demand.",
+    "Wrong: with buyer-level randomization both arms see the same sellers; that is the source of interference, not a difference between seller groups.",
+    "Wrong: the issue is bias, not significance; even a highly significant lift can be biased by interference.",
+    "Wrong: price changes are possible, but they are not why the experiment's estimate is biased compared to a full launch."
+   ],
+   "interview_tip": "Marketplace interference is a favourite at Meta, Uber and Amazon. Strong answers name the shared resource (stock, drivers, budget) and propose a design such as seller-side, cluster or switchback randomization."
+  },
+  {
+   "topic": "Estimation",
+   "concept": "Peak concurrent users on a fantasy cricket app between the toss and the team-lock deadline",
+   "difficulty": "medium",
+   "question": "Estimate the peak number of users online at the same time on a large Indian fantasy cricket app in the 30 minutes between the toss and the team-lock deadline of an India match. Assume about 10 million users play that match, 60% of them make or edit teams in that window, and each such session lasts about 6 minutes.",
+   "options": [
+    "About 1.2 million",
+    "About 120,000",
+    "About 6 million",
+    "About 12 million"
+   ],
+   "answer": 0,
+   "explanation": "Use arrivals times duration (Little's law). Six million users (60% of 10 million) arrive over 30 minutes, so about 200,000 per minute. Each stays about 6 minutes, so roughly 200,000 × 6 = 1.2 million are online at once. In reality arrivals bunch up just after lineups are announced, so engineering should plan for a peak well above this average.",
+   "rationales": [
+    "Correct: 6M ÷ 30 min = 200K per minute, × 6 minutes ≈ 1.2M concurrent.",
+    "Wrong: this is about ten times too low; it treats sessions as lasting under a minute.",
+    "Wrong: this assumes all 6M active users are online at the same moment, ignoring that they spread over 30 minutes.",
+    "Wrong: this is larger than the whole active base for the window and double counts users."
+   ],
+   "interview_tip": "Concurrency estimates come up in system-design-flavoured PM rounds. State Little's law out loud and then mention bunching, which shows you know averages understate peaks."
+  },
+  {
+   "topic": "Estimation",
+   "concept": "New Year's Eve food-delivery orders in Hyderabad from active users and order rate",
+   "difficulty": "easy",
+   "question": "Roughly how many food-delivery orders are placed in Hyderabad on New Year's Eve? Assume about 11 million people in the metro area, about 2 million monthly active food-delivery users, and that about 20% of them order that night.",
+   "options": [
+    "About 400,000",
+    "About 40,000",
+    "About 2.2 million",
+    "About 4 million"
+   ],
+   "answer": 0,
+   "explanation": "Start with active users rather than population: 2 million monthly users × 20% ordering that night ≈ 400,000 orders. You can sense-check against a normal day: if 5–8% of monthly users order on a typical day (100,000–160,000 orders), New Year's Eve at two to four times normal is consistent.",
+   "rationales": [
+    "Correct: 2M × 20% ≈ 400K, and it is a plausible multiple of a normal day.",
+    "Wrong: this is about 2% of active users, which is below even a normal day.",
+    "Wrong: this assumes about 20% of the whole population orders, not 20% of active users.",
+    "Wrong: this would mean every active user orders twice, which is implausible."
+   ],
+   "interview_tip": "Interviewers care more about the structure than the number. Start from the most relevant base (active users), then sanity-check with a second method such as a normal day's volume."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Adding high-value categories to spread a fixed per-order delivery cost in quick commerce",
+   "difficulty": "medium",
+   "question": "A quick-commerce company in India has a roughly fixed cost of about ₹50 per delivery, whatever is in the bag. It starts selling phones, headphones and small appliances alongside groceries. What is the main economic logic?",
+   "options": [
+    "Higher-value baskets carry more gross margin over the same fixed delivery cost, improving profit per order",
+    "Electronics need less storage space than groceries, so dark stores can be made much smaller",
+    "Electronics buyers are willing to wait longer, so the company can drop its 10-minute promise",
+    "Selling electronics lets the company stop selling groceries, which have low margins"
+   ],
+   "answer": 0,
+   "explanation": "When the delivery cost per order is fixed, profit depends on how much margin each order carries. Adding categories with high ticket sizes raises margin per order without raising delivery cost, while groceries keep order frequency high. That is why quick-commerce players expand into higher-value categories.",
+   "rationales": [
+    "Correct: it spreads a fixed per-order cost over more margin, which is the core unit-economics lever.",
+    "Wrong: space is not the main driver; many electronics need secure storage and some are bulky.",
+    "Wrong: speed is part of the appeal and the brand; the logic is about margin per order, not slower delivery.",
+    "Wrong: groceries drive the frequent habit; dropping them would destroy the traffic the new categories rely on."
+   ],
+   "interview_tip": "Unit-economics reasoning is tested in strategy rounds. Spell out the cost structure (fixed per order) and show how the mix changes contribution per order."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Open commerce networks like ONDC lowering an incumbent marketplace's control over sellers",
+   "difficulty": "medium",
+   "question": "India's Open Network for Digital Commerce (ONDC) lets sellers on one app be discovered by buyers on other participating apps. If you are PM at a large closed marketplace, what is the main strategic threat?",
+   "options": [
+    "Sellers can reach buyers without depending on your platform, which weakens your bargaining power over commissions and seller terms",
+    "Buyers will be forced to leave your app and use only government-run shopping apps instead",
+    "Your marketplace will be legally required to stop charging any commission to sellers",
+    "Your logistics costs will automatically rise because open networks set national delivery prices"
+   ],
+   "answer": 0,
+   "explanation": "A closed marketplace's power comes partly from being the only path between many sellers and many buyers. An open network gives sellers other routes to demand, so the marketplace has to compete on value (traffic, logistics, tools) rather than on control. The likely response is to strengthen services sellers cannot easily get elsewhere.",
+   "rationales": [
+    "Correct: interoperability reduces sellers' dependence on any one platform, which erodes take-rate power.",
+    "Wrong: ONDC works through many private buyer apps; buyers are not forced to use government apps.",
+    "Wrong: participating in an open network does not legally ban marketplace commissions.",
+    "Wrong: open networks do not set a national delivery price; logistics providers compete on the network."
+   ],
+   "interview_tip": "Strategy interviewers like questions on how regulation or open standards shift power. Frame it with a framework (supplier and buyer power) and end with how you would respond."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Launching a new D2C brand as a mini-app inside a super-app versus a standalone app",
+   "difficulty": "medium",
+   "question": "A new beauty D2C brand in India can launch as a mini-app inside a large payments super-app with hundreds of millions of users, or build its own standalone app. What is the main trade-off?",
+   "options": [
+    "The mini-app gives cheap reach and easy payment, but the super-app controls discovery, the customer relationship and the data",
+    "The mini-app is always more expensive than a standalone app because super-apps charge high listing fees",
+    "A standalone app gives more reach because app stores promote new brands more than super-apps do",
+    "The two are identical in reach; the only difference is the colour scheme the brand can use"
+   ],
+   "answer": 0,
+   "explanation": "Super-apps offer distribution and a trusted checkout that a new brand cannot match early. The price is dependence: the platform decides how visible you are, owns the login and much of the data, and can change terms. Many brands use the super-app to acquire and then build an owned channel.",
+   "rationales": [
+    "Correct: it names both the reach benefit and the control cost, which is the real decision.",
+    "Wrong: mini-apps are usually cheaper to start; the cost is control, not fees.",
+    "Wrong: getting a new standalone app discovered is hard and expensive; app stores do not hand reach to unknown brands.",
+    "Wrong: reach and ownership differ a lot between the two; this misses the decision entirely."
+   ],
+   "interview_tip": "Distribution vs ownership trade-offs come up often. Strong answers propose a sequence, such as acquiring through the platform while building an owned channel like WhatsApp opt-in or email."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Naming one directly responsible individual for a cross-team launch",
+   "difficulty": "easy",
+   "question": "A launch involves four teams: app, payments, marketing and support. Each team lead says they are 'tracking their part', but nobody owns the overall date, and two dependencies were missed last week. What is the best first fix?",
+   "options": [
+    "Name one directly responsible individual for the whole launch who owns a single integrated plan and the go/no-go",
+    "Ask each team to send weekly status emails to the whole company so everyone can see progress",
+    "Add a buffer of four weeks to the launch date to absorb any further missed dependencies",
+    "Hold a daily one-hour meeting with all four teams until the launch ships"
+   ],
+   "answer": 0,
+   "explanation": "Missed dependencies between teams happen when everyone owns a part and nobody owns the whole. One named owner with an integrated plan makes the gaps between teams someone's job and gives one place for decisions.",
+   "rationales": [
+    "Correct: it fixes the root cause, which is that the whole has no owner.",
+    "Wrong: broadcasting status adds noise, and status emails do not catch gaps between teams.",
+    "Wrong: a buffer hides the problem and slows the launch without anyone owning the dependencies.",
+    "Wrong: long daily meetings are costly and still leave no single decision-maker."
+   ],
+   "interview_tip": "Execution questions often test ownership. Saying 'one DRI, one plan, one go/no-go' is a crisp, high-signal answer."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Shipping with a manual operations workaround only alongside a dated plan to automate it",
+   "difficulty": "medium",
+   "question": "Your seller-onboarding launch is ready except automated document checks, which need six more weeks. Ops says they can check documents by hand for the expected 200 sellers a week. What is the best plan?",
+   "options": [
+    "Launch with the manual check, agree a volume limit at which it breaks, and put the automation on the roadmap with a date and owner",
+    "Delay the whole launch by six weeks so the product ships complete and nobody has to do manual work",
+    "Launch with the manual check and decide later whether automation is needed, depending on how busy ops gets",
+    "Launch without any document checks and add them once the automation is ready in six weeks"
+   ],
+   "answer": 0,
+   "explanation": "A manual workaround can unlock value early, but only if its limits are explicit. Agreeing the volume at which manual checks fail and committing a date and owner for automation stops the workaround from quietly becoming permanent and overloading ops.",
+   "rationales": [
+    "Correct: it captures early value while making the debt visible, bounded and owned.",
+    "Wrong: delaying gives up six weeks of value even though a safe interim option exists.",
+    "Wrong: 'decide later' is how temporary workarounds become permanent and burn out the ops team.",
+    "Wrong: skipping checks entirely creates fraud and compliance risk; it is not a workaround but a gap."
+   ],
+   "interview_tip": "Interviewers like seeing trade-offs between speed and debt. A strong answer names the trigger for paying back the debt, not just the intention."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Prioritising the top support-contact driver using cost to serve",
+   "difficulty": "easy",
+   "question": "In a B2B invoicing product, 30% of all support tickets are about one confusing tax-settings screen. The team is debating whether to fix it or build a new requested report. What is the strongest argument for fixing the screen first?",
+   "options": [
+    "It is the biggest single source of support cost and customer frustration, and the saving can be measured directly in fewer tickets",
+    "Fixing old screens is always more important than building new features for customers",
+    "Support teams should decide the roadmap because they talk to customers most often",
+    "The new report might be hard to build, so it is safer to do something easy first"
+   ],
+   "answer": 0,
+   "explanation": "One problem driving 30% of tickets is a concentrated, measurable cost: support time, churn risk and user frustration. Fixing it has a clear, quick-to-measure payoff, which makes it easy to compare with the new report's expected value.",
+   "rationales": [
+    "Correct: it quantifies the impact and gives a measurable outcome, which is how to compare it fairly with new work.",
+    "Wrong: 'always' rules are not prioritisation; sometimes new features matter more.",
+    "Wrong: support input is valuable, but the argument should rest on impact, not on who decides.",
+    "Wrong: preferring easy work over valuable work is not a sound reason; difficulty is only one factor."
+   ],
+   "interview_tip": "Prioritisation answers should cite impact with numbers. Linking ticket volume to cost and churn shows business thinking."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Taking ownership of an orphaned cross-team problem nobody owns",
+   "difficulty": "hard",
+   "question": "You notice that failed refund emails have been bouncing for months. The problem sits between the payments team and the notifications team, and each says it belongs to the other. It isn't on your roadmap. What is the best action?",
+   "options": [
+    "Take temporary ownership: size the customer impact, get both teams to agree on a fix and an owner, and follow up until it is resolved",
+    "Escalate to both teams' directors and ask them to decide who owns it, then go back to your own roadmap",
+    "Leave it alone, because working outside your area could annoy the two teams and slow your own work",
+    "Fix it yourself by asking an engineer on your team to change the other teams' code without telling them"
+   ],
+   "answer": 0,
+   "explanation": "Ownership means acting on problems that hurt customers even when they are not formally yours. Sizing the impact gives you a reason others will listen to, bringing both teams to an agreed fix and owner solves it properly, and following up makes sure it does not drift again.",
+   "rationales": [
+    "Correct: it shows ownership and influence without authority, and it ends with a clear long-term owner.",
+    "Wrong: escalating straight away hands the problem off; it may be needed later, but only after you have tried to solve it with the teams.",
+    "Wrong: customers keep getting hurt; avoiding the issue is the opposite of ownership.",
+    "Wrong: changing another team's code without them breaks trust and may cause new failures."
+   ],
+   "interview_tip": "This maps to Amazon's Ownership principle. Strong stories include sizing the impact, bringing others along, and confirming the fix stuck."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Repairing trust after your launch created unplanned work for a warehouse operations team",
+   "difficulty": "hard",
+   "question": "Your new 'pick your delivery slot' feature launched well, but the warehouse ops lead tells you it doubled their night-shift workload and nobody asked them. They are angry and want it switched off. What do you do first?",
+   "options": [
+    "Acknowledge that you missed them, understand the actual workload impact with them, and agree on interim limits while you fix the process for next time",
+    "Show them the strong customer metrics so they understand why the feature should stay on",
+    "Escalate to your director because the ops team is blocking a successful feature",
+    "Switch the feature off immediately for all customers to make the ops lead happy"
+   ],
+   "answer": 0,
+   "explanation": "You caused the problem by leaving a key stakeholder out. Owning that, understanding the real impact together and agreeing interim measures, such as capping late slots, repairs the relationship and protects both customers and the team. Then you fix how you plan launches.",
+   "rationales": [
+    "Correct: it owns the mistake, deals with the real impact, and finds a middle path instead of a winner and loser.",
+    "Wrong: leading with your metrics dismisses their pain and makes them feel unheard.",
+    "Wrong: escalating your own mistake damages trust further and skips the conversation you owe them.",
+    "Wrong: switching off for everyone overcorrects; there may be options that keep value while reducing their load."
+   ],
+   "interview_tip": "Behavioural rounds look for accountability and repairing relationships. Say what you would change in your process so the story ends with learning, not just recovery."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Handling a one-off feature demand tied to a large customer's renewal",
+   "difficulty": "hard",
+   "question": "Your largest customer, 12% of revenue, says they won't renew unless you build a custom approval workflow only they have asked for. Sales wants you to commit. What is the best approach?",
+   "options": [
+    "Dig into the problem behind the request, look for a solution that also serves other customers, and be clear about what you can and can't commit to",
+    "Commit to building exactly what they asked for, because losing 12% of revenue is too big a risk to take",
+    "Refuse, because building for one customer always damages the product for everyone else",
+    "Tell sales to promise it and then deprioritise it after the renewal is signed"
+   ],
+   "answer": 0,
+   "explanation": "Behind most custom requests is a real problem that others may share. Understanding it often reveals a more general solution, which protects the product and still keeps the customer. Being honest about what you will commit to keeps trust with both the customer and sales.",
+   "rationales": [
+    "Correct: it balances customer obsession with product coherence and stays honest.",
+    "Wrong: building exactly the ask can create a one-off maintenance burden without checking if a better solution exists.",
+    "Wrong: a flat refusal ignores real revenue risk and a possibly common need.",
+    "Wrong: making promises you don't intend to keep destroys trust and is unethical."
+   ],
+   "interview_tip": "Strong answers reframe the ask into the underlying need and show how you'd work with sales. Mention data, for example how many other customers have a similar approval need."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Highlighting low-confidence fields from an AI receipt scanner for user review",
+   "difficulty": "easy",
+   "question": "An expense app uses AI to read receipts and fill in merchant, date, amount and tax. Most fields are right, but users don't trust it and re-check everything. What design best builds appropriate trust?",
+   "options": [
+    "Highlight only the fields the model is unsure about and ask the user to confirm those, while showing the receipt image next to the form",
+    "Hide the AI-filled values until the user has typed them in themselves, then compare the two",
+    "Show a banner saying the AI is 98% accurate so users feel confident about all fields",
+    "Fill in only the fields the model is certain about and leave the rest empty without explanation"
+   ],
+   "answer": 0,
+   "explanation": "Users re-check everything when they can't tell which values are risky. Pointing them to uncertain fields, with the source image beside the form, focuses their attention where errors are likely and lets them trust the rest. This saves time while still catching mistakes.",
+   "rationales": [
+    "Correct: it uses the model's confidence to direct human review, which builds trust that fits the model's real accuracy.",
+    "Wrong: making users retype everything removes the benefit of the AI.",
+    "Wrong: an overall accuracy number does not tell users which field is wrong and can cause over-trust.",
+    "Wrong: blank fields without explanation look broken, and users still don't know why they are empty."
+   ],
+   "interview_tip": "AI UX questions test calibrated trust. Mention how you'd check that confidence scores actually match error rates before relying on them."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Using LLM-generated labels to train a small classifier while auditing them with a human-labelled sample",
+   "difficulty": "medium",
+   "question": "You need a fast, cheap classifier to tag millions of support tickets. A large LLM labels tickets well but is too slow and costly to run on every ticket. What is a sound approach?",
+   "options": [
+    "Use the LLM to label a large training set, train a small model on it, and check both against a human-labelled sample before launch",
+    "Run the large LLM on every ticket in production, since it is the most accurate option available",
+    "Train the small model only on the few hundred tickets that humans have already labelled",
+    "Use the LLM labels to train the small model and skip human checks because the LLM is already accurate"
+   ],
+   "answer": 0,
+   "explanation": "LLMs can produce large training sets cheaply, and a small model trained on them can run fast and cheaply at scale. But LLM labels have their own errors and biases, so a human-labelled sample is needed to check both the labels and the final model.",
+   "rationales": [
+    "Correct: it gets scale from the LLM, speed from the small model, and trust from a human audit.",
+    "Wrong: it ignores the stated cost and latency constraints.",
+    "Wrong: a few hundred examples is often too little for good coverage of many ticket types.",
+    "Wrong: skipping the audit means systematic LLM labelling errors are copied into the small model unnoticed."
+   ],
+   "interview_tip": "AI PM interviews often probe cost and quality trade-offs. Describing a human-checked loop shows you won't trust model output without evidence."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Read-back confirmation of amounts and dates before a voice agent commits a booking",
+   "difficulty": "medium",
+   "question": "A voice agent books doctor appointments and takes advance payments by phone. Speech recognition sometimes confuses '15th' and '50th' or '₹1,500' and '₹15,000'. What is the most effective safeguard?",
+   "options": [
+    "Before committing, have the agent read back the key details (date, time, amount) in plain words and wait for a clear 'yes'",
+    "Ask the user to repeat every sentence twice so the system can compare both versions",
+    "Switch to a larger speech model and remove all confirmation steps to keep calls short",
+    "Send a confirmation SMS after the booking and payment have already been processed"
+   ],
+   "answer": 0,
+   "explanation": "Errors on critical details are costly, while errors elsewhere are cheap. Reading back only the key details and getting explicit confirmation catches the dangerous mistakes at the right moment, with little extra friction.",
+   "rationales": [
+    "Correct: it focuses friction on the few high-stakes fields and catches errors before they cause harm.",
+    "Wrong: repeating everything is tiring and still doesn't confirm the system understood correctly.",
+    "Wrong: better models reduce errors but never remove them; with payments you still need confirmation.",
+    "Wrong: an SMS after processing catches errors only once money has moved and the slot is booked."
+   ],
+   "interview_tip": "Voice AI questions often test where to place confirmation. Strong answers separate high-stakes from low-stakes details."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Evaluating AI-generated image alt text with screen-reader users rather than only automatic caption metrics",
+   "difficulty": "medium",
+   "question": "Your social app plans to auto-generate alt text for photos so blind and low-vision users can follow their feed. The model scores well on a standard image-captioning benchmark. What is the most important evaluation before launch?",
+   "options": [
+    "Test with screen-reader users on real feed photos to see whether the descriptions help them understand and engage with posts",
+    "Check that the model's benchmark score is higher than the previous model's score on the same benchmark",
+    "Measure how many photos receive alt text per day after launch",
+    "Ask sighted employees to rate whether the descriptions sound fluent and natural"
+   ],
+   "answer": 0,
+   "explanation": "Benchmarks measure similarity to reference captions, not whether a description is useful to someone who cannot see the image. Social photos need context such as who is in them, text in the image and the mood. Testing with the people the feature is for shows whether it actually works.",
+   "rationales": [
+    "Correct: it evaluates the real job with the real users in the real context.",
+    "Wrong: beating a benchmark doesn't show usefulness on personal feed photos.",
+    "Wrong: coverage is an output; it tells you nothing about whether the descriptions help.",
+    "Wrong: sighted raters judge fluency, not whether the description replaces seeing the image."
+   ],
+   "interview_tip": "Interviewers value evaluation grounded in the target user. Mention accessibility users as partners in research, not just testers."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Favouring precision with an appeal path in AI fake-review removal",
+   "difficulty": "medium",
+   "question": "A marketplace uses an AI model to remove fake reviews automatically. Wrongly removing an honest review angers sellers and buyers, while a missed fake review does less harm per case. How should you set it up?",
+   "options": [
+    "Auto-remove only at high confidence, send uncertain cases to human review, and give reviewers and sellers a way to appeal",
+    "Set the threshold low so the model removes as many suspicious reviews as possible, since fakes hurt trust",
+    "Remove reviews only when a human has reported them, ignoring the model's scores completely",
+    "Let the model remove reviews at any confidence but notify the review's author afterwards"
+   ],
+   "answer": 0,
+   "explanation": "When false positives are costly, the system should act automatically only when it is very confident, use humans for uncertain cases and let people appeal mistakes. This keeps the harm of wrong removals low while still catching many fakes.",
+   "rationales": [
+    "Correct: it matches the threshold to the cost of each error type and adds a correction path.",
+    "Wrong: a low threshold increases wrong removals, which the scenario says are the more costly error.",
+    "Wrong: ignoring the model throws away scale and leaves most fakes untouched.",
+    "Wrong: notifying people after the fact doesn't reduce wrong removals and still angers users."
+   ],
+   "interview_tip": "Threshold questions test whether you tie precision and recall to business costs. Say which error is worse and why before choosing."
+  },
+  {
+   "topic": "Technology",
+   "concept": "Temporary seat hold with an expiry during ticket checkout",
+   "difficulty": "easy",
+   "question": "On a movie-ticket app, two users sometimes pay for the same seat because both selected it at the same moment. What is the standard fix?",
+   "options": [
+    "Place a temporary hold on the seat when a user selects it, which expires after a few minutes if they don't pay",
+    "Let both users pay and refund whoever paid second once the show is about to start",
+    "Refresh the seat map every 30 seconds so users see the latest seats more often",
+    "Allow only one user at a time to view the seat map for each show"
+   ],
+   "answer": 0,
+   "explanation": "Reserving the seat for a short time when it's selected makes it unavailable to others while the user pays, and the expiry releases it if they abandon checkout. This prevents double booking without blocking other users.",
+   "rationales": [
+    "Correct: a hold with expiry is the standard pattern for limited inventory during checkout.",
+    "Wrong: refunding at the last moment creates a terrible experience and support load.",
+    "Wrong: faster refresh narrows the window but can't prevent two users selecting at once.",
+    "Wrong: one viewer at a time would make the app unusable at popular shows."
+   ],
+   "interview_tip": "Technical fluency questions check that you understand common patterns. Mention the trade-off: holds that are too long block real buyers."
+  },
+  {
+   "topic": "Technology",
+   "concept": "Debouncing search-as-you-type requests to cut backend load",
+   "difficulty": "easy",
+   "question": "A search box sends a request to the server on every keystroke. During sales, the search service is overloaded and results arrive out of order. What is a simple fix?",
+   "options": [
+    "Wait until the user pauses typing for a short moment, around 200–300 milliseconds, before sending the request, and ignore responses to older requests",
+    "Add more search servers so every keystroke can still be handled immediately",
+    "Only allow searches after the user presses the Enter key",
+    "Cache every possible search query in advance on the user's phone"
+   ],
+   "answer": 0,
+   "explanation": "Debouncing sends one request after the user pauses instead of one per keystroke, which cuts load a lot, and ignoring stale responses prevents old results replacing newer ones. The user still sees results as they type.",
+   "rationales": [
+    "Correct: it reduces requests and fixes out-of-order results while keeping search-as-you-type.",
+    "Wrong: scaling up is expensive and doesn't fix responses arriving out of order.",
+    "Wrong: requiring Enter removes the search-as-you-type experience users expect.",
+    "Wrong: caching every query on the device is impossible for large catalogues."
+   ],
+   "interview_tip": "PMs aren't expected to code, but knowing cheap client-side fixes like debouncing shows you can discuss options with engineers."
+  },
+  {
+   "topic": "Growth",
+   "concept": "Judging a New Year signup campaign by cohort retention rather than the signup spike",
+   "difficulty": "easy",
+   "question": "A fitness app ran a 'New Year, new you' campaign with a 50% discount and signups tripled in the first week of January. How should you judge whether it worked?",
+   "options": [
+    "Compare the January cohort's retention and paid renewals over the next two to three months with a normal cohort, along with acquisition cost",
+    "Count total signups during the campaign week and compare them with the same week last year",
+    "Look at the number of social media shares the campaign received",
+    "Check whether app store ratings went up during January"
+   ],
+   "answer": 0,
+   "explanation": "New Year signups are known to fade quickly, and discounts attract price-sensitive users. The real test is whether these users stay and pay compared to a normal cohort, and whether that justifies the cost. A signup spike alone can hide a loss-making campaign.",
+   "rationales": [
+    "Correct: it measures the value of the users acquired, not just the number.",
+    "Wrong: signups are top of the funnel; they say nothing about whether those users stay.",
+    "Wrong: shares show reach, not business value.",
+    "Wrong: ratings are a weak, indirect signal and not tied to the campaign's economics."
+   ],
+   "interview_tip": "Growth interviewers want to see you judge acquisition by long-term value. Mention a comparison cohort and payback period."
+  },
+  {
+   "topic": "Current Events",
+   "concept": "Folding a background agent's result into the next spoken turn instead of interrupting (Meta Muse Realtime Voice, Dec 2026)",
+   "difficulty": "medium",
+   "question": "Meta's Muse Realtime Voice (December 2026) can hand harder tasks to a background text model or agent while it keeps talking, and the results join the conversation at its next response so it doesn't talk over the user. You are building a travel voice assistant on this pattern. A background flight search finishes while the user is mid-sentence. What should happen?",
+   "options": [
+    "Hold the result, let the user finish, and include the flight options in the assistant's next response",
+    "Interrupt the user immediately to read out the flights, since the user is waiting for them",
+    "Stop the conversation and ask the user to wait silently until all background searches finish",
+    "Throw away the result and restart the search once the user has finished speaking"
+   ],
+   "answer": 0,
+   "explanation": "Asynchronous delegation keeps the conversation going while slow work happens in the background, and merging results at the next turn avoids cutting the user off. This keeps the voice interaction natural while still delivering the answer as soon as it fits.",
+   "rationales": [
+    "Correct: it matches the described pattern: keep talking, then bring the result in at the next response without talking over the user.",
+    "Wrong: interrupting breaks turn-taking and can make the user lose their train of thought.",
+    "Wrong: forcing silence removes the main benefit of delegation, which is that the conversation continues.",
+    "Wrong: discarding finished work wastes time and cost and delays the user's answer."
+   ],
+   "interview_tip": "AI product interviews increasingly cover voice and agent design. Show you understand the timing of responses, not just their content.",
+   "source": "https://research.meta.ai/blog/muse-realtime-voice"
+  }
+ ]
+}
