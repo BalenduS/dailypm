@@ -1,6 +1,11 @@
 {
  "quizzes": [
   {
+   "date": "2026-12-23",
+   "theme": "What the headline number hides",
+   "count": 30
+  },
+  {
    "date": "2026-12-22",
    "theme": "Holiday cover: out-of-office, freezes and year-end calendars",
    "count": 30
