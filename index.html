@@ -257,6 +257,11 @@ function renderHome(){
       <div class="card stat"><b>${avg===null?"–":avg+"%"}</b><span>Average</span></div>
       <div class="card stat"><b>${best===null?"–":best}</b><span>Best /30</span></div>
     </div>${spark}
+    <button class="card dumpcard" style="margin-bottom:18px" onclick="location.href='calendar.html'">
+      <span class="dumpicon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.500 3v4M15.500 3v4"/></svg></span>
+      <span class="dt"><b>Calendar</b><span>Pick any date, answer in a chat, see your streak</span></span>
+      <span class="muted">→</span>
+    </button>
     <button class="card dumpcard" onclick="location.hash='#/dump'">
       <span class="dumpicon">${BM_ICON}</span>
       <span class="dt"><b>Question Dump</b><span>${bookmarks.size ? `${bookmarks.size} question${bookmarks.size>1?"s":""} saved for revision` : "Tap Save on any question to keep it here"}</span></span>

@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daily PM Calendar</title>
+<meta name="description" content="Pick a date, answer 30 questions in a chat, watch the streak grow.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<style>
+:root{
+  --ground:#dfe9e2; --panel:#ffffff; --in:#ffffff; --out:#d3f4c6; --ink:#0f241d; --muted:#5a6d65; --line:#d5dfd8;
+  --green:#0a7c5a; --on-green:#ffffff; --seg:#cfdad3; --part:#8aa096; --blue:#1583c4; --red:#c23a33; --red-soft:#fbdfdb; --chain:#c9ecd7;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#0a1512; --panel:#13211d; --in:#1b2c27; --out:#0d4a39; --ink:#e6f0eb; --muted:#94aaa1; --line:#26392f;
+  --green:#35c98f; --on-green:#04231a; --seg:#30453d; --part:#6d877c; --blue:#5cbcf0; --red:#ff8a80; --red-soft:#4a2320; --chain:#14402f;
+}}
+:root[data-theme="dark"]{
+  --ground:#0a1512; --panel:#13211d; --in:#1b2c27; --out:#0d4a39; --ink:#e6f0eb; --muted:#94aaa1; --line:#26392f;
+  --green:#35c98f; --on-green:#04231a; --seg:#30453d; --part:#6d877c; --blue:#5cbcf0; --red:#ff8a80; --red-soft:#4a2320; --chain:#14402f;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--ground);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button,a{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h1,h2,p{margin:0}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.app{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden}
+.home,.chat{min-height:0;min-width:0;display:flex;flex-direction:column}
+.app[data-view="home"] .chat,.app[data-view="chat"] .home{display:none}
+@media (min-width:900px){
+  .app{grid-template-columns:430px minmax(0,1fr)}
+  .app .home,.app .chat{display:flex!important}
+  .home{border-right:1px solid var(--line)}
+  .chead #back{display:none}
+}
+
+/* home */
+.home{background:var(--panel);overflow-y:auto}
+.bar{flex:none;display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:var(--panel)}
+.bar h1{font-size:23px;font-weight:700;letter-spacing:-.02em;flex:1}
+.bar a{color:var(--green);font-weight:600;font-size:15px;text-decoration:none;padding:8px 0}
+.today{display:flex;align-items:center;gap:12px;width:100%;padding:10px 16px;text-align:left}
+.today:hover{background:var(--ground)}
+.today .face{flex:none;width:54px;height:54px;position:relative;display:grid;place-items:center;font-weight:700;font-size:19px}
+.today .face svg,.day .disc svg{position:absolute;inset:0;width:100%;height:100%}
+.today .body{flex:1;min-width:0}
+.today b{display:block;font-weight:600}
+.today .theme{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;color:var(--muted)}
+.badge{flex:none;background:var(--green);color:var(--on-green);font-weight:700;font-size:13px;min-width:26px;height:26px;padding:0 8px;border-radius:13px;display:grid;place-items:center}
+.month{padding:10px 12px 6px}
+.mhead{display:flex;align-items:center;justify-content:space-between;padding:0 4px 6px}
+.mhead h2{font-size:18px;font-weight:700}
+.mhead span{font-size:14px;color:var(--muted)}
+.arrows{display:flex}
+.arrows button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.arrows button:hover:not(:disabled){background:var(--ground)}
+.arrows button:disabled{opacity:.25}
+.grid{display:grid;grid-template-columns:repeat(7,1fr)}
+.wd{text-align:center;font-size:13px;color:var(--muted);padding-bottom:4px}
+.day{position:relative;display:flex;flex-direction:column;align-items:center;height:62px;width:100%}
+.day .disc{position:relative;width:44px;height:44px;display:grid;place-items:center;font-size:16px;font-weight:600;z-index:1;border-radius:50%;background:var(--panel)}
+.day.none .disc{color:var(--muted);font-weight:400;opacity:.55}
+.day.today-cell .disc{background:var(--green);color:var(--on-green)}
+.day.today-cell .disc svg{inset:-3px;width:50px;height:50px}
+.day.sel .disc{background:var(--ground)}
+.day.today-cell.sel .disc{background:var(--green)}
+.day:not(:disabled):hover .disc{background:var(--ground)}
+.day.today-cell:not(:disabled):hover .disc{background:var(--green)}
+.day .cap{display:flex;align-items:center;gap:2px;font-size:12px;line-height:16px;color:var(--muted);font-weight:600}
+.day.chain::before{content:"";position:absolute;left:50%;width:100%;top:15px;height:14px;background:var(--chain)}
+.tick{width:16px;height:11px;color:var(--blue);flex:none}
+.tick.grey{color:var(--part)}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;padding:6px 6px 0;font-size:13px;color:var(--muted)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key svg.r{width:18px;height:18px}
+
+/* voice note */
+.voicewrap{padding:10px 16px calc(18px + env(safe-area-inset-bottom));margin-top:auto}
+.voice{background:var(--out);border-radius:14px 14px 4px 14px;padding:12px 14px 10px}
+.vtop{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.vtop strong{font-size:18px;letter-spacing:-.01em}
+.vrow{display:flex;align-items:center;gap:10px;margin-top:4px}
+.play{flex:none;width:44px;height:44px;margin-left:-8px;display:grid;place-items:center;border-radius:50%;color:var(--green)}
+.wave{flex:1;min-width:0;height:46px;display:block}
+.vfoot{display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:10px}
+
+/* chat */
+.chat{background:var(--ground)}
+.chead{flex:none;display:flex;align-items:center;gap:8px;background:var(--panel);padding:calc(8px + env(safe-area-inset-top)) 14px 8px;border-bottom:1px solid var(--line);min-height:64px}
+.chead .t{min-width:0;flex:1}
+.chead b{display:block;font-weight:600}
+.chead span{display:block;font-size:14px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#back{width:44px;height:44px;margin-left:-10px;display:grid;place-items:center;border-radius:50%}
+.thread{flex:1;overflow-y:auto;padding:16px 14px 24px}
+.col{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:6px}
+.msg{max-width:min(88%,560px);padding:9px 12px 8px;background:var(--in);border-radius:4px 14px 14px 14px;align-self:flex-start;overflow-wrap:anywhere}
+.msg+.me{margin-top:0}
+.me{align-self:flex-end;background:var(--out);border-radius:14px 14px 4px 14px;text-align:left;margin-bottom:12px}
+.msg.q{width:min(94%,600px);max-width:none}
+.pop{animation:pop .18s ease-out}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.q .text{margin:3px 0 4px}
+.q.live .text{font-size:17px;margin:5px 0 12px}
+.opts{margin:0 -12px -8px;border-top:1px solid var(--line)}
+.opts button{display:flex;gap:12px;width:100%;text-align:left;padding:13px 14px;border-top:1px solid var(--line);min-height:50px}
+.opts button:first-child{border-top:0}
+.opts button:hover{background:var(--ground)}
+.opts button:last-child{border-radius:0 0 14px 14px}
+.opts b{color:var(--green);flex:none;width:14px}
+.opts .was{background:var(--out)}
+.me .meta{justify-content:flex-end;gap:5px;margin-top:2px}
+.me .chg{margin-right:auto;font-weight:600;color:var(--green);padding:6px 10px 6px 0}
+.me.bad{background:var(--red-soft)}
+.me.bad .meta b{color:var(--red)}
+.why p+p{margin-top:8px}
+.star{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--muted);padding:6px 0 6px 10px}
+.star.on{color:var(--green)}
+.foot{flex:none;background:var(--panel);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.foot .in{max-width:680px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.segs{flex:1;display:flex;gap:2px;height:22px;align-items:center}
+.segs i{flex:1;height:6px;border-radius:2px;background:var(--seg)}
+.segs i.on{background:var(--green)}
+.btn{background:var(--green);color:var(--on-green);font-weight:600;border-radius:24px;min-height:46px;padding:10px 20px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.quiet{background:transparent;color:var(--green);box-shadow:inset 0 0 0 1.5px var(--green)}
+.btn:disabled{opacity:.4}
+.result{width:min(94%,600px);max-width:none;padding:16px;margin-bottom:14px}
+.rtop{display:flex;gap:18px;align-items:center}
+.bigring{position:relative;flex:none;width:124px;height:124px;display:grid;place-items:center;text-align:center}
+.bigring svg{position:absolute;inset:0}
+.bigring b{font-size:36px;line-height:1;letter-spacing:-.03em;display:block}
+.rtop h2{font-size:20px;line-height:1.25;margin-bottom:4px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.chips{display:flex;gap:8px;margin:0 0 12px}
+.chips button{background:var(--in);border-radius:20px;padding:9px 16px;font-size:15px;min-height:40px}
+.chips button[aria-pressed=true]{background:var(--green);color:var(--on-green);font-weight:600}
+.blank{margin:auto;text-align:center;padding:24px;max-width:340px;display:flex;flex-direction:column;gap:14px;align-items:center}
+.note{align-self:center;background:var(--panel);border-radius:10px;padding:6px 12px;font-size:14px;color:var(--muted);text-align:center;margin-bottom:10px}
+@media (max-width:420px){.rtop{gap:14px}.bigring{width:104px;height:104px}.bigring b{font-size:30px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app" data-view="home">
+  <section class="home" id="home" aria-label="Quiz calendar"></section>
+  <section class="chat" id="chat" aria-label="Quiz chat"></section>
+</div>
+<script>
+const API = "https://uzflymfutbjfkdcutsif.supabase.co/functions/v1/dailypm-scores";
+const L = ["A","B","C","D"], N = 30;
+const $ = id => document.getElementById(id);
+const store = {
+  get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch{ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch{} },
+  del(k){ try{ localStorage.removeItem(k); }catch{} }
+};
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const todayIST = () => new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10);
+const shift = (d,n) => { const x=new Date(d+"T00:00:00Z"); x.setUTCDate(x.getUTCDate()+n); return x.toISOString().slice(0,10); };
+const say = (d,o) => new Date(d+"T00:00:00Z").toLocaleDateString("en-GB",{timeZone:"UTC",...o});
+const dayName = d => say(d,{weekday:"long",day:"numeric",month:"long"});
+const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+let quizzes = [], attempts = [], pending = store.get("dpm:pending") || {}, marks = new Set();
+let month = todayIST().slice(0,7), quiz = null, state = null, open = null, reopened = null, filter = "wrong", armed = false;
+
+/* ---------- data (shared with the main page: same scores, same drafts, same saved questions) ---------- */
+const api = body => fetch(API, body ? {method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)} : {cache:"no-store"});
+async function loadScores(){
+  try{
+    const r = await api(); if(!r.ok) throw 0;
+    const d = await r.json(); attempts = d.attempts||[]; marks = new Set((d.bookmarks||[]).map(b=>b.question_id));
+    store.set("dpm:attempts",attempts); store.set("dpm:bookmarks",[...marks]);
+  }catch{ attempts = store.get("dpm:attempts")||[]; marks = new Set(store.get("dpm:bookmarks")||[]); }
+}
+async function saveScore(p){
+  try{ const r = await api(p); if(r.ok || r.status===409){ delete pending[p.quiz_date]; store.set("dpm:pending",pending); return true; } }catch{}
+  pending[p.quiz_date] = p; store.set("dpm:pending",pending); return false;
+}
+async function loadIndex(){
+  try{ const r = await fetch("quizzes/index.json",{cache:"no-store"}); if(!r.ok) throw 0; const d = await r.json(); quizzes = d.quizzes; store.set("dpm:index",d); }
+  catch{ quizzes = (store.get("dpm:index")||{quizzes:[]}).quizzes; }
+}
+const meta = d => quizzes.find(q=>q.date===d);
+const done = d => attempts.find(a=>a.quiz_date===d) || pending[d];
+const draftOf = d => { const s = store.get("dpm:draft:"+d); return s && Object.keys(s.answers||{}).length ? s : null; };
+const doneCount = () => new Set([...attempts.map(a=>a.quiz_date),...Object.keys(pending)]).size;
+function streaks(){
+  let end = todayIST(); if(!done(end)) end = shift(end,-1);
+  let now = 0; for(let d=end; done(d); d=shift(d,-1)) now++;
+  let best = 0, run = 0; const first = quizzes.at(-1)?.date;
+  if(first) for(let d=first; d<=todayIST(); d=shift(d,1)){ run = done(d) ? run+1 : 0; best = Math.max(best,run); }
+  return {now,best};
+}
+
+/* ---------- ring: 30 segments, one per question ---------- */
+function ring(lit, colour, size=44, w=3){
+  const r = size/2-w/2, dash = n => n<=0 ? "0 30" : ".7 .3 ".repeat(n)+"0 "+(N-n+.01);
+  const c = (n,col,cls) => `<circle class="${cls}" cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="${w}" pathLength="30" stroke-dasharray="${dash(n)}" transform="rotate(-90 ${size/2} ${size/2})"/>`;
+  return `<svg viewBox="0 0 ${size} ${size}" aria-hidden="true">${c(N,"var(--seg)","")}${lit?c(lit,colour,"lit"):""}</svg>`;
+}
+function answerRing(flags){
+  return `<svg viewBox="0 0 124 124" aria-hidden="true">${flags.map((ok,i)=>`<circle cx="62" cy="62" r="56" fill="none" stroke="${ok?"var(--green)":"var(--red)"}" stroke-width="${ok?10:5}" pathLength="30" stroke-dasharray=".74 29.26" stroke-dashoffset="${-i}" transform="rotate(-90 62 62)"/>`).join("")}</svg>`;
+}
+const TICK = c => `<svg class="tick ${c||""}" viewBox="0 0 16 11" aria-hidden="true"><path d="M1 6l3 3.5L10.500 1.500M7.500 9.200l.4.3L14.700 1.500" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ringFor = (d,size,w) => { const a = done(d), s = draftOf(d); return a ? ring(Math.round(a.score/a.total*N),"var(--green)",size,w) : ring(s?Object.keys(s.answers).length:0,"var(--part)",size,w); };
+
+/* ---------- home ---------- */
+function renderHome(justDone){
+  const t = todayIST(), latest = quizzes[0], y = $("home").scrollTop;
+  if(!latest){ $("home").innerHTML = `<div class="blank"><h2>Can't load the quizzes</h2><p class="muted">Check your connection, then reload this page.</p></div>`; return; }
+  const a = done(latest.date), dr = draftOf(latest.date), first = quizzes.at(-1).date.slice(0,7), last = t.slice(0,7);
+  const [Y,M] = month.split("-").map(Number), days = new Date(Date.UTC(Y,M,0)).getUTCDate(), lead = (new Date(Date.UTC(Y,M-1,1)).getUTCDay()+6)%7;
+  let cells = "", inMonth = 0, taken = 0;
+  for(let i=1;i<=days;i++){
+    const d = `${month}-${String(i).padStart(2,"0")}`, q = meta(d), at = done(d), s = !at && draftOf(d);
+    if(q) inMonth++; if(at) taken++;
+    const link = at && done(shift(d,1)) && (lead+i)%7 && i<days;
+    const label = `${dayName(d)}: ${!q ? (d>t?"not out yet":"no quiz") : at ? `done, ${at.score} of ${at.total}` : s ? `started, ${Object.keys(s.answers).length} of 30 answered` : "not taken"}`;
+    cells += `<button class="day num ${q?"":"none"} ${d===t&&!at?"today-cell":""} ${d===open?"sel":""} ${link?"chain":""}" ${i===1?`style="grid-column:${lead+1}"`:""} data-d="${d}" ${q?"":"disabled"} aria-label="${label}" title="${label}">
+      <span class="disc">${q?ringFor(d):""}<span style="position:relative">${i}</span></span>
+      <span class="cap">${at?TICK()+at.score:s?Object.keys(s.answers).length+"/30":""}</span></button>`;
+  }
+  const st = streaks();
+  $("home").innerHTML = `
+    <div class="bar"><h1>Daily PM</h1><a href="./">All quizzes</a></div>
+    <button class="today" data-d="${latest.date}">
+      <span class="face num">${ringFor(latest.date,54,4)}<span style="position:relative">${+latest.date.slice(8)}</span></span>
+      <span class="body"><b>${latest.date===t?"Today's quiz":"Latest quiz, "+say(latest.date,{day:"numeric",month:"short"})}</b><span class="theme">${esc(latest.theme)}</span></span>
+      ${a?`<span class="num" style="display:flex;gap:4px;align-items:center;font-weight:600">${TICK()}${a.score}/${a.total}</span>`:`<span class="badge num" aria-label="${dr?N-Object.keys(dr.answers).length:N} questions left">${dr?N-Object.keys(dr.answers).length:N}</span>`}
+    </button>
+    <div class="month">
+      <div class="mhead"><div><h2>${say(month+"-01",{month:"long",year:"numeric"})}</h2><span class="num">${taken} of ${inMonth} done</span></div>
+        <div class="arrows"><button id="pm" aria-label="Previous month" ${month<=first?"disabled":""}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="nm" aria-label="Next month" ${month>=last?"disabled":""}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+      <div class="grid">${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(x=>`<div class="wd">${x}</div>`).join("")}${cells}</div>
+      <div class="key"><span>${ring(22,"var(--green)",44,6).replace("<svg",'<svg class="r"')}Correct answers</span><span>${ring(12,"var(--part)",44,6).replace("<svg",'<svg class="r"')}Started</span><span>${TICK()}Done</span></div>
+    </div>
+    ${voice(st)}`;
+  $("home").scrollTop = y;
+  $("home").querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{ if(location.hash==="#"+b.dataset.d) route(); else location.hash = b.dataset.d; });
+  const step = n => { const x = new Date(Date.UTC(Y,M-1+n,1)); month = x.toISOString().slice(0,7); renderHome(); $(n<0?"pm":"nm").focus(); };
+  $("pm").onclick = ()=>step(-1); $("nm").onclick = ()=>step(1);
+  $("play").onclick = play;
+  if(justDone && !calm) fill(justDone);
+}
+function fill(d){
+  const c = $("home").querySelector(`.day[data-d="${d}"] .lit`); if(!c) return;
+  const n = Math.round(done(d).score/done(d).total*N); let i = 0;
+  const go = () => { i++; c.setAttribute("stroke-dasharray", ".7 .3 ".repeat(i)+"0 "+(N-i+.01)); if(i<n) setTimeout(go,28); }; go();
+}
+
+/* ---------- the streak as a voice note: one bar per day, silence for missed days ---------- */
+let wave = [], playing = null;
+function voice(st){
+  const t = todayIST(), first = quizzes.at(-1).date; wave = [];
+  let d = shift(t,-83); if(d<first) d = first;
+  for(; d<=t; d=shift(d,1)) wave.push({d,a:done(d)});
+  const W = 260, s = W/wave.length;
+  const bars = wave.map((x,i)=>{ const h = x.a ? 8+36*Math.max(0,x.a.score/x.a.total-.3)/.7 : 2.4; return `<rect x="${(i*s+s*.18).toFixed(2)}" y="${(23-h/2).toFixed(2)}" width="${(s*.64).toFixed(2)}" height="${h.toFixed(2)}" rx="${Math.min(s*.32,1.6).toFixed(2)}" fill="${x.a?"var(--green)":"var(--part)"}"/>`; }).join("");
+  const line = st.now ? `${st.now}-day streak` : "No streak running";
+  const tip = st.now ? (done(t) ? "Safe until tomorrow." : "Take today's quiz to keep it.") : (done(t)||!meta(t) ? "" : "Take today's quiz to start one.");
+  return `<div class="voicewrap"><div class="voice">
+    <div class="vtop"><strong class="num">${line}</strong><span class="muted">${tip}</span></div>
+    <div class="vrow"><button class="play" id="play" aria-label="Play your streak">${ICON.play}</button>
+      <svg class="wave" viewBox="0 0 ${W} 46" preserveAspectRatio="none" role="img" aria-label="One bar per day, taller for a higher score. ${wave.filter(x=>x.a).length} of the last ${wave.length} days done.">${bars}<circle id="head" cx="0" cy="23" r="0" fill="var(--blue)"/></svg></div>
+    <div class="vfoot muted num"><span id="vlabel">${doneCount()} of ${quizzes.length} quizzes done, best streak ${st.best}</span>${TICK(done(t)?"":"grey")}</div>
+  </div></div>`;
+}
+const ICON = { play:'<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.500v15a.8.8 0 0 0 1.200.7l12-7.500a.8.8 0 0 0 0-1.400l-12-7.500A.8.8 0 0 0 7 4.500z"/></svg>', stop:'<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.200"/><rect x="14" y="5" width="4" height="14" rx="1.200"/></svg>' };
+function play(){
+  if(playing){ playing.stop(); return; }
+  let ctx = null; try{ ctx = new (window.AudioContext||window.webkitAudioContext)(); ctx.resume(); }catch{}
+  const label = $("vlabel"), was = label.textContent, rects = [...document.querySelectorAll(".wave rect")], scale = [0,2,4,7,9,12,14,16,19,21,24];
+  let i = 0, timer; $("play").innerHTML = ICON.stop; $("play").setAttribute("aria-label","Stop");
+  const stop = () => { clearTimeout(timer); playing = null; if(ctx) setTimeout(()=>ctx.close(),400); rects.forEach(r=>r.removeAttribute("opacity")); label.textContent = was; const p = $("play"); if(p){ p.innerHTML = ICON.play; p.setAttribute("aria-label","Play your streak"); } };
+  playing = {stop}; rects.forEach(r=>r.setAttribute("opacity",".3"));
+  const step = () => {
+    if(i>=wave.length){ timer = setTimeout(stop,700); return; }
+    const {d,a} = wave[i]; rects[i].setAttribute("opacity","1"); i++;
+    if(a){
+      label.textContent = `${say(d,{day:"numeric",month:"short"})}: ${a.score} of ${a.total}`;
+      if(ctx){ const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime; o.type = "triangle"; o.frequency.value = 262*2**(scale[Math.round(a.score/a.total*10)]/12); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.2,t+.015); g.gain.exponentialRampToValueAtTime(.0001,t+.32); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t+.34); }
+    }
+    timer = setTimeout(step, a?230:28);
+  }; step();
+}
+
+/* ---------- chat ---------- */
+const BACK = `<button id="back" aria-label="Back to calendar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>`;
+const star = id => `<button class="star ${marks.has(id)?"on":""}" data-star="${id}" aria-pressed="${marks.has(id)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="${marks.has(id)?"currentColor":"none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.800 5.900 6.400.8-4.700 4.400 1.200 6.400L12 17.400l-5.700 3.100 1.200-6.400L2.800 9.700l6.400-.8z"/></svg>${marks.has(id)?"Saved":"Save"}</button>`;
+function frame(inner, foot=""){
+  const m = meta(open);
+  $("chat").innerHTML = `<div class="chead">${BACK}<div class="t"><b>${dayName(open)}</b><span>${esc(m?.theme||"")}</span></div></div><div class="thread" id="thread"><div class="col">${inner}</div></div>${foot}`;
+  $("back").onclick = ()=>{ location.hash = ""; };
+  $("chat").querySelectorAll("[data-star]").forEach(b=>b.onclick=()=>toggleStar(b.dataset.star));
+}
+function blank(){
+  const q = quizzes[0]; if(!q){ $("chat").innerHTML = ""; return; }
+  $("chat").innerHTML = `<div class="blank"><h2>Pick a date to start</h2><p class="muted">Every ringed date has 30 questions waiting. Your answers save as you go.</p><button class="btn" id="go">Open ${q.date===todayIST()?"today's":"the latest"} quiz</button></div>`;
+  $("go").onclick = ()=>{ location.hash = q.date; };
+}
+function drawQuiz(fresh){
+  const qs = quiz.questions, n = Object.keys(state.answers).length;
+  const cur = reopened ?? qs.findIndex(q=>state.answers[q.id]===undefined);
+  state.i = cur<0 ? qs.length-1 : cur;
+  let h = `<p class="note">30 questions. Answers and explanations arrive after you submit.</p>`;
+  qs.forEach((q,i)=>{
+    const pick = state.answers[q.id];
+    if(i===cur) h += `<div class="msg q live ${fresh?"pop":""}" id="live"><div class="meta"><span class="num">${i+1} of ${qs.length}, ${esc(q.topic)}</span>${star(q.id)}</div><p class="text">${esc(q.question)}</p><div class="opts">${q.options.map((o,k)=>`<button data-k="${k}" class="${pick===k?"was":""}"><b>${L[k]}</b><span>${esc(o)}</span></button>`).join("")}</div></div>`;
+    else if(pick!==undefined) h += `<div class="msg q"><div class="meta"><span class="num">${i+1} of ${qs.length}, ${esc(q.topic)}</span></div><p class="text">${esc(q.question)}</p></div><div class="msg me">${esc(q.options[pick])}<div class="meta"><button class="chg" data-chg="${i}">Change</button>${TICK("grey")}</div></div>`;
+  });
+  if(cur<0) h += `<p class="note">All 30 answered. Submit to see your score.</p>`;
+  frame(h, `<div class="foot"><div class="in"><div class="segs" role="img" aria-label="${n} of ${qs.length} answered">${qs.map(q=>`<i class="${state.answers[q.id]!==undefined?"on":""}"></i>`).join("")}</div>
+    <button class="btn num" id="submit" ${n?"":"disabled"}>${n===qs.length?"Submit answers":armed?`Submit with ${qs.length-n} blank?`:`Submit ${n} of ${qs.length}`}</button></div></div>`);
+  $("chat").querySelectorAll(".opts button").forEach(b=>b.onclick=()=>choose(+b.dataset.k));
+  $("chat").querySelectorAll("[data-chg]").forEach(b=>b.onclick=()=>{ reopened = +b.dataset.chg; drawQuiz(); });
+  $("submit").onclick = ()=>{ if(n<qs.length && !armed){ armed = true; const b=$("submit"); b.textContent = `Submit with ${qs.length-n} blank?`; return; } submit(); };
+  const th = $("thread"), live = $("live");
+  th.scrollTop = live ? live.offsetTop-th.offsetTop-14 : th.scrollHeight;
+}
+function choose(k){
+  const qs = quiz.questions, i = reopened ?? qs.findIndex(q=>state.answers[q.id]===undefined); if(i<0) return;
+  state.answers[qs[i].id] = k; reopened = null; armed = false;
+  drawQuiz(true); store.set("dpm:draft:"+quiz.date,state); renderHome();
+}
+async function submit(){
+  const b = $("submit"); b.disabled = true; b.textContent = "Saving";
+  const topic_scores = {}; let score = 0;
+  quiz.questions.forEach(q=>{ const ok = state.answers[q.id]===q.answer, t = topic_scores[q.topic] ||= {correct:0,total:0}; t.total++; if(ok){ score++; t.correct++; } });
+  const p = {quiz_date:quiz.date,score,total:quiz.questions.length,answers:state.answers,topic_scores,duration_seconds:Math.min(86399,Math.round((Date.now()-(state.started||Date.now()))/1000))};
+  const ok = await saveScore(p); store.del("dpm:draft:"+quiz.date);
+  if(ok){ await loadScores(); if(!done(p.quiz_date)) attempts.push(p); }
+  month = p.quiz_date.slice(0,7); renderHome(p.quiz_date);
+  if(open===p.quiz_date){ fresh = p.quiz_date; filter = "wrong"; drawResult(); }
+}
+let fresh = null;
+function drawResult(keep){
+  const a = done(open), qs = quiz.questions, ans = a.answers||{}, flags = qs.map(q=>ans[q.id]===q.answer), wrong = flags.filter(x=>!x).length, st = streaks();
+  if(!wrong) filter = "all";
+  const topics = Object.entries(a.topic_scores||{}).filter(([,v])=>v.correct<v.total).sort((x,y)=>x[1].correct/x[1].total-y[1].correct/y[1].total || y[1].total-x[1].total);
+  const pct = a.score/a.total, head = pct===1?"Every single one.":pct>=.8?"Strong round.":pct>=.6?"Solid, with gaps to close.":"Good reps. Read the misses.";
+  const text = `Daily PM, ${say(open,{day:"numeric",month:"short"})}: ${a.score}/${a.total}${st.now?`\n${st.now}-day streak`:""}\n\n${[0,1,2].map(r=>flags.slice(r*10,r*10+10).map(x=>x?"🟩":"🟥").join("")).join("\n")}`;
+  let h = `<div class="msg result" id="result"><div class="rtop"><div class="bigring">${answerRing(flags)}<div class="num"><b>${a.score}</b><span class="muted">of ${a.total}</span></div></div>
+      <div><h2>${head}</h2><p class="muted">${topics.length?`Work on ${esc(topics[0][0])} next: ${topics[0][1].correct} of ${topics[0][1].total} right.`:"Nothing to revise from this one."}</p></div></div>
+      <div class="acts"><button class="btn" id="tocal">See it on the calendar</button><a class="btn quiet" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text)}">Share on WhatsApp</a></div></div>
+    ${pending[open]?`<p class="note">Saved on this device only. It will retry the next time you open this page.</p>`:""}
+    <div class="chips"><button data-f="wrong" aria-pressed="${filter==="wrong"}" ${wrong?"":"disabled"}>Missed ${wrong}</button><button data-f="all" aria-pressed="${filter==="all"}">All ${qs.length}</button></div>`;
+  qs.forEach((q,i)=>{
+    const ok = flags[i], pick = ans[q.id], blankAns = pick===undefined||pick===null; if(filter==="wrong" && ok) return;
+    h += `<div class="msg q"><div class="meta"><span class="num">${i+1} of ${qs.length}, ${esc(q.topic)}</span>${star(q.id)}</div><p class="text">${esc(q.question)}</p></div>
+      <div class="msg me ${ok?"":"bad"}">${blankAns?"<i>Left blank</i>":esc(q.options[pick])}<div class="meta">${ok?`<b>Right</b>${TICK()}`:`<b>${blankAns?"Skipped":"Not right"}</b>`}</div></div>
+      <div class="msg q why" style="margin-bottom:18px">${ok?"":`<p><b>${esc(q.options[q.answer])}</b></p>`}<p>${esc(q.explanation)}</p>${!ok&&!blankAns?`<p class="muted">Your pick: ${esc(q.rationales?.[pick]||"").replace(/^Wrong: /,"")}</p>`:""}${q.interview_tip?`<p><b>In interviews:</b> ${esc(q.interview_tip)}</p>`:""}</div>`;
+  });
+  const y = keep ? $("thread").scrollTop : 0;
+  frame(h); $("thread").scrollTop = y;
+  $("tocal").onclick = ()=>{ const d = open; month = d.slice(0,7); if(innerWidth<900) location.hash = ""; else renderHome(d); };
+  $("chat").querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{ filter = b.dataset.f; drawResult(true); });
+}
+async function toggleStar(id){
+  const on = !marks.has(id), paint = () => document.querySelectorAll(`[data-star="${id}"]`).forEach(b=>{ b.outerHTML = star(id); document.querySelectorAll(`[data-star="${id}"]`).forEach(x=>x.onclick=()=>toggleStar(id)); });
+  on ? marks.add(id) : marks.delete(id); paint();
+  try{ const r = await api({action:"bookmark",question_id:id,on}); if(!r.ok) throw 0; }catch{ on ? marks.delete(id) : marks.add(id); paint(); }
+}
+async function openDay(d){
+  open = d; quiz = null; state = null; reopened = null; armed = false; filter = "wrong"; month = d.slice(0,7);
+  $("app").dataset.view = "chat"; renderHome(); frame(`<p class="note">Loading questions</p>`);
+  let q; try{ const r = await fetch(`quizzes/${d}.json`); if(!r.ok) throw 0; q = await r.json(); }
+  catch{ if(open===d) frame(`<p class="note">Can't load this quiz. Check your connection, then open the date again.</p>`); return; }
+  if(open!==d) return; quiz = q;
+  if(done(d)) return drawResult();
+  state = store.get("dpm:draft:"+d) || {answers:{},i:0,started:Date.now()}; drawQuiz();
+}
+function route(){
+  const d = location.hash.slice(1);
+  if(meta(d)) return openDay(d);
+  open = null; quiz = null; $("app").dataset.view = "home"; const f = fresh; fresh = null; renderHome(f); blank();
+}
+document.addEventListener("keydown", e=>{ if(!quiz || !state || done(open) || e.metaKey || e.ctrlKey || !$("live")) return; const k = ["1","2","3","4"].indexOf(e.key); if(k>=0) choose(k); });
+
+let synced = Date.now();
+document.addEventListener("visibilitychange", async ()=>{ if(document.visibilityState!=="visible" || Date.now()-synced<60e3) return; synced = Date.now(); await loadIndex(); await loadScores(); renderHome(); });
+if("serviceWorker" in navigator && location.hostname.endsWith("github.io")) navigator.serviceWorker.register("sw.js").catch(()=>{});
+(async()=>{
+  const t = store.get("dpm:theme"); if(t) document.documentElement.dataset.theme = t;
+  await Promise.all([loadIndex(),loadScores()]);
+  for(const p of Object.values(pending)) if(attempts.some(a=>a.quiz_date===p.quiz_date)) delete pending[p.quiz_date]; else if(await saveScore(p)) attempts.push(p);
+  store.set("dpm:pending",pending);
+  addEventListener("hashchange",route); route();
+})();
+</script>
+</body>
+</html>
