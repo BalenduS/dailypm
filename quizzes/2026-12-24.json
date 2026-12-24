@@ -1,0 +1,667 @@
+{
+ "date": "2026-12-24",
+ "theme": "Christmas Eve: when plans go sideways",
+ "questions": [
+  {
+   "id": "2026-12-24-01",
+   "topic": "Product Sense",
+   "concept": "Proactive walk notice for overbooked hotel guests before they arrive",
+   "difficulty": "hard",
+   "question": "You are the PM for a hotel chain's guest app. On peak nights like Christmas Eve, some hotels oversell and must 'walk' a few guests to a nearby property. Today, guests find out at the front desk after a long journey, and these stays produce the chain's worst reviews. Which product change best addresses the core pain?",
+   "options": [
+    "Stop overselling entirely on holiday nights so no guest is ever walked, accepting the lost revenue from no-shows",
+    "Train front-desk staff with a new apology script and give them authority to offer a free breakfast to walked guests",
+    "Add a 'Report a problem' button at check-in so walked guests can log a complaint and receive a voucher within 48 hours",
+    "Predict likely walks by early afternoon, then message affected guests with a prepaid, comparable room nearby, transport and a goodwill credit before they set out"
+   ],
+   "rationales": [
+    "Wrong: a blanket ban gives up real no-show revenue to remove a small, manageable risk. It is a business decision, not a product fix for the guests who are affected.",
+    "Wrong: a better apology helps a little, but the guest still learns at the desk with no plan, which is the core pain.",
+    "Wrong: it acts after the bad moment has already happened and puts the effort of complaining on the guest.",
+    "Correct: it fixes the timing and the uncertainty, the two things that make a walk painful, and keeps the guest in control before they travel."
+   ],
+   "answer": 3,
+   "explanation": "The pain is not only losing the room but discovering it late, tired and with no plan. Hotels can usually see a likely walk hours ahead, so the app can turn a surprise into a managed change: tell guests early, have the alternative already booked and paid, and handle transport. Getting the timing and certainty right does more than any amount of compensation after the fact.",
+   "interview_tip": "In product-sense rounds, name the moment that hurts most (here, late discovery) before you suggest a fix. Interviewers look for you to change when and how the user learns, not just add compensation."
+  },
+  {
+   "id": "2026-12-24-02",
+   "topic": "Product Sense",
+   "concept": "Hiding purchased status from the couple while showing it to guests in a gift registry",
+   "difficulty": "medium",
+   "question": "A wedding gift-registry product hears two complaints: guests sometimes buy duplicate gifts, and couples say seeing items get 'claimed' spoils the surprise. Which design handles both?",
+   "options": [
+    "Show every purchase to everyone in real time, since transparency is the simplest way to stop duplicate gifts",
+    "Show 'already purchased' to other guests so they skip it, but hide who bought what from the couple until after the wedding unless they opt in",
+    "Let each guest reserve items privately without telling anyone, then reconcile duplicates by refunding the later buyer",
+    "Hide purchase status from everyone, and let the couple return duplicates for store credit after the wedding"
+   ],
+   "rationales": [
+    "Wrong: it solves duplicates but ignores the couple's stated wish for surprise.",
+    "Correct: it gives each group the information that serves them and keeps a choice for couples who prefer to see updates.",
+    "Wrong: private reservations prevent nothing up front, and refunding the later buyer creates awkward experiences for guests.",
+    "Wrong: hiding status from guests brings back the duplicate problem and adds returns hassle."
+   ],
+   "answer": 1,
+   "explanation": "The two groups need different information. Guests need to know an item is taken so they don't duplicate it. The couple wants to be surprised. Visibility that depends on who is looking solves both, with an opt-in for couples who want live updates.",
+   "interview_tip": "When two user groups want opposite things, ask whether the information can depend on who is looking. That is a strong signal that you think in roles and permissions instead of a single global setting."
+  },
+  {
+   "id": "2026-12-24-03",
+   "topic": "Product Sense",
+   "concept": "Proxy phone numbers that expire after the trip for rider-driver calls",
+   "difficulty": "medium",
+   "question": "Riders on a ride-hailing app complain that drivers kept calling or messaging them days after a trip. Riders and drivers still need to call each other at pickup. What is the best design?",
+   "options": [
+    "Route calls through temporary masked numbers that work only between that rider and driver, and stop working shortly after the trip ends",
+    "Let riders block a driver after the trip, and suspend drivers who receive several blocks",
+    "Show the rider's real number only after the driver has arrived at the pickup point",
+    "Remove in-app calling entirely and allow only pre-written chat messages during pickup"
+   ],
+   "rationales": [
+    "Correct: it keeps contact for the moment it is needed and removes it once the trip is over, so there is no number to misuse later.",
+    "Wrong: this only responds after harassment has happened, and it puts the work on the victim.",
+    "Wrong: the real number still gets exposed, so the after-trip contact problem stays.",
+    "Wrong: canned chat can't handle messy pickups like wrong gates or noisy streets, so failed pickups would rise."
+   ],
+   "answer": 0,
+   "explanation": "Riders and drivers still need to coordinate at pickup, but neither side should get a permanent way to reach the other. Masked numbers that expire after the trip keep the useful contact and end the risky contact. Blocking and suspensions only help after harm has happened, and removing calls makes pickups much harder.",
+   "interview_tip": "Interviewers like solutions that limit access to when it is needed. Saying 'keep the contact but let it expire' shows you can balance safety against usefulness."
+  },
+  {
+   "id": "2026-12-24-04",
+   "topic": "Product Sense",
+   "concept": "Keep-or-refund choice with a deadline when a ticketed event is rescheduled",
+   "difficulty": "hard",
+   "question": "A ticketing app's headline concert moves from 24 Dec to 14 Feb. Some fans can still go and others can't. Support is flooded, and sellers worry about refunds. What should the app do for ticket holders?",
+   "options": [
+    "Keep tickets valid for the new date automatically, and offer a one-tap full refund until a clear deadline, with reminders before it closes",
+    "Keep all tickets valid for the new date and offer refunds only to people who contact support with proof they can't attend",
+    "Refund everyone automatically and invite them to buy again for the new date, so no one is stuck with a ticket they can't use",
+    "Ask every ticket holder to confirm by email within 48 hours whether they want to keep the ticket, and refund anyone who doesn't reply"
+   ],
+   "rationales": [
+    "Correct: it serves both groups with little effort, protects seats for fans who still want to go, and gives sellers a clear point when refunds stop.",
+    "Wrong: asking for proof adds friction and feels hostile. It also drives the support load the app is trying to reduce.",
+    "Wrong: auto-refunding makes the fans who still want to go buy again and risk losing good seats. It also turns a scheduling change into a sales drop.",
+    "Wrong: a short window with refund as the default punishes people who miss the email, and it creates a lot of churn."
+   ],
+   "answer": 0,
+   "explanation": "Most fans who can still go want to keep their seats without doing anything. The rest need an easy way out. Making 'keep' the default and putting a refund one tap away until a deadline meets both needs. The deadline gives the organiser certainty about seats and refunds, and the reminders keep it fair.",
+   "interview_tip": "Good product-sense answers pick a default that suits the majority and make the exit easy for everyone else. Mentioning the deadline shows you also thought about the business side."
+  },
+  {
+   "id": "2026-12-24-05",
+   "topic": "Metrics",
+   "concept": "Riders ignoring calls from unrecognised proxy numbers behind rising no-show cancellations",
+   "difficulty": "hard",
+   "question": "Two weeks after a ride-hailing app started routing rider-driver calls through masked numbers, driver-cancelled trips for 'rider not reachable' rose 18%. Trip volume, ETAs and the app version mix are unchanged. What is the most likely root cause to check first?",
+   "options": [
+    "Masked numbers increased phone bills for drivers, so they stopped calling riders and cancelled instead",
+    "Drivers are cancelling more to game incentives, because the masked numbers make it harder to prove they tried to call",
+    "The cancellation reason was relabelled in the new release, so the same cancellations now land in a different bucket",
+    "Riders don't recognise the new masked number and reject or ignore the call, so drivers can't coordinate pickup"
+   ],
+   "rationales": [
+    "Wrong: masked calls are normally free to drivers, and nothing suggests driver costs changed.",
+    "Wrong: gaming is possible, but nothing points to it. Start with the behaviour change the launch directly caused.",
+    "Wrong: relabelling is a fair thing to rule out, but the version mix is unchanged and the rise lines up with the launch, not a release.",
+    "Correct: it matches the timing and the specific symptom, and you can check it quickly by comparing answer rates."
+   ],
+   "answer": 3,
+   "explanation": "The timing points to the masked-number launch, and the specific symptom is 'not reachable'. Many people ignore calls from unknown numbers, and a masked number looks unknown. Check the call answer rate before and after the launch, and add a caller label or an in-app call so riders know it is their driver.",
+   "interview_tip": "In root-cause questions, tie the metric to what changed and how users behave. Then name the one comparison that would confirm it, such as answer rate before and after."
+  },
+  {
+   "id": "2026-12-24-06",
+   "topic": "Metrics",
+   "concept": "Repeat-stay rate of walked guests as the service-recovery success metric",
+   "difficulty": "medium",
+   "question": "A hotel chain launched a proactive rebooking flow for guests it has to walk (relocate) on oversold nights. Which primary metric best shows whether the flow works?",
+   "options": [
+    "The number of walked guests who opened the rebooking message on the day of their stay",
+    "The share of walked guests who book with the chain again within 12 months, compared with walked guests before the flow launched",
+    "The average review score across all guests on nights when the hotel was oversold",
+    "The total cost of compensation paid to walked guests per month"
+   ],
+   "rationales": [
+    "Wrong: opening a message is an engagement step. It doesn't show the guest was happy or came back.",
+    "Correct: it measures the outcome (keeping the guest) for the people the flow targets, with a comparison group.",
+    "Wrong: averaging over all guests buries the small group of walked guests in a lot of noise.",
+    "Wrong: cost matters as a guardrail, but cutting it could mean the recovery got worse."
+   ],
+   "answer": 1,
+   "explanation": "The point of service recovery is to keep the customer despite the failure. Whether walked guests come back is the outcome that matters, and comparing them with walked guests from before the launch isolates the flow's effect. Opens show reach, not success. Compensation cost is a guardrail, not the goal.",
+   "interview_tip": "Interviewers want to see that you measure the outcome for the users the feature is built for, against a baseline. Say what each other metric is: a reach metric or a guardrail."
+  },
+  {
+   "id": "2026-12-24-07",
+   "topic": "Metrics",
+   "concept": "Share of registry value fulfilled as the gift-registry success metric",
+   "difficulty": "easy",
+   "question": "For a gift-registry product, which metric best reflects whether couples are getting value?",
+   "options": [
+    "The share of a registry's listed value that guests actually buy before the event",
+    "The number of new registries created each month",
+    "The number of times guests view a registry page",
+    "The average number of items couples add to a registry"
+   ],
+   "rationales": [
+    "Correct: it measures whether the registry did its job for the couple.",
+    "Wrong: new registries measure acquisition, not whether existing users got value.",
+    "Wrong: views show interest but not purchases.",
+    "Wrong: adding more items can lower fulfilment and doesn't mean the couple got gifts."
+   ],
+   "answer": 0,
+   "explanation": "Couples create a registry so they get the gifts they want. The share of listed value bought before the event measures that outcome directly. Registries created and items added are inputs, and page views measure traffic, not results.",
+   "interview_tip": "When choosing a success metric, start from the job the user hired the product for. Interviewers reward metrics that measure the outcome over ones that just count activity."
+  },
+  {
+   "id": "2026-12-24-08",
+   "topic": "Metrics",
+   "concept": "'Other' as the top cancellation reason signalling a broken reason taxonomy",
+   "difficulty": "easy",
+   "question": "On a booking app's cancellation survey, 'Other' is the most-picked reason at 41% of responses. What does this most likely tell you?",
+   "options": [
+    "The listed reasons don't match why people actually cancel, so the choices need rework using their free-text answers",
+    "The survey is working well because users feel free to pick an honest answer",
+    "Most users cancel for random personal reasons that the product cannot influence",
+    "Users are rushing through the survey, so the cancellation data should be ignored"
+   ],
+   "rationales": [
+    "Correct: a big 'Other' bucket is a sign the choices are wrong, and the free text is the fix.",
+    "Wrong: a dominant 'Other' means you learn very little, which is the opposite of the survey working.",
+    "Wrong: it assumes the reasons can't be acted on before anyone has read them.",
+    "Wrong: some people rush, but that doesn't explain one option dominating. The free text is still useful."
+   ],
+   "answer": 0,
+   "explanation": "When 'Other' is the biggest bucket, the categories are missing real reasons. Group the free-text answers to find the main missing reasons and add them as options. Only then can you rank the causes you can act on.",
+   "interview_tip": "Showing you check whether the data itself is set up well, before analysing it, is a quiet sign of strong analytical judgement."
+  },
+  {
+   "id": "2026-12-24-09",
+   "topic": "Experimentation",
+   "concept": "Sample size ballooning when the outcome is a rare event like hotel walks",
+   "difficulty": "medium",
+   "question": "You want to A/B test a new overbooking policy to see whether it lowers the rate of walked guests, which is about 0.2% of stays. What is the main problem you will face?",
+   "options": [
+    "A rare outcome means you can't use randomisation, so you must compare against last year",
+    "Because the event is rare, you need a very large number of stays per arm to detect a realistic reduction, so the test may take months",
+    "Rare events violate the assumptions of A/B testing, so the result will always be biased",
+    "Rare events make the difference between arms statistically significant faster, so you could stop the test early"
+   ],
+   "rationales": [
+    "Wrong: randomisation still works. The issue is power, not whether randomisation is possible.",
+    "Correct: low baseline rates need much larger samples, so plan duration and design around that.",
+    "Wrong: the test isn't biased. It just needs far more data to be conclusive.",
+    "Wrong: rare events make results noisier, not faster to reach significance."
+   ],
+   "answer": 1,
+   "explanation": "Required sample size grows as the baseline rate shrinks. Detecting a 25% relative drop from 0.2% means distinguishing 0.20% from 0.15%, which by the 16·p(1−p)/δ² rule needs roughly 130,000 stays per arm. Options include a longer test, randomising by hotel-night where walks cluster, or a more frequent leading outcome such as oversold-room nights.",
+   "interview_tip": "Mentioning the base rate when planning a test, and offering a more frequent leading outcome, shows interviewers you design experiments that can actually reach a conclusion."
+  },
+  {
+   "id": "2026-12-24-10",
+   "topic": "Experimentation",
+   "concept": "Randomising on the gift buyer when the treatment is experienced by the recipient",
+   "difficulty": "hard",
+   "question": "A smart-speaker company tests a new first-time setup flow for gifted devices. The flow is assigned at purchase by hashing the buyer's account, but the recipient sets the device up on their own account. Analysts compare day-7 activity of recipient accounts. What is the biggest risk to this analysis?",
+   "options": [
+    "Recipients will notice the flow differs from a friend's device, causing a novelty effect that inflates the result",
+    "Buyers are not the users, so the flow has no measurable effect on behaviour and the test should not be run",
+    "Day-7 activity is too long a window, so most recipients will drop out before measurement",
+    "One buyer can gift several devices and one recipient can receive from several buyers, so assignment and outcomes don't map cleanly and results can be biased"
+   ],
+   "rationales": [
+    "Wrong: novelty can exist, but comparing with friends' devices is a small concern next to the unit mismatch.",
+    "Wrong: the flow clearly affects recipients. The problem is how it was assigned, not whether it matters.",
+    "Wrong: day 7 is a reasonable window for setup flows, and dropout is part of what you're measuring.",
+    "Correct: the mismatch between who is randomised and whose behaviour is measured breaks clean attribution."
+   ],
+   "answer": 3,
+   "explanation": "The randomisation unit (buyer) and the outcome unit (recipient) are different. A buyer can gift devices to several people, and a recipient can get devices from buyers in both arms, so the mapping breaks. The fix is to assign at the device level, for example by serial number at first setup, so each recipient's experience is tied to one assignment.",
+   "interview_tip": "Saying 'my randomisation unit should match who experiences the treatment' is a strong sign of experimentation maturity, especially in gifting, B2B or household products."
+  },
+  {
+   "id": "2026-12-24-11",
+   "topic": "Estimation",
+   "concept": "Annual paid concert tickets sold in India",
+   "difficulty": "medium",
+   "question": "A ticketing startup wants to size the live-music market before building concert features. Estimate the number of paid concert tickets bought across India in a typical year.",
+   "options": [
+    "About 30 million",
+    "About 3 million",
+    "About 300 million",
+    "About 3 lakh"
+   ],
+   "rationales": [
+    "Correct: reasonable urban attendance assumptions lead to tens of millions.",
+    "Wrong: 3M would mean only about 0.4% of urban Indians attend any paid concert in a year, which is too low given how much the live-events scene has grown.",
+    "Wrong: 300M would mean most urban adults attend several paid concerts a year, which is far too high.",
+    "Wrong: 3 lakh is roughly what a handful of stadium shows sell, not a whole country."
+   ],
+   "answer": 0,
+   "explanation": "Start with about 500M urban Indians. Assume about 4% go to at least one paid concert a year, about 20M people, including college fests, comedy-music nights and big-ticket shows. If those people attend about 1.5 concerts each, that is about 30M tickets. Check the answer by splitting it into a few big tours plus many smaller city gigs.",
+   "interview_tip": "Split the population into the people who could plausibly attend, then multiply by how often they go. Say your assumptions aloud and sanity-check the result against what you know."
+  },
+  {
+   "id": "2026-12-24-12",
+   "topic": "Estimation",
+   "concept": "Peak concurrent masked calls to size a ride-hailing telephony trunk",
+   "difficulty": "medium",
+   "question": "A ride-hailing app handles 3 million trips a day in India. About 40% of trips have calls between the rider and driver, averaging 1.5 calls each, about 1 minute per call. Around 20% of daily calls happen in the busiest hour. Roughly how many masked calls are live at the same time at peak?",
+   "options": [
+    "About 600",
+    "About 6,000",
+    "About 3,60,000",
+    "About 60,000"
+   ],
+   "rationales": [
+    "Wrong: this is 10x too low, which usually comes from a decimal slip when converting the peak hour into per-minute calls.",
+    "Correct: 1.8M calls a day, 360k in the peak hour, divided by 60 minutes is about 6,000 at once.",
+    "Wrong: this is the number of calls in the peak hour, not the number live at the same moment.",
+    "Wrong: this would need calls averaging about 10 minutes or a much busier peak."
+   ],
+   "answer": 1,
+   "explanation": "Daily calls = 3M x 0.4 x 1.5 = 1.8M. Peak hour = 20% x 1.8M = 360k calls. Spread over 60 minutes, that is 6,000 calls starting each minute. Each call lasts about a minute, so about 6,000 calls are live at once. Add headroom for spikes when you size capacity.",
+   "interview_tip": "Interviewers look for whether you tell total volume apart from how many happen at once. Capacity questions are about the peak, so turn hourly totals into a concurrent number."
+  },
+  {
+   "id": "2026-12-24-13",
+   "topic": "Strategy",
+   "concept": "Selling loyalty points to co-brand card partners as a high-margin revenue line",
+   "difficulty": "easy",
+   "question": "Why do many airlines value their co-brand credit card partnership so highly?",
+   "options": [
+    "Co-brand cards let airlines avoid paying fees to payment networks on ticket sales",
+    "Banks share the risk of flight cancellations under co-brand agreements",
+    "Card partnerships are mainly a way to collect passport data for faster check-in",
+    "Banks buy loyalty points in bulk to reward cardholders, which brings airlines large, high-margin revenue often worth more than many routes"
+   ],
+   "rationales": [
+    "Wrong: co-brand cards don't remove payment network fees on ticket sales.",
+    "Wrong: banks don't share operational risk like cancellations.",
+    "Wrong: passport data is not the commercial reason for these partnerships.",
+    "Correct: selling points to card partners is the main business reason loyalty programmes are so valuable."
+   ],
+   "answer": 3,
+   "explanation": "Airlines sell points to banks, which hand them out as card rewards. Selling points costs the airline little up front, since many seats would fly empty anyway and some points are never redeemed. That makes it reliable, high-margin cash, and loyalty programmes have been valued at billions as a result.",
+   "interview_tip": "In strategy rounds, show you know where the money really comes from. A loyalty programme can be a business in its own right, not just a cost of keeping customers."
+  },
+  {
+   "id": "2026-12-24-14",
+   "topic": "Strategy",
+   "concept": "Member-only rates to shift hotel bookings direct without breaking OTA rate-parity clauses",
+   "difficulty": "medium",
+   "question": "A hotel chain pays online travel agencies (OTAs) 15-20% commission and wants more direct bookings. Its OTA contracts require the same public price everywhere. Which approach best grows direct share?",
+   "options": [
+    "Raise prices on OTAs above the direct price, since guests will compare and switch",
+    "Remove all inventory from OTAs over the holiday season to force guests to book direct",
+    "Offer lower rates and perks only to signed-in loyalty members on its own site and app, since member prices are not public",
+    "Quietly list lower public prices on its own site and accept the risk of contract penalties"
+   ],
+   "rationales": [
+    "Wrong: this also breaks parity, and OTAs can respond by lowering the hotel's ranking.",
+    "Wrong: losing OTA reach on peak dates gives away demand to competitors.",
+    "Correct: it gives travellers a reason to book direct without breaking public parity, and it builds an owned customer relationship.",
+    "Wrong: deliberately breaking contracts risks penalties and lower OTA visibility."
+   ],
+   "answer": 2,
+   "explanation": "Member-only rates are closed-group prices, not public ones, which is how many chains stay within parity clauses while rewarding direct booking. Sign-up also gives the chain a customer relationship it owns. Pulling inventory loses reach on peak nights, and breaking parity risks penalties or worse placement on the OTAs.",
+   "interview_tip": "When a strategy question has a contract or partner constraint, interviewers reward options that work inside it while still building a relationship with the customer that you own."
+  },
+  {
+   "id": "2026-12-24-15",
+   "topic": "Strategy",
+   "concept": "Refund-protection add-on at ticket checkout: revenue versus trust",
+   "difficulty": "medium",
+   "question": "A ticketing platform is considering a paid 'refund protection' add-on at checkout. Finance loves the projected revenue. What is the most important strategic risk to weigh?",
+   "options": [
+    "Regulators always ban refund protection products, so the revenue will disappear",
+    "If buyers feel tricked into paying for protection the platform should give anyway, such as for cancelled events, trust and repeat purchase can suffer",
+    "The add-on will slow checkout, so conversion will collapse",
+    "Add-ons always lower average order value because buyers drop to cheaper tickets"
+   ],
+   "rationales": [
+    "Wrong: rules vary, and these products exist in many markets. 'Always banned' is false.",
+    "Correct: the real risk is losing trust over the long run in exchange for revenue now.",
+    "Wrong: an optional, well-designed add-on doesn't usually collapse conversion. That is overstated.",
+    "Wrong: there is no reason add-ons always lower basket value. Often they raise it."
+   ],
+   "answer": 1,
+   "explanation": "Paid protection works when it clearly covers things the buyer would not otherwise get, like missing the show for personal reasons. If it seems to charge for basic fairness, or is pre-selected, it damages trust in a business that depends on repeat purchase. Define what's covered clearly, never pre-select it, and watch complaints and repeat purchase as guardrails.",
+   "interview_tip": "Interviewers like candidates who weigh new revenue against long-term trust and say which guardrail metrics they would watch."
+  },
+  {
+   "id": "2026-12-24-16",
+   "topic": "Execution",
+   "concept": "Change-request log making trade-offs visible when a stakeholder adds small asks after sign-off",
+   "difficulty": "medium",
+   "question": "Three weeks before a launch, the marketing lead keeps sending 'tiny' extra requests: a new banner variant, an extra field, a copy tweak. Each looks small, but the team is slipping. What should you do?",
+   "options": [
+    "Log each request with its cost and impact on the date, review the list with the marketing lead, and agree what goes in now versus after launch",
+    "Accept all the requests, since they're small and keeping marketing happy matters for launch success",
+    "Ask engineering to work weekends so the requests fit without moving the date",
+    "Reject every new request until launch, since scope was signed off"
+   ],
+   "rationales": [
+    "Correct: it makes the total cost visible and lets you and the stakeholder decide together.",
+    "Wrong: saying yes to everything is how the slip happens, and it hides the cost from the person asking.",
+    "Wrong: burning team capacity treats the symptom and isn't sustainable.",
+    "Wrong: a flat no damages the relationship and might block a change that really matters."
+   ],
+   "answer": 0,
+   "explanation": "Small asks add up, and the problem is that their total cost is hidden. A simple change log shows the effect on the date and turns individual favours into a shared trade-off decision. Often the stakeholder will defer most items once the cost is clear, and the ones that matter still get in.",
+   "interview_tip": "Show you can protect scope without being a blocker. Making trade-offs visible and deciding them together is what interviewers want to hear."
+  },
+  {
+   "id": "2026-12-24-17",
+   "topic": "Execution",
+   "concept": "Code-complete is not the launch date: planning QA, store review and rollout time",
+   "difficulty": "easy",
+   "question": "An engineering lead says the app feature will be 'done on the 10th', and a stakeholder announces a public launch on the 10th. What is the most likely issue?",
+   "options": [
+    "The engineering estimate is probably too long, so the launch could happen earlier",
+    "Nothing is wrong, since code-complete and launch are the same thing in modern teams",
+    "'Done' probably means code-complete, and QA, app store review and a staged rollout still need time after that",
+    "Public launches should always happen on a Monday, regardless of readiness"
+   ],
+   "rationales": [
+    "Wrong: nothing suggests the estimate is padded, and the risk runs the other way.",
+    "Wrong: even with continuous delivery, a mobile release still has to go through review and rollout.",
+    "Correct: the gap between code-complete and available to users is where launch dates slip.",
+    "Wrong: there is no fixed weekday rule. Readiness and audience decide timing."
+   ],
+   "answer": 2,
+   "explanation": "Code-complete is a milestone, not the launch. Testing, fixing bugs, app store review and a gradual rollout usually take days to weeks. Ask what 'done' means and work out a real launch date from it before anything is announced.",
+   "interview_tip": "Interviewers listen for whether you check what 'done' means. Pinning down definitions before committing to a date is a basic but valued execution skill."
+  },
+  {
+   "id": "2026-12-24-18",
+   "topic": "Execution",
+   "concept": "Per-market legal review as a launch gate for a refund-policy change",
+   "difficulty": "hard",
+   "question": "You are launching a new default refund policy for rescheduled events across India, the UK and the EU at the same time. Engineering is ready. What should gate the go-live in each market?",
+   "options": [
+    "Launch everywhere at once and fix any legal issues if a regulator raises them",
+    "Launch only in the market with the most users, and copy the same text to others later without review",
+    "A legal and consumer-protection review for each market, with the copy and refund timelines checked against local rules before that market turns on",
+    "A single global legal sign-off, since one policy text keeps things simple across all markets"
+   ],
+   "rationales": [
+    "Wrong: waiting for regulators to complain risks fines and harm to customers.",
+    "Wrong: copying the text without review simply moves the risk to the next market.",
+    "Correct: checking each market separately matches how consumer law actually works.",
+    "Wrong: one global sign-off can miss local requirements."
+   ],
+   "answer": 2,
+   "explanation": "Consumer refund rights and required disclosures differ by country. A policy that is fine in one market can break the rules in another. Gating each market on its own legal check lets ready markets go first, keeps the others safe, and avoids having to reverse a launch publicly.",
+   "interview_tip": "For multi-market launches, strong candidates treat local rules as a gate for each market and let ready markets ship first rather than waiting for all of them."
+  },
+  {
+   "id": "2026-12-24-19",
+   "topic": "Behavioural",
+   "concept": "Asking a domain expert in another org for help early instead of grinding alone",
+   "difficulty": "hard",
+   "question": "You are a week into scoping a payments flow and stuck on how chargebacks work. A payments expert in another org could answer in 30 minutes, but you worry asking will look like you don't know your job. What should you do?",
+   "options": [
+    "Ask your manager to get the answer from the expert for you so you don't have to ask directly",
+    "Make reasonable assumptions about chargebacks and move forward, fixing any errors after launch",
+    "Keep researching on your own until you fully understand it, so you look competent when you finally present",
+    "Do your homework, write two or three specific questions, and ask the expert for a short session, then share what you learned with your team"
+   ],
+   "rationales": [
+    "Wrong: going through your manager adds delay and misses the chance to build the relationship yourself.",
+    "Wrong: guessing about payment rules can cause real financial and customer harm.",
+    "Wrong: struggling alone to look good costs time and risks errors. That is optimising for image, not outcomes.",
+    "Correct: it is prepared, quick and humble, and the whole team benefits."
+   ],
+   "answer": 3,
+   "explanation": "Asking for help early with sharp, prepared questions is a strength, not a weakness. It saves days, lowers risk, and builds relationships across teams. Preparing first respects the expert's time, and sharing what you learned spreads the benefit.",
+   "interview_tip": "Behavioural answers about 'learning something new' land well when you show you asked for help early and prepared for it, rather than struggling alone."
+  },
+  {
+   "id": "2026-12-24-20",
+   "topic": "Behavioural",
+   "concept": "Owning a partner team's failure in front of the customer without naming them",
+   "difficulty": "hard",
+   "question": "A key enterprise customer had a two-hour outage caused by a bug in another team's service that your product depends on. On the call, the customer asks you directly whose fault it was. What is the best response?",
+   "options": [
+    "Explain that a different team's service caused it, so the customer knows your product wasn't at fault",
+    "Say you can't comment on internal matters and move the conversation to the next topic",
+    "Promise the customer a discount immediately, before anyone has investigated what happened",
+    "Own it on behalf of the company, explain what happened and what you're doing to prevent it, then work with the other team internally on the fix"
+   ],
+   "rationales": [
+    "Wrong: naming another team makes the company look fragmented and doesn't help the customer.",
+    "Wrong: dodging the question looks evasive and damages trust.",
+    "Wrong: offering money before you understand the issue is a reflex that sets a bad precedent.",
+    "Correct: it shows ownership, gives an honest explanation and keeps accountability inside the company."
+   ],
+   "answer": 3,
+   "explanation": "To the customer there is one company, and blaming a team inside it makes everyone look disorganised. Owning it, giving a clear explanation and committing to prevention builds trust. You then hold the other team to account inside the company, through the postmortem, not in front of the customer.",
+   "interview_tip": "Amazon-style 'Ownership' answers shine when you take responsibility for the whole outcome in front of the customer and handle accountability between teams privately."
+  },
+  {
+   "id": "2026-12-24-21",
+   "topic": "Behavioural",
+   "concept": "Giving specific public credit for an unglamorous migration that enabled a launch",
+   "difficulty": "medium",
+   "question": "Your feature launch is being celebrated, but it only worked because an engineer spent two months on a dull database migration that no one outside the team saw. How should you handle recognition?",
+   "options": [
+    "Leave recognition to the engineering manager, since it's their report",
+    "In the launch announcement and review, name the engineer and say specifically how the migration made the launch possible",
+    "Mention the engineer privately in a one-on-one, since public praise can feel awkward",
+    "Thank the whole team equally so no one feels singled out"
+   ],
+   "rationales": [
+    "Wrong: passing it to the manager misses your chance as the person with the most visibility.",
+    "Correct: it is specific, public and connects the work to the visible result.",
+    "Wrong: private thanks keeps the work invisible to decision-makers.",
+    "Wrong: equal thanks hides the outsized contribution."
+   ],
+   "answer": 1,
+   "explanation": "Unglamorous groundwork is easy to overlook, and that is unfair and bad for morale. Specific, public credit tells leadership where the value came from and supports the engineer's growth. Privately thanking them is nice but leaves the work invisible to the people who decide on promotions.",
+   "interview_tip": "Interviewers listen for leaders who make others' work visible. Specific credit is a mark of senior PMs."
+  },
+  {
+   "id": "2026-12-24-22",
+   "topic": "AI Product",
+   "concept": "Re-confirming with the user when an agent finds the price changed after approval",
+   "difficulty": "hard",
+   "question": "A travel agent bot gets the user's approval to book a hotel at ₹8,200 per night. When it reaches checkout, the price is ₹9,100 because of a holiday surge. What should the agent do?",
+   "options": [
+    "Search for a different hotel at ₹8,200 and book it automatically to stay within the approved price",
+    "Pause, show the old price, the new price and the reason, and ask the user to approve again or choose an alternative",
+    "Cancel the task and tell the user the booking failed",
+    "Complete the booking, since the user already approved this hotel and a small difference is acceptable"
+   ],
+   "rationales": [
+    "Wrong: switching to a different hotel automatically is a new decision the user never approved.",
+    "Correct: an important change voids the earlier approval, so the agent asks again with a clear comparison.",
+    "Wrong: giving up with no options is unhelpful when the user just needs to decide.",
+    "Wrong: spending more than the user agreed is a breach of trust, however small."
+   ],
+   "answer": 1,
+   "explanation": "The user approved a specific deal, not 'this hotel at any price'. When something important changes after approval, the agent must ask again before taking an irreversible paid action. Showing the difference and offering alternatives keeps the user in control and builds trust in the agent.",
+   "interview_tip": "For agent questions, talk about what the user approved and when the agent should ask again. Interviewers want to see that you treat agent actions as permissions with limits."
+  },
+  {
+   "id": "2026-12-24-23",
+   "topic": "AI Product",
+   "concept": "Filtering AI gift suggestions by whether they can arrive before the occasion",
+   "difficulty": "easy",
+   "question": "An AI gift assistant gets bad feedback on 22-23 December. Users say its suggestions are great, but many can't be delivered by Christmas. What is the simplest fix?",
+   "options": [
+    "Filter suggestions by live stock and the estimated delivery date to the user's pin code before showing them",
+    "Recommend only gift cards in December",
+    "Add a disclaimer that delivery dates are not guaranteed",
+    "Make the model's suggestions more creative so users like them more"
+   ],
+   "rationales": [
+    "Correct: it grounds suggestions in real-world constraints at the moment it matters.",
+    "Wrong: it over-corrects and throws away the value of personalised gifts.",
+    "Wrong: a disclaimer doesn't fix the issue and shifts the blame to the user.",
+    "Wrong: creativity isn't the problem. The suggestions are already liked."
+   ],
+   "answer": 0,
+   "explanation": "A gift that arrives late fails, however good it is. Checking suggestions against live stock and delivery dates for the user's location keeps the AI focused on gifts that can actually work. This is a data integration problem, not a model problem.",
+   "interview_tip": "In AI product questions, look for when the fix is better data or constraints rather than a better model. Interviewers appreciate that practical instinct."
+  },
+  {
+   "id": "2026-12-24-24",
+   "topic": "AI Product",
+   "concept": "Automatic attribute-consistency checks for AI-written hotel room descriptions",
+   "difficulty": "medium",
+   "question": "A hotel platform uses an LLM to write room descriptions from photos and structured data. Guests complain that some descriptions claim 'sea view' or 'bathtub' when the room has neither. What is the most scalable safeguard?",
+   "options": [
+    "Add a footnote saying descriptions were generated by AI and may contain errors",
+    "Check each claim in the generated text against the structured room attributes, and block or flag descriptions that mention something the data doesn't support",
+    "Have staff manually review every description before it goes live",
+    "Lower the model temperature so it makes fewer creative claims"
+   ],
+   "rationales": [
+    "Wrong: a disclaimer doesn't stop guests from being misled.",
+    "Correct: it uses ground truth you already have to catch claims the data doesn't support, automatically.",
+    "Wrong: reviewing everything by hand doesn't scale across thousands of rooms.",
+    "Wrong: lower temperature still allows false claims. It is not a check."
+   ],
+   "answer": 1,
+   "explanation": "The structured data is the source of truth. Extracting claims from the text and checking them against the room attributes catches unsupported features at scale. Use human review only for flagged cases. Lowering temperature reduces variety but doesn't guarantee accuracy.",
+   "interview_tip": "When asked about AI accuracy, point to a source of truth you can check against automatically. It shows you design safeguards, not just better prompts."
+  },
+  {
+   "id": "2026-12-24-25",
+   "topic": "AI Product",
+   "concept": "Detecting reused or stock photos in AI-assessed damaged-item refund claims",
+   "difficulty": "medium",
+   "question": "An e-commerce app lets a vision model approve 'item arrived damaged' refunds from a customer photo. Refund fraud rises after launch. What is the key missing safeguard?",
+   "options": [
+    "Require customers to write a longer description of the damage",
+    "Stop offering photo-based refunds and require every damaged item to be returned",
+    "Check whether the photo is new and genuine, using image matching against past claims and the web plus capture metadata, before the model judges the damage",
+    "Train the vision model on more damaged-item images so it is more accurate"
+   ],
+   "rationales": [
+    "Wrong: longer text is easy to fake and adds friction.",
+    "Wrong: it removes the convenience that made the feature valuable for honest customers.",
+    "Correct: it closes the actual gap, which is proving the photo is genuine, not judging the damage.",
+    "Wrong: better damage detection doesn't stop someone reusing a real damaged-item photo."
+   ],
+   "answer": 2,
+   "explanation": "The model may judge damage correctly but can't tell whether the photo is new and genuine. Checking whether a photo is reused or copied from the web, and whether its capture details make sense, stops the easy fraud. Requiring returns for everything adds cost and friction for honest customers.",
+   "interview_tip": "Interviewers want to see that you think about how users might game an AI feature, not just whether the model is accurate."
+  },
+  {
+   "id": "2026-12-24-26",
+   "topic": "AI Product",
+   "concept": "Milestone-based partial credit when evaluating long-horizon booking agents",
+   "difficulty": "medium",
+   "question": "Your team scores a trip-planning agent as pass/fail on whether it completes a 12-step booking task. Most runs fail, and the team can't tell which changes help. What is a better evaluation approach?",
+   "options": [
+    "Lower the bar by counting any run that reaches checkout as a pass",
+    "Replace the task with shorter 2-step tasks that the agent passes more often",
+    "Define milestones (found the right flights, applied the constraints, filled in traveller details and so on) and score progress on each, alongside overall completion",
+    "Run more trials of the same pass/fail task until the scores stop varying"
+   ],
+   "rationales": [
+    "Wrong: redefining a pass inflates success and hides real failures.",
+    "Wrong: short tasks don't show how the agent behaves on the real long task.",
+    "Correct: it gives useful signal on where the agent fails, alongside the end-to-end outcome.",
+    "Wrong: more trials reduce noise, but every run still just says 'failed'."
+   ],
+   "answer": 2,
+   "explanation": "Pass/fail scoring on long tasks gives a weak signal. Almost everything fails, so improvements are invisible. Scoring each milestone shows where the agent breaks down and whether a change moved it further along, while keeping full completion as the main goal.",
+   "interview_tip": "Talking about how to design an eval that tells you where an agent fails, not just whether it failed, marks you as an AI PM who has shipped agents."
+  },
+  {
+   "id": "2026-12-24-27",
+   "topic": "Technology",
+   "concept": "Authorise-then-capture payments for hotel bookings and incidentals",
+   "difficulty": "medium",
+   "question": "Hotels often place a temporary 'hold' on a guest's card at check-in and only charge the final amount at checkout. What is this pattern, and why is it used?",
+   "options": [
+    "Authorisation then capture: the bank reserves funds first and the hotel charges the final amount later, which covers incidentals without charging up front",
+    "Chargeback protection: the hold stops the guest from disputing the payment later",
+    "Recurring billing: the card is set up to be charged automatically every night of the stay",
+    "Tokenisation: the card number is replaced by a token so the hotel never stores it"
+   ],
+   "rationales": [
+    "Correct: this is authorise-then-capture, used when the final amount is known later.",
+    "Wrong: holds don't remove a cardholder's right to dispute a charge.",
+    "Wrong: recurring billing is for subscriptions, not one stay with incidentals.",
+    "Wrong: tokenisation is about storing card details securely, not timing the charge."
+   ],
+   "answer": 0,
+   "explanation": "Authorisation reserves funds on the card. Capture actually takes the money, sometimes for a different, final amount. It suits cases where the final amount isn't known yet. Product teams need to explain the pending hold clearly, because guests often mistake it for a double charge.",
+   "interview_tip": "Knowing basic payment flows such as auth, capture and refunds helps in fintech, travel and commerce interviews, especially when you connect them to how users see them."
+  },
+  {
+   "id": "2026-12-24-28",
+   "topic": "Technology",
+   "concept": "Re-validating prices on the server at checkout instead of trusting the client",
+   "difficulty": "easy",
+   "question": "A security tester changes the price in an app's checkout request from ₹2,000 to ₹20 and the order goes through. What is the fundamental fix?",
+   "options": [
+    "Encrypt the app's local storage so the price can't be read",
+    "Add a warning in the terms of service that tampering is not allowed",
+    "Have the server look up and recalculate the price itself at checkout, ignoring any price sent by the app",
+    "Hide the price field in the app's interface so users can't see it"
+   ],
+   "rationales": [
+    "Wrong: local encryption doesn't stop a modified request being sent.",
+    "Wrong: terms of service don't prevent the exploit.",
+    "Correct: the server decides the price, so tampered requests fail.",
+    "Wrong: hiding the field in the interface doesn't stop someone editing the request directly."
+   ],
+   "answer": 2,
+   "explanation": "Anything the app sends can be changed by the user. The server must be the source of truth for prices, discounts and totals, and should recalculate them at checkout. Hiding or encrypting things on the device does not stop someone sending a modified request.",
+   "interview_tip": "'Never trust the client' is a core technical principle for PMs. Mentioning it shows you can spot security gaps in product specs."
+  },
+  {
+   "id": "2026-12-24-29",
+   "topic": "Growth",
+   "concept": "Judging holiday-promo-acquired cohorts on their own LTV before scaling CAC",
+   "difficulty": "easy",
+   "question": "A December holiday promotion brought in a record number of new users at a low acquisition cost. The CMO wants to repeat the same spend every month. What should you check first?",
+   "options": [
+    "Compare the acquisition cost with last December's to confirm the trend",
+    "Look at total app downloads in December across the whole market",
+    "Track the holiday cohort's retention and lifetime value separately, since deal-driven seasonal users often churn faster than regular sign-ups",
+    "Check whether the campaign creative won any awards"
+   ],
+   "rationales": [
+    "Wrong: year-over-year acquisition cost says nothing about whether these users will stay.",
+    "Wrong: market-wide downloads don't tell you about your own cohort's quality.",
+    "Correct: judge the cohort on its own lifetime value, not on the blended average.",
+    "Wrong: awards don't measure business value."
+   ],
+   "answer": 2,
+   "explanation": "Low acquisition cost only matters if those users stay and spend. Users who came for a holiday deal often churn faster, so you need the cohort's own retention and value before deciding monthly spend.",
+   "interview_tip": "Interviewers like candidates who judge acquisition by what each cohort is worth over time, not by how cheap the users were to get."
+  },
+  {
+   "id": "2026-12-24-30",
+   "topic": "Current Events",
+   "concept": "Agent-to-agent shopping that hands checkout back to the retailer (Amazon x Instinct, Dec 2026)",
+   "difficulty": "easy",
+   "question": "On 21 December 2026, Amazon announced that Instinct, a personal AI assistant, can recommend products from Amazon's store to US users through agent-to-agent conversation using Amazon's Shopping MCP. No account linking is needed, and Instinct links users to Alexa for Shopping in Amazon's app or website to buy. From Amazon's side, what is the most likely strategic reason for this design?",
+   "options": [
+    "Comply with a new rule that bans purchases inside third-party AI assistants",
+    "Let Instinct earn ad revenue from product placements, which Amazon then shares",
+    "Replace Amazon's own app with Instinct as its main shopping interface",
+    "Reach shoppers in a new AI assistant while keeping checkout, delivery and the customer relationship on Amazon's own surfaces"
+   ],
+   "rationales": [
+    "Wrong: the announcement mentions no such rule.",
+    "Wrong: there is no stated ad revenue share. The model is recommendations with a hand-off to Amazon.",
+    "Wrong: Amazon is adding a channel, not replacing its own app.",
+    "Correct: Amazon gains a new place to be found and keeps the transaction and relationship on its own surfaces."
+   ],
+   "answer": 3,
+   "explanation": "Amazon gets discovery and distribution in a growing AI assistant, while the purchase still happens on Amazon, where it controls checkout, Prime and delivery, and the relationship. Removing account linking makes it easy to start and lets even non-Amazon users get recommendations. This is how a retailer joins agent channels without losing the transaction.",
+   "interview_tip": "When discussing AI-agent commerce, frame it as distribution versus losing the customer to the middleman, and say which party owns checkout and the relationship.",
+   "source": "https://aboutamazon.com/news/retail/amazon-instinct-alexa-for-shopping"
+  }
+ ]
+}

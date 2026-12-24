@@ -1,6 +1,11 @@
 {
  "quizzes": [
   {
+   "date": "2026-12-24",
+   "theme": "Christmas Eve: when plans go sideways",
+   "count": 30
+  },
+  {
    "date": "2026-12-23",
    "theme": "What the headline number hides",
    "count": 30
