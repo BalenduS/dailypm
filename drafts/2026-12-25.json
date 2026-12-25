@@ -1,0 +1,637 @@
+{
+ "date": "2026-12-25",
+ "theme": "Christmas Day: families, new gadgets and quiet servers",
+ "questions": [
+  {
+   "topic": "Product Sense",
+   "concept": "Letting a new console play installed games while a large day-one system update downloads",
+   "difficulty": "hard",
+   "question": "You are the PM for a game console. On Christmas morning, millions of new owners unbox it, connect it, and are forced to download a 15 GB system update before they can do anything. On slow home connections this takes over an hour, with a family watching. Return requests and one-star reviews spike on 25 December. What is the best product change?",
+   "options": [
+    "Let the console run the bundled or disc game straight away while the update downloads in the background, and only require the update for online play",
+    "Show a progress bar with an accurate time estimate and fun facts about the console so the wait feels shorter and more predictable",
+    "Shrink future updates by compressing them harder, and publish a support article explaining why the day-one update is needed",
+    "Add a cheaper 'download update' voucher for a premium faster server tier so impatient buyers can pay to skip the queue"
+   ],
+   "answer": 0,
+   "explanation": "The pain is that a gift is unusable at the exact moment it matters most, in front of the people who gave it. The fix that addresses it is to decouple first play from the update: let owners play offline content immediately and gate only the features that truly need the new system software. Making the wait nicer or smaller helps at the margin but leaves the core problem, a dead box on Christmas morning, in place.",
+   "rationales": [
+    "Correct: it gives the owner something to do in the first minutes, which is the moment that drives reviews and returns, and keeps the update for the features that depend on it.",
+    "Wrong: a better progress bar makes the wait more honest but the console is still unusable for an hour at the worst possible time.",
+    "Wrong: smaller updates are a good engineering goal, but they reduce rather than remove the wait and do nothing for this Christmas.",
+    "Wrong: charging for speed on a gift day feels exploitative and the bottleneck is usually the home connection, not your servers."
+   ],
+   "interview_tip": "In product-sense rounds, find the moment where the user's emotional stakes are highest and design for that moment first. Interviewers reward candidates who separate what must happen before value from what can happen in the background."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Back-scheduling cooking steps from a target serving time for a large holiday meal",
+   "difficulty": "medium",
+   "question": "A recipe app sees heavy use on Christmas Day, but user research shows hosts cooking 4-5 dishes for 12 people struggle most with timing: dishes finish at different times and some go cold. Which feature best addresses this pain?",
+   "options": [
+    "Let the host pick the dishes and a serving time, then build one merged timeline that tells them when to start each step, with alerts",
+    "Add a scaling slider so every recipe can be multiplied from 4 servings to 12 with ingredient quantities updated automatically",
+    "Show a popular-menus page of complete Christmas meals that other users rated highly, with a shopping list for each menu",
+    "Add a large on-screen timer for each recipe so hosts can run several timers at once in separate tabs of the app"
+   ],
+   "answer": 0,
+   "explanation": "The stated pain is coordination across dishes against a fixed deadline, not finding recipes or scaling them. Working backwards from the serving time and merging every recipe's steps into one schedule turns several independent recipes into a single plan the host can follow. The other ideas are useful features but solve different problems.",
+   "rationales": [
+    "Correct: it attacks the coordination problem directly by turning a fixed serving time into a start time and alert for every step across dishes.",
+    "Wrong: scaling quantities is useful for a crowd, but it does nothing about dishes finishing at different times.",
+    "Wrong: curated menus help with choosing what to cook, which research did not flag as the main pain.",
+    "Wrong: multiple timers still leave the host to work out when to start each one, which is the hard part."
+   ],
+   "interview_tip": "Interviewers check whether your solution matches the specific pain you identified. Restating the pain in one sentence before proposing features keeps you from drifting into generic ideas."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Arrival-triggered auto-stop for live location shared with family after a late drive home",
+   "difficulty": "hard",
+   "question": "After family gatherings, relatives often drive home late and the host asks them to 'text when you get home'. Many forget, and hosts worry. You are the PM for a maps app. Users dislike always-on location sharing. Which feature best fits this need?",
+   "options": [
+    "A 'share my trip' option that shares live location only for this drive, notifies chosen people on arrival, and stops sharing automatically",
+    "A reminder notification 30 minutes after leaving that prompts the driver to message their family that they are safe",
+    "A family group in which every member's location is visible at all times, so anyone can check on anyone else when worried",
+    "A crash-detection feature that calls emergency services and alerts family if a severe collision is detected on the way"
+   ],
+   "answer": 0,
+   "explanation": "The job is reassurance for one specific journey with no ongoing surveillance. A trip-scoped share that announces arrival and then switches itself off delivers the 'I'm home' message without the driver having to remember, and without the privacy cost of permanent sharing. The automatic stop is what makes people willing to turn it on.",
+   "rationales": [
+    "Correct: it is scoped to one trip, removes the need to remember, and ends by itself, which matches both the need and the privacy constraint.",
+    "Wrong: a reminder still depends on the driver acting, and a notification while driving is a safety problem.",
+    "Wrong: always-on sharing is exactly what users said they dislike, and it is far more than this need requires.",
+    "Wrong: crash detection is valuable but covers a rare emergency, not the everyday worry of 'did they get home?'"
+   ],
+   "interview_tip": "Strong answers name the privacy or trust constraint and design the feature's scope around it. Saying 'the auto-stop is what earns adoption' shows you think about why people would or would not turn a feature on."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Setting up a child's new tablet from the parent's phone before it is handed over",
+   "difficulty": "medium",
+   "question": "Kids' tablets are a top Christmas gift. Parents say setup on Christmas morning is chaotic: the child grabs the device, and parental controls, the child profile and app limits get skipped or rushed. Which change would most help?",
+   "options": [
+    "Let parents prepare the tablet from their own phone before wrapping it, so the child profile, controls and apps are ready when it is first switched on",
+    "Make the setup wizard on the tablet shorter by moving parental controls to an optional step that can be finished later",
+    "Send parents an email after setup with a link to a guide explaining how to turn on parental controls on the tablet",
+    "Lock the tablet until a parent enters a PIN, then run the full setup wizard on the tablet itself before the child can use it"
+   ],
+   "answer": 0,
+   "explanation": "The core issue is timing: the person who should do setup has no calm moment once the child holds the device. Moving setup earlier and onto the parent's own phone removes the conflict, so the device works the moment it is unwrapped and is already safe. Making controls optional or sending a guide makes skipping more likely.",
+   "rationales": [
+    "Correct: it moves setup to a calm moment, on the parent's device, so the child gets instant use and the parent gets controls already in place.",
+    "Wrong: making controls optional means they get skipped even more often in the rush.",
+    "Wrong: a guide after the fact relies on parents returning to a task they already skipped.",
+    "Wrong: a PIN lock keeps it safe but still forces a long setup in front of an impatient child, which is the chaotic moment parents described."
+   ],
+   "interview_tip": "Look for who the real user of each step is. Interviewers like candidates who notice that buyer, setter-up and end user are different people and design the flow around each."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Larger group-call sizes on a holiday raising the call-drop rate through mix, not a regression",
+   "difficulty": "hard",
+   "question": "You own a video-calling app. On Christmas Day, the overall call-drop rate rose from 2.0% to 3.1%. No release went out in the last week. Drop rate for 2-person calls is flat at 1.8%, and for calls with 6+ people it is flat at 6%. What is the most likely explanation?",
+   "options": [
+    "Many more large family group calls happened today, and because they always drop more, the overall rate rose even though no segment got worse",
+    "A backend regression is degrading call quality, and it is showing up first in the overall number before it reaches segment-level dashboards",
+    "Users on holiday are calling from abroad on weak hotel Wi-Fi, so connection quality is worse across all types of call",
+    "The metric is broken because calls ended by users to open presents are being misclassified as dropped calls by the client"
+   ],
+   "answer": 0,
+   "explanation": "When each segment's rate is flat but the total moves, the cause is a change in mix. Holidays bring far more large group calls, which have a much higher drop rate, so their bigger share pulls the blended average up. Checking segment rates and segment shares before suspecting a regression saves a pointless incident.",
+   "rationales": [
+    "Correct: flat segment rates plus a moving total is the signature of mix shift, and holidays plainly change call-size mix.",
+    "Wrong: a regression would raise rates within segments, but both segments are flat.",
+    "Wrong: worse networks for everyone would also lift the per-segment rates, which did not happen.",
+    "Wrong: a misclassification bug would need a code change or new behaviour that shows up within segments; nothing suggests it."
+   ],
+   "interview_tip": "In root-cause questions, always split by segment and check whether rates or shares moved. Saying 'rates flat, mix changed' early shows structured thinking interviewers look for."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Distinct contributors per shared album as the success metric for event photo sharing",
+   "difficulty": "easy",
+   "question": "You launch 'Family album': one person creates a shared album for an event like Christmas lunch and everyone adds their photos. The goal is to collect everyone's photos in one place. Which is the best primary success metric?",
+   "options": [
+    "Share of new albums where at least three different people added photos within a week",
+    "Total number of shared albums created during the holiday period compared with last year",
+    "Average number of photos added per shared album across all albums created this month",
+    "Number of times shared album links were opened by invited people across all channels"
+   ],
+   "answer": 0,
+   "explanation": "The value of the feature is that many people contribute, not that albums exist or that one person uploads a lot. Measuring albums with several distinct contributors tracks the outcome directly. Album creation, photo counts and link opens can all rise while the album is still just one person's photos.",
+   "rationales": [
+    "Correct: it measures the core promise, several people's photos in one place, and sets a time window so it can be read quickly.",
+    "Wrong: creation counts show interest from the creator but say nothing about whether others joined in.",
+    "Wrong: one enthusiastic uploader can push the photo count up without anyone else taking part.",
+    "Wrong: opening a link is a step toward contributing, not the outcome itself."
+   ],
+   "interview_tip": "Tie the metric to the feature's core promise. Interviewers listen for why you chose distinct contributors over raw volume, because it shows you understand what 'working' means."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Per-user watch time falling when a wave of light new gift subscribers joins",
+   "difficulty": "medium",
+   "question": "A streaming service sells many gift subscriptions. In the week after Christmas, total watch hours rise 12% but average watch hours per subscriber fall 9%. An exec asks if engagement is getting worse. What is the best first response?",
+   "options": [
+    "Compare existing subscribers with the new gift cohort separately; new users usually start light, so the average can fall while no one watches less",
+    "Agree that engagement is falling and ask the content team which titles lost viewers this week compared with last month",
+    "Ignore per-subscriber averages and report only total watch hours, since that is the number that grows the business",
+    "Report that the decline is just the holiday and should recover on its own once people return to work in January"
+   ],
+   "answer": 0,
+   "explanation": "A per-user average changes when either the numerator or the population changes. A big batch of new, still-light users enlarges the denominator and pulls the average down even if existing users watch the same amount. Splitting by cohort shows whether anyone's behaviour actually changed.",
+   "rationales": [
+    "Correct: it separates a population change from a behaviour change, which is the real question the exec is asking.",
+    "Wrong: it accepts a conclusion the data has not yet supported.",
+    "Wrong: dropping the per-user metric hides real engagement problems if they exist.",
+    "Wrong: it guesses at a cause without checking, and the gift cohort's engagement may need attention."
+   ],
+   "interview_tip": "When an average moves, ask 'did the population change?' Interviewers value candidates who reach for cohort splits before telling a story."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Cook-mode starts over recipe views as the success metric for a recipe app",
+   "difficulty": "easy",
+   "question": "A recipe app's goal is to help people actually cook meals. Which metric best reflects that goal?",
+   "options": [
+    "Weekly users who start cook mode and reach the last step of a recipe",
+    "Weekly recipe page views across the app and the website",
+    "Number of recipes saved to collections each week",
+    "Average time users spend browsing recipes per session"
+   ],
+   "answer": 0,
+   "explanation": "Cooking is the outcome, so the metric should be as close to cooking as the product can observe. Starting cook mode and reaching the end is strong evidence of a meal being made. Views, saves and browsing time are interest signals that can grow without anyone cooking.",
+   "rationales": [
+    "Correct: it is the closest observable proxy for actually cooking the recipe.",
+    "Wrong: page views measure browsing, which can rise while cooking stays flat.",
+    "Wrong: saving is intent; many saved recipes are never made.",
+    "Wrong: longer browsing can even mean people are struggling to decide or find what they need."
+   ],
+   "interview_tip": "Pick the metric closest to the user's real outcome that you can measure. Interviewers often follow up with 'how would you instrument it?', so be ready to name the event."
+  },
+  {
+   "topic": "Experimentation",
+   "concept": "Downstream account-linking guardrail when a skip-setup variant lifts onboarding completion",
+   "difficulty": "medium",
+   "question": "A console team tests a 'Skip for now' button on the online-account step of first-time setup. Setup completion rises from 78% to 91%. A week later, the share of consoles with a linked online account is down 15% in the treatment group. What should the team conclude?",
+   "options": [
+    "The variant moved users past a step rather than helping them; judge it on linked accounts and downstream use, where it is losing",
+    "Ship it, because setup completion was the primary metric and it improved by a large, statistically significant margin",
+    "Re-run the test for longer, because the linked-account drop is probably a novelty effect that will fade over time",
+    "Ship it but add a reminder later, since a higher completion rate always outweighs a small loss in a secondary metric"
+   ],
+   "answer": 0,
+   "explanation": "Completion went up because the button let people skip the step, not because the step got easier. The account link is what enables online play, purchases and saves, so a guardrail on it shows the variant is moving value out of setup rather than creating value. A test can win its primary metric and still lose on what matters.",
+   "rationales": [
+    "Correct: it recognises that the primary metric was gamed by the design and judges on the outcome the step exists for.",
+    "Wrong: hitting the primary metric is not enough when a key downstream outcome falls.",
+    "Wrong: there is no reason to expect a skip to be a novelty effect; skipped steps tend to stay skipped.",
+    "Wrong: a 15% drop in linked accounts is not small, and a reminder is an untested fix."
+   ],
+   "interview_tip": "Interviewers like candidates who ask 'what could improve this metric without improving the product?' and name a guardrail before the test starts."
+  },
+  {
+   "topic": "Experimentation",
+   "concept": "Group-call quality treatment spilling over to control participants on the same call",
+   "difficulty": "medium",
+   "question": "You test a new noise-suppression feature, randomised by user. When a treated user is on a group call, everyone on the call hears less background noise. The test shows a small, non-significant lift in call satisfaction. What is the main concern with this result?",
+   "options": [
+    "Control users on calls with treated users also benefit, which shrinks the measured difference and understates the real effect",
+    "The sample is too large, so any small effect would look significant and the non-significant result is suspicious",
+    "Treated users might expect better audio and rate calls more harshly, biasing the result against the feature",
+    "Satisfaction surveys are noisy, so the team should switch to measuring the number of calls per user instead"
+   ],
+   "answer": 0,
+   "explanation": "The feature improves what other people hear, so control users who share calls with treated users get part of the benefit. That spillover narrows the gap between groups and biases the measured lift toward zero. Randomising at the call level, or analysing only calls where everyone is in the same group, gives a cleaner estimate.",
+   "rationales": [
+    "Correct: the treatment leaks to control users through shared calls, which pulls the measured effect toward zero.",
+    "Wrong: large samples make true effects easier to detect; they do not explain a small lift.",
+    "Wrong: this is speculation, and the obvious structural problem is the shared call.",
+    "Wrong: switching metrics does not fix the leak between groups, which affects any metric."
+   ],
+   "interview_tip": "When the feature changes what others experience, say 'interference' early and propose a randomisation unit that contains it. That is a strong signal in experimentation rounds."
+  },
+  {
+   "topic": "Estimation",
+   "concept": "New game consoles first powered on in the US on Christmas Day",
+   "difficulty": "medium",
+   "question": "Roughly how many new game consoles are switched on for the first time in the US on Christmas Day?",
+   "options": [
+    "About 500 thousand",
+    "About 5 million",
+    "About 50 million",
+    "About 150 million"
+   ],
+   "answer": 1,
+   "explanation": "Start from annual US console sales: roughly 15-25 million units across the major brands, say 20 million. About 40% sell in November and December, or 8 million. Perhaps 60% of those are Christmas gifts opened on the day, which gives about 5 million. 50 million would be more than double a whole year's sales.",
+   "rationales": [
+    "Wrong: this would mean only about 2-3% of annual sales are Christmas gifts, far too low for the biggest gifting day of the year.",
+    "Correct: annual sales of about 20 million, a 40% holiday share and roughly 60% opened on the day lands near 5 million.",
+    "Wrong: this is more than double total annual US console sales.",
+    "Wrong: this is more than the number of US households."
+   ],
+   "interview_tip": "Anchor on an annual number you can defend, then apply seasonal and behavioural shares. Interviewers care most that you sanity-check the result against a known total such as households."
+  },
+  {
+   "topic": "Estimation",
+   "concept": "One day's Christmas photo uploads to a cloud photo service with 100 million users",
+   "difficulty": "easy",
+   "question": "A cloud photo service has 100 million monthly users. Roughly how much new storage do Christmas Day photo uploads need?",
+   "options": [
+    "About 3 terabytes",
+    "About 3 petabytes",
+    "About 300 petabytes",
+    "About 3 exabytes"
+   ],
+   "answer": 1,
+   "explanation": "Assume 20% of users upload that day (20 million), each about 50 photos and videos-equivalent at about 3 MB each. That is 20M x 50 x 3 MB = 3,000 TB, about 3 PB, before replication. Getting the order of magnitude right is what matters for capacity planning.",
+   "rationales": [
+    "Wrong: this would mean only about one million photos in total, or one per 100 users, far too few for Christmas Day.",
+    "Correct: 20 million uploaders x 50 photos x 3 MB comes to about 3 petabytes.",
+    "Wrong: this would need each uploader to add about 15 GB in one day.",
+    "Wrong: this is a thousand times the correct figure, implying about 150 GB uploaded per active user in one day."
+   ],
+   "interview_tip": "State each assumption out loud and multiply step by step. Mentioning replication and backup as a follow-on shows you know the raw number is not the whole bill."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Retail gift-card racks to reach cash-paying buyers of digital subscriptions",
+   "difficulty": "easy",
+   "question": "A music-streaming app wants to grow in markets where many people pay in cash and few have credit cards. Which strategy most directly addresses this barrier?",
+   "options": [
+    "Sell prepaid subscription cards and codes in grocery stores, kiosks and phone shops where people already pay cash",
+    "Run a large online ad campaign highlighting the app's catalogue and exclusive local artists to raise awareness",
+    "Lower the monthly price so the subscription becomes cheaper than competitors in those markets",
+    "Add more payment cards to the in-app checkout, such as additional international card networks"
+   ],
+   "answer": 0,
+   "explanation": "The barrier is the payment method, not awareness or price. Prepaid cards sold through physical retail let cash users pay where they already shop, and they double as gifts. Fixing the payment path unlocks demand that marketing or discounts cannot reach.",
+   "rationales": [
+    "Correct: it removes the actual barrier by meeting cash users at retail points they already use.",
+    "Wrong: awareness does not help someone who cannot pay.",
+    "Wrong: a lower price is still impossible to pay without a card.",
+    "Wrong: more card networks still require a card, which these users do not have."
+   ],
+   "interview_tip": "Name the binding constraint before suggesting a strategy. Interviewers reward candidates who spot that the problem is distribution or payment, not demand."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Cosmetic-only monetisation in a free-to-play game to protect fairness and retention",
+   "difficulty": "medium",
+   "question": "A free-to-play multiplayer game is deciding what to sell. One proposal sells powerful weapons that improve win rates; another sells only cosmetic skins and emotes. Which is the stronger long-term strategy, and why?",
+   "options": [
+    "Cosmetics: paying players still feel rewarded while non-payers can win, which keeps the large free player base that makes matches work",
+    "Weapons: players pay more for things that help them win, so revenue per paying user will be higher and that drives the business",
+    "Weapons: competitive players spend the most, and selling power gives them a reason to keep paying as content updates",
+    "Cosmetics: they cost much less to produce than weapons, so margins are higher even if fewer players buy them"
+   ],
+   "answer": 0,
+   "explanation": "In a multiplayer game, free players are part of the product: they fill matches and make the game fun for payers. Selling power makes non-payers feel they cannot win, so they leave, which hurts the game for everyone. Cosmetics let people spend for status and self-expression without breaking fairness.",
+   "rationales": [
+    "Correct: it protects the free player base that is essential to matchmaking, while still giving payers something they value.",
+    "Wrong: higher short-term spend per payer can be outweighed by losing the free players who make the game work.",
+    "Wrong: selling power to competitive players drives away the opponents they need.",
+    "Wrong: production cost is a secondary point; the main reason is fairness and the network of players."
+   ],
+   "interview_tip": "Show you see the network effect: in multiplayer products, non-paying users create value for paying ones. Interviewers value second-order thinking about who leaves when you monetise."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Holiday pop-up stores for an online-only D2C brand to test offline demand",
+   "difficulty": "medium",
+   "question": "An online-only Indian D2C gifting brand is considering permanent retail stores. Leadership is unsure whether offline demand is strong enough. What is the best next step?",
+   "options": [
+    "Run short pop-up stores in a few malls during the festive and year-end peak, and measure sales, new customers and online lift nearby",
+    "Sign a five-year lease on a flagship store in a premium location to build brand presence and learn from a full-scale launch",
+    "Survey online customers about whether they would visit a physical store and use that answer to decide on a store rollout",
+    "Partner with a large retail chain to stock products nationwide and learn from total sales after six months"
+   ],
+   "answer": 0,
+   "explanation": "Permanent stores are costly and hard to reverse, so test demand cheaply first. Pop-ups at peak season give real sales data, show whether stores bring in new customers, and reveal any halo on nearby online orders. Surveys capture stated intent, which is unreliable, and big commitments learn too slowly and expensively.",
+   "rationales": [
+    "Correct: it tests real behaviour at low cost and measures both direct sales and spill-over to online.",
+    "Wrong: a long lease is a large irreversible bet made before knowing if demand exists.",
+    "Wrong: stated intent in surveys often overstates actual visits and purchases.",
+    "Wrong: national wholesale is a different model with different margins and tells you little about own stores."
+   ],
+   "interview_tip": "For market-entry questions, propose the cheapest test that would change the decision. Interviewers like candidates who match the size of the bet to the confidence they have."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Not escalating a bug's priority just because an executive reported it",
+   "difficulty": "easy",
+   "question": "On Christmas Day, a senior VP emails that the app's dark-mode icon looks slightly off on their tablet. The on-call team is handling a payment bug affecting 2% of checkouts. What should the PM do?",
+   "options": [
+    "Log the icon issue with its real impact, thank the VP, and keep the team on the payment bug, which affects far more users",
+    "Pull an engineer off the payment bug to fix the icon quickly, since a VP noticed it and will expect a fast fix",
+    "Ask the whole team to look at both issues at once so neither the VP nor checkout users feel ignored",
+    "Ignore the email until after the holidays, since cosmetic issues should never be discussed during an incident"
+   ],
+   "answer": 0,
+   "explanation": "Priority should follow user and business impact, not the seniority of whoever reported it. A cosmetic icon issue is minor next to a payment bug hitting real revenue. Acknowledging the VP and explaining the queue respects them while keeping the team on what matters.",
+   "rationales": [
+    "Correct: it ranks by impact and still responds respectfully to the VP.",
+    "Wrong: it lets reporter seniority override impact and slows the payment fix.",
+    "Wrong: splitting attention during an incident slows the important fix.",
+    "Wrong: ignoring a senior stakeholder is needlessly damaging when a short reply costs nothing."
+   ],
+   "interview_tip": "Interviewers test whether you prioritise by impact under social pressure. Showing you can say 'not now, here's why' politely to a senior person is a strong signal."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Using earlier time zones as a natural canary for a date-triggered global feature",
+   "difficulty": "medium",
+   "question": "Your messaging app has a special 'Merry Christmas' animation that switches on at midnight local time on 25 December worldwide. What is the smartest way to manage risk on the night?",
+   "options": [
+    "Watch crash, latency and error metrics as it goes live in the earliest time zones, with a kill switch ready before it reaches bigger markets",
+    "Turn it on for everyone at once at midnight UTC so the team only has to watch a single launch moment",
+    "Launch it in all markets a week early so any bugs are found and fixed before Christmas Day itself",
+    "Skip monitoring because it is only an animation and it was tested in staging before the freeze"
+   ],
+   "answer": 0,
+   "explanation": "A local-midnight trigger rolls the feature out across the day, starting in places like New Zealand. Those first markets act as a natural canary: the team can watch real traffic and switch the feature off before it reaches larger regions. Planning the monitoring and kill switch around that sequence costs little and limits the blast radius.",
+   "rationales": [
+    "Correct: it uses the rollout order that the time zones already give you and keeps a fast way to stop.",
+    "Wrong: a single global switch-on removes the chance to learn from a small market first.",
+    "Wrong: a Christmas animation a week early defeats the point of the feature.",
+    "Wrong: even small client features can crash apps; staging does not match real devices and load."
+   ],
+   "interview_tip": "Interviewers like launch plans that contain blast radius. Spotting a 'free' staged rollout in the problem's structure shows practical judgement."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Publishing known issues with workarounds alongside a holiday release",
+   "difficulty": "easy",
+   "question": "Your smart-home app ships an update just before Christmas. One minor bug remains: a few older bulbs need re-pairing after the update. A fix is two weeks away. What should you do?",
+   "options": [
+    "Publish the known issue in the release notes and help centre with clear re-pairing steps, and brief support",
+    "Stay quiet about it, since only a few users are affected and mentioning it might make the update look buggy",
+    "Delay the whole release by two weeks so that no user ever sees the bug in production",
+    "Tell support about it only if users start complaining in large numbers after the update goes out"
+   ],
+   "answer": 0,
+   "explanation": "When a known minor bug ships, telling users up front with a workaround turns a confusing failure into a quick fix. It also prepares support and builds trust. Hiding it leads to frustrated users and a support spike on a day when teams are thin.",
+   "rationales": [
+    "Correct: it is honest, gives affected users a quick path, and lets support respond consistently.",
+    "Wrong: silence makes affected users think their bulbs are broken and erodes trust.",
+    "Wrong: delaying all the other fixes for a minor, workable issue is usually a poor trade.",
+    "Wrong: waiting for complaints means support is unprepared exactly when it is short-staffed."
+   ],
+   "interview_tip": "Showing you plan communication for known issues signals mature launch thinking. Interviewers listen for transparency plus a concrete workaround."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Fixing holiday on-call fairness after the same people always cover",
+   "difficulty": "hard",
+   "question": "For the third year in a row, the same two engineers covered on-call over Christmas because they 'don't celebrate'. One of them quietly tells you they feel taken for granted. You are the PM, and the engineering manager owns the rota. What is the best action?",
+   "options": [
+    "Thank them specifically, raise it privately with the engineering manager, and propose a fair rota for next year with swaps and recognition for holiday shifts",
+    "Tell the engineer that covering holidays is fair because they do not celebrate them, and that others take other festival days",
+    "Change the on-call rota yourself for New Year's Eve so the two engineers can take time off, and inform the team afterwards",
+    "Post in the team channel that the rota has been unfair and ask the team to vote on a new system before the next holiday"
+   ],
+   "answer": 0,
+   "explanation": "The engineer raised a real fairness issue in confidence, so it deserves recognition and action through the right owner. Escalating privately to the manager with a concrete proposal (rotating holiday cover, swap options, extra time off) fixes the system without embarrassing anyone. Assuming that 'not celebrating' equals 'happy to work' is the mistake that caused the problem.",
+   "rationales": [
+    "Correct: it acknowledges the person, works through the rota owner, and fixes the system for the future.",
+    "Wrong: it dismisses a legitimate concern based on an assumption about the person's preferences.",
+    "Wrong: the PM does not own the rota; changing it unilaterally undermines the manager.",
+    "Wrong: a public post exposes a private conversation and turns a fix into a debate."
+   ],
+   "interview_tip": "In behavioural answers, show that you respect ownership lines while still acting. Interviewers look for empathy, discretion and a systemic fix rather than a one-off favour."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Presenting a missed-target launch honestly in a year-end self-review",
+   "difficulty": "hard",
+   "question": "You are writing your year-end self-review. Your biggest launch shipped on time but hit only 40% of its adoption target. A colleague suggests leaving it out and focusing on smaller wins. What is the strongest approach?",
+   "options": [
+    "Include it: state the target and the result, explain what you learned and what you changed afterwards, and show the evidence",
+    "Leave it out as suggested, since reviews are about showing your best work and the result was not mainly your fault",
+    "Include it but focus on the on-time delivery and team effort, and mention the adoption result only briefly at the end",
+    "Include it and blame the slow adoption on a late marketing campaign, which was outside your control"
+   ],
+   "answer": 0,
+   "explanation": "Your manager already knows about your biggest launch, so leaving it out or burying it costs credibility. Owning the result, showing what you learned and what you did differently is evidence of ownership and judgement, which matter more for growth than a perfect record. This is also how strong candidates talk about failure in interviews.",
+   "rationales": [
+    "Correct: it is honest, specific and shows learning, which builds trust.",
+    "Wrong: hiding a visible result makes the rest of the review look less credible.",
+    "Wrong: burying the miss under effort reads as spin.",
+    "Wrong: blaming another team signals low ownership, even if marketing was late."
+   ],
+   "interview_tip": "Failure stories are standard in behavioural loops. Interviewers want a specific result, what you learned, and what you changed, not deflection."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Protecting the team's planned holiday leave when a leader asks for a non-critical demo",
+   "difficulty": "hard",
+   "question": "On 20 December, a director asks your team to build a demo for an internal planning meeting on 2 January. It would need two engineers to work through their approved holiday leave. The demo is useful but not critical. What should you do?",
+   "options": [
+    "Keep the leave intact, offer a smaller version you can prepare yourself, or a demo date in mid-January, and explain the trade-off",
+    "Ask the two engineers to work through their leave, since a director made the request and it might help the team's visibility",
+    "Accept the request and build the demo yourself over the holidays without telling the director about the scope problem",
+    "Refuse the request outright, explaining that holiday leave is non-negotiable and the director should have asked earlier"
+   ],
+   "answer": 0,
+   "explanation": "Approved leave for a non-critical ask is a poor trade, and burning trust with the team has lasting costs. The best response protects the team while still helping the director: offer a smaller version, a mock-up, or a later date, and make the trade-off explicit. That shows judgement and keeps the relationship good.",
+   "rationales": [
+    "Correct: it protects the team, offers real alternatives, and lets the director choose with the trade-off clear.",
+    "Wrong: cancelling approved leave for a nice-to-have damages trust and morale.",
+    "Wrong: silently overworking hides the trade-off and sets an unsustainable precedent.",
+    "Wrong: a flat refusal is needlessly confrontational when good alternatives exist."
+   ],
+   "interview_tip": "Interviewers listen for 'protect the team, still serve the goal'. Offering options rather than a yes or a no is the strong move."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Routing quantity scaling to a deterministic calculator tool in an AI recipe assistant",
+   "difficulty": "easy",
+   "question": "Your AI recipe assistant sometimes makes arithmetic errors when scaling recipes, for example turning 3/4 cup for 4 people into 2 cups for 12. What is the most reliable fix?",
+   "options": [
+    "Have the model call a calculator or unit-conversion tool for quantities, and use the model for wording and steps",
+    "Add an instruction to the prompt asking the model to double-check all of its maths carefully before answering",
+    "Switch to a larger model, since bigger models make fewer arithmetic mistakes in general",
+    "Add a disclaimer that quantities may be wrong and users should check them before cooking"
+   ],
+   "answer": 0,
+   "explanation": "Language models are not reliable calculators, and scaling quantities is a simple, exact task. Giving the model a tool that does the arithmetic and unit conversion makes the numbers correct every time, while the model handles language. Prompt tweaks and larger models reduce errors but do not remove them.",
+   "rationales": [
+    "Correct: it moves the exact part of the task to code that is always right.",
+    "Wrong: asking the model to check itself helps a little but leaves errors in place.",
+    "Wrong: larger models still make arithmetic mistakes and cost more.",
+    "Wrong: a disclaimer passes the problem to users instead of fixing it."
+   ],
+   "interview_tip": "Knowing when to hand a task to deterministic code is a core AI PM skill. Interviewers look for 'use the model for what it is good at'."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Keeping the original and labelling AI-restored old family photos that may invent facial details",
+   "difficulty": "medium",
+   "question": "Your photo app adds 'AI Restore' for old, damaged family photos, often used when families look through albums at the holidays. In testing, it sometimes invents facial details, such as a slightly different nose or eyes. What is the best product decision?",
+   "options": [
+    "Always keep the original alongside, label the restored copy as AI-edited, and let users compare side by side",
+    "Replace the original with the restored version to keep the library tidy, since most restorations look better",
+    "Ship it without any label, because users chose to restore the photo and know what they asked for",
+    "Cancel the feature, because any change to faces in family photos is unacceptable"
+   ],
+   "answer": 0,
+   "explanation": "Old family photos are irreplaceable, and an AI that subtly changes a relative's face can create a false memory. Keeping the original, labelling the edit, and making comparison easy lets families enjoy the restoration while staying in control of what is real. This is a much better trade-off than either replacing originals or cancelling a feature users value.",
+   "rationales": [
+    "Correct: it preserves the irreplaceable original and makes clear what the AI changed.",
+    "Wrong: overwriting originals risks permanent loss of real details.",
+    "Wrong: users may not realise the AI invented details, especially when the photo is shared later.",
+    "Wrong: the risk can be managed, so cancelling gives up a valuable feature."
+   ],
+   "interview_tip": "For generative features, interviewers look for reversibility and disclosure. Saying 'never destroy the source' is a crisp principle."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Grounding AI-written holiday greetings in memories the user supplies rather than inferred personal data",
+   "difficulty": "medium",
+   "question": "A messaging app adds AI-written holiday greetings. Users say the drafts feel generic. One proposal is to personalise them by reading the user's past chats with each contact. What is the better approach?",
+   "options": [
+    "Ask the user for one or two shared memories or details about the person, and write the greeting from those",
+    "Read the user's past chats with the contact automatically to find inside jokes and recent events to mention",
+    "Use the contact's public social media posts to find recent events, such as trips or new jobs, to include",
+    "Offer more templates with different tones, such as funny, warm and formal, so users can pick a style"
+   ],
+   "answer": 0,
+   "explanation": "Personal details make greetings feel real, but reading private chats or scraping profiles without clear consent feels invasive and can surface sensitive topics. Asking the user for a detail is quick, puts them in control, and produces a more meaningful message. More templates add variety but do not solve 'generic'.",
+   "rationales": [
+    "Correct: it gets personal content with the user's explicit input and avoids privacy surprises.",
+    "Wrong: scanning private chats for greetings feels intrusive and may pull up topics users would not want mentioned.",
+    "Wrong: pulling public posts about the contact raises consent issues and can feel creepy to the recipient.",
+    "Wrong: tone templates still produce generic content."
+   ],
+   "interview_tip": "Interviewers test whether you weigh personalisation against privacy. Proposing the lightest-touch way to get personal input shows good judgement."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Voice match plus a spoken PIN before a smart speaker places orders in a crowded household",
+   "difficulty": "hard",
+   "question": "On holidays, homes with a smart speaker are full of guests and children. Order complaints rise as kids and visitors say 'buy...' and orders go through on the owner's account. What is the best design change?",
+   "options": [
+    "Require a recognised voice profile for purchases, plus a spoken PIN or phone confirmation when the voice is not recognised",
+    "Turn off voice purchases completely during public holidays when homes are more likely to have guests",
+    "Make the speaker ask 'Are you sure?' before every purchase and accept any voice saying 'yes'",
+    "Raise the wake-word sensitivity threshold so the speaker responds less often to children and guests"
+   ],
+   "answer": 0,
+   "explanation": "The problem is authorisation: the speaker cannot tell who is speaking. Voice matching lets the owner buy smoothly, while unknown voices need an extra step such as a PIN or phone approval. That keeps convenience for the owner and blocks accidental or unauthorised orders.",
+   "rationales": [
+    "Correct: it checks who is buying and only adds friction when the voice is unknown.",
+    "Wrong: a holiday shut-off is crude, blocks the owner, and does not help on other busy days.",
+    "Wrong: anyone who said 'buy' can also say 'yes', so this adds friction without security.",
+    "Wrong: wake-word tuning affects all commands and does not identify who is speaking."
+   ],
+   "interview_tip": "Separate identification from intent in your answer. Interviewers like risk-based friction: smooth for trusted users, extra checks for unknown ones."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Showing revisable partial captions to cut perceived latency in live call translation",
+   "difficulty": "hard",
+   "question": "You are building live translated captions for video calls between grandparents and grandchildren who speak different languages. Waiting for full sentences gives accurate captions but a 3-4 second delay that makes conversation awkward. What is the best approach?",
+   "options": [
+    "Show captions word by word as the model hears them, update them in place as context arrives, and lock them once the sentence ends",
+    "Always wait for the full sentence before showing anything, since accuracy matters more than speed for family calls",
+    "Show only the first translation of each word as soon as it is heard and never change it, to avoid distracting edits",
+    "Cut the delay by using a much smaller translation model that runs faster, even though it is noticeably less accurate"
+   ],
+   "answer": 0,
+   "explanation": "Live conversation needs fast feedback, but translations often need later words to be correct. Streaming partial captions that are revised and then fixed gives listeners something immediately while letting accuracy catch up. It balances perceived speed and final quality better than either extreme.",
+   "rationales": [
+    "Correct: it gives quick feedback and still delivers accurate final text.",
+    "Wrong: a 3-4 second delay breaks natural back-and-forth, which is the point of a call.",
+    "Wrong: never revising means early guesses stay wrong, especially with different word orders.",
+    "Wrong: a weaker model trades away the accuracy people need to understand each other."
+   ],
+   "interview_tip": "Interviewers like candidates who separate actual latency from perceived latency. Mentioning streaming with revision shows you understand real-time AI UX."
+  },
+  {
+   "topic": "Technology",
+   "concept": "Rate-limiting gift code redemption attempts so codes can't be brute-forced",
+   "difficulty": "easy",
+   "question": "Gift-card redemptions spike on Christmas Day. Security notices some accounts trying thousands of random codes per minute. What is the most important protection?",
+   "options": [
+    "Limit failed redemption attempts per account, device and IP address, with lockouts and CAPTCHAs after repeated failures",
+    "Make gift codes shorter so real users can type them faster and with fewer mistakes on Christmas Day",
+    "Show a more detailed error message telling the user which characters of the code were wrong",
+    "Turn off code redemption for the rest of the day until the security team can investigate further"
+   ],
+   "answer": 0,
+   "explanation": "Guessing codes only works if an attacker can try many quickly. Limiting failed attempts and adding challenges after repeated failures makes brute-forcing impractical while barely affecting real users. Long, random codes help too.",
+   "rationales": [
+    "Correct: it removes the attacker's ability to try codes at scale.",
+    "Wrong: shorter codes are easier to guess and make the attack easier.",
+    "Wrong: telling users which characters are wrong helps attackers guess faster.",
+    "Wrong: shutting off redemption harms every real gift recipient on the busiest day."
+   ],
+   "interview_tip": "In technical rounds, name the attack and the specific control that stops it. Interviewers like answers that protect users without breaking the main flow."
+  },
+  {
+   "topic": "Technology",
+   "concept": "Delta updates that ship only changed bytes to shrink day-one downloads",
+   "difficulty": "medium",
+   "question": "Your game's holiday update is 20 GB, though only about 2 GB of files actually changed. Players on slow connections complain. What engineering approach most directly helps?",
+   "options": [
+    "Ship delta updates that send only the changed data and patch the installed files on the device",
+    "Move the download servers to a bigger CDN so the 20 GB file downloads faster for everyone",
+    "Compress the full 20 GB package more aggressively so it is somewhat smaller to download",
+    "Ask players to schedule the download overnight so it does not interfere with their play time"
+   ],
+   "answer": 0,
+   "explanation": "When most of the content is unchanged, sending everything wastes bandwidth. Delta updates compute what changed and send only that, cutting this download roughly tenfold. A faster CDN does not help when the player's home connection is the bottleneck.",
+   "rationales": [
+    "Correct: it removes about 90% of the bytes, which helps everyone regardless of connection.",
+    "Wrong: the bottleneck is usually the player's connection, so a bigger CDN helps little.",
+    "Wrong: compression gives some gains but not the tenfold cut of sending only changes.",
+    "Wrong: scheduling moves the pain around but does not reduce it."
+   ],
+   "interview_tip": "Interviewers like when you find the true bottleneck before proposing a fix. 'Don't send what hasn't changed' is a principle that applies widely."
+  },
+  {
+   "topic": "Growth",
+   "concept": "Year-in-review share cards carrying a branded link back to the product as an acquisition loop",
+   "difficulty": "medium",
+   "question": "Your fitness app is planning a year-end 'Your Year in Review' feature. The growth goal is new users. Which design best turns the feature into an acquisition loop?",
+   "options": [
+    "Make each summary a striking, shareable card for social stories, with the app's name and a link that lets friends make or compare their own",
+    "Email each user a detailed report of their year with charts and stats, and include a link to rate the app in the store",
+    "Show the summary only inside the app, so users have to open the app to see it, which drives return visits",
+    "Give users who view their summary a discount on the premium plan for January, to increase paid conversion"
+   ],
+   "answer": 0,
+   "explanation": "An acquisition loop needs existing users to show the product to new people in a way that invites them in. A good-looking, personal card made for sharing spreads on social media, and a link to 'make your own' turns viewers into sign-ups who can share again. The other options target re-engagement or monetisation, not new users.",
+   "rationales": [
+    "Correct: it is built to be shared, carries the brand, and gives viewers a clear way to join.",
+    "Wrong: a private email reaches existing users only.",
+    "Wrong: keeping it in-app helps re-engagement but limits reach to new people.",
+    "Wrong: a discount targets monetisation of current users, not acquisition."
+   ],
+   "interview_tip": "When asked about growth loops, walk through the loop: trigger, share, new-user action, and how they share again. Interviewers want you to close the loop."
+  },
+  {
+   "topic": "Current Events",
+   "concept": "Asking many scoring questions over one shared document in a single request (Gemini Decision 2, Dec 2026)",
+   "difficulty": "medium",
+   "question": "In December 2026 Google released Gemini Decision 2, a model that returns probability scores for preset yes/no, multiple-choice or rubric questions instead of writing text. It costs $0.10 per million input tokens with no output-token charge, and shared input is billed once per request however many questions run against it. You need to check each 60-page supplier contract against 12 compliance questions. What is the most cost-effective design?",
+   "options": [
+    "Send each contract once with all 12 questions in the same request, so the contract's tokens are billed once",
+    "Send 12 separate requests per contract, one question each, so that every question gets the model's full attention",
+    "Use a general text model to write a prose compliance memo per contract, then have staff read each memo",
+    "Split each contract into 12 sections and send each section with one question to reduce tokens per call"
+   ],
+   "answer": 0,
+   "explanation": "The contract is by far the largest part of the input, and the pricing bills shared input once per request. Putting all 12 questions in one request means paying for the contract's tokens once instead of 12 times, with no output fees for the scores. Splitting the contract risks missing clauses that are not in the expected section.",
+   "rationales": [
+    "Correct: it uses the once-per-request billing of shared input to pay for the contract's tokens once.",
+    "Wrong: 12 separate requests pay for the 60-page contract 12 times over.",
+    "Wrong: prose memos cost output tokens, add reading time, and are harder to aggregate than scores.",
+    "Wrong: compliance clauses can appear anywhere, so splitting by section risks wrong answers."
+   ],
+   "interview_tip": "AI PM interviews increasingly probe cost design. Showing that you read the pricing model and shape requests around it signals strong practical judgement.",
+   "source": "https://www.vktr.com/ai-platforms/googles-gemini-decision-2-scores-answers-instead-of-writing-them/"
+  }
+ ]
+}
