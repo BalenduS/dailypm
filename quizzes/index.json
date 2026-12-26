@@ -1,6 +1,11 @@
 {
  "quizzes": [
   {
+   "date": "2026-12-26",
+   "theme": "Boxing Day: returns, gift cards and the year-end reset",
+   "count": 30
+  },
+  {
    "date": "2026-12-25",
    "theme": "Christmas Day: families, new gadgets and quiet servers",
    "count": 30
