@@ -1,0 +1,637 @@
+{
+ "date": "2026-12-27",
+ "theme": "New Year's Eve prep: hosting, peak nights and January planning",
+ "questions": [
+  {
+   "topic": "Product Sense",
+   "concept": "Phone-QR sign-in to avoid typing passwords with a TV remote",
+   "difficulty": "hard",
+   "question": "A streaming app sees many new smart TVs switched on during the holidays. Data shows 38% of people who open the app on a new TV never finish signing in, and most of them drop off on the password screen. Which change best addresses the main pain?",
+   "options": [
+    "Show a QR code and short code on the TV so the user signs in on the phone where they are already logged in",
+    "Add a bigger on-screen keyboard with predictive text so typing the email and password takes fewer clicks",
+    "Let users skip sign-in and watch a free trailer channel first, asking them to log in later on",
+    "Send a reminder email to everyone who started but did not finish signing in on a TV that day"
+   ],
+   "answer": 0,
+   "explanation": "The pain is typing a long email and password with arrow keys on a remote, which is slow and error-prone. Moving sign-in to the phone, where the user is usually already logged in, removes the typing entirely. A QR code plus a short fallback code is now the standard pattern because it fixes the root cause rather than making the bad input method slightly better.",
+   "rationales": [
+    "Correct: it removes remote-typing altogether by using the device the user already controls and is logged in on.",
+    "Wrong: a better keyboard still leaves users typing a password with a remote; it optimises the broken step instead of removing it.",
+    "Wrong: a trailer channel delays the problem but the user still hits the same painful sign-in later.",
+    "Wrong: an email reminder arrives after the moment of intent has passed and does nothing about why they quit."
+   ],
+   "interview_tip": "Product-sense interviewers reward finding the root cause of friction and changing the context (another device) rather than polishing the failing step. Name the constraint first: 'the remote is a terrible keyboard'."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Guided routine-builder in WhatsApp for repeated which-product questions",
+   "difficulty": "medium",
+   "question": "An Indian D2C skincare brand gets thousands of WhatsApp messages a week asking 'which product is right for my skin?'. Agents answer each one by hand and replies take hours, so many shoppers leave. What should the PM build first?",
+   "options": [
+    "A short guided flow in WhatsApp asking skin type and main concern, then suggesting a routine with buy links and an option to reach a person",
+    "A weekly WhatsApp broadcast with discount codes on the best-selling products so shoppers buy without needing to ask",
+    "An auto-reply that sends the full product catalogue as a PDF and asks shoppers to choose what suits them",
+    "An auto-reply asking shoppers to visit the website and read each product's description before messaging again"
+   ],
+   "answer": 0,
+   "explanation": "The repeated question is really a need for a personal recommendation. A few structured questions (skin type, concern) map cleanly to a routine, so a guided flow answers most chats instantly in the channel the shopper already chose. Keeping a path to a human handles unusual cases and builds trust.",
+   "rationales": [
+    "Correct: it answers the real need, personal guidance, instantly inside WhatsApp, and keeps a human fallback.",
+    "Wrong: discounts push products but do not tell a shopper which one suits their skin, which is what they asked.",
+    "Wrong: a catalogue moves the hard decision back to the shopper, who already said they could not decide.",
+    "Wrong: sending people away from the chat adds friction and loses shoppers who preferred messaging."
+   ],
+   "interview_tip": "For conversational-commerce questions, show that you turn a repeated free-text question into a structured flow while keeping an escape hatch to a human. It signals you can scale support without losing the personal touch."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Guest-count-based quantity suggestions for hosting orders",
+   "difficulty": "medium",
+   "question": "A grocery delivery app finds that orders placed on 31 December often lead to a second 'top-up' order within two hours, mostly for ice, soft drinks and snacks. Interviews show hosts are unsure how much to buy for their guests. Which feature best addresses this?",
+   "options": [
+    "Ask how many guests are coming and suggest quantities for party staples, which the host can adjust before checkout",
+    "Show a banner reminding users that delivery is fast, so they can always place another order if they run out",
+    "Offer a bulk discount on any item when the customer buys more than ten units of it in one order",
+    "Add a 'party essentials' category page that lists all the drinks and snacks in one place to browse"
+   ],
+   "answer": 0,
+   "explanation": "The pain is estimating quantities, not finding products. Asking for the guest count turns an uncertain mental calculation into a clear suggestion, which cuts both shortfalls and the stress of running out mid-party. The host stays in control by editing amounts.",
+   "rationales": [
+    "Correct: it targets the stated pain, not knowing how much to buy, and keeps the host in control.",
+    "Wrong: it accepts the top-up order as the solution, leaving the host anxious and paying a second delivery fee.",
+    "Wrong: a discount rewards buying more but does not tell the host how much is enough for their guests.",
+    "Wrong: a category page helps finding items, but hosts already found them; the issue is quantity."
+   ],
+   "interview_tip": "Strong answers separate the symptom (second orders) from the user's real problem (quantity uncertainty). Saying 'the user doesn't need more products, they need a number' is the kind of insight interviewers look for."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Multi-stop drop-off with per-rider fare split for groups leaving together",
+   "difficulty": "hard",
+   "question": "After New Year's Eve parties, friends often book one cab together but live in different areas. Today one person books, the driver is told stops verbally, and the booker pays and chases others for money. Which design best serves this group?",
+   "options": [
+    "Let the booker add each friend's stop in order and send each friend their share of the fare to pay in the app",
+    "Encourage each friend to book a separate cab so everyone pays for exactly their own trip",
+    "Add a free-text notes field so the booker can type the extra stops for the driver to read",
+    "Give the booker a discount coupon on their next ride to make up for paying for the whole group"
+   ],
+   "answer": 0,
+   "explanation": "Two pains exist: the route is unclear to the driver and the money is awkward among friends. Adding stops in the app makes the route and price clear, and splitting the fare removes the chasing. It keeps the shared, cheaper ride that the group wanted.",
+   "rationales": [
+    "Correct: it fixes both the routing and the payment pain while keeping the shared ride.",
+    "Wrong: separate cabs cost more and are harder to get at peak time, so it ignores why the group shares.",
+    "Wrong: free-text notes do not update the price or route, and drivers may miss or dispute them.",
+    "Wrong: a coupon pays off the booker a little but does nothing about the route or the awkward money chase."
+   ],
+   "interview_tip": "When a product question involves a group, interviewers want you to identify each person's role (booker, co-riders, driver) and their pains. Solving for all of them shows breadth."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Kids profiles splitting one viewer into several DAU and lowering per-DAU watch time",
+   "difficulty": "hard",
+   "question": "A streaming service launched kids' profiles. A week later, daily active users (counted per profile) rose 14% while watch time per DAU fell 11%. Total watch time is up 2%. What is the most likely explanation?",
+   "options": [
+    "Households now appear as several profiles, so the same viewing is spread over more 'users', which lowers the per-DAU average",
+    "Kids' content is shorter and less engaging, so families are watching less overall since the launch",
+    "The new profiles confuse adults, who now spend time switching profiles instead of watching shows",
+    "Watch-time tracking broke for adult profiles during the release, so adult viewing is being undercounted"
+   ],
+   "answer": 0,
+   "explanation": "The denominator changed meaning: one household that used to count as one DAU may now count as two or three profiles. Total watch time actually rose, so viewing did not fall; it was divided among more counted units. The fix is to also report per-household metrics across the launch.",
+   "rationales": [
+    "Correct: more counted profiles for the same viewing dilutes the average while total watch time still grew.",
+    "Wrong: total watch time increased, which contradicts the idea that families are watching less.",
+    "Wrong: profile-switching confusion would usually reduce total watch time, but total went up.",
+    "Wrong: possible, but a tracking break would likely lower total watch time; check the definition change first."
+   ],
+   "interview_tip": "In metric-drop questions, check whether the unit of counting changed before blaming users. Saying 'total is up, so it's a denominator story' shows sharp analytical thinking."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Perfect-order rate combining on-time, complete and undamaged delivery",
+   "difficulty": "medium",
+   "question": "A quick-commerce team tracks on-time delivery (96%), order completeness (93%) and damage-free delivery (98%) separately. Customers still complain a lot on busy nights. Which single metric best reflects the customer's experience?",
+   "options": [
+    "The share of orders that were on time, complete and undamaged all at once",
+    "The average of the three rates, which gives one number of about 95.7%",
+    "On-time delivery alone, because speed is the main promise of quick commerce",
+    "The number of complaints per day, since it directly measures unhappy customers"
+   ],
+   "answer": 0,
+   "explanation": "A customer judges the whole order: one missing item spoils an on-time delivery. A perfect-order rate counts an order as good only if every condition is met, so it is usually well below each individual rate and shows how many customers actually had a good experience.",
+   "rationales": [
+    "Correct: it measures the experience the way customers judge it, an order is good only if everything went right.",
+    "Wrong: averaging hides overlap and overstates success; a 95.7% average can hide a perfect-order rate near 88%.",
+    "Wrong: speed matters, but a fast delivery with missing items is still a bad order for the customer.",
+    "Wrong: complaint counts rise with order volume and depend on who bothers to complain, so they are a noisy measure."
+   ],
+   "interview_tip": "When asked for one metric, pick the one that matches how the customer experiences the outcome. Explaining why individual rates overstate quality shows you think from the user's side."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Cohort repeat-purchase rate for festive first-time buyers",
+   "difficulty": "easy",
+   "question": "A D2C brand gained many first-time buyers during Diwali. Leadership asks whether these buyers are worth the acquisition spend. Which metric is the best first check?",
+   "options": [
+    "The share of Diwali first-time buyers who bought again within 60 days, compared with first-time buyers from other months",
+    "Total revenue in October and November compared with the same months last year",
+    "The number of new customers acquired during the Diwali sale period",
+    "The average order value of all orders placed during the Diwali sale"
+   ],
+   "answer": 0,
+   "explanation": "Whether a cohort is valuable depends on whether it comes back. Tracking repeat purchase for the Diwali cohort and comparing it with normal cohorts shows if festive buyers were one-off deal seekers or real new customers.",
+   "rationales": [
+    "Correct: it follows the specific cohort over time and benchmarks it against normal cohorts.",
+    "Wrong: total revenue mixes new and existing customers and says nothing about whether new buyers return.",
+    "Wrong: the number acquired shows volume, not whether those customers have lasting value.",
+    "Wrong: order value during the sale is inflated by discounts and still ignores repeat behaviour."
+   ],
+   "interview_tip": "Interviewers like hearing 'judge a cohort by what it does next'. Comparing against a normal cohort shows you know a number means little without a baseline."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Year-end sale revenue cannibalising loyal customers' full-price purchases",
+   "difficulty": "medium",
+   "question": "A year-end sale doubled revenue compared with a normal week. The CFO asks whether the sale was a success. What should the PM check first?",
+   "options": [
+    "How much of the revenue came from existing customers who would have bought anyway, and whether their purchases in the following weeks dropped",
+    "Whether the sale's revenue beat the revenue target that the marketing team set for the event",
+    "How many visitors the sale landing page received compared with the previous year's sale",
+    "Whether social media mentions of the brand rose during the sale week compared to normal"
+   ],
+   "answer": 0,
+   "explanation": "Sales often pull forward purchases from loyal customers at a discount. If much of the extra revenue came from people who would have bought at full price, and their later purchases fall, the real gain is far smaller. Checking the buyer mix and the weeks after reveals true incremental revenue.",
+   "rationales": [
+    "Correct: it tests for pull-forward and discounting of sales that would have happened anyway.",
+    "Wrong: beating a target says nothing about whether the revenue was incremental or simply shifted.",
+    "Wrong: traffic is an input, not the outcome, and does not show whether the sale created new revenue.",
+    "Wrong: social buzz is a weak signal of value and does not measure revenue quality."
+   ],
+   "interview_tip": "In 'was it a success?' questions, interviewers expect you to ask 'compared to what would have happened anyway?'. Naming pull-forward shows business maturity."
+  },
+  {
+   "topic": "Experimentation",
+   "concept": "Pre/post comparison across New Year confounded by seasonal intent",
+   "difficulty": "medium",
+   "question": "A habit-tracking app changed its onboarding on 1 January. Week-1 retention for January signups is 9 points higher than for December signups. The team wants to credit the new onboarding. What is the main problem with this conclusion?",
+   "options": [
+    "January signups are naturally more motivated because of New Year resolutions, so the change and the season are mixed together",
+    "The sample is too small, because one month of signups is never enough to measure retention",
+    "Week-1 retention is a vanity metric and cannot show whether onboarding has improved",
+    "The new onboarding should have been tested on existing users before being shown to new users"
+   ],
+   "answer": 0,
+   "explanation": "A before/after comparison credits the change with everything else that differs between the periods. For a habit app, January brings a burst of high-intent 'fresh start' users, so retention would likely rise anyway. A randomised test within January, or at least a comparison with last January, separates the effect of the onboarding from the season.",
+   "rationales": [
+    "Correct: the seasonal shift in user intent is a confound that a pre/post comparison cannot remove.",
+    "Wrong: a month of signups is usually plenty; the issue is bias from timing, not sample size.",
+    "Wrong: early retention is a meaningful onboarding metric; the problem is how it was compared.",
+    "Wrong: onboarding is for new users, so testing it on existing users would not answer the question."
+   ],
+   "interview_tip": "When someone credits a launch from a before/after chart, ask 'what else changed between the two periods?'. Interviewers look for you to propose a randomised test or a fair seasonal baseline."
+  },
+  {
+   "topic": "Experimentation",
+   "concept": "Analysing a midnight-triggered feature by users' local date, not UTC date",
+   "difficulty": "hard",
+   "question": "A messaging app tested a New Year's 'greeting animation' that appears at each user's local midnight. The analyst grouped results by UTC date. Asia's lift showed up on 31 December, the Americas' lift on 1 January, and neither day showed a clear overall effect. What is the right reading?",
+   "options": [
+    "The analysis split each user's local moment across two UTC dates, so results should be regrouped by the user's local date and time",
+    "The feature works in some regions and not others, so it should be launched only in the regions where it shows an effect",
+    "The test is broken because users in different regions saw the feature at different times; it must be rerun",
+    "The effect is a novelty spike that will fade, so the day-by-day results do not matter for the decision"
+   ],
+   "answer": 0,
+   "explanation": "The feature triggers at local midnight, but UTC dates place that moment on different days for different regions. Midnight on 1 January in India is 18:30 UTC on 31 December, while in New York it is 05:00 UTC on 1 January, so the effect is split across two UTC days and diluted on each. Re-indexing by each user's local time lines the exposures up and reveals the true effect.",
+   "rationales": [
+    "Correct: the analysis window must match how the feature is triggered, which here is local time.",
+    "Wrong: the regional pattern is an artefact of UTC bucketing, not real differences in how users react.",
+    "Wrong: staggered exposure is by design and fine; only the analysis needs to use local time.",
+    "Wrong: novelty may matter later, but first the effect must be measured correctly."
+   ],
+   "interview_tip": "Advanced experimentation questions test whether you align the analysis with how exposure actually happens. Mentioning time zones and local triggers shows real-world experience."
+  },
+  {
+   "topic": "Estimation",
+   "concept": "New-year fitness-app signups in India in week one",
+   "difficulty": "medium",
+   "question": "Estimate roughly how many people in India sign up for a fitness app in the first week of January. Assume about 400 million urban smartphone users, 10% make a fitness resolution, and a quarter of those download and sign up for an app that week.",
+   "options": [
+    "About 10 million",
+    "About 1 million",
+    "About 40 million",
+    "About 100 million"
+   ],
+   "answer": 0,
+   "explanation": "400 million urban smartphone users × 10% with a fitness resolution = 40 million. A quarter of them sign up that week: 40 million × 0.25 = 10 million. Interviewers care about clear steps and sensible assumptions more than the exact number.",
+   "rationales": [
+    "Correct: 400M × 10% × 25% = 10 million.",
+    "Wrong: this is ten times too low; it would mean only 2.5% of resolution-makers sign up.",
+    "Wrong: 40 million is everyone with a resolution; it skips the step of who actually signs up.",
+    "Wrong: 100 million would be a quarter of all urban smartphone users, far above the stated assumptions."
+   ],
+   "interview_tip": "In guesstimates, state each assumption, multiply step by step, then sanity-check the result against the total population. Saying 'that's 2.5% of urban smartphone users, which feels plausible' signals good judgement."
+  },
+  {
+   "topic": "Estimation",
+   "concept": "Ticketed New Year's Eve party spend in Bengaluru",
+   "difficulty": "medium",
+   "question": "Estimate total spending on ticketed New Year's Eve parties in Bengaluru. Assume a population of about 14 million, 30% aged 21–40, 10% of that group attends a ticketed party, and the average ticket costs ₹2,500.",
+   "options": [
+    "About ₹100 crore",
+    "About ₹10 crore",
+    "About ₹1,000 crore",
+    "About ₹1 crore"
+   ],
+   "answer": 0,
+   "explanation": "14 million × 30% = 4.2 million aged 21–40. 10% attend a ticketed party: about 420,000 people. 420,000 × ₹2,500 ≈ ₹105 crore, so about ₹100 crore (1 crore = 10 million). Always convert units carefully: ₹1,050,000,000 is ₹105 crore.",
+   "rationales": [
+    "Correct: 14M × 30% × 10% × ₹2,500 ≈ ₹105 crore.",
+    "Wrong: ₹10 crore would need only about 40,000 attendees, a tenth of the assumption.",
+    "Wrong: ₹1,000 crore would mean about 4 million attendees, nearly everyone aged 21–40.",
+    "Wrong: ₹1 crore is a hundred times too low; usually a unit mistake between lakh and crore."
+   ],
+   "interview_tip": "Indian-market sizing questions often test unit fluency (lakh, crore). Writing the units at every step and checking magnitude at the end avoids the classic factor-of-ten errors."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Per-seat vs flat workspace pricing for an AI add-on sold to SMBs",
+   "difficulty": "medium",
+   "question": "A B2B project-management SaaS is pricing a new AI assistant add-on for small businesses of 5–30 people. In pilots, two or three people per company use the AI heavily and the rest barely touch it. Which pricing model fits best?",
+   "options": [
+    "A flat per-workspace price with a usage allowance, so a company can buy it without paying for every seat",
+    "A per-seat price for every user in the workspace, matching how the core product is already priced",
+    "Making the AI free for everyone to drive adoption and recovering the cost through higher base prices",
+    "A per-request price for every AI action so companies pay only for exactly what they use"
+   ],
+   "answer": 0,
+   "explanation": "When only a few people in each company use the AI, charging for every seat makes the add-on look expensive compared with its value, and SMB owners balk. A flat workspace price with an allowance matches the value the company gets, is simple to approve, and caps the provider's cost exposure.",
+   "rationales": [
+    "Correct: it matches price to how value is actually received and keeps buying simple for small firms.",
+    "Wrong: charging for all seats when few use it makes the price feel unfair and slows adoption.",
+    "Wrong: raising base prices for everyone to fund a feature few use risks churn among non-users.",
+    "Wrong: per-request pricing is hard for SMBs to predict and budget, which creates buying hesitation."
+   ],
+   "interview_tip": "Pricing questions reward tying the price metric to how value is delivered. Mentioning the buyer's budgeting needs and the provider's cost risk shows balanced thinking."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Responding to a rival's new free tier by protecting the at-risk segment instead of going free",
+   "difficulty": "hard",
+   "question": "A rival design tool just launched a generous free tier. Your product has no free tier. Your revenue comes mostly from teams of 10+, while individual freelancers are a small, low-margin part of the base. What is the best response?",
+   "options": [
+    "Find which segments are actually at risk, protect freelancers with a limited free or cheaper plan, and keep team pricing as is",
+    "Launch an equally generous free tier immediately so that no customer has a reason to switch to the rival",
+    "Cut prices on all plans by 30% to show customers that you are still the better value option",
+    "Do nothing, because the rival's free users are not profitable and the move will fail on its own"
+   ],
+   "answer": 0,
+   "explanation": "A free tier mostly attracts individuals and small users, the segment least important to your revenue. Matching it in full could cannibalise paying teams, while ignoring it lets the rival build a pipeline of future team buyers. A targeted response protects the at-risk segment and the funnel without giving away core revenue.",
+   "rationales": [
+    "Correct: it matches the response to the actual threat and protects both the funnel and core revenue.",
+    "Wrong: copying a generous free tier risks paying teams downgrading and gives away revenue that was never at risk.",
+    "Wrong: a blanket price cut lowers revenue from loyal teams who were not considering leaving.",
+    "Wrong: free tiers often feed future paid team adoption, so ignoring it can lose the next generation of buyers."
+   ],
+   "interview_tip": "Competitive-response questions test whether you segment before reacting. Saying 'who is actually at risk?' before 'what do we do?' signals strategic maturity."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Joining a rival-backed open protocol when proprietary standards would fragment adoption",
+   "difficulty": "medium",
+   "question": "Several big platforms are backing an open protocol that lets AI shopping agents browse catalogues and complete checkout. Your company, a mid-sized commerce platform, could build its own proprietary agent interface instead. Merchants say they do not want to integrate with many different systems. What should you do?",
+   "options": [
+    "Support the open protocol so merchants reach every agent with one integration, and compete on your own merchant tools on top",
+    "Build a proprietary interface so agents must work directly with you, giving you control of the relationship",
+    "Wait until one standard clearly wins before investing any effort in agent shopping at all",
+    "Block AI agents from merchant stores until the protocols are mature and the risks are better understood"
+   ],
+   "answer": 0,
+   "explanation": "When buyers clearly want one standard and the big players are backing it, a mid-sized player usually cannot force its own. Joining the open protocol gives merchants reach with less work, and you differentiate on what sits above the protocol, such as merchant tools, data and service.",
+   "rationales": [
+    "Correct: it aligns with merchant demand and shifts competition to areas where you can differentiate.",
+    "Wrong: a mid-sized player's proprietary standard is unlikely to gain agent support and adds merchant work.",
+    "Wrong: waiting risks losing merchants to platforms that already offer agent reach.",
+    "Wrong: blocking agents cuts merchants off from a growing sales channel that rivals will serve."
+   ],
+   "interview_tip": "Platform strategy questions often hinge on 'standardise the layer, compete above it'. Showing that you know where to cooperate and where to compete is a strong signal."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Estimating delivery as P50 and P90 ranges instead of a single date",
+   "difficulty": "easy",
+   "question": "In January planning, a director asks when a new checkout flow will ship. The engineering lead thinks it will most likely be ready in 6 weeks but could take 10 if a payment-partner integration is slow. What is the best way to communicate this?",
+   "options": [
+    "Give a range: likely in about 6 weeks, very likely by 10, and name the payment integration as the main risk",
+    "Commit to 6 weeks, since it is the most likely outcome and a single date is easier to plan around",
+    "Commit to 10 weeks to be safe, and avoid mentioning the risk so the team is not seen as unsure",
+    "Decline to give any date until the payment partner confirms its integration timeline in writing"
+   ],
+   "answer": 0,
+   "explanation": "A single date hides uncertainty and turns the likely case into a promise. Sharing a likely date (P50) and a high-confidence date (P90), with the main risk named, lets the director plan around it and lets the team update the forecast as the risk resolves.",
+   "rationales": [
+    "Correct: it is honest about uncertainty, gives usable dates, and highlights what could move them.",
+    "Wrong: the most likely date will be missed about half the time, which damages trust when it slips.",
+    "Wrong: padding without explanation hides the real risk and stops anyone from helping reduce it.",
+    "Wrong: refusing to estimate blocks planning; a range with named risks is far more useful."
+   ],
+   "interview_tip": "Interviewers want to see that you communicate uncertainty clearly instead of over-promising or stonewalling. Naming the risk that drives the range shows ownership."
+  },
+  {
+   "topic": "Execution",
+   "concept": "RAID log for project risks, assumptions, issues and dependencies",
+   "difficulty": "easy",
+   "question": "A PM is running a cross-team launch with legal, payments and two engineering teams. Problems keep surfacing late because nobody tracks what might go wrong or what each team is waiting on. Which simple tool helps most?",
+   "options": [
+    "A shared log of risks, assumptions, issues and dependencies, each with an owner and next step, reviewed weekly",
+    "A longer daily stand-up that every team attends so all problems can be discussed together",
+    "A detailed Gantt chart of every task across all teams, updated by the PM at the end of each day",
+    "A rule that any team that finds a problem must escalate it straight to the VP the same day"
+   ],
+   "answer": 0,
+   "explanation": "A RAID log (Risks, Assumptions, Issues, Dependencies) makes hidden concerns visible early and gives each one an owner. Reviewing it weekly turns vague worries into tracked actions, which is exactly what is missing when problems appear late.",
+   "rationales": [
+    "Correct: it captures risks and dependencies early, assigns owners, and builds in regular review.",
+    "Wrong: bigger meetings cost everyone time and still do not record or assign follow-ups reliably.",
+    "Wrong: a task chart shows the plan but not the risks or assumptions behind it, which are what surface late.",
+    "Wrong: escalating everything to a VP overloads leaders and skips fixing issues at the right level."
+   ],
+   "interview_tip": "Execution questions reward lightweight tools that create visibility and ownership. Mentioning 'owner and next step for every risk' signals you run projects, not just track them."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Failing over to a backup OTP channel during an SMS-provider outage on peak night",
+   "difficulty": "medium",
+   "question": "At 11:30 pm on 31 December, a payments app's SMS provider starts failing and only 40% of login OTPs arrive. Users are trying to pay for parties and cabs. The app already has a backup SMS provider and WhatsApp OTP built but not switched on. What should the PM push for first?",
+   "options": [
+    "Route OTPs to the backup provider and offer WhatsApp OTP, post a short in-app notice, then investigate the root cause",
+    "Wait for the main SMS provider to fix the issue, since switching providers at peak could cause new problems",
+    "Temporarily skip OTP for all logins so users can pay, and turn it back on once SMS delivery recovers",
+    "Write a detailed incident report first so leadership understands the situation before any change is made"
+   ],
+   "answer": 0,
+   "explanation": "In an incident, the first goal is restoring service safely. The backup paths already exist, so switching to them is low-risk and fast. A short notice reduces support load, and root-cause work comes after users can log in again. Turning off OTP would trade an outage for a security hole.",
+   "rationales": [
+    "Correct: it restores service with prepared fallbacks, informs users, and saves deeper analysis for later.",
+    "Wrong: waiting leaves most users locked out at the busiest moment when a tested fallback is ready.",
+    "Wrong: removing OTP on a payments app invites fraud and account takeovers, a far worse outcome.",
+    "Wrong: documentation matters, but writing it before acting prolongs the outage."
+   ],
+   "interview_tip": "Incident questions test the order of operations: mitigate, communicate, then fix. Mentioning prepared fallbacks also shows you design for failure before it happens."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Coaching a direct report whose specs keep slipping before taking the work over",
+   "difficulty": "hard",
+   "question": "You manage a junior PM whose last three specs arrived late and missed key edge cases. Engineering is frustrated and your manager suggests you just write the next spec yourself. What is the best approach?",
+   "options": [
+    "Meet them to agree clear expectations, find the cause, pair on the next spec with check-ins, and review progress over a set period",
+    "Write the next spec yourself to protect the team's timeline, and let the junior PM focus on smaller tasks",
+    "Tell engineering to give the junior PM direct feedback so they learn from the people affected",
+    "Raise the issue in their performance review at the end of the cycle so it is formally documented"
+   ],
+   "answer": 0,
+   "explanation": "Taking work over fixes this sprint but teaches nothing and signals a lack of trust. A good manager makes expectations explicit, learns why the slips happen (skill, overload, unclear inputs), and gives structured support with a clear time frame. If things do not improve, the documented plan supports harder next steps.",
+   "rationales": [
+    "Correct: it is direct about the problem, finds the cause, provides support, and sets a timeline.",
+    "Wrong: it solves the short-term need but removes growth and can damage the report's confidence.",
+    "Wrong: it pushes a manager's job onto engineers and can make the frustration worse.",
+    "Wrong: waiting for the review delays feedback the person needs now and feels like an ambush."
+   ],
+   "interview_tip": "Amazon-style 'Hire and Develop the Best' questions look for timely, specific feedback plus support. Show you balance team delivery with growing people."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Responding to a customer's public criticism at a user event without defensiveness",
+   "difficulty": "hard",
+   "question": "At your company's year-end customer event, a well-known client stands up during Q&A and says your new reporting feature 'wastes our analysts' time'. The room goes quiet. What is the best response?",
+   "options": [
+    "Thank them, ask one clarifying question about what slows them down, commit to a follow-up within a week, and then deliver it",
+    "Explain how the feature was designed and the research behind it so the audience understands why it works this way",
+    "Say that most customers like the feature and offer to discuss their case privately after the session",
+    "Move on to the next question quickly to avoid the session turning into a debate about one complaint"
+   ],
+   "answer": 0,
+   "explanation": "Public criticism is a test of how you handle feedback. Staying calm, showing curiosity and making a specific commitment builds trust with the critic and everyone watching. Defending the design or dismissing the complaint signals that customer pain does not matter.",
+   "rationales": [
+    "Correct: it shows respect, gathers useful detail, and turns criticism into a visible commitment.",
+    "Wrong: it sounds defensive and suggests the customer is wrong for being frustrated.",
+    "Wrong: citing other happy customers dismisses this one and the audience will notice.",
+    "Wrong: avoiding it looks evasive and leaves a powerful customer feeling ignored in public."
+   ],
+   "interview_tip": "Customer Obsession questions reward listening first and committing to action. Mentioning that you closed the loop afterwards is what makes the story credible."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Redirecting a peer who assigns work directly to your engineers",
+   "difficulty": "hard",
+   "question": "A peer PM on another team keeps messaging your engineers directly with 'quick asks'. Each one is small, but together they are slowing your sprint, and your engineers feel awkward saying no. What should you do?",
+   "options": [
+    "Talk to the peer privately, explain the impact, and agree a single intake path where you prioritise their asks with them",
+    "Tell your engineers to ignore all requests that do not come through you, without discussing it with the peer",
+    "Escalate to both managers right away so the behaviour is stopped from above",
+    "Let it continue but add a buffer to future sprints to absorb the extra unplanned work"
+   ],
+   "answer": 0,
+   "explanation": "The peer likely does not see the combined cost of their small requests. A direct, private conversation with data on the impact, plus a clear way to raise asks, protects your team and keeps the relationship. Unilateral blocking or early escalation creates conflict without solving the need.",
+   "rationales": [
+    "Correct: it addresses the issue directly, shares the impact, and offers a better way to get help.",
+    "Wrong: blocking silently leaves the peer confused and damages the cross-team relationship.",
+    "Wrong: escalating before trying to resolve it peer-to-peer seems political and erodes trust.",
+    "Wrong: absorbing it hides the problem and teaches the peer that bypassing you works."
+   ],
+   "interview_tip": "Interviewers want to hear that you address conflict directly and early, with facts, before escalating. Offering a process that serves both sides shows leadership without authority."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Compacting long agent conversation history into summaries to cut cost",
+   "difficulty": "medium",
+   "question": "An AI support agent sends the full conversation history to the model on every turn. In long chats, each new reply costs much more than early ones and latency grows. Which change best fixes this while keeping quality?",
+   "options": [
+    "Summarise older turns into a short running record of key facts and decisions, and send it with only the most recent turns",
+    "Cap every conversation at ten turns and ask users to start a new chat after that",
+    "Switch to the cheapest available model for every turn after the fifth one in a conversation",
+    "Remove the system prompt after the first turn because the model has already seen the instructions"
+   ],
+   "answer": 0,
+   "explanation": "Each turn re-sends all previous tokens, so cost and latency grow with conversation length. Compacting older turns into a summary keeps the important context (order number, what was tried) while cutting input size. Keeping recent turns verbatim preserves the detail the next reply needs.",
+   "rationales": [
+    "Correct: it shrinks input while keeping the context that matters for good answers.",
+    "Wrong: forcing a restart loses context and frustrates users mid-problem.",
+    "Wrong: long chats are often the hardest cases, so a weaker model there hurts quality where it matters most.",
+    "Wrong: the model has no memory between calls, so dropping the instructions makes behaviour drift."
+   ],
+   "interview_tip": "AI PM interviews often probe cost and latency in multi-turn systems. Explaining that each call is stateless and resends context, and how compaction helps, shows technical fluency."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Draft-then-review workflow for AI-built changes to a live store",
+   "difficulty": "easy",
+   "question": "An e-commerce platform lets merchants ask an AI agent to build store pages and automations. What is the most important default for the first release?",
+   "options": [
+    "The agent's changes stay in draft until the merchant previews and publishes them",
+    "The agent publishes changes immediately so merchants see results as fast as possible",
+    "The agent can only change colours and fonts, never content, pages or automations",
+    "Every change is checked by the platform's staff before it is allowed to go live"
+   ],
+   "answer": 0,
+   "explanation": "A live store takes real orders, so a wrong change can cost sales or confuse customers. Keeping AI changes in draft lets the merchant check them first while still saving most of the effort. It builds trust in an early feature without slowing every change down with staff review.",
+   "rationales": [
+    "Correct: it keeps the merchant in control of what goes live while the agent does the work.",
+    "Wrong: publishing instantly means any mistake reaches customers before anyone can catch it.",
+    "Wrong: restricting the agent to cosmetic changes removes most of its value.",
+    "Wrong: staff review does not scale and slows merchants down; the merchant is the right reviewer."
+   ],
+   "interview_tip": "For AI agents that change real systems, interviewers look for 'human approval before irreversible or customer-facing actions'. Explaining who the right reviewer is adds depth."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Knowledge cutoff: models don't know post-training events without retrieval",
+   "difficulty": "easy",
+   "question": "Users of an AI travel assistant complain it gives outdated visa rules that changed last month. The model was trained a year ago. What is the most direct fix?",
+   "options": [
+    "Retrieve current rules from an up-to-date source at answer time and have the model answer from them",
+    "Fine-tune the model again on the same training data so it remembers the rules better",
+    "Tell the model in the prompt to always give the most recent rules it knows about",
+    "Raise the model's temperature so its answers are less likely to repeat old information"
+   ],
+   "answer": 0,
+   "explanation": "A model only knows what was in its training data, up to its knowledge cutoff. Rules that changed after that cannot be known by the model alone, so the answer must come from a fresh source supplied at query time, such as retrieval or a search tool.",
+   "rationales": [
+    "Correct: retrieval supplies the up-to-date facts the model cannot know on its own.",
+    "Wrong: the old training data does not include the new rules, so retraining on it changes nothing.",
+    "Wrong: the most recent rules it knows are still the outdated ones.",
+    "Wrong: temperature changes randomness, not knowledge; it may even make errors more likely."
+   ],
+   "interview_tip": "Interviewers check that you understand what a model can and cannot know. Saying 'freshness is a retrieval problem, not a model problem' is a crisp signal."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Early hand-off when an agent detects a task it cannot complete",
+   "difficulty": "medium",
+   "question": "An AI support agent spends up to 25 turns on some tickets before a human takes over, and these tickets drive most of the agent's cost and the lowest satisfaction scores. Analysis shows they are mostly requests the agent has no tool for, like changing a delivery address after dispatch. What should the PM do?",
+   "options": [
+    "Teach the agent to recognise these request types early and hand off to a human with a summary right away",
+    "Allow the agent more turns on these tickets so it has a better chance of eventually solving them",
+    "Switch to a larger, more capable model only for these tickets to raise the chance of success",
+    "Remove the option to reach a human so the agent is forced to resolve every ticket on its own"
+   ],
+   "answer": 0,
+   "explanation": "If the agent has no tool to do the task, more turns or a bigger model cannot help; they only add cost and frustration. Detecting these cases early and handing off with context saves money, gets the customer to someone who can help, and makes the human's job easier.",
+   "rationales": [
+    "Correct: it cuts wasted turns, improves the customer's experience, and sets the human up with context.",
+    "Wrong: more turns cannot solve a task the agent lacks the ability to perform.",
+    "Wrong: model capability is not the gap; the missing tool is.",
+    "Wrong: blocking human help traps customers with requests the agent cannot complete."
+   ],
+   "interview_tip": "AI agent questions often test whether you diagnose the real gap: capability, tools or knowledge. Pointing out 'the agent can't do this, so stop early' shows practical judgement on cost and UX."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Attributing statements to the right speaker in group-chat summaries",
+   "difficulty": "medium",
+   "question": "A messaging app is building AI summaries for busy group chats, such as housing-society groups. In testing, summaries are fluent, but they sometimes say 'the committee agreed to raise maintenance' when one member only suggested it. Which evaluation focus matters most before launch?",
+   "options": [
+    "Check that each summarised claim matches who said it and whether it was a suggestion or an agreed decision",
+    "Measure how readable the summaries are, since fluent text is what users notice first",
+    "Measure how short the summaries are compared with the original messages they cover",
+    "Check how quickly the summary is generated after a user opens a busy group chat"
+   ],
+   "answer": 0,
+   "explanation": "In group chats, misattributing a suggestion as a group decision can cause real disputes. Evaluation must check that claims are faithful to the source, including who said what and whether something was actually agreed. Fluency and length are easy to get right and do not catch this harmful error.",
+   "rationales": [
+    "Correct: it targets the error that misleads people and can create conflict in real groups.",
+    "Wrong: the summaries are already fluent; fluency hides the attribution error rather than catching it.",
+    "Wrong: compression matters, but a short wrong summary is worse than a longer correct one.",
+    "Wrong: speed is nice, but it does nothing about the accuracy problem found in testing."
+   ],
+   "interview_tip": "For summarisation features, interviewers want you to name the error that matters most for this context. Highlighting 'who said it and whether it was agreed' shows you think about real-world harm."
+  },
+  {
+   "topic": "Technology",
+   "concept": "Random jitter on scheduled client syncs to avoid a midnight thundering herd",
+   "difficulty": "medium",
+   "question": "A photo-backup app schedules every phone to sync at exactly 00:00 local time. On New Year's night, servers in India overload at midnight and many syncs fail. What is the simplest effective fix?",
+   "options": [
+    "Add a random delay to each phone's scheduled sync so requests spread over a window instead of arriving together",
+    "Buy enough servers to handle every phone in India syncing at exactly the same second",
+    "Move all scheduled syncs to 00:00 UTC so that the load is the same every night of the year",
+    "Ask users to choose their own sync time in settings, with midnight as the default option"
+   ],
+   "answer": 0,
+   "explanation": "When many clients act at the same moment, they create a 'thundering herd' that spikes load far above normal. Spreading requests with a random delay (jitter) flattens the peak at almost no cost, because backups do not need to happen at an exact second.",
+   "rationales": [
+    "Correct: jitter spreads the load cheaply and the slight delay does not matter for backups.",
+    "Wrong: sizing for a self-made peak is expensive and the capacity sits idle the rest of the time.",
+    "Wrong: it moves the herd to a different time but still has every client in a region arrive at once.",
+    "Wrong: most users never change defaults, so the herd stays at midnight."
+   ],
+   "interview_tip": "Technical fluency questions reward spotting load created by your own design. Explaining jitter as 'spread it out because exact timing doesn't matter' shows you weigh user need against system cost."
+  },
+  {
+   "topic": "Technology",
+   "concept": "Cache hit ratio meaning",
+   "difficulty": "easy",
+   "question": "An engineer says the product-page cache has a 95% hit ratio. What does this mean?",
+   "options": [
+    "95% of requests are served from the cache, and only 5% have to go to the slower backend",
+    "The cache stores 95% of all product pages that exist in the catalogue at any time",
+    "95% of cached pages are up to date, and 5% show stale information to users",
+    "The cache answers requests 95% faster than the database would on average"
+   ],
+   "answer": 0,
+   "explanation": "Hit ratio is the share of requests the cache can answer directly. A high hit ratio means fast responses and less load on the backend. It does not measure how much of the catalogue is cached, how fresh the data is, or the speed gain.",
+   "rationales": [
+    "Correct: hit ratio is the share of requests answered from the cache.",
+    "Wrong: coverage of the catalogue is a different measure; popular pages can drive a high hit ratio.",
+    "Wrong: freshness is a separate concern controlled by expiry rules, not the hit ratio.",
+    "Wrong: the speed gain depends on the systems involved; hit ratio only counts requests served."
+   ],
+   "interview_tip": "Knowing basic system terms lets you have useful trade-off discussions with engineers. Linking hit ratio to latency and backend cost shows you understand why it matters."
+  },
+  {
+   "topic": "Growth",
+   "concept": "Upgrade prompt shown when a free user hits a plan limit at high intent",
+   "difficulty": "easy",
+   "question": "A note-taking app's free plan allows 3 shared notebooks. Today, upgrade prompts appear as a banner on the home screen and convert poorly. When is the best moment to show an upgrade offer?",
+   "options": [
+    "When the user tries to create a fourth shared notebook, explaining what the paid plan unlocks right there",
+    "On the first day after signup, before the user has had a chance to explore the free plan",
+    "Every time the app opens, so that every user is reminded about the paid plan regularly",
+    "In a monthly email to all free users, listing every paid feature in a single message"
+   ],
+   "answer": 0,
+   "explanation": "Upgrade offers work best at the moment a user feels the limit and wants more. Showing the offer when they try to create a fourth shared notebook ties the price to a value they are reaching for right now, which converts far better than generic banners.",
+   "rationales": [
+    "Correct: it meets the user at the exact moment of need and links the upgrade to a clear benefit.",
+    "Wrong: on day one the user has not yet felt the value or the limit, so the offer feels pushy.",
+    "Wrong: constant prompts create banner blindness and annoy users who are not ready.",
+    "Wrong: a generic email arrives away from the moment of need and is easy to ignore."
+   ],
+   "interview_tip": "Monetisation questions reward context-aware prompts. Saying 'show the offer at the moment of intent' signals you know conversion depends on timing, not volume."
+  },
+  {
+   "topic": "Current Events",
+   "concept": "Placement-specific AI short titles that leave search ad titles unchanged (Google Merchant Center, Dec 2026)",
+   "difficulty": "medium",
+   "question": "In December 2026, Google Merchant Center began testing Automated Short Titles, which generate shorter product titles for placements like YouTube and Discover. Search and Shopping ad titles do not change, and merchants can switch the feature off at any time. Why is limiting it to these placements a sensible product decision?",
+   "options": [
+    "Browsing placements have small cards where long titles get cut off, while search titles carry keyword detail merchants have tuned, so the risk is kept low",
+    "Short titles are cheaper to generate for video placements, so limiting the scope mainly reduces Google's compute costs",
+    "Search ad titles are set by advertising law and cannot be legally rewritten by an automated system",
+    "YouTube and Discover users never search, so the titles there have no effect on clicks or sales"
+   ],
+   "answer": 0,
+   "explanation": "On browse surfaces like YouTube and Discover, people scan small cards and long titles get truncated, so a shorter title can help. In Search and Shopping, titles match what users typed, and merchants often optimise them carefully. Starting where the benefit is clearest and the risk is lowest, with an off switch, is a careful way to roll out AI-generated content. Google says short titles can raise clicks by an average of 5.5%.",
+   "rationales": [
+    "Correct: it targets surfaces where short titles help most and avoids touching merchants' tuned search titles.",
+    "Wrong: generation cost is minor; the scoping is about where shorter titles help and where they could hurt.",
+    "Wrong: no such legal rule applies; the choice is a product and risk decision.",
+    "Wrong: titles still affect clicks on browse surfaces; that is why Google expects a lift there."
+   ],
+   "interview_tip": "AI product strategy questions often ask how to launch generated content safely. Explaining 'start where benefit is high and risk low, and give users an off switch' shows careful rollout thinking.",
+   "source": "https://www.practicalecommerce.com/new-ecommerce-tools-december-22-2026"
+  }
+ ]
+}
