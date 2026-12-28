@@ -1,0 +1,667 @@
+{
+ "date": "2026-12-28",
+ "theme": "Year-end wrap: recaps, renewals and 2027 planning",
+ "questions": [
+  {
+   "id": "2026-12-28-01",
+   "topic": "Product Sense",
+   "concept": "Tailoring an annual recap for users who barely used the product",
+   "difficulty": "hard",
+   "question": "A fitness app is building its year-in-review. Data shows 45% of yearly users logged fewer than 10 workouts in the year. Last year's recap showed everyone the same 'Your year in numbers' screen, and support got complaints like 'thanks for reminding me I failed'. What is the best design for this year?",
+   "options": [
+    "Compare each user with the average member so light users see how much more others did and feel pushed to improve",
+    "Show every user the same totals screen but add a motivational quote at the end so the low numbers feel less harsh",
+    "Skip the recap entirely for anyone under 10 workouts so nobody sees a disappointing summary of their year",
+    "Branch the recap by activity: for light users, lead with one real highlight and a gentle fresh-start plan for January instead of raw totals"
+   ],
+   "rationales": [
+    "Wrong: social comparison against the average makes light users feel worse, which is exactly the complaint you are trying to fix.",
+    "Wrong: a quote does not change the core message, which is still a screen of small numbers; the complaint was about the numbers themselves.",
+    "Wrong: silently excluding 45% of users throws away the best re-engagement moment of the year and can feel like being forgotten.",
+    "Correct: it segments the experience by the user's real situation and turns a potentially shaming moment into a reason to return in January."
+   ],
+   "answer": 3,
+   "explanation": "The pain is that a numbers-first recap turns a low-activity year into a report card. A recap should serve each segment's goal: heavy users want to celebrate, light users need a reason to come back. Leading light users with a genuine highlight and a forward-looking January plan keeps the moment positive and turns it into re-engagement, instead of shaming or ignoring nearly half the base.",
+   "interview_tip": "In product-sense rounds, interviewers reward spotting that one feature serves different segments with different needs. Name the segment, the emotional job, and how the design changes for them."
+  },
+  {
+   "id": "2026-12-28-02",
+   "topic": "Product Sense",
+   "concept": "Adding items to a quick-commerce order already out for delivery",
+   "difficulty": "hard",
+   "question": "On New Year's Eve, a quick-commerce app sees many customers place a second or third small order within 30 minutes of the first (forgotten ice, cups, mixers). Each order pays its own delivery fee and gets its own rider. What is the best product change?",
+   "options": [
+    "Raise the free-delivery threshold for the night so customers are pushed to put everything in one large basket",
+    "Waive the delivery fee on any second order placed within an hour so repeat customers are not punished for forgetting",
+    "Let customers add items to an order that is still being packed or is nearby, merging them into the same delivery for a small fee",
+    "Show a 'Did you forget anything?' list of party items on the checkout page of the first order to prompt bigger baskets"
+   ],
+   "rationales": [
+    "Wrong: a higher threshold adds friction and does nothing for someone who has already ordered and only later remembers an item.",
+    "Wrong: waiving the fee removes the customer's cost but still sends a second rider, making the night's capacity problem worse.",
+    "Correct: it matches the actual moment of need and cuts rider trips on a capacity-constrained night, helping both customer and operations.",
+    "Wrong: a forget-list helps before checkout, but most of these items are remembered after the order is placed, so it only partly addresses the pain."
+   ],
+   "answer": 2,
+   "explanation": "The real need is 'I just remembered something and my order isn't here yet'. Letting users add to a live order solves that moment for the customer (one delivery, lower cost) and for the business (one rider trip instead of two on the busiest night). Checkout prompts help a little but cannot catch items people remember later.",
+   "interview_tip": "Strong candidates find the exact moment of the pain (after checkout, before delivery) and pick a solution that helps both sides of the business. Mention the operational constraint, not just the user."
+  },
+  {
+   "id": "2026-12-28-03",
+   "topic": "Product Sense",
+   "concept": "Using the click-to-WhatsApp ad context to answer 'price?' messages with the right product",
+   "difficulty": "medium",
+   "question": "An Indian D2C skincare brand runs click-to-WhatsApp ads for three products. After a viral week, the team gets thousands of one-word messages like 'price?' and takes hours to reply, and many buyers drop off. Which fix best addresses this?",
+   "options": [
+    "Hire temporary agents for the viral week so that every 'price?' message gets a human reply within about an hour",
+    "Auto-reply to every message with the full catalogue of all products and ask the customer to pick the one they meant",
+    "Use the ad the customer clicked to auto-reply instantly with that product's card, price and a buy button, with a human for follow-ups",
+    "Change the ads to show the price in the creative so fewer customers need to message the brand to ask"
+   ],
+   "rationales": [
+    "Wrong: more agents still leave an hour's delay on a simple question that can be answered in seconds automatically.",
+    "Wrong: a full catalogue makes the customer do work the brand could have done, and adds a step where many will drop.",
+    "Correct: it uses context the brand already has to answer instantly and precisely, removing the delay that kills conversion.",
+    "Wrong: showing price in the ad may help a little, but buyers still message with other questions and still wait; it does not fix the response gap."
+   ],
+   "answer": 2,
+   "explanation": "Click-to-WhatsApp ads tell the business which ad started the chat, so 'price?' is not ambiguous: it means the product in that ad. Answering instantly with the exact product card and a buy path removes the wait that causes drop-off. Humans then handle the real questions.",
+   "interview_tip": "Interviewers like candidates who notice data the system already has (here, the ad referral) before proposing new effort. It signals practical, low-cost thinking."
+  },
+  {
+   "id": "2026-12-28-04",
+   "topic": "Product Sense",
+   "concept": "Detecting recurring meetings that fall on public holidays and offering a one-tap skip",
+   "difficulty": "easy",
+   "question": "A calendar product for Indian companies learns that in the last week of December many recurring meetings still fire on public holidays and company days off. People either sit in empty calls or decline one by one. Which feature best solves this?",
+   "options": [
+    "Let each attendee set an out-of-office status so their calendar automatically declines any meeting on those days",
+    "Spot recurring instances that land on the organiser's holidays and offer the organiser a one-tap 'skip these' with a note to attendees",
+    "Automatically cancel all recurring meetings on any national holiday for every user without asking the organiser",
+    "Send every organiser a December email reminding them to review their recurring meetings before the holidays"
+   ],
+   "rationales": [
+    "Wrong: out-of-office declines put the work on each attendee and still leave the meeting on everyone else's calendar.",
+    "Correct: it fixes the issue once, at the source, with the organiser keeping control and attendees informed.",
+    "Wrong: auto-cancelling without asking breaks meetings for teams that work through some holidays, such as support or operations.",
+    "Wrong: a reminder email depends on organisers finding each clash themselves; most will not."
+   ],
+   "answer": 1,
+   "explanation": "The person who can fix the problem once is the organiser, and the product already knows the holiday calendar and the recurrence. Detecting the clash and offering a one-tap skip fixes it at the source for everyone. Attendee-side declines push the work onto many people, and auto-cancel ignores teams that do work on some holidays.",
+   "interview_tip": "A strong answer finds the actor who can fix the problem with the least total effort and keeps a human in control where there are exceptions."
+  },
+  {
+   "id": "2026-12-28-05",
+   "topic": "Metrics",
+   "concept": "Comparing a January signup cohort against last January's cohort rather than the prior month's",
+   "difficulty": "hard",
+   "question": "A fitness app gets a huge spike of signups in the first week of January. Four weeks later, the January cohort's week-4 retention is 18%, versus 27% for the November cohort. The CEO asks if the new onboarding (launched Jan 1) broke retention. What is the best first comparison?",
+   "options": [
+    "Compare the January cohort with the November cohort split by device type to see which platform caused the drop",
+    "Look at average sessions per user in January, which will show whether the people who stayed are still engaged",
+    "Compare the January cohort with last January's cohort, since resolution signups always retain worse than autumn signups",
+    "Roll back the new onboarding for a week and see whether new signups in that week retain closer to 27%"
+   ],
+   "rationales": [
+    "Wrong: splitting by device still compares two very different seasonal cohorts, so any difference stays confounded.",
+    "Wrong: sessions among survivors suffer from survivorship bias and do not answer whether retention fell.",
+    "Correct: it controls for the seasonal mix of users, which is the most likely explanation for the gap.",
+    "Wrong: a rollback is a costly action taken before checking the simplest explanation, and mid-January signups differ again from week one."
+   ],
+   "answer": 2,
+   "explanation": "January signups are a different mix: many resolution-driven users with lower intent. Comparing them with November confounds the onboarding change with seasonality. Last January's cohort is the like-for-like baseline; if this January retains about as well as last January, onboarding is probably not the cause.",
+   "interview_tip": "In root-cause questions, interviewers listen for 'rule out seasonality and mix shifts first'. Proposing a like-for-like baseline before acting shows analytical discipline."
+  },
+  {
+   "id": "2026-12-28-06",
+   "topic": "Metrics",
+   "concept": "Slide-by-slide drop-off funnel for a story-style annual recap",
+   "difficulty": "easy",
+   "question": "A music app's story-style year-in-review has 12 tappable slides. 70% of users who open it never reach the share slide at the end. What is the most useful analysis to decide what to change?",
+   "options": [
+    "Count the total number of shares this year and compare it with the same number from last year",
+    "Plot the share of openers who reach each slide to find the steepest drop and what that slide shows",
+    "Survey users who shared the recap to ask what they liked most about the experience this year",
+    "Compute the average time spent across the whole recap and compare it with last year's average"
+   ],
+   "rationales": [
+    "Wrong: total shares is an outcome number; it does not show which part of the recap loses people.",
+    "Correct: it locates the specific slide where users drop, which is the actionable fix.",
+    "Wrong: sharers are the people who finished; they cannot tell you why others quit.",
+    "Wrong: average time hides where people leave; a few long viewers can mask large early drop-off."
+   ],
+   "answer": 1,
+   "explanation": "A slide-level funnel tells you exactly where people leave, which points to the slides that are boring, slow or confusing. Total time or total shares say how it did overall but not where to act. Asking only sharers misses the 70% who left.",
+   "interview_tip": "When a multi-step flow underperforms, start with a step-by-step funnel. Interviewers want to see you localise the problem before proposing fixes."
+  },
+  {
+   "id": "2026-12-28-07",
+   "topic": "Metrics",
+   "concept": "December run-rate overstating ARR for a seasonal business",
+   "difficulty": "easy",
+   "question": "A gifting SaaS for small shops had its best month ever in December, with ₹1.2 crore in monthly recurring revenue. The founder wants to tell investors 'ARR is ₹14.4 crore'. What is the main problem with this?",
+   "options": [
+    "ARR should be calculated from the first month of the year, so January's revenue should be used instead of December's",
+    "ARR must exclude all customers who joined in the last 90 days, since they have not yet proven they will stay",
+    "December is a seasonal peak, so multiplying it by 12 overstates the revenue the business will actually earn in a year",
+    "Run-rate figures can only be shared once the company's annual accounts have been audited by an outside firm"
+   ],
+   "rationales": [
+    "Wrong: there is no rule to use January; the issue is using any single unrepresentative month.",
+    "Wrong: excluding new customers is not a standard ARR rule, and it misses the actual seasonal problem.",
+    "Correct: a seasonal peak multiplied by 12 gives a number the business is unlikely to reach.",
+    "Wrong: run-rate is an internal, unaudited metric; the problem is the method, not an audit requirement."
+   ],
+   "answer": 2,
+   "explanation": "Annualising one month assumes every month looks like it. For a business with strong seasonality, the peak month inflates the figure. A fairer view uses committed recurring contracts, or shows trailing-twelve-month revenue alongside the peak.",
+   "interview_tip": "Interviewers check whether you sanity-check headline numbers. Calling out seasonality in an annualised figure signals financial literacy."
+  },
+  {
+   "id": "2026-12-28-08",
+   "topic": "Metrics",
+   "concept": "Success metric for letting customers add items to an in-transit order",
+   "difficulty": "medium",
+   "question": "A quick-commerce app launches 'add to my order' so people can add forgotten items to an order that has not yet arrived. What is the best primary success metric for this feature?",
+   "options": [
+    "Share of customers placing a second separate order within an hour of their first, which the feature is meant to reduce",
+    "Total number of orders per day, since a feature that helps customers should lead to more orders overall",
+    "Number of times the 'add to my order' button is tapped per day across all customers in the cities where it is live",
+    "Average order value of orders that used the feature, compared with orders that did not use it"
+   ],
+   "rationales": [
+    "Correct: it measures the exact behaviour the feature was built to change.",
+    "Wrong: if the feature works, total orders may go down as repeat orders merge, so this metric would punish success.",
+    "Wrong: taps show usage, not whether the problem of separate repeat orders went away.",
+    "Wrong: users who add items naturally have larger baskets, so this comparison is driven by selection, not impact."
+   ],
+   "answer": 0,
+   "explanation": "The feature exists to replace second orders (with their extra rider trips) by merged additions. The rate of repeat orders within an hour directly measures whether that behaviour changed. Taps and AOV of users are activity and selection-biased numbers, and total orders should actually fall if the feature works.",
+   "interview_tip": "Tie the primary metric to the problem the feature solves. Pointing out that a 'good' metric could move the wrong way here is a strong signal."
+  },
+  {
+   "id": "2026-12-28-09",
+   "topic": "Experimentation",
+   "concept": "Randomizing by household when a feature is shared across family members",
+   "difficulty": "medium",
+   "question": "A grocery app wants to A/B test a new shared family cart where everyone in a household adds items to one basket. Users are normally randomized one by one. What is the right unit of randomization?",
+   "options": [
+    "The household, so all members get the same version and the shared cart behaves consistently for everyone",
+    "The city, so that each city gets one version and local differences in shopping habits are fully removed",
+    "The individual user, as usual, since that gives more units and therefore more statistical power for the test",
+    "The order, so each new basket is randomly assigned to control or treatment as it is created by the user"
+   ],
+   "rationales": [
+    "Correct: the feature is shared within the household, so that is the unit whose members must see the same thing.",
+    "Wrong: city-level gives far too few units for power and is unnecessary when households are the natural cluster.",
+    "Wrong: more units do not help if treatment and control members share a basket; the comparison is contaminated.",
+    "Wrong: per-order assignment makes the cart appear and disappear for the same family, which breaks the experience."
+   ],
+   "answer": 0,
+   "explanation": "A shared cart only works if everyone sharing it sees it. Randomizing individuals would put members of the same household in different arms, breaking the feature and leaking effects between groups. Household-level randomization keeps the experience coherent; analysis should then account for the household as the unit.",
+   "interview_tip": "Interviewers test whether you notice interference between users. Name the unit at which the treatment actually operates and mention adjusting the analysis for it."
+  },
+  {
+   "id": "2026-12-28-10",
+   "topic": "Experimentation",
+   "concept": "Randomly staggering a one-time annual launch to create a control group",
+   "difficulty": "medium",
+   "question": "Leadership wants to know whether the annual recap actually raises January retention, but it is a once-a-year launch that marketing wants to release to everyone on the same day. What is the best way to measure its causal impact?",
+   "options": [
+    "Ask a sample of users in a survey whether the recap made them more likely to keep using the app in January",
+    "Compare January retention this year with January retention last year, when there was no recap at all",
+    "Release to a random 90% on launch day and to the other 10% a few days later, comparing retention in that window",
+    "Compare users who opened the recap with users who did not open it and look at their January retention"
+   ],
+   "rationales": [
+    "Wrong: stated intent in surveys is a weak predictor of actual retention behaviour.",
+    "Wrong: many things change between years, so a year-over-year difference cannot be credited to the recap.",
+    "Correct: random assignment of the delay isolates the recap's effect with little cost to the launch.",
+    "Wrong: users who open are already more engaged, so this comparison overstates the impact."
+   ],
+   "answer": 2,
+   "explanation": "A short, randomly assigned delay gives you a true control group while still letting almost everyone get the recap on day one. Year-over-year compares different years with many other changes, and openers versus non-openers is driven by self-selection: engaged users open recaps and also retain.",
+   "interview_tip": "When someone says 'we can't A/B test this', a strong PM finds a cheap way to randomise, such as a staggered rollout, and explains why observational comparisons mislead."
+  },
+  {
+   "id": "2026-12-28-11",
+   "topic": "Estimation",
+   "concept": "Food-delivery orders in Bengaluru on New Year's Eve",
+   "difficulty": "medium",
+   "question": "Roughly how many food-delivery orders are placed in Bengaluru on New Year's Eve? Assume ~1.4 crore people, ~30% use food-delivery apps, they order about once every 6 days normally, and NYE runs about 1.7x a normal day.",
+   "options": [
+    "About 1.2 crore orders",
+    "About 12 lakh orders",
+    "About 12,000 orders",
+    "About 1.2 lakh orders"
+   ],
+   "rationales": [
+    "Wrong: this would mean nearly every resident orders food that night, far above the 30% who use the apps at all.",
+    "Correct: 42 lakh users ÷ 6 ≈ 7 lakh a day, × 1.7 ≈ 12 lakh.",
+    "Wrong: this is a hundred times too low, closer to the volume of a few large restaurants than a whole city.",
+    "Wrong: this is ten times too low; it would mean only a small fraction of app users order on the busiest night of the year."
+   ],
+   "answer": 1,
+   "explanation": "Users: 1.4 crore × 30% ≈ 42 lakh. Normal day: 42 lakh ÷ 6 ≈ 7 lakh orders. NYE: 7 lakh × 1.7 ≈ 12 lakh. The answer is a range, so 10–15 lakh is a sensible band to give.",
+   "interview_tip": "State your assumptions out loud, compute a normal day first, then apply the event multiplier. Interviewers grade the structure and sanity checks more than the exact number."
+  },
+  {
+   "id": "2026-12-28-12",
+   "topic": "Estimation",
+   "concept": "Ice bags sold by quick commerce in Mumbai on New Year's Eve",
+   "difficulty": "easy",
+   "question": "Estimate the number of ice bags sold through quick-commerce apps in Mumbai on New Year's Eve. Assume ~50 lakh households, 5% order party supplies via quick commerce that night, 40% of those orders include ice, and each includes 2 bags.",
+   "options": [
+    "About 2 lakh bags",
+    "About 20,000 bags",
+    "About 20 lakh bags",
+    "About 2 crore bags"
+   ],
+   "rationales": [
+    "Correct: 2.5 lakh party orders × 40% × 2 bags = 2 lakh.",
+    "Wrong: this drops a factor of ten, roughly what you get if you forget the 5% is of 50 lakh, not 5 lakh.",
+    "Wrong: this is ten times too high and would mean almost every party order bought five bags.",
+    "Wrong: this is more than four bags per household in the city, which ignores that only 5% order at all."
+   ],
+   "answer": 0,
+   "explanation": "Party orders: 50 lakh × 5% = 2.5 lakh. Orders with ice: 2.5 lakh × 40% = 1 lakh. Bags: 1 lakh × 2 = 2 lakh. Planning teams would then check this against dark-store freezer capacity.",
+   "interview_tip": "Simple chained estimates are where candidates slip on units. Write each step and sanity-check the final number against a real constraint like storage capacity."
+  },
+  {
+   "id": "2026-12-28-13",
+   "topic": "Strategy",
+   "concept": "Distribution versus customer ownership when a D2C brand lists on quick-commerce apps",
+   "difficulty": "hard",
+   "question": "A ₹40 crore Indian D2C snack brand sells mostly on its own site. Quick-commerce apps offer listing in 10-minute delivery across 8 cities. The founder worries about losing the customer relationship. What is the best strategic framing for the decision?",
+   "options": [
+    "Move fully to quick commerce, since owning the customer matters less than being present where demand is growing",
+    "List only during festive months, so the brand gets peak volume without the platforms learning its sales patterns",
+    "Avoid quick commerce entirely, because any sale on someone else's platform permanently weakens the brand",
+    "Treat quick commerce as a distribution channel for impulse sales while keeping repeat and loyalty programmes on owned channels"
+   ],
+   "rationales": [
+    "Wrong: going all-in creates single-channel dependence and hands pricing power and data to the platforms.",
+    "Wrong: seasonal-only listing rarely wins good placement, and platforms still see the sales data during those months.",
+    "Wrong: refusing a fast-growing channel cedes impulse demand to competitors who do list.",
+    "Correct: it uses each channel for what it is good at and protects the brand against dependence on platforms."
+   ],
+   "answer": 3,
+   "explanation": "Quick commerce wins impulse, right-now purchases that the brand's own site cannot serve. The risks are margin, platform data and private-label copies. A balanced strategy uses platforms for reach while building reasons to buy direct (subscriptions, bundles, loyalty) so the brand does not become dependent on one channel.",
+   "interview_tip": "Strategy interviewers like 'and' answers with explicit risk mitigation, not all-or-nothing calls. Name the channel's job and the guardrails."
+  },
+  {
+   "id": "2026-12-28-14",
+   "topic": "Strategy",
+   "concept": "Multi-year price lock in exchange for a longer renewal commitment",
+   "difficulty": "easy",
+   "question": "A B2B SaaS plans a 12% price increase in 2027. Several large customers renewing in December are price-sensitive. Which offer best protects revenue and retention?",
+   "options": [
+    "Apply the 12% increase to everyone at renewal so that no customer is treated differently from any other",
+    "Delay the increase for all customers by a full year to avoid any risk of churn during the renewal season",
+    "Give a one-time 12% discount to anyone who complains, so the increase only hits customers who do not push back",
+    "Offer to keep today's price for customers who renew on a two- or three-year term before the increase takes effect"
+   ],
+   "rationales": [
+    "Wrong: a flat increase at renewal invites churn from the most price-sensitive large accounts at their decision point.",
+    "Wrong: delaying for everyone gives away a year of revenue without getting anything in return.",
+    "Wrong: discounting complainers trains customers to push back and creates unfair pricing across accounts.",
+    "Correct: it turns the price change into a reason to commit for longer, improving retention and revenue predictability."
+   ],
+   "answer": 3,
+   "explanation": "A price lock for a longer term trades a little price for much more certainty: customers avoid the increase and the company locks in multi-year revenue and lower churn. It also uses the upcoming increase as a reason to commit now.",
+   "interview_tip": "Pricing answers score well when they trade value for value (price for commitment) instead of simple discounting."
+  },
+  {
+   "id": "2026-12-28-15",
+   "topic": "Strategy",
+   "concept": "Capping free-plan history so accumulated value becomes the upgrade trigger",
+   "difficulty": "medium",
+   "question": "A team-notes tool's free plan is unlimited, and few teams upgrade. The team is weighing which limit to add. Which is most likely to drive upgrades without hurting adoption?",
+   "options": [
+    "Show ads inside the free plan, so free users either accept the ads or upgrade to remove them from their notes",
+    "Limit free teams to two members, so any team larger than two must pay before it can try the tool together",
+    "Let free teams search and view only the last 90 days of notes, so the value of older history becomes a reason to pay",
+    "Remove the free plan entirely and offer a 14-day trial, so every team has to decide quickly whether to pay"
+   ],
+   "rationales": [
+    "Wrong: ads in a work tool hurt trust and rarely drive B2B upgrades.",
+    "Wrong: a two-seat cap blocks team adoption, the very behaviour that makes a collaboration tool valuable.",
+    "Correct: the limit bites only once teams have built up value, which is when they are most willing to pay.",
+    "Wrong: removing the free plan cuts the top of the funnel before teams have built habits."
+   ],
+   "answer": 2,
+   "explanation": "A history limit lets teams adopt fully for free, and the pressure to pay grows as their stored knowledge grows. The cost of the limit is felt only once the product is clearly valuable. Seat caps and trial-only models block the collaboration that makes the product sticky in the first place.",
+   "interview_tip": "Interviewers like seeing the free-plan limit tied to growing value. Explain when the user feels the limit and why that timing matters."
+  },
+  {
+   "id": "2026-12-28-16",
+   "topic": "Execution",
+   "concept": "Staggering the backlog of changes after a holiday code freeze instead of one big release",
+   "difficulty": "medium",
+   "question": "Your team's two-week holiday code freeze ends on 2 January. About 40 changes are waiting. An engineer suggests shipping them all on day one 'to clear the backlog'. What is the best plan?",
+   "options": [
+    "Ship everything on 2 January so the team starts the new year with a clean slate and no backlog of work",
+    "Ship only bug fixes now and drop the feature changes, as they are probably out of date after the freeze",
+    "Hold all 40 changes another two weeks until the full team is back and can review them together",
+    "Release in small batches over several days, riskiest changes behind flags, with monitoring between each batch"
+   ],
+   "rationales": [
+    "Wrong: one giant release makes it hard to find which change broke things and slow to roll back.",
+    "Wrong: throwing away reviewed work wastes effort; age alone does not make a change wrong.",
+    "Wrong: an extra two-week delay adds even more pile-up and merge risk without reducing it.",
+    "Correct: it limits the blast radius and keeps cause and effect clear if something breaks."
+   ],
+   "answer": 3,
+   "explanation": "A big-bang release of 40 changes makes any failure hard to trace and roll back. Small batches with monitoring keep the blast radius small and make it clear which change caused a problem. Flags let risky features be turned off without a redeploy.",
+   "interview_tip": "Release-management questions test risk thinking. Talk about blast radius, observability and rollback, not just speed."
+  },
+  {
+   "id": "2026-12-28-17",
+   "topic": "Execution",
+   "concept": "Comparing planned versus shipped roadmap items to calibrate next year's commitments",
+   "difficulty": "easy",
+   "question": "In the year-end retro, your team finds it shipped 9 of the 20 roadmap items it committed to this year. Planning for 2027 starts next week. What is the most useful thing to do with this finding?",
+   "options": [
+    "Stop publishing roadmaps, since the team clearly cannot predict delivery well enough for them to be useful",
+    "Add 30% more engineers to the plan so the team can deliver all 20 items next year as originally intended",
+    "Look at why items slipped and use the real delivery rate to commit to fewer items next year, with clear priorities",
+    "Commit to the same 20 items next year, since the team now knows the work better and should go faster"
+   ],
+   "rationales": [
+    "Wrong: dropping roadmaps removes alignment; the fix is better calibration, not no plan.",
+    "Wrong: adding people has a ramp-up cost and does not address why work slipped.",
+    "Correct: it uses evidence to set realistic commitments and to fix the causes of slippage.",
+    "Wrong: assuming the team will simply go faster repeats the over-commitment that caused the gap."
+   ],
+   "answer": 2,
+   "explanation": "A planned-versus-shipped ratio is a calibration signal. Understanding why items slipped (scope growth, unplanned work, estimates) and planning to the real rate makes next year's commitments believable. Repeating the same plan or simply adding people ignores the lesson.",
+   "interview_tip": "Interviewers like PMs who learn from their own delivery data. Mention both the root causes and how you change the next plan."
+  },
+  {
+   "id": "2026-12-28-18",
+   "topic": "Execution",
+   "concept": "Getting cross-team asks into partner teams' plans before their planning lock",
+   "difficulty": "medium",
+   "question": "Your 2027 plan depends on the payments team building a new refund API. Their annual plan locks on 10 January, but your plan won't be final until February. What should you do now?",
+   "options": [
+    "Finish your full plan first, then ask payments in February, so you only bring them a fully detailed request",
+    "Share the ask with the payments PM this week with a rough scope, timing and impact, so it can be weighed in their plan",
+    "Ask your director to tell the payments director that the refund API must be built next year",
+    "Plan to build a simple refund API inside your own team, so you are not blocked by the payments team at all"
+   ],
+   "rationales": [
+    "Wrong: arriving after their plan is locked means the ask competes with already-committed work.",
+    "Correct: it gets the dependency into the other team's planning in time, with enough context to prioritise.",
+    "Wrong: escalating first damages the relationship and skips the normal way to request work.",
+    "Wrong: building another team's core capability yourself creates duplicate, poorly owned systems."
+   ],
+   "answer": 1,
+   "explanation": "Dependencies get built only if they make it into the owning team's plan. Raising the ask early, with enough detail to weigh it, gives payments a chance to plan for it. Waiting until after their lock usually means waiting a year.",
+   "interview_tip": "Execution rounds reward managing dependencies early and through the owning team. Mention timing relative to their planning cycle."
+  },
+  {
+   "id": "2026-12-28-19",
+   "topic": "Behavioural",
+   "concept": "Year-end bookings pressure to ship an untested feature",
+   "difficulty": "hard",
+   "question": "On 22 December, a sales VP tells you a large customer will sign a ₹3 crore deal before 31 December only if your bulk-export feature is 'live'. It has not been tested for large accounts and your QA lead is on leave. What is the best response?",
+   "options": [
+    "Tell the sales VP to promise the feature in the contract and you will make sure it ships sometime in January",
+    "Ship the feature to all customers before 31 December, since the deal is important and bugs can be fixed in January",
+    "Decline and say nothing can ship until the QA lead is back, because quality rules must always be followed",
+    "Offer a scoped early-access release for that customer with known limits in writing, plus a committed date for full release"
+   ],
+   "rationales": [
+    "Wrong: contractual promises without a firm plan create legal and trust risk later.",
+    "Wrong: releasing untested code to everyone spreads the risk to all customers during a holiday with thin support.",
+    "Wrong: a flat no ignores a real business need when there is a safe middle path.",
+    "Correct: it supports the business goal while containing risk and being honest with the customer."
+   ],
+   "answer": 3,
+   "explanation": "The goal is to help close the deal without putting all customers at risk. A scoped early-access release, with limits stated in writing and a clear path to general availability, gives the customer something real and keeps risk contained. Shipping broadly or making vague contract promises both create bigger problems later.",
+   "interview_tip": "For pressure scenarios, interviewers look for 'yes, and here is how we do it safely'. Show you balance customer obsession with ownership of quality."
+  },
+  {
+   "id": "2026-12-28-20",
+   "topic": "Behavioural",
+   "concept": "Presenting a missed annual goal in a year-end review",
+   "difficulty": "hard",
+   "question": "Your main 2026 goal was to raise checkout conversion from 3.0% to 3.6%. It ended at 3.2%. You are presenting to leadership tomorrow. What is the best way to present it?",
+   "options": [
+    "State plainly that you missed, explain what you learned about the causes, and show how it changes your 2027 plan",
+    "Explain that a payment-partner outage and a pricing change outside your control are why the goal was missed",
+    "Reframe the goal as 'improving conversion' and show that conversion did improve during the year",
+    "Lead with the other goals the team hit, so leadership sees overall strong performance before the miss"
+   ],
+   "rationales": [
+    "Correct: it shows ownership, learning and a forward plan, which is what leaders want to hear.",
+    "Wrong: external factors may matter, but leading with them sounds like blame rather than ownership.",
+    "Wrong: moving the goalposts after the fact damages trust in all your future goals.",
+    "Wrong: burying the miss looks evasive, and leaders will notice it anyway."
+   ],
+   "answer": 0,
+   "explanation": "Leaders trust PMs who own results, including misses. Naming the miss clearly, sharing what you learned and showing how it changes next year's plan builds credibility. Burying, blaming or redefining the goal erodes it.",
+   "interview_tip": "'Tell me about a time you failed' answers win when you own it, give the learning and show what changed. Amazon's Ownership principle is tested exactly here."
+  },
+  {
+   "id": "2026-12-28-21",
+   "topic": "Behavioural",
+   "concept": "Advocating with evidence for a quiet teammate's impact in year-end calibration",
+   "difficulty": "hard",
+   "question": "In year-end calibration, an engineer on your team who rarely speaks in meetings is being rated 'meets expectations'. You know she quietly rebuilt the flaky checkout service, which cut incidents by 60%. What should you do?",
+   "options": [
+    "Share specific evidence of her work and its measured impact with her manager before or during calibration",
+    "Ask her to present her work at the next all-hands so leadership notices her before the next review cycle",
+    "Stay out of it, since ratings are her manager's decision and PMs should not influence engineering reviews",
+    "Tell her privately that you think her rating is unfair so she can decide whether to appeal it herself"
+   ],
+   "rationales": [
+    "Correct: it gives decision-makers concrete evidence when it can still change the outcome.",
+    "Wrong: an all-hands talk might help in the future but does not affect this calibration.",
+    "Wrong: PM input is often sought in reviews, and staying silent lets an unfair outcome stand.",
+    "Wrong: telling her it is unfair without acting puts the burden on her and may break confidentiality."
+   ],
+   "answer": 0,
+   "explanation": "Calibration depends on evidence, and quiet contributors are often under-credited. As a close partner, you hold first-hand evidence of impact. Giving it to her manager in time, with numbers, is the most direct way to make the outcome fair.",
+   "interview_tip": "Behavioural questions on credit and fairness test whether you act with data rather than opinions. Mention timing: speak up when it can still change the decision."
+  },
+  {
+   "id": "2026-12-28-22",
+   "topic": "AI Product",
+   "concept": "Hierarchical (map-reduce) summarization of a year of user history",
+   "difficulty": "medium",
+   "question": "You want an AI assistant to write each user a recap of their year from about 2,000 notes, which is far more than fits in the model's context window. What is the most reliable approach?",
+   "options": [
+    "Ask the model to recall the user's year from earlier conversations without giving it any notes at all",
+    "Summarise the notes in batches, such as by month, then summarise those summaries into the final yearly recap",
+    "Send only the most recent notes that fit in the context window and ask the model to write a recap of the whole year",
+    "Pick 50 random notes from the year and ask the model to write a recap based on that sample"
+   ],
+   "rationales": [
+    "Wrong: without the notes, the model has nothing reliable to work from and will invent details.",
+    "Correct: it covers all the data while keeping each step within the context window.",
+    "Wrong: recent notes would dominate, and the 'whole year' recap would actually cover only the last weeks or months.",
+    "Wrong: a random sample can miss the user's most important moments entirely."
+   ],
+   "answer": 1,
+   "explanation": "Hierarchical summarisation splits a large input into chunks, summarises each, then combines the summaries. Every part of the year gets represented, and each call stays within the context limit. Truncating or sampling silently drops whole parts of the year.",
+   "interview_tip": "AI PM interviews often probe context limits. Name the technique and the trade-off: more calls and some loss of detail in exchange for coverage."
+  },
+  {
+   "id": "2026-12-28-23",
+   "topic": "AI Product",
+   "concept": "Routing classifier-flagged requests to a more conservative model instead of refusing",
+   "difficulty": "medium",
+   "question": "Your AI assistant uses a safety classifier. When it flags a request, the assistant currently refuses outright, and many flagged requests turn out to be harmless. Which change best reduces needless refusals while keeping safety?",
+   "options": [
+    "Send flagged requests to a more conservative model or policy that can still answer safely, refusing only when that also declines",
+    "Raise the classifier threshold until almost nothing is flagged, so users rarely see any refusals at all",
+    "Turn off the classifier for paying users, since paying customers are unlikely to misuse the assistant",
+    "Show a pop-up asking flagged users to confirm their request is harmless before the main model answers"
+   ],
+   "rationales": [
+    "Correct: it keeps a safety layer but replaces a blunt refusal with a careful answer for most flagged requests.",
+    "Wrong: a very high threshold lets genuinely harmful requests through.",
+    "Wrong: paying status is not a safety signal; it simply removes protection for a large group of users.",
+    "Wrong: a self-declaration pop-up is easy to click through and adds no real safety."
+   ],
+   "answer": 0,
+   "explanation": "A flag means 'this needs more care', not 'this is harmful'. Routing to a more conservative path lets most harmless requests still get a safe answer, while truly risky ones are still declined. It reduces over-refusal without removing the safety layer.",
+   "interview_tip": "Interviewers want to see that you treat safety and helpfulness as a trade-off you can design around, not a single on/off switch."
+  },
+  {
+   "id": "2026-12-28-24",
+   "topic": "AI Product",
+   "concept": "Checking every number in an AI-written recap against the source data before showing it",
+   "difficulty": "hard",
+   "question": "A banking app's AI writes a friendly 'your 2026 money recap' from computed stats. In testing, about 3% of recaps mention numbers that do not match the stats (e.g. '₹42,000 on food' when it was ₹24,000). What is the best fix before launch?",
+   "options": [
+    "Lower the model's temperature to zero, which removes randomness and so will stop it from ever producing a wrong number",
+    "Show a small disclaimer saying the recap is AI-generated and may contain errors, so users know to check the numbers",
+    "Add a line to the prompt telling the model to be very careful and double-check all figures before writing them",
+    "Extract every number from the generated text and check it against the stats table, regenerating or falling back to a template on any mismatch"
+   ],
+   "rationales": [
+    "Wrong: low temperature reduces randomness but the model can still copy or format numbers wrongly.",
+    "Wrong: a disclaimer moves the burden to users and does not fix wrong numbers in a money product.",
+    "Wrong: prompt instructions help a little but give no guarantee at a 3% error rate across millions of users.",
+    "Correct: a deterministic check guarantees no mismatched number reaches the user, with a safe fallback."
+   ],
+   "answer": 3,
+   "explanation": "In a financial product, a wrong number is a trust and possibly compliance problem. A deterministic post-check that compares each figure in the text with the source catches errors no matter why they happen. Temperature and prompt wording reduce errors but cannot guarantee correctness.",
+   "interview_tip": "For high-stakes AI outputs, strong candidates add deterministic checks around the model rather than relying on prompt tweaks. Mention the fallback path."
+  },
+  {
+   "id": "2026-12-28-25",
+   "topic": "AI Product",
+   "concept": "Excluding temporary-chat content from AI-generated annual recaps",
+   "difficulty": "easy",
+   "question": "An AI assistant plans a 'your year with the assistant' recap built from users' conversations. Users can also use a temporary-chat mode that promises chats are not saved to history. What should the recap do with those chats?",
+   "options": [
+    "Include temporary chats only for users who have shared a previous recap publicly, since they are happy to share",
+    "Exclude temporary chats entirely, even if they still exist briefly for safety review, because users were told they are not kept",
+    "Include temporary chats but let users remove them from the recap after it has been generated and shown",
+    "Include temporary chats only for themes, not quotes, so their content appears in a general and less personal way"
+   ],
+   "rationales": [
+    "Wrong: sharing a past recap is not consent to using chats they chose to keep out of history.",
+    "Correct: it honours the promise made to users when they chose temporary mode.",
+    "Wrong: removal after display is too late; the user has already seen their private chat reused.",
+    "Wrong: themes still draw on content users were told would not be kept, so it still breaks the promise."
+   ],
+   "answer": 1,
+   "explanation": "A temporary-chat promise sets an expectation that the conversation will not shape anything later. Using it in a recap, even as a vague theme, breaks that promise. Any short-term retention for safety is a separate purpose and should not feed product features.",
+   "interview_tip": "AI privacy questions test whether you respect stated user expectations. Interviewers like candidates who separate data kept for safety from data used for features."
+  },
+  {
+   "id": "2026-12-28-26",
+   "topic": "AI Product",
+   "concept": "Measuring duplicate rate across AI-generated greeting messages",
+   "difficulty": "easy",
+   "question": "A messaging app launches an AI 'write my New Year wish' button. Early feedback says many friends received the exact same message from different people. Which metric best tracks this problem?",
+   "options": [
+    "The average thumbs-up rating users give to the generated message right after it is created",
+    "The share of generated messages that are identical or nearly identical to other messages generated that day",
+    "The average length in words of generated messages, compared with messages that people write themselves",
+    "The share of users who tap the button at least once on New Year's Eve, out of all daily active users"
+   ],
+   "rationales": [
+    "Wrong: senders rate the message alone and do not see that hundreds of others sent the same text.",
+    "Correct: it directly measures sameness across outputs, which is the reported problem.",
+    "Wrong: length says nothing about whether messages are copies of each other.",
+    "Wrong: adoption measures usage, not whether outputs are repetitive."
+   ],
+   "answer": 1,
+   "explanation": "The complaint is about sameness across users, so you need a metric that compares outputs with each other. A duplicate or near-duplicate rate measures exactly that. Ratings capture the sender's view of one message and will look fine even when everyone gets the same one.",
+   "interview_tip": "Interviewers like candidates who choose metrics that match the failure mode. Note when a per-output rating cannot see a population-level problem."
+  },
+  {
+   "id": "2026-12-28-27",
+   "topic": "Technology",
+   "concept": "Week-based-year date formatting bug in the last days of December",
+   "difficulty": "medium",
+   "question": "On 28 December 2026, users report invoices dated '28 Dec 2027'. The code formats dates with the pattern 'dd MMM YYYY'. What is the most likely cause?",
+   "options": [
+    "The server clock was set to the wrong year after a restart, so all new invoices pick up the wrong date",
+    "'YYYY' is the week-based year, which rolls over to 2027 because the last days of December fall in week 1 of 2027",
+    "The invoice table's date column overflowed after reaching its maximum value for the year 2026",
+    "The app stores dates in UTC, and the time zone shift moved these invoices forward by a full year"
+   ],
+   "rationales": [
+    "Wrong: a wrong clock would affect all timestamps and usually more than the year field.",
+    "Correct: the week-based year differs from the calendar year only in a few days around New Year, matching the symptom.",
+    "Wrong: date columns do not overflow at a year boundary like this.",
+    "Wrong: time zones shift dates by hours, not by a whole year."
+   ],
+   "answer": 1,
+   "explanation": "In many date libraries 'YYYY' means the week-based year, while 'yyyy' (or 'uuuu') is the calendar year. When late December days belong to the first week of the next year, 'YYYY' shows the next year. It looks correct for most of the year, which is why it slips through testing.",
+   "interview_tip": "Technical fluency questions often hide in calendar edge cases. Mention adding date-boundary tests (year end, leap days, time zones) to your release checklist."
+  },
+  {
+   "id": "2026-12-28-28",
+   "topic": "Technology",
+   "concept": "Unique constraint on customer and billing period to prevent duplicate renewal charges",
+   "difficulty": "medium",
+   "question": "A year-end batch job charges annual renewals. It crashed halfway on 31 December and was restarted, and some customers were charged twice. What is the most robust fix?",
+   "options": [
+    "Record each charge with a unique key of customer plus billing period, so a rerun cannot create a second charge",
+    "Make sure the job never crashes by adding more memory and running it on a larger server next year",
+    "Have an engineer check the logs after any crash and manually refund anyone who was charged twice",
+    "Run the job in smaller batches during the day so a crash affects fewer customers at a time"
+   ],
+   "rationales": [
+    "Correct: it makes the operation safe to retry, which is the root fix for double charging.",
+    "Wrong: crashes have many causes; you cannot guarantee a job never fails.",
+    "Wrong: manual refunds are slow and error-prone, and customers are already upset by then.",
+    "Wrong: smaller batches shrink the blast radius but a rerun can still double-charge within a batch."
+   ],
+   "answer": 0,
+   "explanation": "Jobs will fail and be retried, so the system must make retries safe. A unique key per customer and billing period makes the charge idempotent: running it twice has the same effect as running it once. Bigger servers, manual refunds or smaller batches reduce damage but do not prevent duplicates.",
+   "interview_tip": "Interviewers like PMs who know 'retries are normal, so make them safe'. Using the word idempotent with a concrete key is a strong signal."
+  },
+  {
+   "id": "2026-12-28-29",
+   "topic": "Growth",
+   "concept": "Prompting sign-in on newly gifted phones to keep users through device switches",
+   "difficulty": "medium",
+   "question": "Each January, a language-learning app sees users with long streaks go quiet. Many got new phones as gifts, reinstalled the app and landed on the 'new user' onboarding without signing in, losing their streak. What is the best fix?",
+   "options": [
+    "Detect a fresh install and put 'I already have an account' first, using a one-tap sign-in to restore progress",
+    "Remove streaks from the product, since losing them on a new phone is a bad experience for users",
+    "Send a January email to all lapsed users with a link to download the app again on their new phones",
+    "Give every user who restarts onboarding a free week of premium so they are motivated to keep going"
+   ],
+   "rationales": [
+    "Correct: it fixes the exact moment of loss and restores the progress that drives habit.",
+    "Wrong: streaks are a key retention driver; removing them throws away what works for most users.",
+    "Wrong: they already reinstalled the app; the problem is what happens after, not getting them back to the store.",
+    "Wrong: a free week still starts them from zero and does not bring back their streak."
+   ],
+   "answer": 0,
+   "explanation": "The drop is caused by a device switch that sends existing users into new-user onboarding. Putting 'sign in' first on a fresh install, with a low-effort method, restores their progress and streak, which is what keeps them engaged. Emails and freebies do not fix the moment where they get lost.",
+   "interview_tip": "Retention questions reward finding the real cause (here, device switching) rather than adding generic re-engagement campaigns."
+  },
+  {
+   "id": "2026-12-28-30",
+   "topic": "Current Events",
+   "concept": "Per-sign-in approval by default with an opt-in always-allow mode for saved agent logins (Claude, Dec 2026)",
+   "difficulty": "medium",
+   "question": "In December 2026, Anthropic began a beta of saved logins for Claude's cloud browser tasks. By default, saved passwords are locked with the user's passkey and the user approves each sign-in. An 'Always allow' mode lets Claude sign in without asking in most cases, but for those logins Anthropic holds the encryption key. What product principle does this default reflect?",
+   "options": [
+    "Let the AI decide when approval is needed for each site, so users are never bothered with security choices",
+    "Make the most convenient option the default, since users who care about security will change the setting themselves",
+    "Offer only one mode to keep the product simple, and add others later once enough users have asked for them",
+    "Make the safest option the default and let users choose more convenience while clearly showing what they give up"
+   ],
+   "rationales": [
+    "Wrong: approval is a user setting, not something the model decides site by site.",
+    "Wrong: this is the reverse of the design, where convenience is opt-in, not the default.",
+    "Wrong: the feature launched with two modes, not one.",
+    "Correct: the default is the safer mode, and the convenience mode is opt-in with its trade-off disclosed."
+   ],
+   "answer": 3,
+   "explanation": "Saved credentials are high-stakes, so the default requires approval for each sign-in and keeps the key with the user's passkey. Users who want speed can opt into 'Always allow', with the trade-off (Anthropic holding the key) stated. Safe defaults with an explicit, informed opt-in suit actions an agent takes on a user's behalf.",
+   "interview_tip": "For agent features that act for users, interviewers want to hear about defaults, consent and clearly explained trade-offs. Cite a real launch to show you follow the space.",
+   "source": "https://claude.com/changelog/saved-logins-for-browser-tasks"
+  }
+ ]
+}
