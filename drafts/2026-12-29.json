@@ -1,0 +1,637 @@
+{
+ "date": "2026-12-29",
+ "theme": "Look twice: hidden causes behind stalls, slumps and surprising numbers",
+ "questions": [
+  {
+   "topic": "Product Sense",
+   "concept": "Breaking a 3,000-photo wedding album selection into per-event shortlists",
+   "difficulty": "hard",
+   "question": "Wedding photographers use your app to send couples about 3,000 photos and ask them to pick 120 for the printed album. Most couples take over four months, and photographers don't get their final payment until the album is done. Interviews show couples open the gallery, scroll for a while and give up. What should you build first?",
+   "options": [
+    "Per-event shortlists with near-duplicates grouped and a small pick target for each event, such as 15 for the ceremony",
+    "Weekly reminder messages to the couple showing how many days have passed since the photos were delivered to them",
+    "A rule that the photographer picks the 120 photos if the couple has not finished choosing within 30 days",
+    "Faster gallery loading with richer zoom and full-screen viewing, so that scrolling through all the photos feels smoother"
+   ],
+   "answer": 0,
+   "explanation": "The couple is willing but overwhelmed: one huge choice with no visible progress. Splitting it into small, bounded choices, and removing near-identical shots, attacks the cause. It also helps the photographer, because each finished event moves the album closer to final payment.",
+   "rationales": [
+    "Correct: it shrinks the decision itself, which is where couples get stuck, and gives them visible progress.",
+    "Wrong: reminders assume couples forgot, but interviews show they open the gallery and then give up. More nudges add guilt, not help.",
+    "Wrong: it speeds up payment by taking away a deeply personal choice, which risks disputes and reprints. It could be an opt-in later.",
+    "Wrong: couples are not quitting because of speed or zoom. A smoother way to scroll 3,000 photos is still 3,000 photos."
+   ],
+   "interview_tip": "Interviewers check whether you diagnose why users stall before proposing features. Say whether the barrier is motivation, ability or awareness, then match the solution to it."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Clustering neighbouring small plots into one tractor-rental trip",
+   "difficulty": "hard",
+   "question": "A tractor-rental app in rural Maharashtra has plenty of tractors, but farmers with under one acre get rejected on 60% of requests. Owners say driving 12 km for 40 minutes of work doesn't pay. Large farms are served well. What is the best way to improve service for small farmers?",
+   "options": [
+    "Let neighbouring small farmers book the same day together, so one trip covers several plots and the travel cost is shared",
+    "Penalise owners who reject small jobs by ranking them lower for the large-farm requests they prefer to take on",
+    "Recruit many more tractor owners in the district so that small farmers have more people to send their requests to",
+    "Add photos and ratings to small farmers' profiles so that owners feel more confident about accepting their jobs"
+   ],
+   "answer": 0,
+   "explanation": "Owners reject small jobs because the fixed travel cost is spread over too little paid work. Pooling nearby plots raises the paid time per trip, so the job becomes worth taking without a subsidy or force. Farmers in the same village often need the same work in the same week, which makes pooling realistic.",
+   "rationales": [
+    "Correct: it fixes the trip economics, which is the reason owners gave for rejecting the work.",
+    "Wrong: this forces owners to take loss-making trips, so they are likely to cancel late or leave the app.",
+    "Wrong: supply is already plentiful. New owners would face the same poor economics and reject the same jobs.",
+    "Wrong: owners did not mention trust as a concern. Their stated problem is travel cost against a short job."
+   ],
+   "interview_tip": "Marketplace product-sense prompts often hide a unit-economics problem behind a matching problem. A strong answer asks why the other side says no before adding supply or rules."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Timed language split so both partners practise in a language-exchange call",
+   "difficulty": "medium",
+   "question": "A language-exchange app pairs people who want to learn each other's language, such as a Hindi speaker learning Spanish and a Spanish speaker learning Hindi. Call data shows that 80% of pairs spend nearly the whole call in one language, and the partner who doesn't get to practise rarely returns. What is the best fix?",
+   "options": [
+    "Split each call into two timed halves, one per language, with a gentle on-screen cue when it is time to switch",
+    "Match people only with partners at exactly the same proficiency level in the language that they are learning",
+    "Add live translated captions so that both people can follow the call no matter which language is being spoken",
+    "Ask both people to rate each other after the call, and hide anyone who often receives low ratings from partners"
+   ],
+   "answer": 0,
+   "explanation": "The exchange is only fair if both people get practice, but in a live chat pairs drift to whichever language is easier. A shared timer makes the switch the app's rule, so neither person has to interrupt or seem rude. That protects the value for the partner who currently leaves.",
+   "rationales": [
+    "Correct: it builds fairness into the call and removes the social awkwardness of asking to switch.",
+    "Wrong: equal levels may help a little, but the pair would still drift into one language with nothing prompting a switch.",
+    "Wrong: captions help people understand but reduce the need to practise, and one language can still take over the call.",
+    "Wrong: ratings punish people after the bad call has happened, and most are drifting without meaning to be unfair."
+   ],
+   "interview_tip": "When a product depends on give and take, look at which side gets less value and quits. Strong candidates design structure that makes the fair behaviour the easy one."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Letting ATM users choose the note mix before dispensing",
+   "difficulty": "easy",
+   "question": "A bank finds that many customers withdraw ₹2,000 at the ATM, receive four ₹500 notes, and then struggle to pay small shops and auto drivers who have no change. Which ATM change best solves this?",
+   "options": [
+    "Offer a choice of note mix before dispensing, such as some ₹100 and ₹200 notes, when the machine has them",
+    "Show a message after each withdrawal suggesting that customers pay small shops through UPI rather than in cash",
+    "Raise the maximum withdrawal limit so that customers can take out more money and visit the ATM less often",
+    "Print the nearest bank branch address on the receipt so that customers can go there to exchange large notes"
+   ],
+   "answer": 0,
+   "explanation": "The customer doesn't just need ₹2,000; they need ₹2,000 they can spend at small shops. Offering a note mix solves that at the moment of withdrawal, with one extra tap. Showing it only when smaller notes are in stock avoids a broken promise.",
+   "rationales": [
+    "Correct: it meets the real need, spendable cash, at the point where the problem is created.",
+    "Wrong: these customers chose cash for a reason, and the advice arrives after they already hold the large notes.",
+    "Wrong: a higher limit gives them more large notes, which makes the change problem no better.",
+    "Wrong: it turns a one-tap fix into an extra trip and a queue at the branch."
+   ],
+   "interview_tip": "Easy product-sense questions test whether you hear the job behind the request. Here the job is paying small amounts, not simply getting cash."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Shorter booking lead times making on-the-books hotel demand look weak",
+   "difficulty": "hard",
+   "question": "It is 1 February. A hotel app's bookings for March stays are 20% below where they were on 1 February last year, and leadership wants to discount March. You find that January stays were also 18% behind at the same point before the month, yet finished 3% up. Typical booking lead time has fallen from 34 to 21 days. What is the best reading?",
+   "options": [
+    "Guests are booking later, so forecast March from this year's booking pace before deciding on any discount",
+    "March demand has dropped by about 20%, so discount now while there is still time to fill the empty rooms",
+    "January was a one-off recovery, so ignore it and rely on the comparison with the same date last year",
+    "The lead-time change shows a tracking error, so pause the decision until the booking data has been rebuilt"
+   ],
+   "answer": 0,
+   "explanation": "Bookings held today depend on both total demand and how early people book. If guests now book later, the count at a fixed date falls even when final demand is healthy, as January showed. Compare the remaining pickup with recent months, not last year's curve, or you risk discounting rooms that would have sold at full price.",
+   "rationales": [
+    "Correct: it separates the timing of bookings from the level of demand and uses the most recent evidence.",
+    "Wrong: it treats a timing shift as lost demand. The same signal before January was followed by a 3% rise.",
+    "Wrong: January is the most relevant evidence available, and the shorter lead time explains why its early gap closed.",
+    "Wrong: nothing suggests broken tracking. Lead time and the January pattern fit together as a real behaviour change."
+   ],
+   "interview_tip": "In root-cause rounds, ask whether a metric fell or simply moved in time. Strong candidates look for a recent period that has already finished to test the idea."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Average resolution time that ignores old tickets still open",
+   "difficulty": "medium",
+   "question": "A B2B support team's average resolution time fell from 30 hours to 12 hours this quarter. Over the same period, the number of tickets open for more than 14 days rose from 40 to 310. The average covers only tickets closed in the quarter. What is most likely happening?",
+   "options": [
+    "Agents are closing easy new tickets first, so the hard ones stay open and never enter the average",
+    "Agents have become faster at every type of ticket, and the older open tickets are an unrelated backlog",
+    "Customers are sending more tickets overall, which on its own pulls the average resolution time down",
+    "The average is skewed by a few very long tickets, so the true improvement is bigger than it looks"
+   ],
+   "answer": 0,
+   "explanation": "A metric based only on closed tickets says nothing about the ones still waiting. If agents favour quick wins, the average falls while hard cases pile up. Track the age of open tickets, or the share of all tickets opened that are solved within a set time, next to the average.",
+   "rationales": [
+    "Correct: it explains both facts at once: a faster average for closed tickets and a growing pile of old ones.",
+    "Wrong: if every type were being solved faster, tickets older than 14 days should not have grown almost eightfold.",
+    "Wrong: volume alone doesn't shorten resolution time. It usually lengthens it unless the work being closed also changes.",
+    "Wrong: the longest tickets are missing from this average because they are still open, so the improvement is overstated."
+   ],
+   "interview_tip": "Always ask which cases a metric leaves out. Pairing speed for finished work with the age of unfinished work is a quick way to show metric judgement."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "North Star for a freelancer invoicing tool",
+   "difficulty": "medium",
+   "question": "You are the PM for an invoicing tool used by freelancers. It creates invoices, sends them to clients and lets clients pay online. Which North Star metric best reflects the value delivered?",
+   "options": [
+    "Total value of invoices paid through the product each month",
+    "Total number of invoices created in the product each month",
+    "Number of freelancers who log in at least once each month",
+    "Average time that freelancers spend in the product each week"
+   ],
+   "answer": 0,
+   "explanation": "Freelancers use the tool to get paid, not to make invoices. Paid invoice value rises only when invoices are created, sent and settled, so it reflects the whole journey. Pair it with the number of freelancers getting paid, so a few very large accounts don't hide weak use elsewhere.",
+   "rationales": [
+    "Correct: it captures the outcome freelancers care about and links closely to payment revenue.",
+    "Wrong: creating an invoice is a step on the way. The count can rise while clients leave invoices unpaid.",
+    "Wrong: logging in shows presence, not value. People may log in often because they are chasing late payments.",
+    "Wrong: more time may mean the tool is slow or confusing. For a utility, less time is often better."
+   ],
+   "interview_tip": "For North Star questions, name the user's real outcome first, then choose the metric nearest to it. Add one counter-metric to show you know its weak spot."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Units per transaction calculation",
+   "difficulty": "easy",
+   "question": "In one week, an online fashion store had 800 customers who placed 1,200 orders containing 3,000 items in total. What was the store's units per transaction?",
+   "options": [
+    "2.5",
+    "3.75",
+    "1.5",
+    "0.4"
+   ],
+   "answer": 0,
+   "explanation": "Units per transaction is items sold divided by orders: 3,000 ÷ 1,200 = 2.5. It shows how well the store sells extra items in each order, through bundles or 'complete the look' suggestions. It uses orders, not customers, because one customer can order more than once.",
+   "rationales": [
+    "Correct: 3,000 items ÷ 1,200 orders = 2.5 items per order.",
+    "Wrong: this is 3,000 ÷ 800, which is items per customer rather than items per order.",
+    "Wrong: this is 1,200 ÷ 800, which is orders per customer, a measure of purchase frequency.",
+    "Wrong: this is 1,200 ÷ 3,000, which turns the ratio upside down and gives orders per item."
+   ],
+   "interview_tip": "Simple ratios check that you pick the right denominator. Say what the metric is per before you calculate, then mention what you would do to move it."
+  },
+  {
+   "topic": "Experimentation",
+   "concept": "Counterbalancing prototype order in within-subject usability tests",
+   "difficulty": "medium",
+   "question": "You ask 24 people to complete the same booking task on prototype A and then on prototype B. They finish 30% faster on B, and the designer wants to choose B. What is the main flaw, and how would you fix it?",
+   "options": [
+    "Everyone saw A first, so practice may explain the gain; have half of them start with B instead",
+    "Each person used both prototypes, so the data is invalid; only separate groups can ever be compared",
+    "Speed is the wrong thing to measure in usability tests; ask people which prototype they liked more",
+    "Twenty-four people can never show a difference; repeat the same test in the same order with 1,000"
+   ],
+   "answer": 0,
+   "explanation": "When everyone does the task on A first, they have learned the task by the time they reach B. The order effect is mixed up with the design effect. Counterbalancing, where half start with A and half with B, spreads practice evenly so that a fair comparison is possible.",
+   "rationales": [
+    "Correct: it names the order effect and fixes it without needing more participants.",
+    "Wrong: having each person use both is a sound design that controls for differences between people, if the order is balanced.",
+    "Wrong: task time is a valid usability measure. Preference is useful too, but it would suffer from the same order effect.",
+    "Wrong: more people in the same order would only measure the same bias more precisely."
+   ],
+   "interview_tip": "Not every test is an online A/B test. Spotting order effects in small prototype studies shows that you can apply experiment thinking to discovery work too."
+  },
+  {
+   "topic": "Experimentation",
+   "concept": "Randomly routing calls rather than using volunteer agents to test a support script",
+   "difficulty": "easy",
+   "question": "A support team wants to know if a new call script raises the share of issues solved on the first call. The manager suggests letting agents volunteer to use it, then comparing them with everyone else. What is a better design?",
+   "options": [
+    "Randomly assign incoming calls to the new or old script, with agents trained to use both of them",
+    "Let agents volunteer, but run the comparison for three months so that there are many more calls",
+    "Give the new script to the best-performing agents first, since they will show its full potential",
+    "Move everyone to the new script at once and compare this month's solved share with last month's"
+   ],
+   "answer": 0,
+   "explanation": "Volunteers are likely to be keener or more skilled, so their results mix up the script with the person. Random assignment makes the two groups of calls similar in everything except the script. Because the same agents handle both, differences in agent skill are balanced as well.",
+   "rationales": [
+    "Correct: randomising calls removes the link between who the agent is and which script is used.",
+    "Wrong: more calls make the estimate more precise but don't remove the bias from who chose to volunteer.",
+    "Wrong: top agents would probably beat the rest with any script, so the result would flatter the new one.",
+    "Wrong: other things change between months, such as issue types and staffing, so the script's effect is unclear."
+   ],
+   "interview_tip": "When you hear 'let people opt in and compare', name selection bias straight away and offer a simple way to randomise. It is a common quick check in analytical rounds."
+  },
+  {
+   "topic": "Estimation",
+   "concept": "Daily eggs eaten in Hyderabad",
+   "difficulty": "easy",
+   "question": "Estimate how many eggs are eaten in Hyderabad each day. Assume a population of 1 crore, that 70% of people eat eggs, and that those who do eat about 3 a week on average.",
+   "options": [
+    "About 30 lakh",
+    "About 43 lakh",
+    "About 2.1 crore",
+    "About 10 lakh"
+   ],
+   "answer": 0,
+   "explanation": "Method: people who eat eggs = 1 crore × 70% = 70 lakh. Weekly eggs = 70 lakh × 3 = 2.1 crore. Daily eggs = 2.1 crore ÷ 7 = 30 lakh. As a sanity check, that is about 0.3 eggs per person per day, which is reasonable for a city with many non-eaters.",
+   "rationales": [
+    "Correct: 70 lakh people × 3 eggs a week ÷ 7 days = 30 lakh a day.",
+    "Wrong: this leaves out the 70% step and assumes that everyone in the city eats eggs.",
+    "Wrong: this is the weekly total. It still needs to be divided by 7 to give a daily figure.",
+    "Wrong: this divides by about three times too much. 10 lakh a day would mean only one egg a week per egg-eater."
+   ],
+   "interview_tip": "State the formula, keep the units visible (weekly or daily), and finish with a per-person sanity check. Mixing up time units is the most common slip."
+  },
+  {
+   "topic": "Estimation",
+   "concept": "Airport security lanes needed at peak from passenger flow and lane throughput",
+   "difficulty": "medium",
+   "question": "An airport expects 3,600 passengers to reach security in its busiest hour. One lane can screen 150 passengers an hour when running flat out, but lanes should be planned at 80% of that so queues don't build up. How many lanes should be open?",
+   "options": [
+    "30 lanes",
+    "24 lanes",
+    "19 lanes",
+    "45 lanes"
+   ],
+   "answer": 0,
+   "explanation": "Method: planned throughput per lane = 150 × 80% = 120 passengers an hour. Lanes needed = 3,600 ÷ 120 = 30. Planning at 100% gives 24, but with no slack any small delay creates a queue that keeps growing through the peak.",
+   "rationales": [
+    "Correct: 3,600 ÷ (150 × 0.8) = 3,600 ÷ 120 = 30 lanes.",
+    "Wrong: this is 3,600 ÷ 150, which assumes that every lane runs flat out with no slack.",
+    "Wrong: this multiplies 24 lanes by 80%. Lower planned output per lane means you need more lanes, not fewer.",
+    "Wrong: this plans for only 80 passengers per lane an hour, far below the 120 given by the 80% rule."
+   ],
+   "interview_tip": "Capacity estimates come up in Google and Amazon loops. Strong answers include a utilisation buffer and explain that queues grow quickly as you near full capacity."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Marketplace seller ads turning from extra revenue into a tax on sellers",
+   "difficulty": "hard",
+   "question": "An online marketplace has grown seller ads to 6% of sales value, and they now make most of its profit. The first eight search results are ads. Seller surveys show many buy ads only to keep the position they used to get for free, and shoppers click further down the page than before. The CFO wants to add four more ad slots. What is the best recommendation?",
+   "options": [
+    "Hold the slot count, raise the relevance bar for ads, and track shopper success and sellers' total cost of selling",
+    "Add the slots, since sellers are still paying for them and that shows the ads must be worth the money to them",
+    "Remove all search ads, since any paid placement harms shopper trust and will push the best sellers to leave",
+    "Add the slots but cut the commission rate by the same amount, so that sellers' total costs stay about the same"
+   ],
+   "answer": 0,
+   "explanation": "Ads are healthy when they help sellers win extra sales and help shoppers find good products. Here sellers pay to stand still and shoppers scroll past the ads, so the marketplace is using up trust to fund profit. Holding ad load and improving relevance protects the core while keeping a strong income line.",
+   "rationales": [
+    "Correct: it keeps the profit line but limits the harm to the two groups the marketplace depends on.",
+    "Wrong: sellers may pay because they fear losing visibility, not because ads bring extra sales. The survey says exactly this.",
+    "Wrong: it throws away most of the profit. Relevant ads at a sensible level can work for shoppers and sellers.",
+    "Wrong: it softens the seller cost but makes search worse for shoppers, who are already skipping the top results."
+   ],
+   "interview_tip": "Strategy rounds often ask about a profitable line that quietly weakens the core. Name who pays the hidden cost and which early signal would tell you to stop."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Long warranty as a credible quality signal from an unknown brand",
+   "difficulty": "medium",
+   "question": "A new Indian mixer-grinder brand is as reliable as the market leaders in lab tests, but shoppers don't know it and assume it is lower quality. Which move is the most credible signal of quality?",
+   "options": [
+    "A five-year warranty with free doorstep repair, which would be very costly for a brand with poor products",
+    "A headline claim on the packaging that says the product is 'India's most reliable mixer-grinder' for homes",
+    "A launch discount of 40% so that more shoppers are willing to take a chance on a brand they don't know",
+    "A redesigned premium box and logo so that the product looks similar to the well-known brands on the shelf"
+   ],
+   "answer": 0,
+   "explanation": "A signal is believable when it would be expensive for a low-quality seller to copy. A long warranty costs little if products rarely fail, and a lot if they often do. That difference is why shoppers can trust it more than a claim.",
+   "rationales": [
+    "Correct: only a brand that expects few failures can afford it, so it separates good products from bad ones.",
+    "Wrong: anyone can print a claim at no cost, so it tells shoppers nothing about the actual quality.",
+    "Wrong: it may win trials, but a deep discount from an unknown brand can confirm the fear that it is low quality.",
+    "Wrong: packaging is easy to copy and says little about how long the motor will last."
+   ],
+   "interview_tip": "If asked how a newcomer earns trust, talk about costly signals: guarantees, free returns and independent tests. Explain why a weaker rival couldn't match them."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Fixed payment fees making very small purchases uneconomic",
+   "difficulty": "easy",
+   "question": "A news site wants to sell single articles for ₹10. Its payment provider charges ₹2 plus 2% on each payment. Which option best fixes the economics while keeping the ₹10 price?",
+   "options": [
+    "Have readers load a ₹200 balance once, then deduct ₹10 from it for each article that they read",
+    "Ask readers to pay separately for each article, but offer more payment methods at the checkout",
+    "Keep the separate payments and rely on higher volume to bring the fee per payment down over time",
+    "Negotiate the 2% part of the fee down to 1%, since the percentage is what makes small sales costly"
+   ],
+   "answer": 0,
+   "explanation": "On a ₹10 payment the fee is ₹2.20, or 22%. On one ₹200 top-up it is ₹6, or 3%, spread over 20 articles. The fixed ₹2 is the problem, so the fix is fewer, larger payments. The trade-off is that asking for ₹200 up front will put off some first-time readers.",
+   "rationales": [
+    "Correct: one payment covers 20 articles, which cuts the fee from 22% to 3% of the money collected.",
+    "Wrong: more methods may help more people finish paying, but each ₹10 sale still loses 22% to fees.",
+    "Wrong: the ₹2 is charged on every payment, so doubling the volume simply doubles the fees.",
+    "Wrong: halving the percentage saves only ₹0.10 on a ₹10 sale. The fixed ₹2 is the main cost."
+   ],
+   "interview_tip": "Split any fee into fixed and variable parts and test it at your price point. It is a fast way to show business sense in a pricing question."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Gating irreversible side effects separately from a reversible rollout",
+   "difficulty": "hard",
+   "question": "You are launching a new loyalty programme. The rollout is behind a feature flag at 5% of users, and you can switch it off in seconds. On being enrolled, each user is also sent a message saying '₹500 credit added'. An engineer says the launch is low risk 'because we can roll back'. What is your best response?",
+   "options": [
+    "Hold the messages until balances are checked, since switching off the flag can't undo a promise already sent",
+    "Agree and continue, since at 5% of users any mistake is small and the flag can be turned off at any time",
+    "Launch to all users at once, since the flag gives the same protection at 100% as it does at 5% of users",
+    "Remove the feature flag and delay the launch until every possible failure has been tested and ruled out"
+   ],
+   "answer": 0,
+   "explanation": "A flag reverses code, not what has already left the system. Messages, payments and emails can't be recalled, and here a wrong message creates a money promise. Give each irreversible step its own check: confirm credits are correct for the first group, then release the messages in small batches.",
+   "rationales": [
+    "Correct: it separates what can be undone from what can't and adds a check only where it is needed.",
+    "Wrong: 5% of a large user base can still be thousands of people holding a wrong promise of ₹500.",
+    "Wrong: it increases the number of messages that can't be taken back, which makes the real risk bigger.",
+    "Wrong: it drops a useful safety tool and sets an impossible bar. The fix needed is one targeted check."
+   ],
+   "interview_tip": "When someone says 'we can roll back', list what a rollback would not undo. This shows the kind of launch judgement that senior PM loops look for."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Trial import with a customer's real messy data before committing to a migration date",
+   "difficulty": "medium",
+   "question": "Your B2B CRM signs a customer who will move 400,000 contacts from a 10-year-old system. The import tool passes every test with your sample file. Sales wants to promise a go-live date this week. What should you do first?",
+   "options": [
+    "Run a trial import on a real extract from the customer, then set the date based on what breaks",
+    "Promise the date now, since the import tool has already passed all of its tests with the sample file",
+    "Ask the customer to clean up all of their data first, and start planning once they say it is ready",
+    "Add a large time buffer to the date and start the full import on the weekend before the go-live"
+   ],
+   "answer": 0,
+   "explanation": "Sample files are clean; ten years of real data is not. Duplicates, odd date formats and missing fields are where migrations slip. A trial run on a real extract turns unknown problems into a list you can estimate, usually within days, and then the date means something.",
+   "rationales": [
+    "Correct: it finds the biggest unknown early and cheaply, before anyone makes a commitment.",
+    "Wrong: passing tests on a clean sample says little about how the tool handles this customer's data.",
+    "Wrong: the customer can't know what to clean until a trial shows which records fail, so this stalls the project.",
+    "Wrong: a buffer is a guess about unknown problems, and finding them on the last weekend leaves no time to fix them."
+   ],
+   "interview_tip": "For delivery questions, say which unknown most threatens the date and how you would test it this week. That beats adding padding."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Naming a backup approver for each launch sign-off",
+   "difficulty": "easy",
+   "question": "Your launch needs sign-off from legal, security and brand. Last time, the launch slipped by a week because the only legal approver was on leave. What is the simplest way to prevent this next time?",
+   "options": [
+    "Name a backup approver for each sign-off early, and check everyone's leave against the launch date",
+    "Remove the legal sign-off from the checklist so that one team can no longer hold up a whole launch",
+    "Ask all three teams to approve on the final day, so that everyone is looking at the finished version",
+    "Go ahead if an approver doesn't reply within a day, and tell them about the launch once it is live"
+   ],
+   "answer": 0,
+   "explanation": "The delay came from relying on one person, not from the review itself. Naming a backup with the authority to approve, and checking leave dates early, removes that weak point while keeping the protection. It costs a few minutes in planning.",
+   "rationales": [
+    "Correct: it removes the single point of failure and keeps the review in place.",
+    "Wrong: legal review exists to catch real risks. Removing it swaps a one-week delay for a much bigger problem.",
+    "Wrong: leaving it all to the last day makes a missing approver more damaging, not less.",
+    "Wrong: silence is not approval. Launching without a legal check could mean pulling the product back later."
+   ],
+   "interview_tip": "Small process fixes make good execution stories. Show that you fixed the cause, one person being the only approver, without adding heavy process."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Executive wanting to change the roadmap after watching one user interview",
+   "difficulty": "hard",
+   "question": "Your VP sits in on one customer interview. The customer says your reporting feature is 'useless', and that evening the VP asks you to drop the current roadmap and rebuild reporting. Your team has done 14 other interviews this quarter, and reporting came up in two of them. What is the best response?",
+   "options": [
+    "Thank them for joining, share how often reporting came up in all 15, and agree what evidence would change the plan",
+    "Start on the reporting rebuild right away, since the VP heard the problem directly from a paying customer",
+    "Tell the VP that one interview is not real evidence and that the roadmap is already agreed for this quarter",
+    "Quietly add a small reporting fix to the next sprint so that the VP feels heard and the roadmap stays the same"
+   ],
+   "answer": 0,
+   "explanation": "One vivid conversation feels more important than it is, but the VP's interest in customers is worth keeping. Placing the interview next to the other 14 lets the evidence speak without embarrassing anyone. Agreeing on what would change the plan keeps you open to being wrong.",
+   "rationales": [
+    "Correct: it respects the VP's input, adds the missing context and leaves a fair route to change course.",
+    "Wrong: it drops a researched plan because of one data point and teaches the team that the latest voice wins.",
+    "Wrong: the point about evidence is fair, but the dismissive tone may stop the VP from joining interviews again.",
+    "Wrong: it avoids the conversation. The VP still believes that reporting is the top problem and will raise it again."
+   ],
+   "interview_tip": "This tests influence upward. Strong answers welcome the leader's customer contact, bring the wider evidence and state clearly what would change your mind."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Peer who agrees privately but opposes the plan in group reviews",
+   "difficulty": "hard",
+   "question": "An engineering manager from a partner team tells you in one-to-ones that he supports your plan. In two group reviews in a row, he has then raised strong objections that you had never heard, and the decision has been delayed both times. What should you do next?",
+   "options": [
+    "Talk to him privately, describe the pattern, ask what is behind it and agree how he'll raise concerns early",
+    "Point out in the next group review that he told you in private that he fully supported the plan both times",
+    "Stop meeting him one-to-one and ask your director to tell him to support the plan in the next group review",
+    "Send him the final plan in writing before each review and treat no reply from him as a sign of his agreement"
+   ],
+   "answer": 0,
+   "explanation": "There may be a good reason: his own team may be pushing back, or he may only see problems when others ask questions. Naming the pattern privately and with curiosity lets you find the real concern. A clear agreement, such as sharing objections two days before, makes the change easy to check.",
+   "rationales": [
+    "Correct: it deals with the behaviour directly, looks for the cause and sets a clear expectation for next time.",
+    "Wrong: it may feel fair, but embarrassing him in public would damage trust and make him more guarded.",
+    "Wrong: it escalates before you have spoken to him about the pattern, and forced support would hide the real objection.",
+    "Wrong: silence isn't agreement, and this leaves the reason for his objections undiscovered until the next review."
+   ],
+   "interview_tip": "For conflict questions, interviewers listen for curiosity before judgement. Describe the specific behaviour, ask about the cause and end with an agreement you can both check."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Stating the limits of your exposure when giving promotion feedback",
+   "difficulty": "medium",
+   "question": "A manager asks for your feedback on a designer's promotion. You worked with her for three weeks on one small project. It went well, but you never saw her lead or handle conflict, and the form asks about both. What is the best thing to do?",
+   "options": [
+    "Describe what you saw with examples, say how short the project was, and mark the other areas as not observed",
+    "Rate her highly in every area, since the project went well and a gap on the form might harm her chances",
+    "Decline to give any feedback, since three weeks on one project is too little to say anything of real use",
+    "Ask other colleagues how she leads and handles conflict, then include their views as part of your feedback"
+   ],
+   "answer": 0,
+   "explanation": "Useful feedback is specific and honest about its limits. A few real examples from three weeks can help, as long as the reader knows how much weight to give them. Saying 'not observed' is neutral and lets the manager ask someone who has seen that work.",
+   "rationales": [
+    "Correct: it gives real evidence and lets the manager judge how much it should count.",
+    "Wrong: it invents evidence. If others disagree, it weakens both her case and your credibility.",
+    "Wrong: it withholds positive, first-hand examples that could help her. Limited feedback is still useful if labelled.",
+    "Wrong: it passes off second-hand opinions as your own view and may count the same person's opinion twice."
+   ],
+   "interview_tip": "Honesty about the limits of what you know signals integrity. In your own stories, separate what you saw from what you heard."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Conflicting instructions from two people in a shared AI assistant thread",
+   "difficulty": "hard",
+   "question": "Your AI assistant works in shared team threads and can edit the team's launch plan. Priya, who owns the plan, asks it to set the launch for 12 March. An hour later Arjun, a teammate with edit access, asks it to change the date to 19 March. He doesn't mention Priya's request. What should the assistant do?",
+   "options": [
+    "Point out the conflict in the thread, tag Priya as the plan's owner, and leave the date until it is settled",
+    "Change the date to 19 March, since Arjun has edit access and his is the most recent instruction in the thread",
+    "Refuse Arjun's request, since the plan's owner has set the date and no one else should be able to change it",
+    "Change the date to 19 March and send Priya a private message afterwards to let her know that it was updated"
+   ],
+   "answer": 0,
+   "explanation": "In a shared thread, the assistant serves a group, so 'follow the latest message' can silently overrule someone. Arjun may not know about the earlier request. Raising the conflict costs seconds and lets people decide. Save this for changes that matter, because asking about every small edit would be tiring.",
+   "rationales": [
+    "Correct: it makes the disagreement visible and leaves an important decision to the people responsible.",
+    "Wrong: edit access shows that Arjun can make the change, not that the team has agreed to reverse the owner's date.",
+    "Wrong: Arjun may have a good reason and valid access. A flat refusal blocks him without helping to settle the date.",
+    "Wrong: others may act on the wrong date before Priya sees the message, and the thread never sees the conflict."
+   ],
+   "interview_tip": "Multi-user assistants are a fresh AI product topic. Strong answers cover who has authority, what the others can see and when the assistant should stop and ask."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Telling the user when an AI assistant read only part of a long file",
+   "difficulty": "medium",
+   "question": "Users upload long contracts to your AI assistant and ask, 'Is there a termination fee?' For files over 200 pages, the system reads only the first 200. In one case it answered 'No termination fee is mentioned', but the fee was on page 231. What is the best immediate fix?",
+   "options": [
+    "State which pages were read, avoid a firm 'no' for the unread part, and offer to check the remaining pages",
+    "Add a general note under every answer saying that AI can make mistakes and that users should check the results",
+    "Lower the model's temperature so that its answers about long contracts become more careful and consistent",
+    "Block every upload over 200 pages so that users never receive an answer that is based on only part of a file"
+   ],
+   "answer": 0,
+   "explanation": "The model answered correctly for what it saw. The failure is that the user didn't know part of the file was missing. 'Not found in pages 1 to 200' is honest and useful; 'not mentioned' is a false claim about the whole contract. Reading the full file is the longer-term fix.",
+   "rationales": [
+    "Correct: it tells users exactly what the answer covers and gives them a way to complete the check.",
+    "Wrong: the same note on every answer is easily ignored and doesn't reveal that 30 or more pages were skipped.",
+    "Wrong: temperature affects how varied the wording is. It can't help the model use pages it never received.",
+    "Wrong: it removes a useful service for long files, when a clear statement of coverage would solve the immediate problem."
+   ],
+   "interview_tip": "Claims that something is absent need full coverage. Pointing out the difference between 'not found' and 'does not exist' shows strong AI product judgement."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Weighting eval errors by severity rather than counting them equally",
+   "difficulty": "medium",
+   "question": "You compare two models on 500 support replies. Model A has 25 errors, all of them small tone or formatting issues. Model B has 15 errors, and 6 of those state the wrong refund amount. A teammate wants to ship B because its pass rate is higher (97% against 95%). What is the best response?",
+   "options": [
+    "Weight errors by the harm they cause; on that basis A is safer, since wrong refund amounts cost money and trust",
+    "Ship B, since the pass rate is the fairest measure and a two-point gap across 500 replies is easy to understand",
+    "Run both models on 500 more replies and then pick whichever of them has the higher pass rate in the larger set",
+    "Ship B but ask it to write in a friendlier tone, since tone is the area where the two models differ the most"
+   ],
+   "answer": 0,
+   "explanation": "A plain pass rate treats a missing comma and a wrong refund as equal. If a tone slip counts as 1 and a wrong refund as 20, A scores 25 and B scores 129. Agree the weights with support and finance before testing, and set a separate hard limit for critical errors.",
+   "rationales": [
+    "Correct: it ties the score to real consequences, which reverses the ranking in this case.",
+    "Wrong: a higher pass rate hides that B's failures are far more serious than A's.",
+    "Wrong: more data gives a more precise pass rate, but the measure still treats all errors as equal.",
+    "Wrong: tone is A's weakness, not B's. B's problem is wrong refund amounts, which a friendlier tone won't fix."
+   ],
+   "interview_tip": "When you see an overall pass rate, ask what the failures look like. Suggest severity levels and a zero or near-zero limit for critical errors."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Voicemail detection for outbound AI voice calls",
+   "difficulty": "easy",
+   "question": "A clinic uses an AI voice agent to call patients and confirm appointments. Logs show many calls where the agent asks its questions, waits, and repeats them to a recorded voicemail greeting. What should you add first?",
+   "options": [
+    "Detection of voicemail greetings, so that the agent leaves one short message or ends the call and retries later",
+    "A longer wait after each question, so that patients have more time to think before the agent repeats itself",
+    "A more natural and friendly voice, so that patients are more willing to stay on the line and give an answer",
+    "A larger language model, so that the agent gives better replies when the answer that it hears is unexpected"
+   ],
+   "answer": 0,
+   "explanation": "No patient is on these calls, so better conversation can't help. The agent first needs to know whether a person or a machine has answered. A short message should avoid medical details, because others may hear it. Also track how often real people are mistaken for voicemail.",
+   "rationales": [
+    "Correct: it handles the actual situation, a machine answering, and saves wasted call time.",
+    "Wrong: waiting longer for a recording to reply only makes each wasted call longer and more expensive.",
+    "Wrong: a friendlier voice helps with real people, but a recorded greeting won't respond to it.",
+    "Wrong: a stronger model may write better replies, but the agent would still be talking to a recording."
+   ],
+   "interview_tip": "Voice AI questions reward knowing the messy real-world cases. Mention voicemail, wrong numbers and background noise before discussing the model."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "What an open-weight model does and does not give you",
+   "difficulty": "easy",
+   "question": "A vendor describes its language model as 'open-weight'. What does that term tell you on its own?",
+   "options": [
+    "You can download the trained model and run it yourself, subject to the terms of its licence",
+    "You can see all the training data and code, so you could rebuild the model from the beginning",
+    "You can use the model for any purpose at no cost, because open-weight means there is no licence",
+    "You can call the model only through the vendor's API, but at a lower price than closed models"
+   ],
+   "answer": 0,
+   "explanation": "Open-weight means that the trained parameters are published, so you can host the model and often fine-tune it. It doesn't promise access to training data or code, and the licence may limit commercial use. You also take on the hosting cost, so 'open' does not mean free to run.",
+   "rationales": [
+    "Correct: access to the trained weights is what the term means, and the licence sets what you may do with them.",
+    "Wrong: that is closer to fully open source. Many open-weight releases don't share their training data or full code.",
+    "Wrong: open-weight models still come with licences, and some restrict commercial use or large companies.",
+    "Wrong: an API-only model is the opposite case. Open-weight means that the weights themselves can be downloaded."
+   ],
+   "interview_tip": "Build-or-buy questions often touch on open models. Mention licence terms, hosting cost and data control, not just the lack of a per-token fee."
+  },
+  {
+   "topic": "Technology",
+   "concept": "Shared cache serving one user's personalised page to another",
+   "difficulty": "medium",
+   "question": "To speed up your shopping site, the team starts caching full pages at the CDN. Within an hour, some users report seeing another person's name and saved address on the account page. What most likely went wrong?",
+   "options": [
+    "A page with personal content was stored in the shared cache and then served to other people who used the same URL",
+    "The database ran out of connections under load and returned rows that belonged to a different customer's account",
+    "Users' passwords were stolen, and attackers are now signing in to their accounts from several different devices",
+    "The CDN servers were too far away from users, so their browsers showed an older copy of their own account page"
+   ],
+   "answer": 0,
+   "explanation": "A CDN cache is shared. If everyone's account page has the same URL and the response is allowed to be stored, the first visitor's page is given to the next. Turn off the caching and clear the stored pages first, then cache only public content and mark personal responses as private. It is also a data exposure, so involve the privacy team.",
+   "rationales": [
+    "Correct: it matches the timing, right after page caching began, and the symptom of seeing someone else's details.",
+    "Wrong: running out of connections normally causes errors or slow pages, not another customer's data.",
+    "Wrong: stolen passwords would let attackers in. They wouldn't show ordinary users a stranger's account page.",
+    "Wrong: an older copy of your own page would show your own details, not another person's name and address."
+   ],
+   "interview_tip": "Before you agree to 'cache it', ask whether the content is the same for everyone. That one question shows useful technical fluency."
+  },
+  {
+   "topic": "Technology",
+   "concept": "Precomputed summary tables for a slow analytics dashboard",
+   "difficulty": "medium",
+   "question": "A B2B dashboard shows daily sales totals for the past year. Each time it opens, the system adds up 200 million order rows, which takes 40 seconds. Customers say data up to an hour old is fine. What is the best fix?",
+   "options": [
+    "Calculate the daily totals every hour, store them in a summary table and have the dashboard read from that",
+    "Add a progress bar and an estimated time, so that customers know the dashboard is still working on it",
+    "Show the dashboard for only the past seven days, so that the system has far fewer order rows to add up",
+    "Add more web servers, so that the dashboard can handle a larger number of customers opening it at once"
+   ],
+   "answer": 0,
+   "explanation": "The same sum is repeated on every visit even though past days barely change. Doing the work once and storing the result means that the dashboard reads about 365 rows instead of 200 million. The cost is slightly older data, which customers have already accepted.",
+   "rationales": [
+    "Correct: it moves the heavy work out of the user's wait and uses the one-hour allowance customers gave you.",
+    "Wrong: it makes the wait easier to bear, but the dashboard still takes 40 seconds each time.",
+    "Wrong: it is faster because it removes most of what customers came to see, which is the yearly view.",
+    "Wrong: the slow part is one heavy query in the database. More web servers don't make that query faster."
+   ],
+   "interview_tip": "The key product input here is how fresh the data must be. Strong PMs ask that question first, because it opens up much simpler technical choices."
+  },
+  {
+   "topic": "Growth",
+   "concept": "Invite landing page that shows who invited you and what is waiting",
+   "difficulty": "medium",
+   "question": "A team whiteboard app gets plenty of invites sent, and 65% of people open the invite link. But only 20% of those sign up. The link opens the general homepage, with a 'Start free' button. Which change is most likely to raise sign-ups?",
+   "options": [
+    "Open a page showing who sent the invite and a preview of the shared board, with one clear button to join it",
+    "Send each invited person three more reminder emails over the next week that explain the app's main features",
+    "Offer existing users a reward for each invite they send, so that many more people receive a link to the app",
+    "Add customer logos and a longer list of features to the homepage, so that visitors can see it is widely used"
+   ],
+   "answer": 0,
+   "explanation": "Someone who clicks an invite came for a colleague's board, not for a product tour. The homepage drops that context at the point of highest interest. Showing the sender and the work waiting keeps the reason alive and makes the next step obvious. Preview only what the sender has permission to share.",
+   "rationales": [
+    "Correct: it carries the reason for the click through to sign-up, which is where most people are lost.",
+    "Wrong: people are already opening the invite. The loss comes after the click, and reminders lead to the same page.",
+    "Wrong: it adds more people at the top while 80% of those who open the link still leave without signing up.",
+    "Wrong: it improves a general sales page, but these visitors need to find their colleague's board, not be sold to."
+   ],
+   "interview_tip": "In growth questions, find the weakest step and ask what the user expected to see there. Then fix that step before adding more traffic."
+  },
+  {
+   "topic": "Current Events",
+   "concept": "Product add-to-cart rate above 100% because quick adds skip the product page (Shopify Analytics, Dec 2026)",
+   "difficulty": "medium",
+   "question": "On 22 December 2026, Shopify announced per-product session reports covering product page views, cart additions, checkouts and purchases. It notes that shoppers can add an item without viewing its page, for example with quick add on a collection page. A merchant sees a 112% add-to-cart rate for a ₹299 lip balm. What is the best reading?",
+   "options": [
+    "Many shoppers add it from other pages, so cart sessions exceed page views; look at how each path performs",
+    "The report is broken, since a rate can never go above 100%, so the merchant should ignore this product's data",
+    "Each viewer adds the lip balm more than once on average, so the merchant should launch a larger multi-pack",
+    "The product page is the best in the store, so the merchant should copy its layout to all the other products"
+   ],
+   "answer": 0,
+   "explanation": "The rate compares sessions that added the item with sessions that viewed its page. These are not nested steps, because quick add skips the page. Shopify counts a session once per product at each step, so repeat adds don't explain it. The useful insight is that this item sells without its product page, so collection-page placement matters.",
+   "rationales": [
+    "Correct: it follows from how the two counts are defined, and it leads to a useful next question.",
+    "Wrong: Shopify says the rate can pass 100%, because adding an item doesn't require a product page view.",
+    "Wrong: a session is counted once per product at each step, so adding three units still counts as one session.",
+    "Wrong: a high rate here suggests that many shoppers never saw the product page, so it says little about its layout."
+   ],
+   "interview_tip": "When a rate looks impossible, check whether the top number is really part of the bottom one. Explaining the definition calmly beats calling the data wrong.",
+   "source": "https://changelog.shopify.com/posts/see-how-shoppers-interact-with-each-product-in-shopify-analytics"
+  }
+ ]
+}
