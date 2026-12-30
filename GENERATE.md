@@ -6,6 +6,8 @@ The 8:00 AM IST scheduled task follows these steps every day. They live in the r
 - Today's date in IST (Asia/Kolkata) is the quiz date — `YYYY-MM-DD`.
 - If `quizzes/<date>.json` already exists, stop: today is done.
 - Read `ledger/asked.jsonl`. Every line is a question already asked (`date`, `topic`, `concept`, `question`). **Never repeat a concept or re-word an old question.** Prefer topics and concepts that have appeared least.
+- Before writing, list your ~30 candidate concepts and search the ledger for each one's key words (e.g. `grep -ciE 'holdout|novelty' ledger/asked.jsonl`). The ledger has thousands of entries, so most textbook concepts (CUPED, SRM, reverse trial, counter-positioning, read-replica lag…) are already used. Replace any candidate whose idea already appears, even under different wording. finalize.py only catches exact concept tags and near-identical question text, so this check is on you.
+- Lean on specific, scenario-led concepts (a concrete product, user and situation) rather than bare framework names; they are far less likely to collide and closer to real interview prompts.
 
 ## 2. Research what's current (for the news questions)
 Use web search for the last ~2 weeks of product-management and AI-product news: model/platform launches, notable product decisions, pricing changes, regulation (EU AI Act, India DPDP rules), commerce/messaging platform changes (WhatsApp Business, Shopify). Only use facts you can confirm from the sources; record a `source` URL on those questions.
