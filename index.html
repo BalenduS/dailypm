@@ -222,7 +222,7 @@ function header(back){
 function renderHome(){
   const latest = index.quizzes[0];
   const avg = attempts.length ? Math.round(attempts.reduce((s,a)=>s+a.score/a.total,0)/attempts.length*100) : null;
-  const best = attempts.length ? Math.max(...attempts.map(a=>a.score)) : null;
+  const best = attempts.length ? Math.round(Math.max(...attempts.map(a=>a.score/a.total))*100) : null;
   let hero = `<div class="card empty"><h2>No quiz yet</h2><p class="muted">The first set lands at 8:00 AM.</p></div>`;
   if(latest){
     const a = attemptFor(latest.date), draft = store.get("dpm:draft:"+latest.date);
@@ -239,7 +239,7 @@ function renderHome(){
       <h1>${esc(latest.theme||"Today's 30")}</h1>
       <p>${latest.count} interview-grade questions — product sense, execution, metrics, strategy, AI and more.${isToday?"":" Today's set arrives at 8:00 AM."}</p>
       ${a ? `<button class="btn secondary" onclick="location.hash='#/q/${latest.date}'">Review · ${a.score}/${a.total}</button>`
-          : `<button class="btn" onclick="location.hash='#/q/${latest.date}'">${draft&&Object.keys(draft.answers||{}).length?`Resume · ${Object.keys(draft.answers).length}/30`:"Start quiz"} →</button>`}
+          : `<button class="btn" onclick="location.hash='#/q/${latest.date}'">${draft&&Object.keys(draft.answers||{}).length?`Resume · ${Object.keys(draft.answers).length}/${latest.count}`:"Start quiz"} →</button>`}
     </div>`;
   }
   const recent = [...attempts].sort((x,y)=>x.quiz_date<y.quiz_date?-1:1).slice(-30);
@@ -255,7 +255,7 @@ function renderHome(){
     <div class="stats">
       <div class="card stat"><b>${streak()}</b><span>Day streak</span></div>
       <div class="card stat"><b>${avg===null?"–":avg+"%"}</b><span>Average</span></div>
-      <div class="card stat"><b>${best===null?"–":best}</b><span>Best /30</span></div>
+      <div class="card stat"><b>${best===null?"–":best+"%"}</b><span>Best</span></div>
     </div>${spark}
     <button class="card dumpcard" style="margin-bottom:18px" onclick="location.href='calendar.html'">
       <span class="dumpicon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.500 3v4M15.500 3v4"/></svg></span>
