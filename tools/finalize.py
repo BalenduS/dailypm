@@ -3,7 +3,7 @@
 
 Usage: python3 tools/finalize.py drafts/YYYY-MM-DD.json
 
-- Validates structure: exactly 30 questions, 4 options, 4 rationales, answer index 0-3.
+- Validates structure: 1 to 30 questions (partial days are allowed), 4 options, 4 rationales, answer index 0-3.
 - Rejects questions whose concept or wording repeats anything in ledger/asked.jsonl.
 - Shuffles option order (seeded by date) so correct answers are spread across A-D.
 - Writes quizzes/YYYY-MM-DD.json, updates quizzes/index.json and ledger/asked.jsonl.
@@ -31,8 +31,8 @@ def main(path):
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
         fail("draft needs a 'date' of YYYY-MM-DD")
     qs = draft.get("questions", [])
-    if len(qs) != 30:
-        fail(f"expected 30 questions, got {len(qs)}")
+    if not 1 <= len(qs) <= 30:
+        fail(f"expected 1 to 30 questions, got {len(qs)}")
 
     past = []
     if LEDGER.exists():
