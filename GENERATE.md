@@ -13,6 +13,13 @@ The 8:00 AM IST scheduled task follows these steps every day. They live in the r
 Use web search for the last ~2 weeks of product-management and AI-product news: model/platform launches, notable product decisions, pricing changes, regulation (EU AI Act, India DPDP rules), commerce/messaging platform changes (WhatsApp Business, Shopify). Only use facts you can confirm from the sources; record a `source` URL on those questions.
 
 ## 3. Write 30 questions to `drafts/<date>.json`
+Write in batches so an interrupted run loses little work:
+- If `drafts/<date>.json` already exists (and `quizzes/<date>.json` does not), resume it: keep its questions, count what is still missing from the mix below, and write only those.
+- Otherwise create the file with `date`, `theme` and an empty `questions` list.
+- Add questions about five at a time, and save the file after each batch so it is valid JSON at every step.
+- After each batch, commit just the draft (`Draft <date> (<n>/30)`) and push to `main`, so a later run, which starts from a fresh clone, can pick it up. Drafts aren't listed in `quizzes/index.json`, so the live site doesn't show them.
+- Run `finalize.py` only once the draft has all 30.
+
 Same shape as `drafts/2026-10-04.json`:
 
 ```json
