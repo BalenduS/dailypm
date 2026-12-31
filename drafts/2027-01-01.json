@@ -1,0 +1,91 @@
+{
+ "date": "2027-01-01",
+ "theme": "Day one: first impressions, handovers and habits that last",
+ "questions": [
+  {
+   "topic": "Product Sense",
+   "concept": "One-tap settling updates for parents in a child's first daycare week",
+   "difficulty": "hard",
+   "question": "You run an app used by small daycares in Pune. In a child's first week, parents call the centre four or five times a day to ask if the child has stopped crying. Carers are looking after eight toddlers each and rarely have a free hand. After the first two weeks, calls almost stop. What would you build first?",
+   "options": [
+    "A live camera feed of the playroom that parents can open whenever they feel worried",
+    "A first-week mode where carers tap 'settled', 'ate' or 'slept' and the parent is told at once",
+    "A detailed end-of-day report covering meals, naps, mood and activities for every child",
+    "A parent-carer chat with a promised reply time of ten minutes during working hours"
+   ],
+   "answer": 1,
+   "explanation": "The need is sharp but short: reassurance in the first week, at the moment of worry. The binding constraint is the carer's hands. A one-tap status sent straight away answers the exact question parents are phoning about, costs a carer two seconds, and can switch off once the child has settled.",
+   "rationales": [
+    "Wrong: a feed shows other people's children, raises consent and security issues, and lets parents watch every tear, which can add worry.",
+    "Correct: it answers the parent's real question when they have it, and fits a carer who has one free thumb for two seconds.",
+    "Wrong: it is useful later, but it arrives after the worried hours have passed, so the calls continue.",
+    "Wrong: it moves the interruption from phone to chat and asks more typing of the person with the least time."
+   ],
+   "interview_tip": "Strong answers name both users and design for the more constrained one. Noticing that the need fades after two weeks, and scoping the feature to that window, signals real product judgement."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Lesson-completion cliff caused by bundled 49-key keyboards lacking the notes a lesson needs",
+   "difficulty": "hard",
+   "question": "A piano-learning app sees completion of Lesson 6 fall from 71% to 52% in the last week of December. Lessons 1-5 are steady, and the lesson content hasn't changed. The fall is almost entirely among people who joined after 20 December and connected a keyboard by cable. New users who play an acoustic piano complete Lesson 6 at the usual rate. What should you check first?",
+   "options": [
+    "Whether holiday joiners are less motivated than the people who joined in earlier months",
+    "Whether the app's note detection through the phone microphone got worse in the last release",
+    "Whether Lesson 6 uses notes that don't exist on a small keyboard sold widely as a gift",
+    "Whether Lesson 6 is simply too hard and should be split into two shorter lessons"
+   ],
+   "answer": 2,
+   "explanation": "The clues rule causes out one by one. Low motivation would also hurt Lessons 1-5 and acoustic players. A microphone fault would hit acoustic players, not cable users. Unchanged content at a steady rate for others rules out difficulty. What remains is something special to newly bought keyboards that first matters in Lesson 6, such as missing low or high keys.",
+   "rationales": [
+    "Wrong: weaker motivation would show across all lessons and among new acoustic players too, and it doesn't.",
+    "Wrong: cable-connected keyboards don't rely on the microphone, and the acoustic players who do are fine.",
+    "Correct: it is the only cause here that is specific to new cable-connected users and starts at one particular lesson.",
+    "Wrong: the same lesson works at the usual rate for everyone else, so difficulty alone can't explain a sudden fall."
+   ],
+   "interview_tip": "In root-cause rounds, say what each clue eliminates before you name a cause. Interviewers reward the candidate who asks 'where is it not happening?' as much as 'where is it?'."
+  },
+  {
+   "topic": "Current Events",
+   "concept": "30-day lowest price as the 'was' price under India's amended e-commerce rules (Jan 2027)",
+   "difficulty": "medium",
+   "question": "India's Consumer Protection (E-Commerce) (Amendment) Rules, 2026 come into force today, 1 January 2027. An announced price cut must show both the reduced price and the prior price, defined as the lowest price offered in the 30 days before the announcement. Your store announces a sale on 20 January at ₹1,900. The headphones' MRP is ₹3,000. They sold at ₹2,600 for most of the past month, but at ₹2,200 from 1 to 3 January. Which prior price should the sale page show?",
+   "options": [
+    "₹3,000, because MRP is the official printed price of the product",
+    "₹2,600, because it was the price on most days of the past month",
+    "₹2,570, because it is roughly the average price over the 30 days",
+    "₹2,200, because it was the lowest price in the 30 days before"
+   ],
+   "answer": 3,
+   "explanation": "The rule looks back 30 days from the announcement and takes the lowest price offered. The three-day dip to ₹2,200 falls inside that window, so it becomes the prior price and the honest saving is ₹300, not ₹1,100. For a PM this means storing price history per item and thinking about how a short flash sale shrinks the next sale's headline discount.",
+   "rationales": [
+    "Wrong: MRP is a price ceiling, not what shoppers were recently offered; using it here would overstate the saving.",
+    "Wrong: the rule uses the lowest price in the window, not the most common one.",
+    "Wrong: averaging is not the test, and it would still hide the recent lower price.",
+    "Correct: 1-3 January is within 30 days of 20 January, and ₹2,200 is the lowest price offered in that time."
+   ],
+   "interview_tip": "Regulation questions test whether you can turn a rule into product work: data you must store, screens that change, and side effects on the promotions calendar. Say you would confirm edge cases with legal.",
+   "source": "https://www.livelaw.in/pdf_upload/2026/09/15/press-release-press-information-bureau-700276.pdf"
+  },
+  {
+   "topic": "Technology",
+   "concept": "Returning user blocked at signup because a deactivated account still holds the unique email",
+   "difficulty": "medium",
+   "question": "A language app marks closed accounts as 'deactivated' but keeps the row in its users table. In January, many people who closed their account last year try to join again and see 'This email is already in use'. Password reset then says 'No active account found'. What is the cleanest fix?",
+   "options": [
+    "Detect the deactivated account at signup, verify the email, then offer to restore it or start fresh",
+    "Remove the unique rule on email so that the same address can be used for any number of accounts",
+    "Change the error message to ask returning users to sign up with a different email address",
+    "Delete deactivated rows every night so the email address is free again by the next morning"
+   ],
+   "answer": 0,
+   "explanation": "The uniqueness check counts deactivated rows while password reset ignores them, so returning users fall between the two. Treating 'deactivated' as a known state at signup closes the gap. Verifying the email first matters, because otherwise a stranger could learn about, or take over, someone's old account.",
+   "rationales": [
+    "Correct: it handles the missing state directly, protects the old account, and gives returning users a clear choice.",
+    "Wrong: this allows duplicate active accounts, which breaks login, billing and support.",
+    "Wrong: it turns away your warmest users and leaves the contradiction in place.",
+    "Wrong: a nightly delete removes history people may want back and may clash with how long records must be kept."
+   ],
+   "interview_tip": "You aren't expected to write the SQL. Show that you think in states (active, deactivated, deleted) and ask what each flow does in each state."
+  }
+ ]
+}
