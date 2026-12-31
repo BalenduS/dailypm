@@ -25,19 +25,8 @@ def fail(msg):
     sys.exit(1)
 
 
-def main(path):
-    draft = json.loads(Path(path).read_text())
-    date = draft.get("date", "")
-    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
-        fail("draft needs a 'date' of YYYY-MM-DD")
-    qs = draft.get("questions", [])
-    if not 1 <= len(qs) <= 30:
-        fail(f"expected 1 to 30 questions, got {len(qs)}")
-
-    past = []
-    if LEDGER.exists():
-        past = [json.loads(l) for l in LEDGER.read_text().splitlines() if l.strip()]
-    past = [p for p in past if p.get("date") != date]  # allow re-running the same day
+def find_problems(qs, past):
+    """Structure errors and repeats, checked against past ledger entries and within qs."""
     past_concepts = {norm(p["concept"]): p for p in past}
     past_questions = [(norm(p["question"]), p) for p in past]
 
@@ -65,9 +54,28 @@ def main(path):
             problems.append(f"Q{i}: concept already asked on {p['date']}: {q['concept']}")
         nq = norm(q["question"])
         for pq, p in past_questions:
-            if difflib.SequenceMatcher(None, nq, pq).ratio() > 0.8:
+            m = difflib.SequenceMatcher(None, nq, pq)
+            # the two quick checks are upper bounds, so they only skip pairs that cannot match
+            if m.real_quick_ratio() > 0.8 and m.quick_ratio() > 0.8 and m.ratio() > 0.8:
                 problems.append(f"Q{i}: too similar to {p['date']} question: {p['question']}")
                 break
+    return problems
+
+
+def main(path):
+    draft = json.loads(Path(path).read_text())
+    date = draft.get("date", "")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
+        fail("draft needs a 'date' of YYYY-MM-DD")
+    qs = draft.get("questions", [])
+    if not 1 <= len(qs) <= 30:
+        fail(f"expected 1 to 30 questions, got {len(qs)}")
+
+    past = []
+    if LEDGER.exists():
+        past = [json.loads(l) for l in LEDGER.read_text().splitlines() if l.strip()]
+    past = [p for p in past if p.get("date") != date]  # allow re-running the same day
+    problems = find_problems(qs, past)
     if problems:
         print("\n".join(problems))
         fail(f"{len(problems)} problem(s) — replace those questions and re-run")

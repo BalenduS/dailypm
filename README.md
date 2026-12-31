@@ -15,5 +15,6 @@
 | Daily questions | `quizzes/<date>.json`, listed in `quizzes/index.json` |
 | No-repeat ledger | `ledger/asked.jsonl` |
 | Validation & publishing | `tools/finalize.py` |
-| Daily routine | `GENERATE.md`, run by a Claude scheduled task at 8:00 AM IST |
+| Daily routine | `GENERATE.md`, run by a Claude scheduled task at 5:13 AM IST, with catch-up runs at 6:13 and 7:13 |
+| Run helpers | `tools/quiz.py` (progress, repeat search, saving batches) |
 | Score + bookmark storage | Supabase Edge Function `dailypm-scores` → tables `dailypm_attempts`, `dailypm_bookmarks` |

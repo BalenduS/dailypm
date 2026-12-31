@@ -1,28 +1,27 @@
 # Daily generation instructions
 
-The 8:00 AM IST scheduled task follows these steps every day. They live in the repo so the routine can be refined without recreating the task.
+The scheduled task runs at 5:13, 6:13 and 7:13 AM IST. The first run normally does everything; the later two finish the job if an earlier one was cut short, and stop at once if the quiz is already out. These steps live in the repo so the routine can be refined without recreating the task.
 
 ## 1. Get context
-- Today's date in IST (Asia/Kolkata) is the quiz date — `YYYY-MM-DD`.
-- If `quizzes/<date>.json` already exists, stop: today is done.
-- If an earlier day's `drafts/<day>.json` has no matching `quizzes/<day>.json`, a run was cut short. Publish it as it is with `finalize.py` (a partial quiz is fine), then carry on with today.
-- Read `ledger/asked.jsonl`. Every line is a question already asked (`date`, `topic`, `concept`, `question`). **Never repeat a concept or re-word an old question.** Prefer topics and concepts that have appeared least.
-- Before writing, list your ~30 candidate concepts and search the ledger for each one's key words (e.g. `grep -ciE 'holdout|novelty' ledger/asked.jsonl`). The ledger has thousands of entries, so most textbook concepts (CUPED, SRM, reverse trial, counter-positioning, read-replica lag…) are already used. Replace any candidate whose idea already appears, even under different wording. finalize.py only catches exact concept tags and near-identical question text, so this check is on you.
+- Run `python3 tools/quiz.py status`. It gives the quiz date (IST), whether today is new, half done or done, and what is still missing.
+- If it says DONE, stop.
+- If it lists an earlier unpublished draft, publish that as it is with the command shown (a partial quiz is fine), then carry on with today.
+- **Never open or print `ledger/asked.jsonl`.** It holds thousands of past questions and loading it can end the run. Use `python3 tools/quiz.py seen "holdout|novelty" "school fee"` instead: one pattern per idea, many per call.
+- **Never repeat a concept or re-word an old question.** Before writing each batch, run `seen` on the key words of its concepts, and replace any idea that already appears, even under different wording. The scripts only catch exact concept tags and near-identical text, so this check is on you.
 - Lean on specific, scenario-led concepts (a concrete product, user and situation) rather than bare framework names; they are far less likely to collide and closer to real interview prompts.
 
 ## 2. Research what's current (for the news questions)
 Use web search for the last ~2 weeks of product-management and AI-product news: model/platform launches, notable product decisions, pricing changes, regulation (EU AI Act, India DPDP rules), commerce/messaging platform changes (WhatsApp Business, Shopify). Only use facts you can confirm from the sources; record a `source` URL on those questions.
 
 ## 3. Write 30 questions to `drafts/<date>.json`
-Write in batches so an interrupted run loses little work:
-- If `drafts/<date>.json` already exists (and `quizzes/<date>.json` does not), resume it: keep its questions, count what is still missing from the mix below, and write only those.
-- Otherwise create the file with `date`, `theme` and an empty `questions` list.
-- Add questions about five at a time, and save the file after each batch so it is valid JSON at every step.
-- After each batch, commit just the draft (`Draft <date> (<n>/30)`) and push to `main`, so a later run, which starts from a fresh clone, can pick it up. Drafts aren't listed in `quizzes/index.json`, so the live site doesn't show them.
-- Order the batches so each one mixes several areas; then a partial day still covers a spread.
-- Run `finalize.py` once the draft has all 30. If you can't finish (for example, writing keeps getting interrupted), publish what the draft has: a partial quiz is better than none.
+Work in small batches, so an interrupted run loses little:
+- Set a theme with `python3 tools/quiz.py theme "..."` if there is none yet.
+- Write **four questions** at a time to `/tmp/batch.json` as a JSON list, mixing areas, then run `python3 tools/quiz.py add /tmp/batch.json`. It checks them and saves them to `drafts/<date>.json`. If it reports a problem, fix the batch and run it again.
+- After every batch, commit the draft (`Draft <date> (<n>/30)`) and push to `main`. The next run starts from a fresh clone and picks it up. Drafts don't show on the live site.
+- Use the exact topic names that `status` lists.
+- At 30, go to step 4. If you can't finish, do what `status` says: leave the pushed draft for the next run, or on the last run publish what exists.
 
-Same shape as `drafts/2026-10-04.json`:
+The saved draft looks like this (a batch is just the list of questions):
 
 ```json
 {"date": "YYYY-MM-DD", "theme": "Short day theme", "questions": [
