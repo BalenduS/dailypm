@@ -1,6 +1,11 @@
 {
  "quizzes": [
   {
+   "date": "2026-12-31",
+   "theme": "The real constraint: find the limit before you build",
+   "count": 30
+  },
+  {
    "date": "2026-12-29",
    "theme": "Look twice: hidden causes behind stalls, slumps and surprising numbers",
    "count": 30

@@ -1,0 +1,667 @@
+{
+ "date": "2026-12-31",
+ "theme": "The real constraint: find the limit before you build",
+ "questions": [
+  {
+   "id": "2026-12-31-01",
+   "topic": "Product Sense",
+   "concept": "School-fee term instalments timed to parents' salary day",
+   "difficulty": "hard",
+   "question": "You run a fee-collection app used by 2,000 private schools in India. Schools bill a full term's fees (often ₹40,000+) on the 1st of the term month. Interviews show many parents pay 3-6 weeks late, not because they object to the fee but because the lump sum lands mid-month, before or after their salary. Schools hate chasing. What should you build first?",
+   "options": [
+    "A tie-up with a lender offering parents a zero-cost EMI loan for the full term's fees at checkout",
+    "Optional term instalments the school approves, with each due date set to the parent's own salary day",
+    "A daily WhatsApp reminder sequence that escalates from friendly to firm as the payment gets later",
+    "Automatic late fees after a seven-day grace period, shown clearly on every reminder the parent receives"
+   ],
+   "rationales": [
+    "Wrong: it can work, but it adds credit risk, lender approval drop-off and hidden costs; it is a bigger bet than simply re-timing the school's own bill.",
+    "Correct: it fixes the stated cause (cash timing and lump-sum size) while the school still decides who qualifies.",
+    "Wrong: reminders assume parents forgot. They know the fee is due; they don't have the lump sum yet, so more messages add pressure, not cash.",
+    "Wrong: a penalty punishes parents for a cash-flow gap they can't easily close, and it strains the school-parent relationship without making the money appear sooner."
+   ],
+   "answer": 1,
+   "explanation": "The root cause is a timing mismatch between a lump-sum bill and when cash arrives, not unwillingness or forgetfulness. Splitting the amount and aligning due dates to salary day removes the barrier directly, keeps the school in control of approval, and should cut chasing because payments now land when parents can pay.",
+   "interview_tip": "Strong candidates name the root cause from the evidence (timing, not willingness) before proposing anything, then pick the smallest change that removes it. Mention which side (school or parent) controls the decision."
+  },
+  {
+   "id": "2026-12-31-02",
+   "topic": "Metrics",
+   "concept": "Bigger pack size lowering purchase frequency without lowering consumption",
+   "difficulty": "hard",
+   "question": "An Indian D2C coffee brand replaced its 250 g pack with a 500 g pack at a lower price per gram. Two months later, monthly orders per repeat customer have fallen 35%, and the team fears customers are drinking less. Revenue per repeat customer is roughly flat. What is the most likely explanation and the best next check?",
+   "options": [
+    "A seasonal slowdown in coffee demand, so compare against the same two months in the previous year",
+    "The lower price per gram cut margins, so check gross margin per order against the old 250 g pack",
+    "Customers dislike the new pack, so run a survey on packaging satisfaction among the repeat customers",
+    "Each order now lasts about twice as long, so check grams bought per customer per month rather than order count"
+   ],
+   "rationales": [
+    "Wrong: seasonality is a fair second check, but a 35% drop right after a pack change, with flat revenue, points to the unit change first.",
+    "Wrong: margin is worth checking, but it doesn't explain why orders fell; it answers a different question from the one the team is worried about.",
+    "Wrong: dislike would usually show up in falling revenue and churn, not a frequency drop with flat revenue; a survey is slower and doesn't test the obvious mechanical cause.",
+    "Correct: order count is a proxy for consumption that broke when the unit changed; grams per customer per month measures what you actually care about."
+   ],
+   "answer": 3,
+   "explanation": "Doubling pack size mechanically halves how often a steady drinker needs to reorder, so order frequency falls even if consumption is unchanged. Flat revenue per customer already hints at this. The right metric for consumption is volume bought per customer over a long enough window, not orders.",
+   "interview_tip": "When a metric moves after a change in what one unit means, interviewers want you to spot the definition shift before looking for behaviour change. Say which metric would stay comparable."
+  },
+  {
+   "id": "2026-12-31-03",
+   "topic": "Experimentation",
+   "concept": "Paid priority delivery in the test arm slowing control orders that share the same riders",
+   "difficulty": "medium",
+   "question": "A food-delivery app tests a paid 'priority delivery' option, randomised by customer. Riders are shared across both arms and are told to pick up priority orders first. The readout shows treatment customers' delivery time down 6 minutes and control customers' up 4 minutes versus before the test. What is the main problem with reading this as a 10-minute gain?",
+   "options": [
+    "Delivery time is the wrong metric, because order conversion is what decides whether priority is worth it",
+    "Customers who pay for priority are more impatient, so their delivery times were always going to differ",
+    "The sample is too small to detect a 10-minute difference, so the test should run for at least two more weeks",
+    "Control is being slowed by treatment taking riders first, so the gap overstates the real effect of launching"
+   ],
+   "rationales": [
+    "Wrong: conversion matters too, but it doesn't address the flaw that makes the delivery-time readout misleading.",
+    "Wrong: randomisation by customer balances impatience across arms; the gap comes from riders being reallocated, not from who is in each arm.",
+    "Wrong: the difference is large and visible; the problem is bias in what's being compared, which more data does not fix.",
+    "Correct: shared riders create interference, so the treatment-control gap mixes real speed-up with time stolen from control."
+   ],
+   "answer": 3,
+   "explanation": "The arms compete for the same riders, so treatment's gain is partly taken from control. That breaks the assumption that one unit's treatment doesn't affect another's outcome. If priority launched to everyone, the gap would not look like this; you need switchback tests by time window or zone-level randomisation to measure the real effect.",
+   "interview_tip": "Marketplace interviews often probe interference. A strong answer names the shared resource, explains the direction of bias, and proposes a design (switchback or geo randomisation) that avoids it."
+  },
+  {
+   "id": "2026-12-31-04",
+   "topic": "Strategy",
+   "concept": "Lower take rate for sellers who bring their own customers",
+   "difficulty": "easy",
+   "question": "A beauty-services marketplace charges salons 20% commission per booking. Top salons complain that many bookings come from their own regulars, who they send to the app's booking link. Several are moving those regulars to WhatsApp. What pricing change best protects the marketplace?",
+   "options": [
+    "A much lower fee on bookings that arrive through the salon's own link, keeping 20% on marketplace-found ones",
+    "A rule that removes salons from search results if they are found taking regulars' bookings off the app",
+    "A flat monthly subscription for salons that replaces commission entirely on every booking made",
+    "A single lower commission of 12% on every booking, so salons have less reason to move any of them off the app"
+   ],
+   "rationales": [
+    "Correct: it matches the fee to the value delivered, so salons keep regulars on the app instead of leaking them.",
+    "Wrong: policing off-platform bookings is hard and hostile; salons will leave or simply hide the leakage.",
+    "Wrong: it could work for some, but it drops the link between fee and new demand that the marketplace creates, and smaller salons may balk at a fixed cost.",
+    "Wrong: it gives away revenue on bookings the marketplace does generate, and still charges a finding fee on regulars."
+   ],
+   "answer": 0,
+   "explanation": "Salons are fair to object to paying a finding fee for customers the marketplace didn't find. Pricing by source keeps the marketplace's tools (booking, reminders, payments) attractive for regulars at a low fee, while it still earns full commission where it adds demand. This keeps the whole calendar on the platform.",
+   "interview_tip": "Disintermediation questions test whether you price on value created. Explain which bookings the platform truly sourced and charge for that."
+  },
+  {
+   "id": "2026-12-31-05",
+   "topic": "AI Product",
+   "concept": "Protecting quoted passages from AI rewrites",
+   "difficulty": "medium",
+   "question": "Your AI writing assistant has a 'polish' button. Lawyers and journalists report that when they polish a draft, it also rewords the passages they quote from contracts or interviews, which they must keep word for word. What is the best fix?",
+   "options": [
+    "Show a warning before every polish that quoted passages may be changed, so users can check them",
+    "Add 'never change text inside quotation marks' to the system prompt and rely on the model to follow it",
+    "Turn off the polish button for anyone on a legal or media plan, and offer grammar checks only",
+    "Detect quoted or marked passages, keep them locked during the rewrite, and verify afterwards that they are unchanged"
+   ],
+   "rationales": [
+    "Wrong: it shifts the checking to the user every time, which is exactly the work the feature was meant to save.",
+    "Wrong: it helps, but instructions are followed most of the time, not always; for legal quotes, 'most of the time' is a failure.",
+    "Wrong: it removes value from the users who asked for help, instead of fixing the specific part that breaks.",
+    "Correct: it enforces the requirement deterministically and verifies it, so a model slip can't reach the user."
+   ],
+   "answer": 3,
+   "explanation": "When an output must be exact, don't rely on the model's discretion. Remove the protected spans from the text the model can change (or swap in placeholders), then restore them and check they match byte for byte. That makes the guarantee hold in code, not just in a prompt.",
+   "interview_tip": "Interviewers look for knowing when to wrap a model with deterministic code. Say which requirements are hard constraints and how you would enforce and test them."
+  },
+  {
+   "id": "2026-12-31-06",
+   "topic": "Technology",
+   "concept": "Composite index column order for a filter-plus-sort query",
+   "difficulty": "medium",
+   "question": "A seller dashboard runs: show this seller's orders with status 'pending', newest first. It has become slow as the orders table grew to 200 million rows. The team proposes one composite index. Which column order fits this query best?",
+   "options": [
+    "Created date, then seller ID, then status, because sorting by date is the most expensive part of the query",
+    "Seller ID, then status, then created date, so the database can jump to the rows and read them already sorted",
+    "Three separate single-column indexes on seller ID, status and date, so the database can combine them",
+    "Status, then created date, then seller ID, because status has only a few values and narrows rows fast"
+   ],
+   "rationales": [
+    "Wrong: leading with date means the seller and status filters can't narrow the range; the database walks most of the index.",
+    "Correct: equality filters first, sort column last lets the query read a small, pre-sorted range.",
+    "Wrong: databases can combine single indexes, but it is usually slower than one well-ordered composite and still needs a sort.",
+    "Wrong: 'pending' across all sellers is a huge slice; seller ID is the filter that narrows most and should lead."
+   ],
+   "answer": 1,
+   "explanation": "A composite index is sorted by its first column, then the next. Putting the equality filters first (seller, status) narrows to one contiguous slice, and having the sort column last means that slice is already in date order, so no separate sort is needed. Leading with the sort or a low-selectivity column makes the database scan far more rows.",
+   "interview_tip": "You won't be asked to tune databases, but explaining why a query is slow and what an index changes shows you can reason with engineers about trade-offs like write cost and storage."
+  },
+  {
+   "id": "2026-12-31-07",
+   "topic": "Current Events",
+   "concept": "WhatsApp Business Platform rupee-billing cut-off for India-billed accounts (31 Dec 2026)",
+   "difficulty": "medium",
+   "question": "Meta set 31 December 2026 as the deadline for eligible India-billed WhatsApp Business Platform accounts to move to rupee billing. You are the PM for an Indian D2C brand that sends login OTPs and order updates through a WhatsApp provider. What should you check first?",
+   "options": [
+    "Whether your provider's invoice already shows rupees, because that proves the migration is complete",
+    "Whether your number starts with +91, because the rule applies to every Indian phone number",
+    "Whether your marketing templates need rewriting, because only promotional messages are affected",
+    "Whether your business account itself has been migrated, because unmigrated eligible accounts stop delivering from 1 January"
+   ],
+   "rationales": [
+    "Wrong: businesses using a provider are advised to confirm migration status with the provider, not infer it from the invoice currency.",
+    "Wrong: eligibility follows the billing country, not the number's country code; an Indian number alone does not require migration.",
+    "Wrong: transactional and authentication messages are affected too, which is why this is an outage risk and not just a marketing issue.",
+    "Correct: account status decides whether messages are delivered at all, and login OTPs are the most damaging thing to lose."
+   ],
+   "answer": 3,
+   "explanation": "Reports citing Meta and Zoho say eligible accounts that have not migrated by the deadline stop having messages delivered from 1 January 2027, including OTPs and order confirmations. Eligibility depends on the billing arrangement (India as the 'Sold-To' country), not the phone number. So the first check is the migration status of the account that carries your critical messages, with an SMS fallback ready.",
+   "interview_tip": "Platform-dependency questions test whether you turn a policy headline into a specific operational risk. Strong answers name the critical flow, the check, the owner and the fallback.",
+   "source": "https://bestmediainfo.com/mediainfo/mediainfo-digital/meta-to-stop-whatsapp-messages-from-indian-business-accounts-not-billed-in-rupees-from-jan-1-12955773"
+  },
+  {
+   "id": "2026-12-31-08",
+   "topic": "Product Sense",
+   "concept": "Clearing medical paperwork before travel for dialysis patients booking sessions in another city",
+   "difficulty": "hard",
+   "question": "You are designing a product for kidney patients in India who need dialysis about three times a week and want to attend a family wedding in another city. In interviews, patients say they 'can't travel'. Centres in the other city do have free machines, but often turn visitors away on arrival because recent test reports are missing. What should the first version do?",
+   "options": [
+    "Get the destination centre to review the patient's reports and confirm all the sessions before tickets are booked",
+    "Offer discounted travel packages that bundle a hotel close to a dialysis centre in the destination city",
+    "Build a patient community where people who have travelled can review centres and share their advice",
+    "Show a live map of free dialysis machines across cities so patients can pick a centre when they arrive"
+   ],
+   "rationales": [
+    "Correct: it moves the point of failure from arrival day to before booking, when it can still be fixed safely.",
+    "Wrong: a nearby hotel is convenient, but it does nothing about being refused treatment, which is the reason people stay home.",
+    "Wrong: reviews may build confidence slowly, but they cannot get this patient's own reports accepted.",
+    "Wrong: it solves a shortage that does not exist here; a patient could still pick a free machine and be turned away."
+   ],
+   "answer": 0,
+   "explanation": "The evidence says machines are available, so discovery of capacity is not the limit. Acceptance is: patients are refused because their records are not ready. Getting the centre to clear the reports and confirm every session before travel removes the actual blocker and the fear behind 'can't travel'.",
+   "interview_tip": "Product sense rounds reward separating what users say ('can't travel') from the step that actually blocks them. State the constraint out loud before listing features."
+  },
+  {
+   "id": "2026-12-31-09",
+   "topic": "Metrics",
+   "concept": "Kiosk adoption rising while food-court orders stay flat because the kitchen sets the pace",
+   "difficulty": "hard",
+   "question": "A burger chain in a mall adds self-order kiosks. Kiosk share of orders reaches 60% and the queue to order disappears, yet lunch-hour orders completed stay at about 120 an hour, the same as before. Average wait after ordering rises from 6 to 11 minutes. What is the best reading?",
+   "options": [
+    "The kiosks are hard to use, so customers are taking longer to order and fewer orders are being placed",
+    "The kiosks need more time, because adoption at 60% is still too low to affect the number of orders",
+    "Lunch demand in the mall has fallen, so the faster ordering is hiding a drop in the number of customers",
+    "The kitchen was already at its limit, so kiosks moved the queue from before ordering to after ordering"
+   ],
+   "rationales": [
+    "Wrong: hard-to-use kiosks would create a queue at the ordering step, but that queue has disappeared.",
+    "Wrong: 60% adoption has already removed the ordering queue, so more adoption has nothing left to speed up.",
+    "Wrong: falling demand would shorten the wait after ordering, not nearly double it.",
+    "Correct: flat output plus a longer post-order wait shows that work is piling up in front of the kitchen."
+   ],
+   "answer": 3,
+   "explanation": "Completed orders did not move while waiting shifted to after payment, which is the signature of a downstream limit. The kitchen makes about 120 orders an hour whatever happens at the counter. The next investment should be kitchen capacity or a simpler lunch menu, not more kiosks.",
+   "interview_tip": "When adoption is up but the outcome is flat, interviewers want you to trace the whole flow and find where the wait moved. Say what you would fund next as a result."
+  },
+  {
+   "id": "2026-12-31-10",
+   "topic": "Estimation",
+   "concept": "Pizza counter hourly output set by its slowest station",
+   "difficulty": "easy",
+   "question": "A pizza counter can take 90 orders an hour. Two cooks each prepare 30 pizzas an hour. The oven holds 6 pizzas and each batch takes 8 minutes. With one pizza per order and steady demand, roughly how many pizzas can it sell in an hour?",
+   "options": [
+    "About 45",
+    "About 90",
+    "About 30",
+    "About 60"
+   ],
+   "rationales": [
+    "Correct: 7.5 batches of 6 is 45, the lowest rate in the chain.",
+    "Wrong: 90 is the ordering rate, but orders taken are not pizzas baked.",
+    "Wrong: 30 is what one cook prepares, and it ignores the second cook and the oven calculation.",
+    "Wrong: 60 is the preparation rate; the cooks would soon be waiting for oven space."
+   ],
+   "answer": 0,
+   "explanation": "Work out each station's hourly rate, then take the smallest. Ordering: 90. Preparation: 2 x 30 = 60. Oven: 60 / 8 = 7.5 batches x 6 pizzas = 45. The oven is slowest, so the counter sells about 45 an hour.",
+   "interview_tip": "Capacity estimates come up in operations-heavy PM loops such as delivery and quick commerce. List each stage's rate, name the limiting one, and only then give the number."
+  },
+  {
+   "id": "2026-12-31-11",
+   "topic": "AI Product",
+   "concept": "Fitting an AI claims agent's referrals to what human reviewers can really check each day",
+   "difficulty": "hard",
+   "question": "An AI agent processes 2,000 insurance claims a day and refers uncertain ones to people. It refers 700 a day, but the team can check only 300 carefully. Reviewers now clear cases in seconds to keep up, and wrong payouts are rising. You cannot hire this quarter. What is the best move?",
+   "options": [
+    "Refer the 300 claims with the highest expected loss, audit a sample of the rest, and slow intake if errors pass a set limit",
+    "Keep referring all 700 and set reviewers a daily target, so that every uncertain claim is still seen by a person",
+    "Refer the first 300 uncertain claims each day in order of arrival, and let the agent decide all the remaining ones",
+    "Let the agent decide all the claims by itself until hiring reopens, since rushed reviews are adding no value"
+   ],
+   "rationales": [
+    "Correct: it matches referrals to real capacity, ranks by harm, and keeps a way to detect trouble in the unreviewed claims.",
+    "Wrong: this is the current failure with a target added; 700 rushed glances are weaker than 300 real checks.",
+    "Wrong: it respects capacity, but arrival order ignores risk, so a small claim could take the slot of a very large one.",
+    "Wrong: rushed review is a reason to fix review, not to remove the only check on expensive or unusual claims."
+   ],
+   "answer": 0,
+   "explanation": "Careful review is the scarce resource, so spend it where a mistake costs most: likelihood of error times the size of the loss. The sample audit tells you whether the claims you no longer review are safe, and the limit gives you a rule for slowing down. Referring more than people can check only creates the appearance of oversight.",
+   "interview_tip": "'Human in the loop' is a weak answer unless you size the loop. Strong candidates state reviewer capacity, how cases are ranked, and what triggers a slowdown."
+  },
+  {
+   "id": "2026-12-31-12",
+   "topic": "Metrics",
+   "concept": "Fully charged cars still plugged in making EV charger usage look healthy",
+   "difficulty": "medium",
+   "question": "An EV charging network reports that its chargers are 'in use' 70% of the day, so the growth team wants to build more stations. Drivers complain that they can never find a free charger. Energy sold per charger is only 30% of what it could deliver. Which metric should you add before deciding?",
+   "options": [
+    "The average rating drivers give each station after they finish a session",
+    "The number of new drivers who register in the app each week in every city",
+    "The share of plugged-in time during which the car is actually drawing power",
+    "The number of times each driver opens the station map before they start a trip"
+   ],
+   "rationales": [
+    "Wrong: ratings would confirm that drivers are unhappy without showing what is blocking the chargers.",
+    "Wrong: registrations show demand growth, but they do not explain why occupied chargers sell so little energy.",
+    "Correct: it separates useful time from blocked time, which decides between building stations and freeing up existing ones.",
+    "Wrong: map opens hint at search effort, but they do not tell you what happens at the charger itself."
+   ],
+   "answer": 2,
+   "explanation": "'In use' counts any plugged-in car, including one that finished charging an hour ago. The gap between 70% occupied and 30% of possible energy suggests many cars are full or barely charging. Splitting plugged-in time into charging and idle time shows whether you need more chargers or faster turnover.",
+   "interview_tip": "Interviewers like metrics whose definition hides waste. Ask what counts as 'in use', then compare it with the output the business sells."
+  },
+  {
+   "id": "2026-12-31-13",
+   "topic": "Experimentation",
+   "concept": "Needing two metrics to win at once lowers the chance of a successful test",
+   "difficulty": "medium",
+   "question": "Your team will ship a new checkout only if the test shows a significant lift in both conversion and repeat purchase. The test is sized so that each metric has an 80% chance of detecting its expected lift. If the two results are roughly independent and both lifts are real, what is the chance that the test meets the ship rule?",
+   "options": [
+    "About 40%, because the power is split between two metrics",
+    "About 64%, because both detections have to happen together",
+    "About 80%, because each metric was given the same power",
+    "About 96%, because two metrics give two chances to win"
+   ],
+   "rationales": [
+    "Wrong: power is not divided between metrics; every user contributes to both measurements.",
+    "Correct: 0.8 x 0.8 = 0.64, so the rule is much stricter than the sizing suggests.",
+    "Wrong: 80% is the chance for each metric alone, not for both in the same test.",
+    "Wrong: 96% is the chance that at least one is detected, which would fit an 'either metric' rule."
+   ],
+   "answer": 1,
+   "explanation": "Both events must happen, so multiply: 0.8 x 0.8 = 0.64. A real improvement would fail the rule about one time in three. If both metrics truly matter, size each for higher power (about 90% each gives 81% jointly), or make one the decision metric and the other a guardrail.",
+   "interview_tip": "Decision rules are part of test design. Saying how an 'and' rule changes the odds shows you can read a test plan critically before it runs."
+  },
+  {
+   "id": "2026-12-31-14",
+   "topic": "Behavioural",
+   "concept": "Offering your own engineers to the team whose work limits the company goal",
+   "difficulty": "hard",
+   "question": "The company goal is faster seller onboarding. Your team's catalogue tool is ahead of plan and well liked. The data shows sellers now wait nine days on the verification team, which has two engineers and a long backlog. Your roadmap still has six weeks of approved catalogue work. What would a strong PM do?",
+   "options": [
+    "Ask the leadership team to put pressure on the verification team, since their delay is putting the company goal at risk",
+    "Show both leads the data, and propose pausing lower-value catalogue work to lend engineers for a defined verification fix",
+    "Finish the approved work first, since your team committed to it, then raise the verification delay at the next planning cycle",
+    "Start building a separate verification flow inside your own tool, so that sellers no longer depend on the other team"
+   ],
+   "rationales": [
+    "Wrong: pressure does not create capacity for two engineers, and it damages the relationship you need.",
+    "Correct: it uses evidence, gives up something real, respects the other team's ownership and limits the commitment.",
+    "Wrong: keeping a commitment sounds responsible, but it spends six weeks on work that no longer moves the goal.",
+    "Wrong: it duplicates a sensitive system and bypasses its owners, adding risk and long-term maintenance."
+   ],
+   "answer": 1,
+   "explanation": "More catalogue work cannot shorten onboarding while sellers wait nine days elsewhere. Strong ownership means acting for the company goal, even when it slows your own roadmap. Agreeing it with the other lead, with a clear scope and end date, makes the help useful and not an intrusion.",
+   "interview_tip": "This tests ownership beyond your own team. In your story, name what you gave up, how you got the other lead's agreement, and what happened to the shared goal."
+  },
+  {
+   "id": "2026-12-31-15",
+   "topic": "Product Sense",
+   "concept": "Pooled video interpreters for deaf customers' short visits when interpreter travel outlasts the visit",
+   "difficulty": "hard",
+   "question": "A city has 40 sign-language interpreters who can be booked through your app. Most requests are for 10-minute bank, clinic or government counter visits, and most go unfilled. Interpreters spend far more of their day travelling than interpreting. Deaf users say they usually need help the same day. What should you build first?",
+   "options": [
+    "An advance-booking calendar that lets users reserve an interpreter two weeks before their visit",
+    "On-demand video interpreting for short visits, keeping in-person booking for long or sensitive appointments",
+    "A higher travel allowance for interpreters, so that more of them accept short in-person bookings each day",
+    "A recruitment campaign to train and certify many more interpreters over the next two years"
+   ],
+   "rationales": [
+    "Wrong: advance booking helps planning, but users said that they need help the same day and travel would stay the same.",
+    "Correct: it frees the scarce hours where travel dominates and matches the same-day need, without forcing video on every case.",
+    "Wrong: more pay may raise acceptance slightly, but each visit still uses an hour or more of travel from the same 40 people.",
+    "Wrong: more interpreters would help over time, but it takes years and leaves most of the current hours wasted."
+   ],
+   "answer": 1,
+   "explanation": "Interpreter time is scarce, and most of it is lost to travel. Video removes travel for short visits, so the same 40 people can serve many more requests on the same day. Keeping in-person service for long or sensitive appointments respects situations where video is a poor fit.",
+   "interview_tip": "Accessibility prompts test respect as well as logic. Say who is scarce, what uses up their time, and where your solution should not be applied."
+  },
+  {
+   "id": "2026-12-31-16",
+   "topic": "Execution",
+   "concept": "Completeness check before a scarce legal reviewer sees a launch request",
+   "difficulty": "medium",
+   "question": "One lawyer reviews every launch at your fintech, and requests wait three weeks. You look at the last 20 requests: 11 were sent back at least once because the data-flow diagram or customer wording was missing. Hiring another lawyer would take four months. What should you do first?",
+   "options": [
+    "Ask each squad to send its requests earlier, so that the three-week wait fits inside its plan",
+    "Add a required checklist and template, so that only complete requests can enter the lawyer's queue",
+    "Ask the lawyer to skip the review for any launch that the product team considers to be low risk",
+    "Hold a daily meeting where squads explain to the lawyer why their launch is the most urgent"
+   ],
+   "rationales": [
+    "Wrong: planning around the wait accepts it, and incomplete requests would still come back and lengthen the queue.",
+    "Correct: it removes repeat reviews at the source and protects the limited hours that set the pace for everyone.",
+    "Wrong: a low-risk route can be useful, but the lawyer should define it; product teams judging their own risk is unsafe in fintech.",
+    "Wrong: a daily meeting uses more of the scarce hours and rewards the loudest squad, without fixing incomplete requests."
+   ],
+   "answer": 1,
+   "explanation": "More than half of the requests take the lawyer's time at least twice. Checking completeness before the queue gives that time back within days, at almost no cost. Get the most from a scarce person before paying to add another.",
+   "interview_tip": "When you are asked about a slow approver, look at what reaches them before asking for more people. Quoting the rework rate shows that you diagnose before you escalate."
+  },
+  {
+   "id": "2026-12-31-17",
+   "topic": "AI Product",
+   "concept": "Support bot failing because the help article was never written",
+   "difficulty": "medium",
+   "question": "A SaaS support bot answers from the help centre. It fails on 30% of questions. You review 100 failures: in 68 of them, no help article covers the topic at all. In 20, the right article exists but was not found. In 12, the article was found but the answer was wrong. What should you fund first?",
+   "options": [
+    "A stricter prompt, because the bot should follow the text of each article more closely",
+    "A better search and ranking step, because the bot is missing articles that already exist",
+    "A larger language model, because it will reason better over the articles that it receives",
+    "A process to write and maintain articles for the most-asked uncovered topics"
+   ],
+   "rationales": [
+    "Wrong: a stricter prompt helps only when the right article is already in front of the model.",
+    "Wrong: search improvements address the 20 missed articles, which is worthwhile but is the second priority.",
+    "Wrong: a larger model addresses at most the 12 wrong answers, and it may sound more convincing on topics with no source.",
+    "Correct: missing content causes 68 of 100 failures, so it sets the limit on how good the bot can get."
+   ],
+   "answer": 3,
+   "explanation": "In 68% of failures the knowledge does not exist, so no model, search or prompt change can produce a grounded answer. Writing articles for the most-asked gaps attacks the largest cause. Meanwhile, the bot should say it doesn't know and hand over to a person on those topics.",
+   "interview_tip": "AI PM interviews often ask you to improve a weak assistant. Sorting failures by cause before choosing a fix is the behaviour they are looking for."
+  },
+  {
+   "id": "2026-12-31-18",
+   "topic": "Strategy",
+   "concept": "Entering ticketing through venues whose exclusive contracts are about to expire",
+   "difficulty": "easy",
+   "question": "You are launching a concert-ticketing product. Fans and artists like it, but the largest halls in the city have signed exclusive multi-year deals with the market leader. Which entry plan deals with the real obstacle?",
+   "options": [
+    "Add more features for artists, so that they ask to sell through you at the large halls",
+    "Spend heavily on advertising to fans, so that their demand forces the large halls to switch",
+    "Start with halls that have no exclusive deal, and bid for large halls as their contracts expire",
+    "Charge fans a lower booking fee than the leader, so that they buy from you for the same shows"
+   ],
+   "rationales": [
+    "Wrong: artists may prefer you, but the hall's contract decides who sells the tickets.",
+    "Wrong: fan demand cannot override a signed contract, so the spending arrives before you have shows to sell.",
+    "Correct: it works around the locked supply now and is ready for the moments when it opens.",
+    "Wrong: a lower fee does not matter if you are not allowed to sell tickets for those shows."
+   ],
+   "answer": 2,
+   "explanation": "The obstacle is access to venues, not demand from fans or artists. Halls without exclusive deals can sign today, and they build the record you need to win larger halls when contracts end. A list of contract end dates becomes a key part of the sales plan.",
+   "interview_tip": "Market entry answers often jump to pricing or marketing. First ask which party can actually say yes, and what stops them from saying it."
+  },
+  {
+   "id": "2026-12-31-19",
+   "topic": "Product Sense",
+   "concept": "Laundry handover without anyone at home for working couples",
+   "difficulty": "medium",
+   "question": "A laundry pickup app in Bengaluru has good prices and quality scores. Working couples try it once and stop. In interviews they say, 'We keep missing the pickup because we get home at 9 pm.' Riders work from 9 am to 7 pm, and most of these users live in apartment blocks with a security desk. What would you build first?",
+   "options": [
+    "A discount for couples who are at home and ready when the rider arrives during the daytime slots",
+    "A 24-hour wash option, so that clothes come back faster once the rider has collected them",
+    "Tagged, sealed bags that couples leave at the security desk, with a photo and item count at each handover",
+    "A live map of the rider, so that couples can see exactly when the pickup will arrive at their door"
+   ],
+   "rationales": [
+    "Wrong: a discount rewards something these users cannot do, because they are at work in those hours.",
+    "Wrong: faster washing improves the part after pickup, but these users fail before pickup.",
+    "Correct: it removes the need to be present, and deals with the trust risk that comes with leaving clothes behind.",
+    "Wrong: a live map tells people more precisely about a visit that they still cannot be home for."
+   ],
+   "answer": 2,
+   "explanation": "The limit is that someone must be at home during rider hours. A sealed, tagged bag at the security desk removes that need, and the photo and count protect both sides if an item goes missing. It uses something the building already has, so it can be tested quickly in a few blocks.",
+   "interview_tip": "Show the interviewer the exact moment the user gives up, then design for that moment. Mentioning the new risk your fix creates, such as lost items, earns extra credit."
+  },
+  {
+   "id": "2026-12-31-20",
+   "topic": "Metrics",
+   "concept": "Counting searches that found no free appointment in a fully booked clinic app",
+   "difficulty": "easy",
+   "question": "A physiotherapy booking app shows flat bookings for three months. Every evening slot is sold out by noon. The team concludes that demand has stopped growing. Which number would best test that conclusion?",
+   "options": [
+    "The number of evening searches that end with no available slot",
+    "The number of therapists who log in to the app every morning",
+    "The share of patients who open the reminder message before their visit",
+    "The average rating patients give their therapist after each session"
+   ],
+   "rationales": [
+    "Correct: it makes the hidden demand visible, which bookings cannot do once slots run out.",
+    "Wrong: therapist logins describe activity on the supply side and do not show how many patients wanted a slot.",
+    "Wrong: reminder opens relate to attendance, and they say nothing about demand you could not serve.",
+    "Wrong: ratings describe the quality of visits that happened, not the people who could not book."
+   ],
+   "answer": 0,
+   "explanation": "When every slot is sold, bookings can only show how much supply you have. Searches that end with no slot show the demand you turned away. If that number is rising, the answer is to add evening supply, not to spend on marketing.",
+   "interview_tip": "When a metric goes flat, ask whether it has hit a ceiling set by supply. Naming the measure of unserved demand is a quick way to stand out."
+  },
+  {
+   "id": "2026-12-31-21",
+   "topic": "Execution",
+   "concept": "Pacing new customer launches to the number of onboarding specialists",
+   "difficulty": "easy",
+   "question": "Your B2B payroll product needs a specialist to set up each new customer, which takes one week. You have five specialists, and each can handle two customers at a time. Sales wants to start 40 signed customers on 1 January. What is the most sensible launch plan?",
+   "options": [
+    "Delay all 40 until self-service setup is built, so that specialists are no longer needed for any customer",
+    "Start all 40 on 1 January, so that no customer feels they were treated as less important than others",
+    "Ask each specialist to handle eight customers at a time for one week, and then return to normal",
+    "Start about 10 customers a week in an agreed order, and give each customer a confirmed start date"
+   ],
+   "rationales": [
+    "Wrong: self-service may be right in the long term, but it holds up revenue and customers who are ready today.",
+    "Wrong: starting all 40 creates a hidden queue, where 30 customers wait without knowing when help will come.",
+    "Wrong: four times the normal load in payroll setup invites errors in people's salaries.",
+    "Correct: the plan matches real capacity, and customers get a date they can rely on."
+   ],
+   "answer": 3,
+   "explanation": "Capacity is 5 x 2 = 10 customers a week, so 40 customers take about four weeks. Starting them in groups of ten keeps setup quality high, and a confirmed date is better for customers than an unpredictable wait. Order them by payroll deadline or contract terms.",
+   "interview_tip": "Launch questions often hide a capacity calculation. Doing it aloud and turning it into dates shows that you can make a plan people can trust."
+  },
+  {
+   "id": "2026-12-31-22",
+   "topic": "AI Product",
+   "concept": "Faster AI drafting of tender responses when most of the time is spent waiting for sign-off",
+   "difficulty": "easy",
+   "question": "A company takes 20 days to answer a tender: 3 days to write the draft, 2 days to format it, and 15 days waiting for approvals. An AI tool cuts writing from 3 days to half a day. Leaders expected answers in half the time. What should the PM tell them?",
+   "options": [
+    "The total depends on model quality, so moving to a stronger model is the next thing to try",
+    "The total falls only to about 17.5 days, so the approval wait is the next thing to work on",
+    "The total should fall to about 10 days, once the writers become more used to the AI tool",
+    "The total will not change at all, because AI drafts always need to be rewritten by a person"
+   ],
+   "rationales": [
+    "Wrong: a stronger model could remove at most the last half day of writing, while approvals still take 15.",
+    "Correct: the calculation shows the small gain, and points at the step that holds most of the time.",
+    "Wrong: practice cannot save more than the 3 days that writing used to take.",
+    "Wrong: the tool does save 2.5 days; the problem is that this is a small part of the total."
+   ],
+   "answer": 1,
+   "explanation": "Saving 2.5 days out of 20 leaves 17.5 days, about 12% faster. Even instant writing could save only 3 days, because approvals take 15. The larger gain is in approvals: fewer approvers, parallel sign-off, or clear limits on what needs approval.",
+   "interview_tip": "AI product interviews test whether you measure the whole job and not only the AI step. Give the before-and-after total, then name the next constraint."
+  },
+  {
+   "id": "2026-12-31-23",
+   "topic": "Estimation",
+   "concept": "Shared EV chargers needed for a 400-flat housing society",
+   "difficulty": "medium",
+   "question": "Estimate how many shared 7 kW chargers a 400-flat housing society needs. Assume 25% of flats own one electric car, each car drives 30 km a day, a car uses 0.15 kWh per km, and each charger can be used for 10 hours overnight at 60% of its full output on average.",
+   "options": [
+    "About 11 chargers",
+    "About 25 chargers",
+    "About 4 chargers",
+    "About 100 chargers"
+   ],
+   "rationales": [
+    "Correct: 450 kWh of daily need divided by 42 kWh per charger is about 11.",
+    "Wrong: about 25 assumes each charger serves four cars, but the energy needed allows more than nine per charger.",
+    "Wrong: about 4 would only be enough for roughly a third of the daily energy that the cars need.",
+    "Wrong: 100 gives every car its own charger, although each car needs less than an hour of full-power charging a day."
+   ],
+   "answer": 0,
+   "explanation": "Cars: 400 x 25% = 100. Energy needed: 100 x 30 km x 0.15 = 450 kWh a day. Each charger supplies 7 kW x 10 hours x 60% = 42 kWh. 450 / 42 is about 10.7, so 11 chargers. Then ask who moves the cars at night, because sharing only works if a full car makes way for the next.",
+   "interview_tip": "Estimate from the energy needed, not from the number of cars. Ending with the practical limit, such as moving cars at midnight, turns a calculation into product thinking."
+  },
+  {
+   "id": "2026-12-31-24",
+   "topic": "Strategy",
+   "concept": "Moving from making product photos to proving which photo sells once image generation is free",
+   "difficulty": "medium",
+   "question": "Your startup sells AI product photos to small online sellers. This year, the large marketplaces added free AI photo tools to their seller dashboards. Your sellers still like you, but new sign-ups have halved. Sellers often say, 'I have plenty of photos now. I don't know which one to use.' Which direction is strongest?",
+   "options": [
+    "Help sellers test photos across all their sales channels, and show which one brings more sales",
+    "Add video, posters and logos, so that sellers can get every kind of design work in one place",
+    "Improve image quality further, so that sellers can see a clear difference from the free tools",
+    "Match the free tools on price, and make up the income by selling to a much larger number of sellers"
+   ],
+   "rationales": [
+    "Correct: it moves to the new scarce thing, uses direct customer evidence, and gains strength from being independent.",
+    "Wrong: more formats are likely to become free in the same way, so this repeats the problem on a wider scale.",
+    "Wrong: quality matters less when sellers say they have enough good photos, and the free tools will keep improving.",
+    "Wrong: matching free removes your income, and the marketplaces already have the sellers' daily attention."
+   ],
+   "answer": 0,
+   "explanation": "When making photos becomes free, the hard part moves to choosing the photo that sells. Sellers are already saying this. A tool that works across channels also has a position that a single marketplace has little reason to copy, because it would be helping sellers on rival sites.",
+   "interview_tip": "For 'AI made your product free' questions, name what has become plentiful and what is now scarce. Then explain why you, and not the platform, should own the scarce part."
+  },
+  {
+   "id": "2026-12-31-25",
+   "topic": "AI Product",
+   "concept": "Too few defect examples in a large test set to trust a high detection rate",
+   "difficulty": "medium",
+   "question": "A vendor's AI spots cracked tiles on a factory line. It was tested on 5,000 photos, 12 of which showed cracks. It found 11 of the 12, and the vendor advertises '92% of cracks detected, tested on 5,000 photos'. A missed crack is expensive for you. What is your main concern?",
+   "options": [
+    "The detection rate should be replaced by overall accuracy, which uses all 5,000 photos",
+    "The 92% is too low for any factory, so the vendor should be rejected without more testing",
+    "The detection rate rests on only 12 cracks, so the true figure could be far lower than 92%",
+    "The 5,000 photos are too few in total, so the vendor should test on at least 50,000 photos"
+   ],
+   "rationales": [
+    "Wrong: a system that never flags anything would be right on 4,988 of 5,000 photos, so accuracy hides the failure you care about.",
+    "Wrong: 92% might be acceptable or not, depending on cost; the issue is that the number cannot yet be trusted.",
+    "Correct: the claim depends on 12 examples, and missing one or two more would change it a great deal.",
+    "Wrong: the total is not the limit; 50,000 random photos would help mainly because they include more cracks, which you could collect directly."
+   ],
+   "answer": 2,
+   "explanation": "Detection rate is measured only on photos that contain cracks, so the real sample is 12, not 5,000. With 11 of 12 found, the true rate could plausibly be anywhere from the mid-60s to almost 100%. Ask for a test with a few hundred cracked tiles from your own line, covering different crack types.",
+   "interview_tip": "When you hear an impressive AI result, ask how many examples of the thing you care about were in the test. It is a simple question that shows real evaluation judgement."
+  },
+  {
+   "id": "2026-12-31-26",
+   "topic": "Behavioural",
+   "concept": "Showing a founder that their own sign-off is the delay and proposing decision limits",
+   "difficulty": "hard",
+   "question": "A founder is angry that releases are slow and asks you to 'push the engineers harder'. Your release log shows that finished work waits an average of eight days for the founder's personal sign-off, while engineering takes five. The founder cares deeply about quality. How do you respond?",
+   "options": [
+    "Tell the engineers about the sign-off delay, and ask them to finish earlier so that the total time comes down",
+    "Agree to push the engineers, and then quietly release smaller changes without waiting for the founder's sign-off",
+    "Share the log privately, link it to the quality they want, and propose which changes need their sign-off and which do not",
+    "Present the log at the next leadership meeting, so that everyone can see where the time is really going"
+   ],
+   "rationales": [
+    "Wrong: it puts more pressure on people who are not causing the delay, and leaves the eight days untouched.",
+    "Wrong: it hides the truth and breaks trust, and the first problem in a quiet release would prove the founder right to worry.",
+    "Correct: it is honest about the cause, protects the relationship and offers a practical change to try.",
+    "Wrong: the data is the same, but presenting it in public is likely to embarrass the founder and harden the position."
+   ],
+   "answer": 2,
+   "explanation": "The facts need to reach the founder, in a way they can act on. A private talk with data lowers defensiveness, and starting from quality shows that you share the goal. Offering clear limits, for example sign-off only for pricing and core flows, with a two-week trial, gives them a safe way to let go.",
+   "interview_tip": "Interviewers listen for courage and tact together. Describe how you framed the message, what you offered as a next step and what changed afterwards."
+  },
+  {
+   "id": "2026-12-31-27",
+   "topic": "Execution",
+   "concept": "Five squads waiting for one shared pre-release test setup",
+   "difficulty": "medium",
+   "question": "Five squads share one test environment before release. Each squad needs it for about two days per release, and a broken change from one squad blocks the others. Finished features wait nine days on average to be tested. Leadership offers you two more developers. What is the better request?",
+   "options": [
+    "Ask for a release manager, who will run a shared calendar and remind squads of their turn",
+    "Accept both developers and give one each to the two squads with the longest list of features",
+    "Use the two people to give each squad its own temporary test environment, created on demand",
+    "Ask squads to skip the shared environment for small changes, and check them after release"
+   ],
+   "rationales": [
+    "Wrong: a calendar makes the queue tidier, but one environment still serves five squads and still breaks for everyone.",
+    "Wrong: more feature development adds work in front of the shared environment and makes the wait longer.",
+    "Correct: it adds capacity exactly where work is waiting, and it isolates squads from each other's faults.",
+    "Wrong: skipping tests trades waiting time for customer-facing faults, and it leaves larger changes stuck as before."
+   ],
+   "answer": 2,
+   "explanation": "Finished work is waiting for a place to be tested, so more developers building features would only lengthen the line. Separate temporary environments remove both the wait and the problem of one squad blocking the others. The same two people do far more good here than inside any one squad.",
+   "interview_tip": "When you are offered people, say where they will change the outcome. Turning down feature capacity in favour of removing a shared blocker shows strong execution judgement."
+  },
+  {
+   "id": "2026-12-31-28",
+   "topic": "Behavioural",
+   "concept": "Answering a 'too few resources' interview question with a deliberate trade-off instead of long hours",
+   "difficulty": "medium",
+   "question": "An interviewer asks, 'Tell me about a time you had far fewer resources than you needed.' You have four true versions of the same story. Which opening gives the strongest answer?",
+   "options": [
+    "'We had one engineer, so I found the one step losing most users, fixed only that, and told leaders what we were dropping.'",
+    "'I explained to my director why the plan was impossible, and after several meetings we were given three more engineers.'",
+    "'We had a small team, but everyone was highly motivated, and we stayed positive until the product was finally released.'",
+    "'We were three people short, so I worked every weekend for two months, and we delivered the full scope on time.'"
+   ],
+   "rationales": [
+    "Correct: it shows diagnosis, a clear choice and honest communication, which is what the interviewer is looking for.",
+    "Wrong: getting more people can be a good result, but the story avoids the question of working within the limit.",
+    "Wrong: it describes the team's mood and never says what you decided or what changed because of you.",
+    "Wrong: it shows commitment, but effort replaced prioritisation, and it suggests a way of working that does not last."
+   ],
+   "answer": 0,
+   "explanation": "The question tests judgement under limits. The strongest version shows how you found what mattered most, what you chose not to do, and how you were open about it. Follow it with the result in numbers and what you would do differently.",
+   "interview_tip": "For resource questions, spend most of your answer on the choice you made and what you left out. Prepare one number for the result, so the story does not end on effort."
+  },
+  {
+   "id": "2026-12-31-29",
+   "topic": "Technology",
+   "concept": "Live-looking stock dashboard limited by a once-a-night data load",
+   "difficulty": "easy",
+   "question": "Store managers complain that the stock dashboard is always out of date by the afternoon. An engineer explains that sales data is copied into the reporting database once a night, at 2 am. The dashboard itself loads in one second. Which change would fix the complaint?",
+   "options": [
+    "Make the dashboard refresh itself on screen every 30 seconds",
+    "Move the dashboard to a faster server with more memory",
+    "Copy new sales data into the reporting database more often",
+    "Store a copy of the dashboard on each manager's own device"
+   ],
+   "rationales": [
+    "Wrong: refreshing every 30 seconds would show the same 2 am numbers again and again.",
+    "Wrong: the page already loads in one second, so speed is not what managers are complaining about.",
+    "Correct: it changes how old the data is, which is the actual limit.",
+    "Wrong: a copy on the device could make the data even older, because it adds another step."
+   ],
+   "answer": 2,
+   "explanation": "A dashboard can only be as fresh as the data behind it. With one copy a night, every number shown at 4 pm is already 14 hours old, however fast the page is. Copying every few minutes, or streaming sales as they happen, fixes it; ask managers how fresh the data must be, because fresher usually costs more.",
+   "interview_tip": "PMs are often asked to tell 'slow' apart from 'out of date'. Ask how the data arrives before you suggest changes to the screen."
+  },
+  {
+   "id": "2026-12-31-30",
+   "topic": "Growth",
+   "concept": "Home resellers' sales stalling once their own WhatsApp contacts have all been asked",
+   "difficulty": "easy",
+   "question": "A social-selling app helps people sell sarees to friends on WhatsApp. New resellers sell well for six weeks, and then their orders fall sharply. Their catalogue views and message frequency have not changed. Interviews reveal that most have already offered products to everyone they know. What should the growth team try first?",
+   "options": [
+    "Add many more saree designs, so that resellers have something new to show every day",
+    "Help resellers reach new buyers, for example through referrals from happy customers",
+    "Give new resellers a larger joining bonus, so that more people sign up to sell each week",
+    "Remind resellers to post more often, so that their contacts see more of the products"
+   ],
+   "rationales": [
+    "Wrong: new designs may earn some repeat orders, but interviews point to a lack of people, not a lack of products.",
+    "Correct: it expands the group of possible buyers, which is the thing that ran out.",
+    "Wrong: it brings in more resellers who would reach the same limit after six weeks.",
+    "Wrong: more messages to the same people are likely to annoy them, and activity has not fallen."
+   ],
+   "answer": 1,
+   "explanation": "Resellers are still active, but they have run out of people to sell to. Growth now depends on adding new buyers to each reseller's circle. Referrals from satisfied customers are a natural start, because they carry the same personal trust that made the first sales work.",
+   "interview_tip": "When a growth curve flattens, ask what has been used up: buyers, budget, attention or supply. Match the fix to that, and not to general activity."
+  }
+ ]
+}
