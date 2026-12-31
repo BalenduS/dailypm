@@ -338,6 +338,90 @@
     "Wrong: it jumps to the most extreme answer without comparing it with adding the missing fraud check."
    ],
    "interview_tip": "For 'tell me about a time you disagreed', the ending matters most. Interviewers listen for whether you stayed invested in the outcome, not for proof that you were right."
+  },
+  {
+   "topic": "Experimentation",
+   "concept": "Judges who can see which design is new score it higher, so hide the labels",
+   "difficulty": "easy",
+   "question": "A travel site asks 40 colleagues to compare search results from the current ranking and a new one. The two lists are labelled 'Current' and 'New (our big Q4 project)'. The new list wins 78% of comparisons. In a later live test, customers show no difference. What was the most likely flaw in the comparison?",
+   "options": [
+    "Forty people can never be enough to compare two versions of a product in any study",
+    "Search results can only be judged with a live test and never by asking people directly",
+    "The labels told judges which list the company hoped would win, which swayed their choices",
+    "The colleagues should have rated each list from one to ten rather than picking a winner"
+   ],
+   "answer": 2,
+   "explanation": "Judges knew which list was the new project, and people lean towards what their company has worked hard on. The fix is a blind comparison: remove the labels, show the lists in random left-right order, and use judges with no stake in the result. That is cheap and makes the score far more believable.",
+   "rationales": [
+    "Wrong: forty careful judges doing many comparisons can be useful; more biased judges would only repeat the same bias.",
+    "Wrong: side-by-side judging is a common and useful early check when it is run fairly.",
+    "Correct: visible labels invite people to favour the new project, whatever the quality of the results.",
+    "Wrong: a one-to-ten score would carry the same bias, because judges would still know which list was new."
+   ],
+   "interview_tip": "Before trusting a human evaluation, ask what the judges knew. The same point applies to comparing AI model answers, so it is useful in AI PM rounds too."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Shared skill record so a driving learner doesn't start again with each new instructor",
+   "difficulty": "medium",
+   "question": "You run an app for a chain of driving schools. Learners take 20 lessons, and because instructors work in shifts, most learners meet four or five of them. In interviews, learners say, 'Every new instructor makes me do the basics again.' Instructors say, 'I can't trust what I haven't seen.' What should you build first?",
+   "options": [
+    "A rating system so learners can choose the instructors with the highest scores for each lesson",
+    "A per-skill record that each instructor updates after a lesson and the next one sees before starting",
+    "A library of short videos covering all 20 lessons, so learners arrive better prepared each time",
+    "A rule that every learner must keep the same instructor for all 20 lessons, whatever the shift"
+   ],
+   "answer": 1,
+   "explanation": "Learning is lost at each change of instructor, because what one knows never reaches the next. A short skill record, such as 'reverse parking: needs help', lets the next lesson start in the right place. Having instructors themselves record it, against shared levels, also answers the trust worry.",
+   "rationales": [
+    "Wrong: a better-rated instructor still starts from zero if nobody passes on what the learner can do.",
+    "Correct: it carries knowledge across the change of instructor and gives the next one a reason to trust it.",
+    "Wrong: videos may help learners, but the instructor still doesn't know what they can do and will repeat the basics.",
+    "Wrong: it solves the problem on paper, but shift work makes it impractical and would cut the slots learners can book."
+   ],
+   "interview_tip": "When two groups describe the same moment differently, quote both and find the shared cause. Here it is missing information at a handover, not poor teaching."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Driving-test pass rate rising because schools hold back weaker learners from the test",
+   "difficulty": "medium",
+   "question": "A driving-school chain starts ranking its branches by first-attempt pass rate. Three months later the rate has gone from 68% to 82%. But the number of learners taking the test has fallen by a third, while new enrolments are flat. What is the best next check?",
+   "options": [
+    "Learners who enrolled in the same month: what share passed within a fixed number of weeks",
+    "The average score on the test, to confirm that learners are now driving at a higher standard",
+    "The pass rate split by car type, to see whether newer cars are making the test easier to pass",
+    "Learner satisfaction with instructors, to see whether teaching has improved at each branch"
+   ],
+   "answer": 0,
+   "explanation": "A pass rate counts only those who take the test. If branches delay weaker learners to protect their rank, the rate rises while fewer people get a licence. Counting everyone who enrolled, over a fixed time, puts the held-back learners into the denominator and shows whether more people are really passing.",
+   "rationales": [
+    "Correct: it includes every learner who joined, so holding someone back can't improve the number.",
+    "Wrong: this still looks only at people who were allowed to take the test, so it has the same blind spot.",
+    "Wrong: nothing in the story points to cars, and it doesn't explain why a third fewer people took the test.",
+    "Wrong: it is good to know, but satisfaction can't show whether weaker learners are being kept from the test."
+   ],
+   "interview_tip": "When a rate improves, ask who left the denominator. Then propose a version of the metric that the team can't improve by choosing who gets counted."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Winning a closing rival's customers by importing their data and honouring prepaid time",
+   "difficulty": "medium",
+   "question": "You run a booking tool for small salons. A rival with 9,000 paying salons announces today that it will shut down on 31 March. Many of its customers have already paid for the full year and are angry. Four other tools are chasing them too. Which offer is most likely to win these salons and keep them?",
+   "options": [
+    "The lowest monthly price among the four tools, promoted heavily until the rival shuts down",
+    "A long feature comparison showing how your tool does more than the rival's ever did",
+    "A cash bonus for every salon that signs up with your tool before the end of January",
+    "A done-for-you move of bookings and client lists, with their remaining prepaid months honoured"
+   ],
+   "answer": 3,
+   "explanation": "These salons didn't choose to leave, so they aren't shopping for features. Their fears are losing client records, missing bookings and paying twice. Moving the data for them and honouring prepaid months removes all three. The cost is limited and one-off, and salons whose records are now with you have a good reason to stay.",
+   "rationales": [
+    "Wrong: price matters, but it leaves the hard part, the move, on the salon's shoulders, and rivals can match it.",
+    "Wrong: they were content with a simpler tool; more features may even make the move look harder.",
+    "Wrong: a bonus attracts quick sign-ups, but salons without their data moved are likely to drift away.",
+    "Correct: it answers the worries this event created, and rivals can't copy the import work overnight."
+   ],
+   "interview_tip": "Start strategy answers with why the customer is in the market. A forced switch and a chosen switch need different offers, and naming that difference stands out."
   }
  ]
 }
