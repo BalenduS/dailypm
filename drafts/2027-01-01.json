@@ -590,6 +590,48 @@
     "Wrong: it punishes loyal customers for a slow process and adds anger to a stressful week."
    ],
    "interview_tip": "Split churn by reason before suggesting a fix. Interviewers want to see you separate 'doesn't want us' from 'we made it hard to stay', because only one of them needs a discount."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Latest week always looks low because store sales sync days late",
+   "difficulty": "medium",
+   "question": "On Monday 4 January, a retail chain's dashboard shows last week's sales down 14%, and the regional head wants an urgent plan. You look back and see that the newest week has looked 10-15% low on every Monday since October, then risen to normal by Thursday. About a fifth of the stores upload their sales a few days late. What should you do?",
+   "options": [
+    "Launch a quick promotion today, because waiting until Thursday could make the drop much worse",
+    "Remove the late-uploading stores from the dashboard for good, so that every week looks complete",
+    "Compare it with how complete past weeks were on a Monday, and mark the newest week as provisional",
+    "Switch the dashboard to monthly totals, so that weekly ups and downs stop alarming the regional heads"
+   ],
+   "answer": 2,
+   "explanation": "The newest week is unfinished, so comparing it with finished weeks always shows a drop. The fair comparison is Monday's figure now against Monday's figure for earlier weeks at the same age. On that basis 14% is within the usual 10-15% gap. Marking the week as provisional stops the same false alarm next Monday.",
+   "rationales": [
+    "Wrong: it spends margin on a drop that probably isn't there, and would blur the real figure when it arrives.",
+    "Wrong: it hides a fifth of the business and would miss a real problem in those stores.",
+    "Correct: it compares like with like, and tells every reader that the newest number will still change.",
+    "Wrong: it delays the noise instead of explaining it, and slows down the spotting of real weekly problems."
+   ],
+   "interview_tip": "Before explaining a drop, ask whether the data is complete. Naming that check first, and how you would test it, is a mark of an experienced PM."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Sorting an AI-built demo into keep, rebuild and drop before engineers take it over",
+   "difficulty": "medium",
+   "question": "Over the holidays you built a working demo of a returns tool with an AI coding assistant. Ten store managers love it. Your director says, 'It's already built, so ship it next week.' The demo has no login checks, uses one shared password for the database, and fails when two people edit the same return. What is the best next step with engineering?",
+   "options": [
+    "Ship it next week to all stores, and have engineers fix each problem as store managers report it",
+    "Hand over what you learned from managers, agree what must be rebuilt, and give the director a dated plan",
+    "Ask engineering to copy the demo screen by screen, since the managers have already approved how it looks",
+    "Set the demo aside and start the normal discovery process again, because the code isn't good enough to use"
+   ],
+   "answer": 1,
+   "explanation": "The demo proved that the idea is wanted; it did not prove that the code is safe. Those are different assets. Passing on what managers valued saves weeks of discovery, while engineers rebuild access, data safety and shared editing. A dated plan answers the director's real concern, which is momentum.",
+   "rationales": [
+    "Wrong: missing login checks and a shared password put customer data at risk from the first day, not when someone reports it.",
+    "Correct: it keeps the learning, replaces the risky parts, and replaces 'next week' with a date people can trust.",
+    "Wrong: it copies the demo's quick choices as if they were decisions, and leaves out the hidden work that matters most.",
+    "Wrong: it throws away strong evidence from ten real users along with the weak code."
+   ],
+   "interview_tip": "PMs who build demos are now common, so expect this question. Show that you know what a demo proves, what it doesn't, and how you work with engineers on the difference."
   }
  ]
 }
