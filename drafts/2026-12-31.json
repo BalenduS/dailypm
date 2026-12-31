@@ -296,6 +296,90 @@
     "Wrong: it duplicates a sensitive system and bypasses its owners, adding risk and long-term maintenance."
    ],
    "interview_tip": "This tests ownership beyond your own team. In your story, name what you gave up, how you got the other lead's agreement, and what happened to the shared goal."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Pooled video interpreters for deaf customers' short visits when interpreter travel outlasts the visit",
+   "difficulty": "hard",
+   "question": "A city has 40 sign-language interpreters who can be booked through your app. Most requests are for 10-minute bank, clinic or government counter visits, and most go unfilled. Interpreters spend far more of their day travelling than interpreting. Deaf users say they usually need help the same day. What should you build first?",
+   "options": [
+    "On-demand video interpreting for short visits, keeping in-person booking for long or sensitive appointments",
+    "A higher travel allowance for interpreters, so that more of them accept short in-person bookings each day",
+    "A recruitment campaign to train and certify many more interpreters over the next two years",
+    "An advance-booking calendar that lets users reserve an interpreter two weeks before their visit"
+   ],
+   "answer": 0,
+   "explanation": "Interpreter time is scarce, and most of it is lost to travel. Video removes travel for short visits, so the same 40 people can serve many more requests on the same day. Keeping in-person service for long or sensitive appointments respects situations where video is a poor fit.",
+   "rationales": [
+    "Correct: it frees the scarce hours where travel dominates and matches the same-day need, without forcing video on every case.",
+    "Wrong: more pay may raise acceptance slightly, but each visit still uses an hour or more of travel from the same 40 people.",
+    "Wrong: more interpreters would help over time, but it takes years and leaves most of the current hours wasted.",
+    "Wrong: advance booking helps planning, but users said that they need help the same day and travel would stay the same."
+   ],
+   "interview_tip": "Accessibility prompts test respect as well as logic. Say who is scarce, what uses up their time, and where your solution should not be applied."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Completeness check before a scarce legal reviewer sees a launch request",
+   "difficulty": "medium",
+   "question": "One lawyer reviews every launch at your fintech, and requests wait three weeks. You look at the last 20 requests: 11 were sent back at least once because the data-flow diagram or customer wording was missing. Hiring another lawyer would take four months. What should you do first?",
+   "options": [
+    "Ask the lawyer to skip the review for any launch that the product team considers to be low risk",
+    "Add a required checklist and template, so that only complete requests can enter the lawyer's queue",
+    "Ask each squad to send its requests earlier, so that the three-week wait fits inside its plan",
+    "Hold a daily meeting where squads explain to the lawyer why their launch is the most urgent"
+   ],
+   "answer": 1,
+   "explanation": "More than half of the requests take the lawyer's time at least twice. Checking completeness before the queue gives that time back within days, at almost no cost. Get the most from a scarce person before paying to add another.",
+   "rationales": [
+    "Wrong: a low-risk route can be useful, but the lawyer should define it; product teams judging their own risk is unsafe in fintech.",
+    "Correct: it removes repeat reviews at the source and protects the limited hours that set the pace for everyone.",
+    "Wrong: planning around the wait accepts it, and incomplete requests would still come back and lengthen the queue.",
+    "Wrong: a daily meeting uses more of the scarce hours and rewards the loudest squad, without fixing incomplete requests."
+   ],
+   "interview_tip": "When you are asked about a slow approver, look at what reaches them before asking for more people. Quoting the rework rate shows that you diagnose before you escalate."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Support bot failing because the help article was never written",
+   "difficulty": "medium",
+   "question": "A SaaS support bot answers from the help centre. It fails on 30% of questions. You review 100 failures: in 68 of them, no help article covers the topic at all. In 20, the right article exists but was not found. In 12, the article was found but the answer was wrong. What should you fund first?",
+   "options": [
+    "A larger language model, because it will reason better over the articles that it receives",
+    "A better search and ranking step, because the bot is missing articles that already exist",
+    "A process to write and maintain articles for the most-asked uncovered topics",
+    "A stricter prompt, because the bot should follow the text of each article more closely"
+   ],
+   "answer": 2,
+   "explanation": "In 68% of failures the knowledge does not exist, so no model, search or prompt change can produce a grounded answer. Writing articles for the most-asked gaps attacks the largest cause. Meanwhile, the bot should say it doesn't know and hand over to a person on those topics.",
+   "rationales": [
+    "Wrong: a larger model addresses at most the 12 wrong answers, and it may sound more convincing on topics with no source.",
+    "Wrong: search improvements address the 20 missed articles, which is worthwhile but is the second priority.",
+    "Correct: missing content causes 68 of 100 failures, so it sets the limit on how good the bot can get.",
+    "Wrong: a stricter prompt helps only when the right article is already in front of the model."
+   ],
+   "interview_tip": "AI PM interviews often ask you to improve a weak assistant. Sorting failures by cause before choosing a fix is the behaviour they are looking for."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Entering ticketing through venues whose exclusive contracts are about to expire",
+   "difficulty": "easy",
+   "question": "You are launching a concert-ticketing product. Fans and artists like it, but the largest halls in the city have signed exclusive multi-year deals with the market leader. Which entry plan deals with the real obstacle?",
+   "options": [
+    "Spend heavily on advertising to fans, so that their demand forces the large halls to switch",
+    "Charge fans a lower booking fee than the leader, so that they buy from you for the same shows",
+    "Add more features for artists, so that they ask to sell through you at the large halls",
+    "Start with halls that have no exclusive deal, and bid for large halls as their contracts expire"
+   ],
+   "answer": 3,
+   "explanation": "The obstacle is access to venues, not demand from fans or artists. Halls without exclusive deals can sign today, and they build the record you need to win larger halls when contracts end. A list of contract end dates becomes a key part of the sales plan.",
+   "rationales": [
+    "Wrong: fan demand cannot override a signed contract, so the spending arrives before you have shows to sell.",
+    "Wrong: a lower fee does not matter if you are not allowed to sell tickets for those shows.",
+    "Wrong: artists may prefer you, but the hall's contract decides who sells the tickets.",
+    "Correct: it works around the locked supply now and is ready for the moments when it opens."
+   ],
+   "interview_tip": "Market entry answers often jump to pricing or marketing. First ask which party can actually say yes, and what stops them from saying it."
   }
  ]
 }
