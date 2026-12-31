@@ -464,6 +464,90 @@
     "Wrong: a stronger model could remove at most the last half day of writing, while approvals still take 15."
    ],
    "interview_tip": "AI product interviews test whether you measure the whole job and not only the AI step. Give the before-and-after total, then name the next constraint."
+  },
+  {
+   "topic": "Estimation",
+   "concept": "Shared EV chargers needed for a 400-flat housing society",
+   "difficulty": "medium",
+   "question": "Estimate how many shared 7 kW chargers a 400-flat housing society needs. Assume 25% of flats own one electric car, each car drives 30 km a day, a car uses 0.15 kWh per km, and each charger can be used for 10 hours overnight at 60% of its full output on average.",
+   "options": [
+    "About 4 chargers",
+    "About 11 chargers",
+    "About 25 chargers",
+    "About 100 chargers"
+   ],
+   "answer": 1,
+   "explanation": "Cars: 400 x 25% = 100. Energy needed: 100 x 30 km x 0.15 = 450 kWh a day. Each charger supplies 7 kW x 10 hours x 60% = 42 kWh. 450 / 42 is about 10.7, so 11 chargers. Then ask who moves the cars at night, because sharing only works if a full car makes way for the next.",
+   "rationales": [
+    "Wrong: about 4 would only be enough for roughly a third of the daily energy that the cars need.",
+    "Correct: 450 kWh of daily need divided by 42 kWh per charger is about 11.",
+    "Wrong: about 25 assumes each charger serves four cars, but the energy needed allows more than nine per charger.",
+    "Wrong: 100 gives every car its own charger, although each car needs less than an hour of full-power charging a day."
+   ],
+   "interview_tip": "Estimate from the energy needed, not from the number of cars. Ending with the practical limit, such as moving cars at midnight, turns a calculation into product thinking."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Moving from making product photos to proving which photo sells once image generation is free",
+   "difficulty": "medium",
+   "question": "Your startup sells AI product photos to small online sellers. This year, the large marketplaces added free AI photo tools to their seller dashboards. Your sellers still like you, but new sign-ups have halved. Sellers often say, 'I have plenty of photos now. I don't know which one to use.' Which direction is strongest?",
+   "options": [
+    "Match the free tools on price, and make up the income by selling to a much larger number of sellers",
+    "Improve image quality further, so that sellers can see a clear difference from the free tools",
+    "Help sellers test photos across all their sales channels, and show which one brings more sales",
+    "Add video, posters and logos, so that sellers can get every kind of design work in one place"
+   ],
+   "answer": 2,
+   "explanation": "When making photos becomes free, the hard part moves to choosing the photo that sells. Sellers are already saying this. A tool that works across channels also has a position that a single marketplace has little reason to copy, because it would be helping sellers on rival sites.",
+   "rationales": [
+    "Wrong: matching free removes your income, and the marketplaces already have the sellers' daily attention.",
+    "Wrong: quality matters less when sellers say they have enough good photos, and the free tools will keep improving.",
+    "Correct: it moves to the new scarce thing, uses direct customer evidence, and gains strength from being independent.",
+    "Wrong: more formats are likely to become free in the same way, so this repeats the problem on a wider scale."
+   ],
+   "interview_tip": "For 'AI made your product free' questions, name what has become plentiful and what is now scarce. Then explain why you, and not the platform, should own the scarce part."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Too few defect examples in a large test set to trust a high detection rate",
+   "difficulty": "medium",
+   "question": "A vendor's AI spots cracked tiles on a factory line. It was tested on 5,000 photos, 12 of which showed cracks. It found 11 of the 12, and the vendor advertises '92% of cracks detected, tested on 5,000 photos'. A missed crack is expensive for you. What is your main concern?",
+   "options": [
+    "The 92% is too low for any factory, so the vendor should be rejected without more testing",
+    "The 5,000 photos are too few in total, so the vendor should test on at least 50,000 photos",
+    "The detection rate should be replaced by overall accuracy, which uses all 5,000 photos",
+    "The detection rate rests on only 12 cracks, so the true figure could be far lower or higher"
+   ],
+   "answer": 3,
+   "explanation": "Detection rate is measured only on photos that contain cracks, so the real sample is 12, not 5,000. With 11 of 12 found, the true rate could plausibly be anywhere from the mid-60s to almost 100%. Ask for a test with a few hundred cracked tiles from your own line, covering different crack types.",
+   "rationales": [
+    "Wrong: 92% might be acceptable or not, depending on cost; the issue is that the number cannot yet be trusted.",
+    "Wrong: the total is not the limit; 50,000 random photos would help mainly because they include more cracks, which you could collect directly.",
+    "Wrong: a system that never flags anything would be right on 4,988 of 5,000 photos, so accuracy hides the failure you care about.",
+    "Correct: the claim depends on 12 examples, and missing one or two more would change it a great deal."
+   ],
+   "interview_tip": "When you hear an impressive AI result, ask how many examples of the thing you care about were in the test. It is a simple question that shows real evaluation judgement."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Showing a founder that their own sign-off is the delay and proposing decision limits",
+   "difficulty": "hard",
+   "question": "A founder is angry that releases are slow and asks you to 'push the engineers harder'. Your release log shows that finished work waits an average of eight days for the founder's personal sign-off, while engineering takes five. The founder cares deeply about quality. How do you respond?",
+   "options": [
+    "Share the log privately, link it to the quality they want, and propose which changes need their sign-off and which do not",
+    "Agree to push the engineers, and then quietly release smaller changes without waiting for the founder's sign-off",
+    "Present the log at the next leadership meeting, so that everyone can see where the time is really going",
+    "Tell the engineers about the sign-off delay, and ask them to finish earlier so that the total time comes down"
+   ],
+   "answer": 0,
+   "explanation": "The facts need to reach the founder, in a way they can act on. A private talk with data lowers defensiveness, and starting from quality shows that you share the goal. Offering clear limits, for example sign-off only for pricing and core flows, with a two-week trial, gives them a safe way to let go.",
+   "rationales": [
+    "Correct: it is honest about the cause, protects the relationship and offers a practical change to try.",
+    "Wrong: it hides the truth and breaks trust, and the first problem in a quiet release would prove the founder right to worry.",
+    "Wrong: the data is the same, but presenting it in public is likely to embarrass the founder and harden the position.",
+    "Wrong: it puts more pressure on people who are not causing the delay, and leaves the eight days untouched."
+   ],
+   "interview_tip": "Interviewers listen for courage and tact together. Describe how you framed the message, what you offered as a next step and what changed afterwards."
   }
  ]
 }
