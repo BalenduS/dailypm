@@ -127,6 +127,91 @@
     "Wrong: databases can combine single indexes, but it is usually slower than one well-ordered composite and still needs a sort."
    ],
    "interview_tip": "You won't be asked to tune databases, but explaining why a query is slow and what an index changes shows you can reason with engineers about trade-offs like write cost and storage."
+  },
+  {
+   "topic": "Current Events",
+   "concept": "WhatsApp Business Platform rupee-billing cut-off for India-billed accounts (31 Dec 2026)",
+   "difficulty": "medium",
+   "question": "Meta set 31 December 2026 as the deadline for eligible India-billed WhatsApp Business Platform accounts to move to rupee billing. You are the PM for an Indian D2C brand that sends login OTPs and order updates through a WhatsApp provider. What should you check first?",
+   "options": [
+    "Whether your number starts with +91, because the rule applies to every Indian phone number",
+    "Whether your business account itself has been migrated, because unmigrated eligible accounts stop delivering from 1 January",
+    "Whether your provider's invoice already shows rupees, because that proves the migration is complete",
+    "Whether your marketing templates need rewriting, because only promotional messages are affected"
+   ],
+   "answer": 1,
+   "explanation": "Reports citing Meta and Zoho say eligible accounts that have not migrated by the deadline stop having messages delivered from 1 January 2027, including OTPs and order confirmations. Eligibility depends on the billing arrangement (India as the 'Sold-To' country), not the phone number. So the first check is the migration status of the account that carries your critical messages, with an SMS fallback ready.",
+   "rationales": [
+    "Wrong: eligibility follows the billing country, not the number's country code; an Indian number alone does not require migration.",
+    "Correct: account status decides whether messages are delivered at all, and login OTPs are the most damaging thing to lose.",
+    "Wrong: businesses using a provider are advised to confirm migration status with the provider, not infer it from the invoice currency.",
+    "Wrong: transactional and authentication messages are affected too, which is why this is an outage risk and not just a marketing issue."
+   ],
+   "interview_tip": "Platform-dependency questions test whether you turn a policy headline into a specific operational risk. Strong answers name the critical flow, the check, the owner and the fallback.",
+   "source": "https://bestmediainfo.com/mediainfo/mediainfo-digital/meta-to-stop-whatsapp-messages-from-indian-business-accounts-not-billed-in-rupees-from-jan-1-12955773"
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Clearing medical paperwork before travel for dialysis patients booking sessions in another city",
+   "difficulty": "hard",
+   "question": "You are designing a product for kidney patients in India who need dialysis about three times a week and want to attend a family wedding in another city. In interviews, patients say they 'can't travel'. Centres in the other city do have free machines, but often turn visitors away on arrival because recent test reports are missing. What should the first version do?",
+   "options": [
+    "Show a live map of free dialysis machines across cities so patients can pick a centre when they arrive",
+    "Offer discounted travel packages that bundle a hotel close to a dialysis centre in the destination city",
+    "Build a patient community where people who have travelled can review centres and share their advice",
+    "Get the destination centre to review the patient's reports and confirm all the sessions before tickets are booked"
+   ],
+   "answer": 3,
+   "explanation": "The evidence says machines are available, so discovery of capacity is not the limit. Acceptance is: patients are refused because their records are not ready. Getting the centre to clear the reports and confirm every session before travel removes the actual blocker and the fear behind 'can't travel'.",
+   "rationales": [
+    "Wrong: it solves a shortage that does not exist here; a patient could still pick a free machine and be turned away.",
+    "Wrong: a nearby hotel is convenient, but it does nothing about being refused treatment, which is the reason people stay home.",
+    "Wrong: reviews may build confidence slowly, but they cannot get this patient's own reports accepted.",
+    "Correct: it moves the point of failure from arrival day to before booking, when it can still be fixed safely."
+   ],
+   "interview_tip": "Product sense rounds reward separating what users say ('can't travel') from the step that actually blocks them. State the constraint out loud before listing features."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Kiosk adoption rising while food-court orders stay flat because the kitchen sets the pace",
+   "difficulty": "hard",
+   "question": "A burger chain in a mall adds self-order kiosks. Kiosk share of orders reaches 60% and the queue to order disappears, yet lunch-hour orders completed stay at about 120 an hour, the same as before. Average wait after ordering rises from 6 to 11 minutes. What is the best reading?",
+   "options": [
+    "The kitchen was already at its limit, so kiosks moved the queue from before ordering to after ordering",
+    "The kiosks are hard to use, so customers are taking longer to order and fewer orders are being placed",
+    "Lunch demand in the mall has fallen, so the faster ordering is hiding a drop in the number of customers",
+    "The kiosks need more time, because adoption at 60% is still too low to affect the number of orders"
+   ],
+   "answer": 0,
+   "explanation": "Completed orders did not move while waiting shifted to after payment, which is the signature of a downstream limit. The kitchen makes about 120 orders an hour whatever happens at the counter. The next investment should be kitchen capacity or a simpler lunch menu, not more kiosks.",
+   "rationales": [
+    "Correct: flat output plus a longer post-order wait shows that work is piling up in front of the kitchen.",
+    "Wrong: hard-to-use kiosks would create a queue at the ordering step, but that queue has disappeared.",
+    "Wrong: falling demand would shorten the wait after ordering, not nearly double it.",
+    "Wrong: 60% adoption has already removed the ordering queue, so more adoption has nothing left to speed up."
+   ],
+   "interview_tip": "When adoption is up but the outcome is flat, interviewers want you to trace the whole flow and find where the wait moved. Say what you would fund next as a result."
+  },
+  {
+   "topic": "Estimation",
+   "concept": "Pizza counter hourly output set by its slowest station",
+   "difficulty": "easy",
+   "question": "A pizza counter can take 90 orders an hour. Two cooks each prepare 30 pizzas an hour. The oven holds 6 pizzas and each batch takes 8 minutes. With one pizza per order and steady demand, roughly how many pizzas can it sell in an hour?",
+   "options": [
+    "About 90",
+    "About 60",
+    "About 45",
+    "About 30"
+   ],
+   "answer": 2,
+   "explanation": "Work out each station's hourly rate, then take the smallest. Ordering: 90. Preparation: 2 x 30 = 60. Oven: 60 / 8 = 7.5 batches x 6 pizzas = 45. The oven is slowest, so the counter sells about 45 an hour.",
+   "rationales": [
+    "Wrong: 90 is the ordering rate, but orders taken are not pizzas baked.",
+    "Wrong: 60 is the preparation rate; the cooks would soon be waiting for oven space.",
+    "Correct: 7.5 batches of 6 is 45, the lowest rate in the chain.",
+    "Wrong: 30 is what one cook prepares, and it ignores the second cook and the oven calculation."
+   ],
+   "interview_tip": "Capacity estimates come up in operations-heavy PM loops such as delivery and quick commerce. List each stage's rate, name the limiting one, and only then give the number."
   }
  ]
 }
