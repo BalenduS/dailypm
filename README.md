@@ -6,12 +6,14 @@
 
 - Answer all 30, submit, and every question shows the correct answer, an explanation, and — if you missed it — why your pick was wrong.
 - Scores, topic breakdowns, and streaks are saved online and shown on the home page.
-- Tap **Save** on any question to add it to the **Question Dump** for later revision (answers stay hidden until you pick one).
+- Tap the bookmark on any question to keep it in **Saved questions** for later revision (answers stay hidden until you pick one).
+- **Settings** switches between the Dial and Deck designs, and light or dark.
 
 ## How it works
 | Part | Where |
 |---|---|
-| Quiz page | `index.html` (static, GitHub Pages) |
+| Quiz app | `index.html`, `app.css`, `app.js` (static, GitHub Pages). Two designs, Dial and Deck, switched in Settings |
+| Calendar | `calendar.html` (answers in a chat; same scores and drafts) |
 | Daily questions | `quizzes/<date>.json`, listed in `quizzes/index.json` |
 | No-repeat ledger | `ledger/asked.jsonl` |
 | Validation & publishing | `tools/finalize.py` |
