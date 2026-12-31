@@ -1,0 +1,132 @@
+{
+ "date": "2026-12-31",
+ "theme": "The real constraint: find the limit before you build",
+ "questions": [
+  {
+   "topic": "Product Sense",
+   "concept": "School-fee term instalments timed to parents' salary day",
+   "difficulty": "hard",
+   "question": "You run a fee-collection app used by 2,000 private schools in India. Schools bill a full term's fees (often ₹40,000+) on the 1st of the term month. Interviews show many parents pay 3-6 weeks late, not because they object to the fee but because the lump sum lands mid-month, before or after their salary. Schools hate chasing. What should you build first?",
+   "options": [
+    "Optional term instalments the school approves, with each due date set to the parent's own salary day",
+    "Automatic late fees after a seven-day grace period, shown clearly on every reminder the parent receives",
+    "A tie-up with a lender offering parents a zero-cost EMI loan for the full term's fees at checkout",
+    "A daily WhatsApp reminder sequence that escalates from friendly to firm as the payment gets later"
+   ],
+   "answer": 0,
+   "explanation": "The root cause is a timing mismatch between a lump-sum bill and when cash arrives, not unwillingness or forgetfulness. Splitting the amount and aligning due dates to salary day removes the barrier directly, keeps the school in control of approval, and should cut chasing because payments now land when parents can pay.",
+   "rationales": [
+    "Correct: it fixes the stated cause (cash timing and lump-sum size) while the school still decides who qualifies.",
+    "Wrong: a penalty punishes parents for a cash-flow gap they can't easily close, and it strains the school-parent relationship without making the money appear sooner.",
+    "Wrong: it can work, but it adds credit risk, lender approval drop-off and hidden costs; it is a bigger bet than simply re-timing the school's own bill.",
+    "Wrong: reminders assume parents forgot. They know the fee is due; they don't have the lump sum yet, so more messages add pressure, not cash."
+   ],
+   "interview_tip": "Strong candidates name the root cause from the evidence (timing, not willingness) before proposing anything, then pick the smallest change that removes it. Mention which side (school or parent) controls the decision."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Bigger pack size lowering purchase frequency without lowering consumption",
+   "difficulty": "hard",
+   "question": "An Indian D2C coffee brand replaced its 250 g pack with a 500 g pack at a lower price per gram. Two months later, monthly orders per repeat customer have fallen 35%, and the team fears customers are drinking less. Revenue per repeat customer is roughly flat. What is the most likely explanation and the best next check?",
+   "options": [
+    "Each order now lasts about twice as long, so check grams bought per customer per month rather than order count",
+    "Customers dislike the new pack, so run a survey on packaging satisfaction among the repeat customers",
+    "The lower price per gram cut margins, so check gross margin per order against the old 250 g pack",
+    "A seasonal slowdown in coffee demand, so compare against the same two months in the previous year"
+   ],
+   "answer": 0,
+   "explanation": "Doubling pack size mechanically halves how often a steady drinker needs to reorder, so order frequency falls even if consumption is unchanged. Flat revenue per customer already hints at this. The right metric for consumption is volume bought per customer over a long enough window, not orders.",
+   "rationales": [
+    "Correct: order count is a proxy for consumption that broke when the unit changed; grams per customer per month measures what you actually care about.",
+    "Wrong: dislike would usually show up in falling revenue and churn, not a frequency drop with flat revenue; a survey is slower and doesn't test the obvious mechanical cause.",
+    "Wrong: margin is worth checking, but it doesn't explain why orders fell; it answers a different question from the one the team is worried about.",
+    "Wrong: seasonality is a fair second check, but a 35% drop right after a pack change, with flat revenue, points to the unit change first."
+   ],
+   "interview_tip": "When a metric moves after a change in what one unit means, interviewers want you to spot the definition shift before looking for behaviour change. Say which metric would stay comparable."
+  },
+  {
+   "topic": "Experimentation",
+   "concept": "Paid priority delivery in the test arm slowing control orders that share the same riders",
+   "difficulty": "medium",
+   "question": "A food-delivery app tests a paid 'priority delivery' option, randomised by customer. Riders are shared across both arms and are told to pick up priority orders first. The readout shows treatment customers' delivery time down 6 minutes and control customers' up 4 minutes versus before the test. What is the main problem with reading this as a 10-minute gain?",
+   "options": [
+    "Control is being slowed by treatment taking riders first, so the gap overstates the real effect of launching",
+    "The sample is too small to detect a 10-minute difference, so the test should run for at least two more weeks",
+    "Customers who pay for priority are more impatient, so their delivery times were always going to differ",
+    "Delivery time is the wrong metric, because order conversion is what decides whether priority is worth it"
+   ],
+   "answer": 0,
+   "explanation": "The arms compete for the same riders, so treatment's gain is partly taken from control. That breaks the assumption that one unit's treatment doesn't affect another's outcome. If priority launched to everyone, the gap would not look like this; you need switchback tests by time window or zone-level randomisation to measure the real effect.",
+   "rationales": [
+    "Correct: shared riders create interference, so the treatment-control gap mixes real speed-up with time stolen from control.",
+    "Wrong: the difference is large and visible; the problem is bias in what's being compared, which more data does not fix.",
+    "Wrong: randomisation by customer balances impatience across arms; the gap comes from riders being reallocated, not from who is in each arm.",
+    "Wrong: conversion matters too, but it doesn't address the flaw that makes the delivery-time readout misleading."
+   ],
+   "interview_tip": "Marketplace interviews often probe interference. A strong answer names the shared resource, explains the direction of bias, and proposes a design (switchback or geo randomisation) that avoids it."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Lower take rate for sellers who bring their own customers",
+   "difficulty": "easy",
+   "question": "A beauty-services marketplace charges salons 20% commission per booking. Top salons complain that many bookings come from their own regulars, who they send to the app's booking link. Several are moving those regulars to WhatsApp. What pricing change best protects the marketplace?",
+   "options": [
+    "A much lower fee on bookings that arrive through the salon's own link, keeping 20% on marketplace-found ones",
+    "A single lower commission of 12% on every booking, so salons have less reason to move any of them off the app",
+    "A rule that removes salons from search results if they are found taking regulars' bookings off the app",
+    "A flat monthly subscription for salons that replaces commission entirely on every booking made"
+   ],
+   "answer": 0,
+   "explanation": "Salons are fair to object to paying a finding fee for customers the marketplace didn't find. Pricing by source keeps the marketplace's tools (booking, reminders, payments) attractive for regulars at a low fee, while it still earns full commission where it adds demand. This keeps the whole calendar on the platform.",
+   "rationales": [
+    "Correct: it matches the fee to the value delivered, so salons keep regulars on the app instead of leaking them.",
+    "Wrong: it gives away revenue on bookings the marketplace does generate, and still charges a finding fee on regulars.",
+    "Wrong: policing off-platform bookings is hard and hostile; salons will leave or simply hide the leakage.",
+    "Wrong: it could work for some, but it drops the link between fee and new demand that the marketplace creates, and smaller salons may balk at a fixed cost."
+   ],
+   "interview_tip": "Disintermediation questions test whether you price on value created. Explain which bookings the platform truly sourced and charge for that."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Protecting quoted passages from AI rewrites",
+   "difficulty": "medium",
+   "question": "Your AI writing assistant has a 'polish' button. Lawyers and journalists report that when they polish a draft, it also rewords the passages they quote from contracts or interviews, which they must keep word for word. What is the best fix?",
+   "options": [
+    "Detect quoted or marked passages, keep them locked during the rewrite, and verify afterwards that they are unchanged",
+    "Add 'never change text inside quotation marks' to the system prompt and rely on the model to follow it",
+    "Turn off the polish button for anyone on a legal or media plan, and offer grammar checks only",
+    "Show a warning before every polish that quoted passages may be changed, so users can check them"
+   ],
+   "answer": 0,
+   "explanation": "When an output must be exact, don't rely on the model's discretion. Remove the protected spans from the text the model can change (or swap in placeholders), then restore them and check they match byte for byte. That makes the guarantee hold in code, not just in a prompt.",
+   "rationales": [
+    "Correct: it enforces the requirement deterministically and verifies it, so a model slip can't reach the user.",
+    "Wrong: it helps, but instructions are followed most of the time, not always; for legal quotes, 'most of the time' is a failure.",
+    "Wrong: it removes value from the users who asked for help, instead of fixing the specific part that breaks.",
+    "Wrong: it shifts the checking to the user every time, which is exactly the work the feature was meant to save."
+   ],
+   "interview_tip": "Interviewers look for knowing when to wrap a model with deterministic code. Say which requirements are hard constraints and how you would enforce and test them."
+  },
+  {
+   "topic": "Technology",
+   "concept": "Composite index column order for a filter-plus-sort query",
+   "difficulty": "medium",
+   "question": "A seller dashboard runs: show this seller's orders with status 'pending', newest first. It has become slow as the orders table grew to 200 million rows. The team proposes one composite index. Which column order fits this query best?",
+   "options": [
+    "Seller ID, then status, then created date, so the database can jump to the rows and read them already sorted",
+    "Created date, then seller ID, then status, because sorting by date is the most expensive part of the query",
+    "Status, then created date, then seller ID, because status has only a few values and narrows rows fast",
+    "Three separate single-column indexes on seller ID, status and date, so the database can combine them"
+   ],
+   "answer": 0,
+   "explanation": "A composite index is sorted by its first column, then the next. Putting the equality filters first (seller, status) narrows to one contiguous slice, and having the sort column last means that slice is already in date order, so no separate sort is needed. Leading with the sort or a low-selectivity column makes the database scan far more rows.",
+   "rationales": [
+    "Correct: equality filters first, sort column last lets the query read a small, pre-sorted range.",
+    "Wrong: leading with date means the seller and status filters can't narrow the range; the database walks most of the index.",
+    "Wrong: 'pending' across all sellers is a huge slice; seller ID is the filter that narrows most and should lead.",
+    "Wrong: databases can combine single indexes, but it is usually slower than one well-ordered composite and still needs a sort."
+   ],
+   "interview_tip": "You won't be asked to tune databases, but explaining why a query is slow and what an index changes shows you can reason with engineers about trade-offs like write cost and storage."
+  }
+ ]
+}
