@@ -1,0 +1,667 @@
+{
+ "date": "2027-01-01",
+ "theme": "Day one: first impressions, handovers and habits that last",
+ "questions": [
+  {
+   "id": "2027-01-01-01",
+   "topic": "Product Sense",
+   "concept": "One-tap settling updates for parents in a child's first daycare week",
+   "difficulty": "hard",
+   "question": "You run an app used by small daycares in Pune. In a child's first week, parents call the centre four or five times a day to ask if the child has stopped crying. Carers are looking after eight toddlers each and rarely have a free hand. After the first two weeks, calls almost stop. What would you build first?",
+   "options": [
+    "A parent-carer chat with a promised reply time of ten minutes during working hours",
+    "A live camera feed of the playroom that parents can open whenever they feel worried",
+    "A detailed end-of-day report covering meals, naps, mood and activities for every child",
+    "A first-week mode where carers tap 'settled', 'ate' or 'slept' and the parent is told at once"
+   ],
+   "rationales": [
+    "Wrong: it moves the interruption from phone to chat and asks more typing of the person with the least time.",
+    "Wrong: a feed shows other people's children, raises consent and security issues, and lets parents watch every tear, which can add worry.",
+    "Wrong: it is useful later, but it arrives after the worried hours have passed, so the calls continue.",
+    "Correct: it answers the parent's real question when they have it, and fits a carer who has one free thumb for two seconds."
+   ],
+   "answer": 3,
+   "explanation": "The need is sharp but short: reassurance in the first week, at the moment of worry. The binding constraint is the carer's hands. A one-tap status sent straight away answers the exact question parents are phoning about, costs a carer two seconds, and can switch off once the child has settled.",
+   "interview_tip": "Strong answers name both users and design for the more constrained one. Noticing that the need fades after two weeks, and scoping the feature to that window, signals real product judgement."
+  },
+  {
+   "id": "2027-01-01-02",
+   "topic": "Metrics",
+   "concept": "Lesson-completion cliff caused by bundled 49-key keyboards lacking the notes a lesson needs",
+   "difficulty": "hard",
+   "question": "A piano-learning app sees completion of Lesson 6 fall from 71% to 52% in the last week of December. Lessons 1-5 are steady, and the lesson content hasn't changed. The fall is almost entirely among people who joined after 20 December and connected a keyboard by cable. New users who play an acoustic piano complete Lesson 6 at the usual rate. What should you check first?",
+   "options": [
+    "Whether Lesson 6 is simply too hard and should be split into two shorter lessons",
+    "Whether the app's note detection through the phone microphone got worse in the last release",
+    "Whether Lesson 6 uses notes that don't exist on a small keyboard sold widely as a gift",
+    "Whether holiday joiners are less motivated than the people who joined in earlier months"
+   ],
+   "rationales": [
+    "Wrong: the same lesson works at the usual rate for everyone else, so difficulty alone can't explain a sudden fall.",
+    "Wrong: cable-connected keyboards don't rely on the microphone, and the acoustic players who do are fine.",
+    "Correct: it is the only cause here that is specific to new cable-connected users and starts at one particular lesson.",
+    "Wrong: weaker motivation would show across all lessons and among new acoustic players too, and it doesn't."
+   ],
+   "answer": 2,
+   "explanation": "The clues rule causes out one by one. Low motivation would also hurt Lessons 1-5 and acoustic players. A microphone fault would hit acoustic players, not cable users. Unchanged content at a steady rate for others rules out difficulty. What remains is something special to newly bought keyboards that first matters in Lesson 6, such as missing low or high keys.",
+   "interview_tip": "In root-cause rounds, say what each clue eliminates before you name a cause. Interviewers reward the candidate who asks 'where is it not happening?' as much as 'where is it?'."
+  },
+  {
+   "id": "2027-01-01-03",
+   "topic": "Current Events",
+   "concept": "30-day lowest price as the 'was' price under India's amended e-commerce rules (Jan 2027)",
+   "difficulty": "medium",
+   "question": "India's Consumer Protection (E-Commerce) (Amendment) Rules, 2026 come into force today, 1 January 2027. An announced price cut must show both the reduced price and the prior price, defined as the lowest price offered in the 30 days before the announcement. Your store announces a sale on 20 January at ₹1,900. The headphones' MRP is ₹3,000. They sold at ₹2,600 for most of the past month, but at ₹2,200 from 1 to 3 January. Which prior price should the sale page show?",
+   "options": [
+    "₹2,200, because it was the lowest price in the 30 days before",
+    "₹2,600, because it was the price on most days of the past month",
+    "₹2,570, because it is roughly the average price over the 30 days",
+    "₹3,000, because MRP is the official printed price of the product"
+   ],
+   "rationales": [
+    "Correct: 1-3 January is within 30 days of 20 January, and ₹2,200 is the lowest price offered in that time.",
+    "Wrong: the rule uses the lowest price in the window, not the most common one.",
+    "Wrong: averaging is not the test, and it would still hide the recent lower price.",
+    "Wrong: MRP is a price ceiling, not what shoppers were recently offered; using it here would overstate the saving."
+   ],
+   "answer": 0,
+   "explanation": "The rule looks back 30 days from the announcement and takes the lowest price offered. The three-day dip to ₹2,200 falls inside that window, so it becomes the prior price and the honest saving is ₹300, not ₹1,100. For a PM this means storing price history per item and thinking about how a short flash sale shrinks the next sale's headline discount.",
+   "interview_tip": "Regulation questions test whether you can turn a rule into product work: data you must store, screens that change, and side effects on the promotions calendar. Say you would confirm edge cases with legal.",
+   "source": "https://www.livelaw.in/pdf_upload/2026/09/15/press-release-press-information-bureau-700276.pdf"
+  },
+  {
+   "id": "2027-01-01-04",
+   "topic": "Technology",
+   "concept": "Returning user blocked at signup because a deactivated account still holds the unique email",
+   "difficulty": "medium",
+   "question": "A language app marks closed accounts as 'deactivated' but keeps the row in its users table. In January, many people who closed their account last year try to join again and see 'This email is already in use'. Password reset then says 'No active account found'. What is the cleanest fix?",
+   "options": [
+    "Delete deactivated rows every night so the email address is free again by the next morning",
+    "Detect the deactivated account at signup, verify the email, then offer to restore it or start fresh",
+    "Change the error message to ask returning users to sign up with a different email address",
+    "Remove the unique rule on email so that the same address can be used for any number of accounts"
+   ],
+   "rationales": [
+    "Wrong: a nightly delete removes history people may want back and may clash with how long records must be kept.",
+    "Correct: it handles the missing state directly, protects the old account, and gives returning users a clear choice.",
+    "Wrong: it turns away your warmest users and leaves the contradiction in place.",
+    "Wrong: this allows duplicate active accounts, which breaks login, billing and support."
+   ],
+   "answer": 1,
+   "explanation": "The uniqueness check counts deactivated rows while password reset ignores them, so returning users fall between the two. Treating 'deactivated' as a known state at signup closes the gap. Verifying the email first matters, because otherwise a stranger could learn about, or take over, someone's old account.",
+   "interview_tip": "You aren't expected to write the SQL. Show that you think in states (active, deactivated, deleted) and ask what each flow does in each state."
+  },
+  {
+   "id": "2027-01-01-05",
+   "topic": "AI Product",
+   "concept": "'Without nuts' queries returning nut snacks because embedding search handles negation poorly",
+   "difficulty": "medium",
+   "question": "A snack store on Shopify adds AI search that matches a shopper's words to product descriptions using embeddings. Searches like 'nutty protein bars' work well. But 'snacks without nuts' returns almond bars and peanut mixes at the top. Product data already includes a verified 'contains nuts' field. What is the best fix?",
+   "options": [
+    "Switch to a larger embedding model that has been trained on many more product descriptions",
+    "Rewrite every product description so that nut-free snacks mention the word 'nuts' less often",
+    "Pull the exclusion out of the query and apply it as a hard filter on the 'contains nuts' field",
+    "Show more results per search so that nut-free snacks are more likely to appear somewhere in the list"
+   ],
+   "rationales": [
+    "Wrong: a larger model may improve a little, but negation stays unreliable, and 'mostly right' isn't good enough where nuts may be a health risk.",
+    "Wrong: it damages useful descriptions and still leaves a rule to be guessed from similarity.",
+    "Correct: a stated exclusion becomes a strict condition on trusted data, so an almond bar cannot appear.",
+    "Wrong: a longer list still has nut products at the top and leaves the shopper to sort out the risk."
+   ],
+   "answer": 2,
+   "explanation": "Embeddings capture what a text is about, and 'without nuts' is still very much about nuts, so nutty products sit close by. Exclusions are rules, not similarities. Turning 'without nuts' into a filter on verified data gives an exact result, and similarity can still rank whatever is left.",
+   "interview_tip": "AI PM interviewers like candidates who know where similarity search stops working. Say which part of the job is fuzzy (taste, style) and which part must be exact (exclusions, price, stock)."
+  },
+  {
+   "id": "2027-01-01-06",
+   "topic": "Experimentation",
+   "concept": "Winning variant that changed photo, headline and price together can't say which change worked",
+   "difficulty": "easy",
+   "question": "A D2C mattress brand runs a clean A/B test on its product page. The new page has a new photo, a new headline and a price cut of ₹500, all at once. It lifts conversion by 9%, and the result is statistically significant. The founder says, 'Great, the new headline works. Let's use it everywhere.' What is the right response?",
+   "options": [
+    "Say the result is invalid, because an A/B test may only ever change one thing",
+    "Agree, because a significant result proves that each change on the page helped",
+    "Agree, because headlines usually matter more to shoppers than photos or small discounts",
+    "Say the new page as a whole won, but the test can't show how much the headline did"
+   ],
+   "rationales": [
+    "Wrong: testing a bundle is perfectly valid when the decision is 'ship this page or not'.",
+    "Wrong: significance applies to the whole variant; one part could even have hurt while another made up for it.",
+    "Wrong: this swaps evidence for a general belief, and a price cut is an obvious rival explanation.",
+    "Correct: the causal claim holds for the bundle only, so the headline needs its own test before it is used elsewhere."
+   ],
+   "answer": 3,
+   "explanation": "Randomisation tells you the package of changes caused the lift. It says nothing about how the lift splits between the parts, and the ₹500 cut could explain all of it. To learn about the headline alone, test it on its own, or run a factorial test that varies each part separately.",
+   "interview_tip": "Separate 'is it valid?' from 'what does it let me conclude?'. Strong candidates say bundled tests are fine for a ship decision and weak for learning."
+  },
+  {
+   "id": "2027-01-01-07",
+   "topic": "Estimation",
+   "concept": "Yearly packers-and-movers jobs in Bengaluru from home counts and moving frequency",
+   "difficulty": "medium",
+   "question": "Estimate how many home moves a year in Bengaluru use a professional packers-and-movers service. Assume 1.4 crore people, 3.5 people per home, and half of homes rented. Renters move about every 2.5 years, owners about every 10 years, and one move in four uses professionals.",
+   "options": [
+    "About 2.5 lakh moves a year",
+    "About 25,000 moves a year",
+    "About 60,000 moves a year",
+    "About 10 lakh moves a year"
+   ],
+   "rationales": [
+    "Correct: 8 lakh renter moves plus 2 lakh owner moves is 10 lakh, and a quarter of that is 2.5 lakh.",
+    "Wrong: this is ten times too small, usually from a slip when converting crore to lakh.",
+    "Wrong: this is close to a quarter of the owners' 2 lakh moves, and leaves out renters, who do most of the moving.",
+    "Wrong: this is the count of all home moves, before applying the one-in-four share that hires professionals."
+   ],
+   "answer": 0,
+   "explanation": "1.4 crore people ÷ 3.5 = 40 lakh homes, so 20 lakh rented and 20 lakh owned. Renters: 20 lakh ÷ 2.5 = 8 lakh moves a year. Owners: 20 lakh ÷ 10 = 2 lakh. Total is 10 lakh moves, and a quarter of them use professionals: about 2.5 lakh. Splitting renters from owners matters, because renters make 80% of the moves.",
+   "interview_tip": "Split the population where behaviour differs, not just where data is easy. Then say which segment drives the answer; here it tells you to target renters."
+  },
+  {
+   "id": "2027-01-01-08",
+   "topic": "Behavioural",
+   "concept": "Telling the PM who takes over your product about a risky shortcut you approved",
+   "difficulty": "hard",
+   "question": "You're moving to a new team, and Farah takes over your payments product on Monday. Four months ago you approved a shortcut: a manual weekly check that catches mismatched refunds. It was meant to last a month. It has worked so far, but if someone misses it, customers lose money. Your handover document is already long, and your manager has praised how smooth the handover looks. What do you do?",
+   "options": [
+    "Say nothing now, then offer to help Farah if the refund check ever causes a problem",
+    "Quietly keep doing the weekly check yourself until the new team has settled in properly",
+    "Add a line about the weekly check to the known-issues list at the end of the document",
+    "Walk Farah and your manager through it, own the decision, and agree who runs it from Monday"
+   ],
+   "rationales": [
+    "Wrong: this waits for customers to lose money before telling the person who is now accountable.",
+    "Wrong: it feels responsible, but the risk stays hidden, depends on one person, and breaks when you get busy.",
+    "Wrong: it is honest on paper, but one line at the end of a long document hides the most important risk in it.",
+    "Correct: it names the risk, takes ownership of the past choice, and leaves no gap in who does the check."
+   ],
+   "answer": 3,
+   "explanation": "The danger isn't the shortcut itself but an unowned task with customer money behind it. Raising it in person, with the manager there, makes the risk visible while there is still time to assign it. Owning your part lets Farah decide on a permanent fix without having to uncover the history herself.",
+   "interview_tip": "Interviewers use handover stories to test ownership beyond your job title. Tell them what you made uncomfortable to protect customers, and what changed as a result."
+  },
+  {
+   "id": "2027-01-01-09",
+   "topic": "Strategy",
+   "concept": "New-home inspection startup choosing between buyer-paid and builder-paid reports",
+   "difficulty": "hard",
+   "question": "Your startup inspects new flats before buyers take the keys and lists defects such as leaks and uneven floors. Buyers pay ₹5,000 each, but finding them is slow and costly. A large builder offers to pay for inspecting all 3,000 of its flats, if it can see each report first and approve what buyers receive. What is the best response?",
+   "options": [
+    "Accept it, but add a small note on every report saying that the builder has approved its contents",
+    "Accept it, because one contract brings 3,000 inspections with almost no cost to find buyers",
+    "Refuse all builder money for good, because any payment from a builder ruins your independence",
+    "Offer the builder its own pre-handover checks, but keep buyer reports paid for and controlled by buyers"
+   ],
+   "rationales": [
+    "Wrong: disclosure is better than hiding it, but it tells buyers plainly that the report isn't independent.",
+    "Wrong: the volume is real, but once buyers learn that builders approve the reports, the reports lose their worth.",
+    "Wrong: it protects trust but gives up a fair second business; the harm comes from control over the report, not from the money alone.",
+    "Correct: it separates two customers with different jobs and keeps the promise that makes the brand worth paying for."
+   ],
+   "answer": 3,
+   "explanation": "What buyers pay for is an honest view from someone on their side. Letting the builder edit reports would sell that asset for one contract. But the builder has a real need too: finding defects before handover. Serving that as a separate product, with no say over buyer reports, captures the volume without damaging trust.",
+   "interview_tip": "When revenue and trust pull apart, name the asset customers are really paying for. Then look for a structure that earns the revenue without giving the asset away."
+  },
+  {
+   "id": "2027-01-01-10",
+   "topic": "Product Sense",
+   "concept": "Plant-care reminders that ask users to check the soil instead of telling them to water on schedule",
+   "difficulty": "hard",
+   "question": "A plant-care app sends 'Water your plant today' every five days. Users follow the reminders closely, yet many quit within two months because their plants die. Photos sent to support mostly show rotting roots from too much water. Users live in different cities, with different light, pots and seasons. Which change should you make first?",
+   "options": [
+    "Turn the reminder into a quick check, 'Is the top inch of soil dry?', and adjust the timing from the answers",
+    "Sell a bundle of hardy plants that survive almost any watering schedule to users whose plants have died",
+    "Add a streak and badges so that users feel rewarded for following every watering reminder on time",
+    "Send the reminders more often in summer so that plants don't dry out during the hottest months of the year"
+   ],
+   "rationales": [
+    "Correct: it fixes the faulty instruction at its source and adapts to light, pot and season without extra hardware.",
+    "Wrong: it may earn a sale, but it works around the product's bad advice and does nothing for the plants people own.",
+    "Wrong: it rewards obedience to advice that is harming the plants; compliance is already high.",
+    "Wrong: the evidence shows too much water, so more frequent reminders would make the main failure worse."
+   ],
+   "answer": 0,
+   "explanation": "Users are doing exactly what the app says, and that is the problem: a fixed schedule is wrong for most homes. Asking for one observation makes each reminder correct for that plant today, teaches the skill, and gives the app data to set better timing. Better compliance with bad advice would only kill more plants.",
+   "interview_tip": "Look for cases where users comply and still fail. That points to the product's advice, not user motivation, and saying so sets you apart from candidates who reach for gamification."
+  },
+  {
+   "id": "2027-01-01-11",
+   "topic": "Metrics",
+   "concept": "Defects fixed before move-in rather than defects logged as the success metric for a home-handover app",
+   "difficulty": "easy",
+   "question": "A builder launches an app where buyers of new flats report defects before they move in. Which metric best shows that the app is doing its job for buyers?",
+   "options": [
+    "Share of reported defects that are fixed before the buyer moves in",
+    "Average time that buyers spend in the app on each visit",
+    "Number of buyers who download the app and open it at least once",
+    "Number of defects that buyers log in the app each month"
+   ],
+   "rationales": [
+    "Correct: it measures the result buyers care about, by the moment it matters to them.",
+    "Wrong: longer visits may mean the app is confusing; nobody wants to spend time here.",
+    "Wrong: opening the app shows reach, not whether anything was repaired.",
+    "Wrong: more reports could mean worse building work or easier reporting, so the direction isn't clearly good."
+   ],
+   "answer": 0,
+   "explanation": "Buyers don't want to report defects; they want a flat without them on moving day. The share fixed before move-in measures that outcome and has the deadline built in. Defects logged could rise because the flats are worse, or because the app is easier to use, so it can't tell you if buyers are better off.",
+   "interview_tip": "Test every metric with one question: could this go up while the user is worse off? Saying that aloud shows you separate activity from outcome."
+  },
+  {
+   "id": "2027-01-01-12",
+   "topic": "Execution",
+   "concept": "Spec gap: what happens to a team workspace when its only admin leaves the company",
+   "difficulty": "medium",
+   "question": "You're reviewing a spec for shared workspaces in a B2B design tool. It covers creating a workspace, inviting people, roles and billing. Only admins can add members, change the plan or export files, and whoever creates the workspace becomes its admin. Which missing case is most important to settle before the build starts?",
+   "options": [
+    "What the invite email should say when the person invited already uses the product",
+    "What happens to the workspace when its only admin leaves the company and loses access",
+    "What order workspaces should appear in when someone belongs to more than ten of them",
+    "What a member sees when two people pick the same profile colour in one workspace"
+   ],
+   "rationales": [
+    "Wrong: it is worth polishing, but it is only copy and can change after launch.",
+    "Correct: it is likely, severe, and affects the core permission model, so it has to be decided early.",
+    "Wrong: it affects few users and is easy to change later.",
+    "Wrong: it is a small visual clash that can be fixed at any time without touching the design of the system."
+   ],
+   "answer": 1,
+   "explanation": "If the single admin's account is closed, nobody can add people, pay or get files out. The customer is locked out of its own work, and support has to verify ownership by hand. Every growing company will meet this case, and the answer (a second admin, a transfer flow, a verified claim process) shapes the permission model, so it is costly to add later.",
+   "interview_tip": "When asked to critique a spec, rank gaps by likelihood, severity and cost to change later. Walking through joining, changing and leaving is a quick way to find the missing states."
+  },
+  {
+   "id": "2027-01-01-13",
+   "topic": "AI Product",
+   "concept": "AI role-play customer that gives in too easily, so sales trainees do well in practice and badly on real calls",
+   "difficulty": "hard",
+   "question": "A software company uses an AI 'customer' so new salespeople can practise calls before their first real one. Trainees now average 9 out of 10 in practice, yet they close no more real deals than earlier joiners. Transcripts show the AI customer raises one mild objection, then agrees to buy as soon as the trainee replies. What should the PM do first?",
+   "options": [
+    "Raise the pass mark from 8 to 9.5 so that only the very best trainees move on to real customers",
+    "Replace the scoring model with a newer one that writes longer and more detailed feedback for each trainee",
+    "Build the AI customer from objections in real lost calls, and check that weak answers don't win it over",
+    "Ask trainees to complete twice as many practice calls before they speak to their first real customer"
+   ],
+   "rationales": [
+    "Wrong: a stricter mark on an easy exam still measures the wrong thing; trainees are beating a pushover.",
+    "Wrong: richer feedback on a call that was too easy doesn't prepare anyone for a customer who says no.",
+    "Correct: it fixes the realism gap the transcripts show, and tests that the simulation can tell strong answers from weak ones.",
+    "Wrong: more practice against an unrealistic customer builds confidence, not skill."
+   ],
+   "answer": 2,
+   "explanation": "The practice doesn't look like the job. Chat models tend to be agreeable, so without firm instructions and testing, the 'customer' folds. Real objections make the practice relevant. Checking that poor answers fail makes the score mean something. Only then does it make sense to tune pass marks or practice volume.",
+   "interview_tip": "For any simulation or eval, ask whether scores there predict results in the real world. Bringing up that check yourself is a strong AI PM signal."
+  },
+  {
+   "id": "2027-01-01-14",
+   "topic": "Execution",
+   "concept": "Capping daily orders during a new dark store's opening week",
+   "difficulty": "easy",
+   "question": "A grocery-delivery company opens its first dark store in Jaipur on Monday. Staff are newly hired, and shelf locations have never been tested with real orders. Marketing wants a city-wide '50% off' launch on day one. What is the best opening plan?",
+   "options": [
+    "Launch city-wide with the offer, because a busy first day trains the new staff most quickly",
+    "Open to a few nearby areas with a daily order cap, fix what breaks, then widen and advertise",
+    "Delay the opening until staff have run through every possible order type without one mistake",
+    "Launch city-wide with the offer, but show customers a longer delivery time during the first week"
+   ],
+   "rationales": [
+    "Wrong: overload teaches staff to cut corners, and the most customers would meet the store at its worst.",
+    "Correct: it uses real orders to learn while limiting how many customers feel the early mistakes.",
+    "Wrong: practice helps, but zero mistakes before opening isn't realistic, and real orders are needed to learn.",
+    "Wrong: a longer promise helps a little, but heavy demand can still bring missing items and cancellations."
+   ],
+   "answer": 1,
+   "explanation": "Day one will surface problems nobody can predict: wrong shelf labels, slow packing, missing stock. A cap keeps those mistakes few and fixable, and first-time customers get decent service. The big offer works better once the store can serve the demand it creates, because first impressions are hard to win back.",
+   "interview_tip": "Launch questions often hide a capacity limit. Say what you want to learn, what would make you widen, and what would make you stop."
+  },
+  {
+   "id": "2027-01-01-15",
+   "topic": "AI Product",
+   "concept": "Company glossary so an internal assistant understands acronyms that mean something else outside",
+   "difficulty": "easy",
+   "question": "A company gives new joiners an AI assistant that answers questions from internal documents. A new joiner asks, 'When does the CAB meet?' Inside the company, CAB means Change Advisory Board. The assistant searches for 'cab' and explains the taxi reimbursement policy. The right document exists, but uses the full name only. Which fix targets the cause?",
+   "options": [
+    "Add a company glossary that expands short forms in the question before the search runs",
+    "Fine-tune the model on all company documents again every week so it stays up to date",
+    "Ask new joiners to avoid short forms and always type the full name of every team",
+    "Raise the model's temperature so that it thinks of more possible meanings for each word"
+   ],
+   "rationales": [
+    "Correct: it closes the gap between the user's words and the document's words at the step that failed.",
+    "Wrong: it is slow and costly, and the missing piece is one lookup, not new model behaviour.",
+    "Wrong: new joiners are the people least likely to know what the short form stands for.",
+    "Wrong: temperature changes how varied the wording is; it doesn't tell the system what CAB means here."
+   ],
+   "answer": 0,
+   "explanation": "The search step failed because the question and the document use different words for the same thing. A glossary maps 'CAB' to 'Change Advisory Board' before searching, so the right document can be found. It is cheap, easy to update, and helps most the people who don't know the jargon yet.",
+   "interview_tip": "For a wrong RAG answer, first ask whether the right document was found. Splitting 'search failed' from 'the model misread it' shows that you can debug AI products."
+  },
+  {
+   "id": "2027-01-01-16",
+   "topic": "Behavioural",
+   "concept": "How to act when the launch you argued against fails the way you predicted",
+   "difficulty": "hard",
+   "question": "In October you argued against launching a loyalty programme without a fraud check. Your director heard you out and chose to launch anyway, and you committed to it. It's now January. Fraud is costing ₹12 lakh a month, just as you warned. In tomorrow's review the director will ask the group what to do. What is the best way to handle it?",
+   "options": [
+    "Suggest closing the programme straight away, since the idea was flawed from the start as you had said",
+    "Stay quiet in the review and tell the director in private afterwards that you had been right all along",
+    "Open by reminding everyone that you raised this exact risk in October, so your fix gets taken seriously",
+    "Bring the loss figures, two or three options with costs and a recommendation, and offer to lead the fix"
+   ],
+   "rationales": [
+    "Wrong: it jumps to the most extreme answer without comparing it with adding the missing fraud check.",
+    "Wrong: it withholds help when the group needs it and makes the private talk about you.",
+    "Wrong: it may be true, but it turns the meeting towards blame and makes the director defensive when speed matters.",
+    "Correct: it keeps attention on customers and money, gives the director a real choice, and shows ownership after disagreeing."
+   ],
+   "answer": 3,
+   "explanation": "The group needs a way out, not a verdict on October. Committing to a decision includes helping when it goes wrong. Clear numbers, real options and an offer to lead earn more influence than being right does, and people will find it easier to listen next time you raise a risk.",
+   "interview_tip": "For 'tell me about a time you disagreed', the ending matters most. Interviewers listen for whether you stayed invested in the outcome, not for proof that you were right."
+  },
+  {
+   "id": "2027-01-01-17",
+   "topic": "Experimentation",
+   "concept": "Judges who can see which design is new score it higher, so hide the labels",
+   "difficulty": "easy",
+   "question": "A travel site asks 40 colleagues to compare search results from the current ranking and a new one. The two lists are labelled 'Current' and 'New (our big Q4 project)'. The new list wins 78% of comparisons. In a later live test, customers show no difference. What was the most likely flaw in the comparison?",
+   "options": [
+    "The colleagues should have rated each list from one to ten rather than picking a winner",
+    "The labels told judges which list the company hoped would win, which swayed their choices",
+    "Forty people can never be enough to compare two versions of a product in any study",
+    "Search results can only be judged with a live test and never by asking people directly"
+   ],
+   "rationales": [
+    "Wrong: a one-to-ten score would carry the same bias, because judges would still know which list was new.",
+    "Correct: visible labels invite people to favour the new project, whatever the quality of the results.",
+    "Wrong: forty careful judges doing many comparisons can be useful; more biased judges would only repeat the same bias.",
+    "Wrong: side-by-side judging is a common and useful early check when it is run fairly."
+   ],
+   "answer": 1,
+   "explanation": "Judges knew which list was the new project, and people lean towards what their company has worked hard on. The fix is a blind comparison: remove the labels, show the lists in random left-right order, and use judges with no stake in the result. That is cheap and makes the score far more believable.",
+   "interview_tip": "Before trusting a human evaluation, ask what the judges knew. The same point applies to comparing AI model answers, so it is useful in AI PM rounds too."
+  },
+  {
+   "id": "2027-01-01-18",
+   "topic": "Product Sense",
+   "concept": "Shared skill record so a driving learner doesn't start again with each new instructor",
+   "difficulty": "medium",
+   "question": "You run an app for a chain of driving schools. Learners take 20 lessons, and because instructors work in shifts, most learners meet four or five of them. In interviews, learners say, 'Every new instructor makes me do the basics again.' Instructors say, 'I can't trust what I haven't seen.' What should you build first?",
+   "options": [
+    "A rating system so learners can choose the instructors with the highest scores for each lesson",
+    "A per-skill record that each instructor updates after a lesson and the next one sees before starting",
+    "A library of short videos covering all 20 lessons, so learners arrive better prepared each time",
+    "A rule that every learner must keep the same instructor for all 20 lessons, whatever the shift"
+   ],
+   "rationales": [
+    "Wrong: a better-rated instructor still starts from zero if nobody passes on what the learner can do.",
+    "Correct: it carries knowledge across the change of instructor and gives the next one a reason to trust it.",
+    "Wrong: videos may help learners, but the instructor still doesn't know what they can do and will repeat the basics.",
+    "Wrong: it solves the problem on paper, but shift work makes it impractical and would cut the slots learners can book."
+   ],
+   "answer": 1,
+   "explanation": "Learning is lost at each change of instructor, because what one knows never reaches the next. A short skill record, such as 'reverse parking: needs help', lets the next lesson start in the right place. Having instructors themselves record it, against shared levels, also answers the trust worry.",
+   "interview_tip": "When two groups describe the same moment differently, quote both and find the shared cause. Here it is missing information at a handover, not poor teaching."
+  },
+  {
+   "id": "2027-01-01-19",
+   "topic": "Metrics",
+   "concept": "Driving-test pass rate rising because schools hold back weaker learners from the test",
+   "difficulty": "medium",
+   "question": "A driving-school chain starts ranking its branches by first-attempt pass rate. Three months later the rate has gone from 68% to 82%. But the number of learners taking the test has fallen by a third, while new enrolments are flat. What is the best next check?",
+   "options": [
+    "Learner satisfaction with instructors, to see whether teaching has improved at each branch",
+    "Learners who enrolled in the same month: what share passed within a fixed number of weeks",
+    "The average score on the test, to confirm that learners are now driving at a higher standard",
+    "The pass rate split by car type, to see whether newer cars are making the test easier to pass"
+   ],
+   "rationales": [
+    "Wrong: it is good to know, but satisfaction can't show whether weaker learners are being kept from the test.",
+    "Correct: it includes every learner who joined, so holding someone back can't improve the number.",
+    "Wrong: this still looks only at people who were allowed to take the test, so it has the same blind spot.",
+    "Wrong: nothing in the story points to cars, and it doesn't explain why a third fewer people took the test."
+   ],
+   "answer": 1,
+   "explanation": "A pass rate counts only those who take the test. If branches delay weaker learners to protect their rank, the rate rises while fewer people get a licence. Counting everyone who enrolled, over a fixed time, puts the held-back learners into the denominator and shows whether more people are really passing.",
+   "interview_tip": "When a rate improves, ask who left the denominator. Then propose a version of the metric that the team can't improve by choosing who gets counted."
+  },
+  {
+   "id": "2027-01-01-20",
+   "topic": "Strategy",
+   "concept": "Winning a closing rival's customers by importing their data and honouring prepaid time",
+   "difficulty": "medium",
+   "question": "You run a booking tool for small salons. A rival with 9,000 paying salons announces today that it will shut down on 31 March. Many of its customers have already paid for the full year and are angry. Four other tools are chasing them too. Which offer is most likely to win these salons and keep them?",
+   "options": [
+    "The lowest monthly price among the four tools, promoted heavily until the rival shuts down",
+    "A done-for-you move of bookings and client lists, with their remaining prepaid months honoured",
+    "A long feature comparison showing how your tool does more than the rival's ever did",
+    "A cash bonus for every salon that signs up with your tool before the end of January"
+   ],
+   "rationales": [
+    "Wrong: price matters, but it leaves the hard part, the move, on the salon's shoulders, and rivals can match it.",
+    "Correct: it answers the worries this event created, and rivals can't copy the import work overnight.",
+    "Wrong: they were content with a simpler tool; more features may even make the move look harder.",
+    "Wrong: a bonus attracts quick sign-ups, but salons without their data moved are likely to drift away."
+   ],
+   "answer": 1,
+   "explanation": "These salons didn't choose to leave, so they aren't shopping for features. Their fears are losing client records, missing bookings and paying twice. Moving the data for them and honouring prepaid months removes all three. The cost is limited and one-off, and salons whose records are now with you have a good reason to stay.",
+   "interview_tip": "Start strategy answers with why the customer is in the market. A forced switch and a chosen switch need different offers, and naming that difference stands out."
+  },
+  {
+   "id": "2027-01-01-21",
+   "topic": "Strategy",
+   "concept": "Timing an accounting tool's sales push to the 1 April start of India's financial year",
+   "difficulty": "medium",
+   "question": "You sell accounting software to small Indian firms. Interviews show that owners unhappy with their current tool still won't switch mid-year, because they'd have to split one year's books across two systems. India's financial year starts on 1 April. It's 1 January, and your sales and marketing budget is fixed for the year. How should you use it?",
+   "options": [
+    "Spend most of it from January to March, and offer setup help so that firms start fresh on 1 April",
+    "Hold most of it until April and May, when owners have closed their books and have time to look around",
+    "Spend it on a steep discount from July, when rivals advertise less and attention costs less to buy",
+    "Spread it evenly over twelve months, so that the brand stays visible whenever an owner is unhappy"
+   ],
+   "rationales": [
+    "Correct: it reaches owners while they can still act on it, and clears the setup work before the new year begins.",
+    "Wrong: by April firms have already started a new year's books in the old tool, so the window has just closed.",
+    "Wrong: a discount doesn't fix split books, which is the reason owners gave for staying put in mid-year.",
+    "Wrong: it sounds balanced, but most of the money would reach firms in months when they won't switch."
+   ],
+   "answer": 0,
+   "explanation": "Switching costs here aren't constant: they drop sharply at one moment each year. Owners must decide, and be set up, before 1 April, so the selling has to happen in the three months before. Setup help removes the last obstacle. Money spent after the window closes reaches people who agree with you but won't move until next year.",
+   "interview_tip": "Ask 'when can this customer say yes?' as well as 'who is the customer?'. Timing windows are often missed in go-to-market answers."
+  },
+  {
+   "id": "2027-01-01-22",
+   "topic": "Estimation",
+   "concept": "Training cars a city needs from learner numbers, lessons and daily slots",
+   "difficulty": "medium",
+   "question": "Estimate how many driving-school cars a city needs. Assume 96,000 learners a year and 15 one-hour lessons each. A car can run 8 lessons a day for 300 days a year, and on average 75% of its slots are filled.",
+   "options": [
+    "About 450 cars",
+    "About 6,400 cars",
+    "About 600 cars",
+    "About 800 cars"
+   ],
+   "rationales": [
+    "Wrong: this applies the 75% the wrong way round, cutting the number of cars when empty slots mean you need more.",
+    "Wrong: this treats each car as giving one lesson a day instead of eight.",
+    "Wrong: this assumes that every slot is filled every day, which the question says isn't true.",
+    "Correct: 14.4 lakh lessons divided by 1,800 filled slots per car is 800."
+   ],
+   "answer": 3,
+   "explanation": "Demand is 96,000 × 15 = 14.4 lakh lessons a year. One car can run 8 × 300 = 2,400 slots, and 75% filled gives 1,800 lessons. 14.4 lakh ÷ 1,800 = 800 cars. The share of filled slots is the step people skip: assuming every slot is full gives 600 and leaves the city short by a quarter.",
+   "interview_tip": "For capacity estimates, work out demand, then the real output of one unit, then divide. Mention utilisation without being asked, and check its direction: lower use means more units."
+  },
+  {
+   "id": "2027-01-01-23",
+   "topic": "AI Product",
+   "concept": "Pronunciation list so a voice agent says local names and places correctly",
+   "difficulty": "easy",
+   "question": "A bank's AI voice agent makes welcome calls to new customers. The script is right and the voice sounds natural, but it keeps mispronouncing the same few hundred Indian surnames and branch names. Customers hang up, thinking it's a scam. The text sent to the voice engine is spelled correctly. What should the team try first?",
+   "options": [
+    "A larger language model, so that the agent understands the customer's answers more accurately",
+    "A slower speaking speed, so that customers have more time to work out each word they hear",
+    "A pronunciation list for the voice engine, covering the names and places that it gets wrong",
+    "A longer opening line, so that the agent can explain at length that the call is not a scam"
+   ],
+   "rationales": [
+    "Wrong: the language model already produces the right text; it doesn't decide how the words sound.",
+    "Wrong: a wrong name said slowly is still wrong, and may sound even more suspicious.",
+    "Correct: it fixes the step that fails, for the exact words that fail, at low cost.",
+    "Wrong: a stranger who gets your name wrong and then insists it isn't a scam sounds more like one."
+   ],
+   "answer": 2,
+   "explanation": "The text is right and the sound is wrong, so the fault sits in the step that turns text into speech. Many voice engines accept a list that says how given words should sound. The errors come from a known set of names, so a list fixes most of them quickly without touching the rest of the system.",
+   "interview_tip": "For voice products, break the pipeline into hearing, thinking and speaking, then place the fault. That habit works for almost any AI debugging question."
+  },
+  {
+   "id": "2027-01-01-24",
+   "topic": "Behavioural",
+   "concept": "New teammate shut out when team meetings slip into a language she doesn't speak",
+   "difficulty": "hard",
+   "question": "Mei joined your Bengaluru team from Singapore three weeks ago. Meetings start in English but slip into Hindi when discussion heats up, often just as decisions are made. She has twice built the wrong thing. She tells you privately that she can't follow, but says, 'Please don't make it a big deal.' You run these meetings. What do you do?",
+   "options": [
+    "Set a team habit of English for decisions, recap each one aloud and in writing, and steer back when it slips",
+    "Tell the team in the next meeting that Mei can't follow Hindi and ask them all to be considerate",
+    "Respect her wish and wait, since she'll pick up enough Hindi over time to follow most of the meetings",
+    "Send Mei a private summary after each meeting, so that she can catch up without anyone else having to change"
+   ],
+   "rationales": [
+    "Correct: it changes how the meeting runs, keeps her confidence, and lets her take part while decisions are open.",
+    "Wrong: it may work, but it makes her the reason for the change, which is exactly what she asked you to avoid.",
+    "Wrong: it takes 'don't make it a big deal' as 'do nothing', while she keeps losing work and influence.",
+    "Wrong: she learns the outcome too late to shape it, and the team never notices the problem."
+   ],
+   "answer": 0,
+   "explanation": "You run the meeting, so how decisions get made is yours to fix. Making it a general habit solves the problem without singling Mei out, which respects what she asked for. Spoken and written recaps also help anyone who was absent or misheard. Private summaries would leave her informed but still without a voice when decisions happen.",
+   "interview_tip": "Good inclusion stories show a changed system, not a kind gesture. Explain how you respected a private request and still fixed the cause."
+  },
+  {
+   "id": "2027-01-01-25",
+   "topic": "Product Sense",
+   "concept": "Room-status board using only red and green dots that colour-blind hotel staff can't tell apart",
+   "difficulty": "easy",
+   "question": "A hotel gives its new housekeeping staff a tablet board with one dot per room: green for 'ready', red for 'needs cleaning'. In the first week, two staff members often send guests to rooms that aren't ready. Both are colour-blind and say the dots look the same. Which fix is best?",
+   "options": [
+    "Add training so that staff learn to double-check the board before they send any guest up",
+    "Make the dots larger and brighter so that the colours stand out more clearly on the tablet",
+    "Show a word and a distinct shape with each colour, such as a tick for 'Ready', for everyone",
+    "Give those two staff members a separate version of the board with different colours on it"
+   ],
+   "rationales": [
+    "Wrong: it blames the staff for a design fault, and checking the same unreadable dots again won't help.",
+    "Wrong: size and brightness don't separate red from green for someone who can't tell those colours apart.",
+    "Correct: meaning no longer depends on colour, so the board works for all staff without special handling.",
+    "Wrong: it may help those two, but it singles them out and misses the next person who has never mentioned it."
+   ],
+   "answer": 2,
+   "explanation": "The board uses colour as the only signal, so people who can't see the difference get no information. Adding a word and a shape gives everyone a second way to read each room, and works in poor light or at a glance too. Nobody has to declare a condition to be able to do their job.",
+   "interview_tip": "Mention accessibility as part of the core design, not as an extra at the end. 'Never use colour alone' is a simple rule that interviewers recognise at once."
+  },
+  {
+   "id": "2027-01-01-26",
+   "topic": "AI Product",
+   "concept": "Test questions written by experts missing the vague way new joiners really ask",
+   "difficulty": "medium",
+   "question": "An HR assistant for new joiners scores 94% on its test set. The HR team wrote all 300 test questions, such as 'What is the notice period during probation?' After launch, only 61% of real answers are rated correct. Real questions look like 'can i leave early if this doesnt work out'. Policies and model haven't changed. What is the best next step?",
+   "options": [
+    "Show new joiners a guide on asking clear questions that use the same terms as the policy documents",
+    "Rebuild the test set from real new-joiner questions, keeping their wording, and track the score on it",
+    "Lower the target from 94% to 61%, since real use is always harder than any test done before launch",
+    "Ask the HR team to write 300 more questions, so that the test set covers twice as many policies"
+   ],
+   "rationales": [
+    "Wrong: it asks the newest people to learn the jargon that the assistant was built to spare them.",
+    "Correct: it makes the test look like real use, so the score starts to predict what users will experience.",
+    "Wrong: it accepts the gap without finding out what is failing or how to fix it.",
+    "Wrong: more expert-written questions widen the topics but repeat the same gap in wording."
+   ],
+   "answer": 1,
+   "explanation": "The test measured how the assistant handles expert wording, but its users don't know the expert words; that is why they're asking. A test set drawn from real questions shows the true quality, and shows which kinds of question fail. Then every fix can be judged against the thing that matters.",
+   "interview_tip": "When an offline score and live quality disagree, ask how the test set was made. Saying 'who wrote these questions?' is a small line that shows real eval experience."
+  },
+  {
+   "id": "2027-01-01-27",
+   "topic": "Technology",
+   "concept": "Same phone number saved three ways creating duplicate customers",
+   "difficulty": "easy",
+   "question": "A D2C brand collects phone numbers from its website, its WhatsApp orders and its store till. One customer appears three times in the database: '9876500001', '+91 98765 00001' and '098765 00001'. She gets the same welcome offer three times. What is the best fix?",
+   "options": [
+    "Convert every number to one standard format on entry, then match on that and merge old records",
+    "Give each channel its own customer database, so that the formats can never clash with each other",
+    "Ask customers to type their number twice on every form, so that mistakes are caught early",
+    "Limit the welcome offer to one per name, so that repeated records don't receive it again"
+   ],
+   "rationales": [
+    "Correct: it fixes the cause at the point of entry and repairs the duplicates already there.",
+    "Wrong: this makes the split permanent, and nobody would ever see the customer's full history.",
+    "Wrong: the number was typed correctly each time; it was just written in a different way.",
+    "Wrong: many people share a name, so real customers would lose the offer while duplicates with spelling changes slip through."
+   ],
+   "answer": 0,
+   "explanation": "To a computer, these are three different pieces of text. Converting each to one standard form, such as +919876500001, before saving makes them equal, so the system can spot the same person. Cleaning the old records once and standardising at every entry point stops the problem from coming back.",
+   "interview_tip": "You don't need to code this. Show that you ask where the data enters, what makes two records 'the same', and how old records get cleaned up."
+  },
+  {
+   "id": "2027-01-01-28",
+   "topic": "Growth",
+   "concept": "Offering to move the broadband line when a customer cancels because of a house move",
+   "difficulty": "medium",
+   "question": "A broadband company finds that 38% of cancellations come from people moving house within the same city. Its network covers most of their new addresses. Customers say they cancel because arranging a transfer takes a 20-minute call and up to nine days without internet. New customers get connected in two days. What is the best way to keep these customers?",
+   "options": [
+    "Call every customer who cancels a week later and invite them to come back as a new customer",
+    "Charge a higher cancellation fee, so that moving house is no longer a cheap moment to leave",
+    "Offer movers three months at half price if they agree to stay on their current plan",
+    "Let them enter the new address and date in the app, and connect it before they move out"
+   ],
+   "rationales": [
+    "Wrong: by then most have signed up elsewhere, because they needed internet in the first few days.",
+    "Wrong: it punishes loyal customers for a slow process and adds anger to a stressful week.",
+    "Wrong: a discount doesn't give them internet on moving day, and it gives away money on a problem that isn't about price.",
+    "Correct: it removes the actual reason for leaving, at the moment when they are choosing a provider."
+   ],
+   "answer": 3,
+   "explanation": "These customers aren't unhappy with the service or the price. They leave because moving the line is harder than starting again with someone else. Booking the new address in advance, with the connection ready on moving day, removes that cause. The two-day new connection shows that the company can already do this work.",
+   "interview_tip": "Split churn by reason before suggesting a fix. Interviewers want to see you separate 'doesn't want us' from 'we made it hard to stay', because only one of them needs a discount."
+  },
+  {
+   "id": "2027-01-01-29",
+   "topic": "Execution",
+   "concept": "Sorting an AI-built demo into keep, rebuild and drop before engineers take it over",
+   "difficulty": "medium",
+   "question": "Over the holidays you built a working demo of a returns tool with an AI coding assistant. Ten store managers love it. Your director says, 'It's already built, so ship it next week.' The demo has no login checks, uses one shared password for the database, and fails when two people edit the same return. What is the best next step with engineering?",
+   "options": [
+    "Ask engineering to copy the demo screen by screen, since the managers have already approved how it looks",
+    "Ship it next week to all stores, and have engineers fix each problem as store managers report it",
+    "Hand over what you learned from managers, agree what must be rebuilt, and give the director a dated plan",
+    "Set the demo aside and start the normal discovery process again, because the code isn't good enough to use"
+   ],
+   "rationales": [
+    "Wrong: it copies the demo's quick choices as if they were decisions, and leaves out the hidden work that matters most.",
+    "Wrong: missing login checks and a shared password put customer data at risk from the first day, not when someone reports it.",
+    "Correct: it keeps the learning, replaces the risky parts, and replaces 'next week' with a date people can trust.",
+    "Wrong: it throws away strong evidence from ten real users along with the weak code."
+   ],
+   "answer": 2,
+   "explanation": "The demo proved that the idea is wanted; it did not prove that the code is safe. Those are different assets. Passing on what managers valued saves weeks of discovery, while engineers rebuild access, data safety and shared editing. A dated plan answers the director's real concern, which is momentum.",
+   "interview_tip": "PMs who build demos are now common, so expect this question. Show that you know what a demo proves, what it doesn't, and how you work with engineers on the difference."
+  },
+  {
+   "id": "2027-01-01-30",
+   "topic": "Metrics",
+   "concept": "Customers moving from a solo plan to a team plan logged as both a cancellation and a new signup",
+   "difficulty": "medium",
+   "question": "A design tool launches a team plan in December. That month, monthly cancellations of the solo plan jump from 3% to 7%, and new team signups are far above target. Support hears no new complaints. To join a team plan, a solo user must close the solo subscription, and the team plan starts under a new account ID. What should you check first?",
+   "options": [
+    "How many of the new team signups came from paid ads rather than from search or word of mouth",
+    "Whether a bug released in December is making solo users give up on the product and leave",
+    "How many cancelled solo users appear in a new team account, matched by email, within a few days",
+    "Whether the solo plan's price is now too high compared with similar tools aimed at single users"
+   ],
+   "rationales": [
+    "Wrong: it is useful for marketing, but it doesn't tell you where the cancelled solo users went.",
+    "Wrong: a serious bug would normally bring complaints, and support hasn't heard any.",
+    "Correct: it tests the simplest cause, one that explains rising cancellations and rising team signups together.",
+    "Wrong: nothing about price changed in December, and it wouldn't explain why team signups rose at the same time."
+   ],
+   "answer": 2,
+   "explanation": "One happy customer who upgrades leaves two marks here: a lost solo user and a brand-new team customer. That overstates both churn and new business. Matching the two accounts by email shows how many are really upgrades. The lasting fix is a customer ID that survives a plan change, with moves between plans reported on their own line.",
+   "interview_tip": "When one number falls as another rises, ask whether the same people are in both. Defining a customer separately from a subscription is a detail strong candidates raise early."
+  }
+ ]
+}

@@ -1,6 +1,11 @@
 {
  "quizzes": [
   {
+   "date": "2027-01-01",
+   "theme": "Day one: first impressions, handovers and habits that last",
+   "count": 30
+  },
+  {
    "date": "2026-12-31",
    "theme": "The real constraint: find the limit before you build",
    "count": 30
