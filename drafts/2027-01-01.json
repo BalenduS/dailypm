@@ -506,6 +506,90 @@
     "Wrong: it takes 'don't make it a big deal' as 'do nothing', while she keeps losing work and influence."
    ],
    "interview_tip": "Good inclusion stories show a changed system, not a kind gesture. Explain how you respected a private request and still fixed the cause."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Room-status board using only red and green dots that colour-blind hotel staff can't tell apart",
+   "difficulty": "easy",
+   "question": "A hotel gives its new housekeeping staff a tablet board with one dot per room: green for 'ready', red for 'needs cleaning'. In the first week, two staff members often send guests to rooms that aren't ready. Both are colour-blind and say the dots look the same. Which fix is best?",
+   "options": [
+    "Make the dots larger and brighter so that the colours stand out more clearly on the tablet",
+    "Add training so that staff learn to double-check the board before they send any guest up",
+    "Give those two staff members a separate version of the board with different colours on it",
+    "Show a word and a distinct shape with each colour, such as a tick for 'Ready', for everyone"
+   ],
+   "answer": 3,
+   "explanation": "The board uses colour as the only signal, so people who can't see the difference get no information. Adding a word and a shape gives everyone a second way to read each room, and works in poor light or at a glance too. Nobody has to declare a condition to be able to do their job.",
+   "rationales": [
+    "Wrong: size and brightness don't separate red from green for someone who can't tell those colours apart.",
+    "Wrong: it blames the staff for a design fault, and checking the same unreadable dots again won't help.",
+    "Wrong: it may help those two, but it singles them out and misses the next person who has never mentioned it.",
+    "Correct: meaning no longer depends on colour, so the board works for all staff without special handling."
+   ],
+   "interview_tip": "Mention accessibility as part of the core design, not as an extra at the end. 'Never use colour alone' is a simple rule that interviewers recognise at once."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Test questions written by experts missing the vague way new joiners really ask",
+   "difficulty": "medium",
+   "question": "An HR assistant for new joiners scores 94% on its test set. The HR team wrote all 300 test questions, such as 'What is the notice period during probation?' After launch, only 61% of real answers are rated correct. Real questions look like 'can i leave early if this doesnt work out'. Policies and model haven't changed. What is the best next step?",
+   "options": [
+    "Rebuild the test set from real new-joiner questions, keeping their wording, and track the score on it",
+    "Ask the HR team to write 300 more questions, so that the test set covers twice as many policies",
+    "Show new joiners a guide on asking clear questions that use the same terms as the policy documents",
+    "Lower the target from 94% to 61%, since real use is always harder than any test done before launch"
+   ],
+   "answer": 0,
+   "explanation": "The test measured how the assistant handles expert wording, but its users don't know the expert words; that is why they're asking. A test set drawn from real questions shows the true quality, and shows which kinds of question fail. Then every fix can be judged against the thing that matters.",
+   "rationales": [
+    "Correct: it makes the test look like real use, so the score starts to predict what users will experience.",
+    "Wrong: more expert-written questions widen the topics but repeat the same gap in wording.",
+    "Wrong: it asks the newest people to learn the jargon that the assistant was built to spare them.",
+    "Wrong: it accepts the gap without finding out what is failing or how to fix it."
+   ],
+   "interview_tip": "When an offline score and live quality disagree, ask how the test set was made. Saying 'who wrote these questions?' is a small line that shows real eval experience."
+  },
+  {
+   "topic": "Technology",
+   "concept": "Same phone number saved three ways creating duplicate customers",
+   "difficulty": "easy",
+   "question": "A D2C brand collects phone numbers from its website, its WhatsApp orders and its store till. One customer appears three times in the database: '9876500001', '+91 98765 00001' and '098765 00001'. She gets the same welcome offer three times. What is the best fix?",
+   "options": [
+    "Ask customers to type their number twice on every form, so that mistakes are caught early",
+    "Convert every number to one standard format on entry, then match on that and merge old records",
+    "Give each channel its own customer database, so that the formats can never clash with each other",
+    "Limit the welcome offer to one per name, so that repeated records don't receive it again"
+   ],
+   "answer": 1,
+   "explanation": "To a computer, these are three different pieces of text. Converting each to one standard form, such as +919876500001, before saving makes them equal, so the system can spot the same person. Cleaning the old records once and standardising at every entry point stops the problem from coming back.",
+   "rationales": [
+    "Wrong: the number was typed correctly each time; it was just written in a different way.",
+    "Correct: it fixes the cause at the point of entry and repairs the duplicates already there.",
+    "Wrong: this makes the split permanent, and nobody would ever see the customer's full history.",
+    "Wrong: many people share a name, so real customers would lose the offer while duplicates with spelling changes slip through."
+   ],
+   "interview_tip": "You don't need to code this. Show that you ask where the data enters, what makes two records 'the same', and how old records get cleaned up."
+  },
+  {
+   "topic": "Growth",
+   "concept": "Offering to move the broadband line when a customer cancels because of a house move",
+   "difficulty": "medium",
+   "question": "A broadband company finds that 38% of cancellations come from people moving house within the same city. Its network covers most of their new addresses. Customers say they cancel because arranging a transfer takes a 20-minute call and up to nine days without internet. New customers get connected in two days. What is the best way to keep these customers?",
+   "options": [
+    "Offer movers three months at half price if they agree to stay on their current plan",
+    "Call every customer who cancels a week later and invite them to come back as a new customer",
+    "Let them enter the new address and date in the app, and connect it before they move out",
+    "Charge a higher cancellation fee, so that moving house is no longer a cheap moment to leave"
+   ],
+   "answer": 2,
+   "explanation": "These customers aren't unhappy with the service or the price. They leave because moving the line is harder than starting again with someone else. Booking the new address in advance, with the connection ready on moving day, removes that cause. The two-day new connection shows that the company can already do this work.",
+   "rationales": [
+    "Wrong: a discount doesn't give them internet on moving day, and it gives away money on a problem that isn't about price.",
+    "Wrong: by then most have signed up elsewhere, because they needed internet in the first few days.",
+    "Correct: it removes the actual reason for leaving, at the moment when they are choosing a provider.",
+    "Wrong: it punishes loyal customers for a slow process and adds anger to a stressful week."
+   ],
+   "interview_tip": "Split churn by reason before suggesting a fix. Interviewers want to see you separate 'doesn't want us' from 'we made it hard to stay', because only one of them needs a discount."
   }
  ]
 }
