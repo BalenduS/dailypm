@@ -516,7 +516,7 @@
     "The 92% is too low for any factory, so the vendor should be rejected without more testing",
     "The 5,000 photos are too few in total, so the vendor should test on at least 50,000 photos",
     "The detection rate should be replaced by overall accuracy, which uses all 5,000 photos",
-    "The detection rate rests on only 12 cracks, so the true figure could be far lower or higher"
+    "The detection rate rests on only 12 cracks, so the true figure could be far lower than 92%"
    ],
    "answer": 3,
    "explanation": "Detection rate is measured only on photos that contain cracks, so the real sample is 12, not 5,000. With 11 of 12 found, the true rate could plausibly be anywhere from the mid-60s to almost 100%. Ask for a test with a few hundred cracked tiles from your own line, covering different crack types.",
@@ -548,6 +548,90 @@
     "Wrong: it puts more pressure on people who are not causing the delay, and leaves the eight days untouched."
    ],
    "interview_tip": "Interviewers listen for courage and tact together. Describe how you framed the message, what you offered as a next step and what changed afterwards."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Five squads waiting for one shared pre-release test setup",
+   "difficulty": "medium",
+   "question": "Five squads share one test environment before release. Each squad needs it for about two days per release, and a broken change from one squad blocks the others. Finished features wait nine days on average to be tested. Leadership offers you two more developers. What is the better request?",
+   "options": [
+    "Accept both developers and give one each to the two squads with the longest list of features",
+    "Ask for a release manager, who will run a shared calendar and remind squads of their turn",
+    "Use the two people to give each squad its own temporary test environment, created on demand",
+    "Ask squads to skip the shared environment for small changes, and check them after release"
+   ],
+   "answer": 2,
+   "explanation": "Finished work is waiting for a place to be tested, so more developers building features would only lengthen the line. Separate temporary environments remove both the wait and the problem of one squad blocking the others. The same two people do far more good here than inside any one squad.",
+   "rationales": [
+    "Wrong: more feature development adds work in front of the shared environment and makes the wait longer.",
+    "Wrong: a calendar makes the queue tidier, but one environment still serves five squads and still breaks for everyone.",
+    "Correct: it adds capacity exactly where work is waiting, and it isolates squads from each other's faults.",
+    "Wrong: skipping tests trades waiting time for customer-facing faults, and it leaves larger changes stuck as before."
+   ],
+   "interview_tip": "When you are offered people, say where they will change the outcome. Turning down feature capacity in favour of removing a shared blocker shows strong execution judgement."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Answering a 'too few resources' interview question with a deliberate trade-off instead of long hours",
+   "difficulty": "medium",
+   "question": "An interviewer asks, 'Tell me about a time you had far fewer resources than you needed.' You have four true versions of the same story. Which opening gives the strongest answer?",
+   "options": [
+    "'We were three people short, so I worked every weekend for two months, and we delivered the full scope on time.'",
+    "'We had one engineer, so I found the one step losing most users, fixed only that, and told leaders what we were dropping.'",
+    "'I explained to my director why the plan was impossible, and after several meetings we were given three more engineers.'",
+    "'We had a small team, but everyone was highly motivated, and we stayed positive until the product was finally released.'"
+   ],
+   "answer": 1,
+   "explanation": "The question tests judgement under limits. The strongest version shows how you found what mattered most, what you chose not to do, and how you were open about it. Follow it with the result in numbers and what you would do differently.",
+   "rationales": [
+    "Wrong: it shows commitment, but effort replaced prioritisation, and it suggests a way of working that does not last.",
+    "Correct: it shows diagnosis, a clear choice and honest communication, which is what the interviewer is looking for.",
+    "Wrong: getting more people can be a good result, but the story avoids the question of working within the limit.",
+    "Wrong: it describes the team's mood and never says what you decided or what changed because of you."
+   ],
+   "interview_tip": "For resource questions, spend most of your answer on the choice you made and what you left out. Prepare one number for the result, so the story does not end on effort."
+  },
+  {
+   "topic": "Technology",
+   "concept": "Live-looking stock dashboard limited by a once-a-night data load",
+   "difficulty": "easy",
+   "question": "Store managers complain that the stock dashboard is always out of date by the afternoon. An engineer explains that sales data is copied into the reporting database once a night, at 2 am. The dashboard itself loads in one second. Which change would fix the complaint?",
+   "options": [
+    "Make the dashboard refresh itself on screen every 30 seconds",
+    "Move the dashboard to a faster server with more memory",
+    "Store a copy of the dashboard on each manager's own device",
+    "Copy new sales data into the reporting database more often"
+   ],
+   "answer": 3,
+   "explanation": "A dashboard can only be as fresh as the data behind it. With one copy a night, every number shown at 4 pm is already 14 hours old, however fast the page is. Copying every few minutes, or streaming sales as they happen, fixes it; ask managers how fresh the data must be, because fresher usually costs more.",
+   "rationales": [
+    "Wrong: refreshing every 30 seconds would show the same 2 am numbers again and again.",
+    "Wrong: the page already loads in one second, so speed is not what managers are complaining about.",
+    "Wrong: a copy on the device could make the data even older, because it adds another step.",
+    "Correct: it changes how old the data is, which is the actual limit."
+   ],
+   "interview_tip": "PMs are often asked to tell 'slow' apart from 'out of date'. Ask how the data arrives before you suggest changes to the screen."
+  },
+  {
+   "topic": "Growth",
+   "concept": "Home resellers' sales stalling once their own WhatsApp contacts have all been asked",
+   "difficulty": "easy",
+   "question": "A social-selling app helps people sell sarees to friends on WhatsApp. New resellers sell well for six weeks, and then their orders fall sharply. Their catalogue views and message frequency have not changed. Interviews reveal that most have already offered products to everyone they know. What should the growth team try first?",
+   "options": [
+    "Help resellers reach new buyers, for example through referrals from happy customers",
+    "Remind resellers to post more often, so that their contacts see more of the products",
+    "Give new resellers a larger joining bonus, so that more people sign up to sell each week",
+    "Add many more saree designs, so that resellers have something new to show every day"
+   ],
+   "answer": 0,
+   "explanation": "Resellers are still active, but they have run out of people to sell to. Growth now depends on adding new buyers to each reseller's circle. Referrals from satisfied customers are a natural start, because they carry the same personal trust that made the first sales work.",
+   "rationales": [
+    "Correct: it expands the group of possible buyers, which is the thing that ran out.",
+    "Wrong: more messages to the same people are likely to annoy them, and activity has not fallen.",
+    "Wrong: it brings in more resellers who would reach the same limit after six weeks.",
+    "Wrong: new designs may earn some repeat orders, but interviews point to a lack of people, not a lack of products."
+   ],
+   "interview_tip": "When a growth curve flattens, ask what has been used up: buyers, budget, attention or supply. Match the fix to that, and not to general activity."
   }
  ]
 }
