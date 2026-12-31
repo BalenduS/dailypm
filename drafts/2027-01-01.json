@@ -422,6 +422,90 @@
     "Correct: it answers the worries this event created, and rivals can't copy the import work overnight."
    ],
    "interview_tip": "Start strategy answers with why the customer is in the market. A forced switch and a chosen switch need different offers, and naming that difference stands out."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Timing an accounting tool's sales push to the 1 April start of India's financial year",
+   "difficulty": "medium",
+   "question": "You sell accounting software to small Indian firms. Interviews show that owners unhappy with their current tool still won't switch mid-year, because they'd have to split one year's books across two systems. India's financial year starts on 1 April. It's 1 January, and your sales and marketing budget is fixed for the year. How should you use it?",
+   "options": [
+    "Spend most of it from January to March, and offer setup help so that firms start fresh on 1 April",
+    "Spread it evenly over twelve months, so that the brand stays visible whenever an owner is unhappy",
+    "Hold most of it until April and May, when owners have closed their books and have time to look around",
+    "Spend it on a steep discount from July, when rivals advertise less and attention costs less to buy"
+   ],
+   "answer": 0,
+   "explanation": "Switching costs here aren't constant: they drop sharply at one moment each year. Owners must decide, and be set up, before 1 April, so the selling has to happen in the three months before. Setup help removes the last obstacle. Money spent after the window closes reaches people who agree with you but won't move until next year.",
+   "rationales": [
+    "Correct: it reaches owners while they can still act on it, and clears the setup work before the new year begins.",
+    "Wrong: it sounds balanced, but most of the money would reach firms in months when they won't switch.",
+    "Wrong: by April firms have already started a new year's books in the old tool, so the window has just closed.",
+    "Wrong: a discount doesn't fix split books, which is the reason owners gave for staying put in mid-year."
+   ],
+   "interview_tip": "Ask 'when can this customer say yes?' as well as 'who is the customer?'. Timing windows are often missed in go-to-market answers."
+  },
+  {
+   "topic": "Estimation",
+   "concept": "Training cars a city needs from learner numbers, lessons and daily slots",
+   "difficulty": "medium",
+   "question": "Estimate how many driving-school cars a city needs. Assume 96,000 learners a year and 15 one-hour lessons each. A car can run 8 lessons a day for 300 days a year, and on average 75% of its slots are filled.",
+   "options": [
+    "About 450 cars",
+    "About 600 cars",
+    "About 6,400 cars",
+    "About 800 cars"
+   ],
+   "answer": 3,
+   "explanation": "Demand is 96,000 × 15 = 14.4 lakh lessons a year. One car can run 8 × 300 = 2,400 slots, and 75% filled gives 1,800 lessons. 14.4 lakh ÷ 1,800 = 800 cars. The share of filled slots is the step people skip: assuming every slot is full gives 600 and leaves the city short by a quarter.",
+   "rationales": [
+    "Wrong: this applies the 75% the wrong way round, cutting the number of cars when empty slots mean you need more.",
+    "Wrong: this assumes that every slot is filled every day, which the question says isn't true.",
+    "Wrong: this treats each car as giving one lesson a day instead of eight.",
+    "Correct: 14.4 lakh lessons divided by 1,800 filled slots per car is 800."
+   ],
+   "interview_tip": "For capacity estimates, work out demand, then the real output of one unit, then divide. Mention utilisation without being asked, and check its direction: lower use means more units."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Pronunciation list so a voice agent says local names and places correctly",
+   "difficulty": "easy",
+   "question": "A bank's AI voice agent makes welcome calls to new customers. The script is right and the voice sounds natural, but it keeps mispronouncing the same few hundred Indian surnames and branch names. Customers hang up, thinking it's a scam. The text sent to the voice engine is spelled correctly. What should the team try first?",
+   "options": [
+    "A larger language model, so that the agent understands the customer's answers more accurately",
+    "A slower speaking speed, so that customers have more time to work out each word they hear",
+    "A pronunciation list for the voice engine, covering the names and places that it gets wrong",
+    "A longer opening line, so that the agent can explain at length that the call is not a scam"
+   ],
+   "answer": 2,
+   "explanation": "The text is right and the sound is wrong, so the fault sits in the step that turns text into speech. Many voice engines accept a list that says how given words should sound. The errors come from a known set of names, so a list fixes most of them quickly without touching the rest of the system.",
+   "rationales": [
+    "Wrong: the language model already produces the right text; it doesn't decide how the words sound.",
+    "Wrong: a wrong name said slowly is still wrong, and may sound even more suspicious.",
+    "Correct: it fixes the step that fails, for the exact words that fail, at low cost.",
+    "Wrong: a stranger who gets your name wrong and then insists it isn't a scam sounds more like one."
+   ],
+   "interview_tip": "For voice products, break the pipeline into hearing, thinking and speaking, then place the fault. That habit works for almost any AI debugging question."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "New teammate shut out when team meetings slip into a language she doesn't speak",
+   "difficulty": "hard",
+   "question": "Mei joined your Bengaluru team from Singapore three weeks ago. Meetings start in English but slip into Hindi when discussion heats up, often just as decisions are made. She has twice built the wrong thing. She tells you privately that she can't follow, but says, 'Please don't make it a big deal.' You run these meetings. What do you do?",
+   "options": [
+    "Tell the team in the next meeting that Mei can't follow Hindi and ask them all to be considerate",
+    "Set a team habit of English for decisions, recap each one aloud and in writing, and steer back when it slips",
+    "Send Mei a private summary after each meeting, so that she can catch up without anyone else having to change",
+    "Respect her wish and wait, since she'll pick up enough Hindi over time to follow most of the meetings"
+   ],
+   "answer": 1,
+   "explanation": "You run the meeting, so how decisions get made is yours to fix. Making it a general habit solves the problem without singling Mei out, which respects what she asked for. Spoken and written recaps also help anyone who was absent or misheard. Private summaries would leave her informed but still without a voice when decisions happen.",
+   "rationales": [
+    "Wrong: it may work, but it makes her the reason for the change, which is exactly what she asked you to avoid.",
+    "Correct: it changes how the meeting runs, keeps her confidence, and lets her take part while decisions are open.",
+    "Wrong: she learns the outcome too late to shape it, and the team never notices the problem.",
+    "Wrong: it takes 'don't make it a big deal' as 'do nothing', while she keeps losing work and influence."
+   ],
+   "interview_tip": "Good inclusion stories show a changed system, not a kind gesture. Explain how you respected a private request and still fixed the cause."
   }
  ]
 }
