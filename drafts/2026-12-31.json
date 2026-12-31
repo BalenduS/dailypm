@@ -380,6 +380,90 @@
     "Correct: it works around the locked supply now and is ready for the moments when it opens."
    ],
    "interview_tip": "Market entry answers often jump to pricing or marketing. First ask which party can actually say yes, and what stops them from saying it."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Laundry handover without anyone at home for working couples",
+   "difficulty": "medium",
+   "question": "A laundry pickup app in Bengaluru has good prices and quality scores. Working couples try it once and stop. In interviews they say, 'We keep missing the pickup because we get home at 9 pm.' Riders work from 9 am to 7 pm, and most of these users live in apartment blocks with a security desk. What would you build first?",
+   "options": [
+    "A live map of the rider, so that couples can see exactly when the pickup will arrive at their door",
+    "Tagged, sealed bags that couples leave at the security desk, with a photo and item count at each handover",
+    "A discount for couples who are at home and ready when the rider arrives during the daytime slots",
+    "A 24-hour wash option, so that clothes come back faster once the rider has collected them"
+   ],
+   "answer": 1,
+   "explanation": "The limit is that someone must be at home during rider hours. A sealed, tagged bag at the security desk removes that need, and the photo and count protect both sides if an item goes missing. It uses something the building already has, so it can be tested quickly in a few blocks.",
+   "rationales": [
+    "Wrong: a live map tells people more precisely about a visit that they still cannot be home for.",
+    "Correct: it removes the need to be present, and deals with the trust risk that comes with leaving clothes behind.",
+    "Wrong: a discount rewards something these users cannot do, because they are at work in those hours.",
+    "Wrong: faster washing improves the part after pickup, but these users fail before pickup."
+   ],
+   "interview_tip": "Show the interviewer the exact moment the user gives up, then design for that moment. Mentioning the new risk your fix creates, such as lost items, earns extra credit."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Counting searches that found no free appointment in a fully booked clinic app",
+   "difficulty": "easy",
+   "question": "A physiotherapy booking app shows flat bookings for three months. Every evening slot is sold out by noon. The team concludes that demand has stopped growing. Which number would best test that conclusion?",
+   "options": [
+    "The average rating patients give their therapist after each session",
+    "The share of patients who open the reminder message before their visit",
+    "The number of evening searches that end with no available slot",
+    "The number of therapists who log in to the app every morning"
+   ],
+   "answer": 2,
+   "explanation": "When every slot is sold, bookings can only show how much supply you have. Searches that end with no slot show the demand you turned away. If that number is rising, the answer is to add evening supply, not to spend on marketing.",
+   "rationales": [
+    "Wrong: ratings describe the quality of visits that happened, not the people who could not book.",
+    "Wrong: reminder opens relate to attendance, and they say nothing about demand you could not serve.",
+    "Correct: it makes the hidden demand visible, which bookings cannot do once slots run out.",
+    "Wrong: therapist logins describe activity on the supply side and do not show how many patients wanted a slot."
+   ],
+   "interview_tip": "When a metric goes flat, ask whether it has hit a ceiling set by supply. Naming the measure of unserved demand is a quick way to stand out."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Pacing new customer launches to the number of onboarding specialists",
+   "difficulty": "easy",
+   "question": "Your B2B payroll product needs a specialist to set up each new customer, which takes one week. You have five specialists, and each can handle two customers at a time. Sales wants to start 40 signed customers on 1 January. What is the most sensible launch plan?",
+   "options": [
+    "Start all 40 on 1 January, so that no customer feels they were treated as less important than others",
+    "Delay all 40 until self-service setup is built, so that specialists are no longer needed for any customer",
+    "Ask each specialist to handle eight customers at a time for one week, and then return to normal",
+    "Start about 10 customers a week in an agreed order, and give each customer a confirmed start date"
+   ],
+   "answer": 3,
+   "explanation": "Capacity is 5 x 2 = 10 customers a week, so 40 customers take about four weeks. Starting them in groups of ten keeps setup quality high, and a confirmed date is better for customers than an unpredictable wait. Order them by payroll deadline or contract terms.",
+   "rationales": [
+    "Wrong: starting all 40 creates a hidden queue, where 30 customers wait without knowing when help will come.",
+    "Wrong: self-service may be right in the long term, but it holds up revenue and customers who are ready today.",
+    "Wrong: four times the normal load in payroll setup invites errors in people's salaries.",
+    "Correct: the plan matches real capacity, and customers get a date they can rely on."
+   ],
+   "interview_tip": "Launch questions often hide a capacity calculation. Doing it aloud and turning it into dates shows that you can make a plan people can trust."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Faster AI drafting of tender responses when most of the time is spent waiting for sign-off",
+   "difficulty": "easy",
+   "question": "A company takes 20 days to answer a tender: 3 days to write the draft, 2 days to format it, and 15 days waiting for approvals. An AI tool cuts writing from 3 days to half a day. Leaders expected answers in half the time. What should the PM tell them?",
+   "options": [
+    "The total falls only to about 17.5 days, so the approval wait is the next thing to work on",
+    "The total should fall to about 10 days, once the writers become more used to the AI tool",
+    "The total will not change at all, because AI drafts always need to be rewritten by a person",
+    "The total depends on model quality, so moving to a stronger model is the next thing to try"
+   ],
+   "answer": 0,
+   "explanation": "Saving 2.5 days out of 20 leaves 17.5 days, about 12% faster. Even instant writing could save only 3 days, because approvals take 15. The larger gain is in approvals: fewer approvers, parallel sign-off, or clear limits on what needs approval.",
+   "rationales": [
+    "Correct: the calculation shows the small gain, and points at the step that holds most of the time.",
+    "Wrong: practice cannot save more than the 3 days that writing used to take.",
+    "Wrong: the tool does save 2.5 days; the problem is that this is a small part of the total.",
+    "Wrong: a stronger model could remove at most the last half day of writing, while approvals still take 15."
+   ],
+   "interview_tip": "AI product interviews test whether you measure the whole job and not only the AI step. Give the before-and-after total, then name the next constraint."
   }
  ]
 }
