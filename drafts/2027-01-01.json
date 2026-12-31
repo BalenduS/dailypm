@@ -86,6 +86,90 @@
     "Wrong: a nightly delete removes history people may want back and may clash with how long records must be kept."
    ],
    "interview_tip": "You aren't expected to write the SQL. Show that you think in states (active, deactivated, deleted) and ask what each flow does in each state."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "'Without nuts' queries returning nut snacks because embedding search handles negation poorly",
+   "difficulty": "medium",
+   "question": "A snack store on Shopify adds AI search that matches a shopper's words to product descriptions using embeddings. Searches like 'nutty protein bars' work well. But 'snacks without nuts' returns almond bars and peanut mixes at the top. Product data already includes a verified 'contains nuts' field. What is the best fix?",
+   "options": [
+    "Switch to a larger embedding model that has been trained on many more product descriptions",
+    "Rewrite every product description so that nut-free snacks mention the word 'nuts' less often",
+    "Pull the exclusion out of the query and apply it as a hard filter on the 'contains nuts' field",
+    "Show more results per search so that nut-free snacks are more likely to appear somewhere in the list"
+   ],
+   "answer": 2,
+   "explanation": "Embeddings capture what a text is about, and 'without nuts' is still very much about nuts, so nutty products sit close by. Exclusions are rules, not similarities. Turning 'without nuts' into a filter on verified data gives an exact result, and similarity can still rank whatever is left.",
+   "rationales": [
+    "Wrong: a larger model may improve a little, but negation stays unreliable, and 'mostly right' isn't good enough where nuts may be a health risk.",
+    "Wrong: it damages useful descriptions and still leaves a rule to be guessed from similarity.",
+    "Correct: a stated exclusion becomes a strict condition on trusted data, so an almond bar cannot appear.",
+    "Wrong: a longer list still has nut products at the top and leaves the shopper to sort out the risk."
+   ],
+   "interview_tip": "AI PM interviewers like candidates who know where similarity search stops working. Say which part of the job is fuzzy (taste, style) and which part must be exact (exclusions, price, stock)."
+  },
+  {
+   "topic": "Experimentation",
+   "concept": "Winning variant that changed photo, headline and price together can't say which change worked",
+   "difficulty": "easy",
+   "question": "A D2C mattress brand runs a clean A/B test on its product page. The new page has a new photo, a new headline and a price cut of ₹500, all at once. It lifts conversion by 9%, and the result is statistically significant. The founder says, 'Great, the new headline works. Let's use it everywhere.' What is the right response?",
+   "options": [
+    "Agree, because a significant result proves that each change on the page helped",
+    "Say the new page as a whole won, but the test can't show how much the headline did",
+    "Say the result is invalid, because an A/B test may only ever change one thing",
+    "Agree, because headlines usually matter more to shoppers than photos or small discounts"
+   ],
+   "answer": 1,
+   "explanation": "Randomisation tells you the package of changes caused the lift. It says nothing about how the lift splits between the parts, and the ₹500 cut could explain all of it. To learn about the headline alone, test it on its own, or run a factorial test that varies each part separately.",
+   "rationales": [
+    "Wrong: significance applies to the whole variant; one part could even have hurt while another made up for it.",
+    "Correct: the causal claim holds for the bundle only, so the headline needs its own test before it is used elsewhere.",
+    "Wrong: testing a bundle is perfectly valid when the decision is 'ship this page or not'.",
+    "Wrong: this swaps evidence for a general belief, and a price cut is an obvious rival explanation."
+   ],
+   "interview_tip": "Separate 'is it valid?' from 'what does it let me conclude?'. Strong candidates say bundled tests are fine for a ship decision and weak for learning."
+  },
+  {
+   "topic": "Estimation",
+   "concept": "Yearly packers-and-movers jobs in Bengaluru from home counts and moving frequency",
+   "difficulty": "medium",
+   "question": "Estimate how many home moves a year in Bengaluru use a professional packers-and-movers service. Assume 1.4 crore people, 3.5 people per home, and half of homes rented. Renters move about every 2.5 years, owners about every 10 years, and one move in four uses professionals.",
+   "options": [
+    "About 2.5 lakh moves a year",
+    "About 25,000 moves a year",
+    "About 10 lakh moves a year",
+    "About 60,000 moves a year"
+   ],
+   "answer": 0,
+   "explanation": "1.4 crore people ÷ 3.5 = 40 lakh homes, so 20 lakh rented and 20 lakh owned. Renters: 20 lakh ÷ 2.5 = 8 lakh moves a year. Owners: 20 lakh ÷ 10 = 2 lakh. Total is 10 lakh moves, and a quarter of them use professionals: about 2.5 lakh. Splitting renters from owners matters, because renters make 80% of the moves.",
+   "rationales": [
+    "Correct: 8 lakh renter moves plus 2 lakh owner moves is 10 lakh, and a quarter of that is 2.5 lakh.",
+    "Wrong: this is ten times too small, usually from a slip when converting crore to lakh.",
+    "Wrong: this is the count of all home moves, before applying the one-in-four share that hires professionals.",
+    "Wrong: this is close to a quarter of the owners' 2 lakh moves, and leaves out renters, who do most of the moving."
+   ],
+   "interview_tip": "Split the population where behaviour differs, not just where data is easy. Then say which segment drives the answer; here it tells you to target renters."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Telling the PM who takes over your product about a risky shortcut you approved",
+   "difficulty": "hard",
+   "question": "You're moving to a new team, and Farah takes over your payments product on Monday. Four months ago you approved a shortcut: a manual weekly check that catches mismatched refunds. It was meant to last a month. It has worked so far, but if someone misses it, customers lose money. Your handover document is already long, and your manager has praised how smooth the handover looks. What do you do?",
+   "options": [
+    "Add a line about the weekly check to the known-issues list at the end of the document",
+    "Say nothing now, then offer to help Farah if the refund check ever causes a problem",
+    "Quietly keep doing the weekly check yourself until the new team has settled in properly",
+    "Walk Farah and your manager through it, own the decision, and agree who runs it from Monday"
+   ],
+   "answer": 3,
+   "explanation": "The danger isn't the shortcut itself but an unowned task with customer money behind it. Raising it in person, with the manager there, makes the risk visible while there is still time to assign it. Owning your part lets Farah decide on a permanent fix without having to uncover the history herself.",
+   "rationales": [
+    "Wrong: it is honest on paper, but one line at the end of a long document hides the most important risk in it.",
+    "Wrong: this waits for customers to lose money before telling the person who is now accountable.",
+    "Wrong: it feels responsible, but the risk stays hidden, depends on one person, and breaks when you get busy.",
+    "Correct: it names the risk, takes ownership of the past choice, and leaves no gap in who does the check."
+   ],
+   "interview_tip": "Interviewers use handover stories to test ownership beyond your job title. Tell them what you made uncomfortable to protect customers, and what changed as a result."
   }
  ]
 }
