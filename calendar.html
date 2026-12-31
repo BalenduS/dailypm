@@ -7,6 +7,8 @@
 <meta name="description" content="Pick a date, answer 30 questions in a chat, watch the streak grow.">
 <meta name="theme-color" content="#ffffff">
 <script>
+// Scores only save over https.
+if(location.protocol==="http:" && location.hostname==="dailypm.balendu.me") location.replace("https:"+location.href.slice(5));
 { const r = document.documentElement, g = k => { try{ return JSON.parse(localStorage.getItem(k)); }catch{ return null; } };
   r.dataset.design = g("dpm:design")==="deck" ? "deck" : "dial"; const t = g("dpm:theme"); if(t==="light" || t==="dark") r.dataset.theme = t; }
 </script>

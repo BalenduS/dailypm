@@ -14,6 +14,8 @@
 <meta name="apple-mobile-web-app-title" content="Daily PM">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>
+// Scores only save over https.
+if(location.protocol==="http:" && location.hostname==="dailypm.balendu.me") location.replace("https:"+location.href.slice(5));
 // Set the saved design and appearance before anything is drawn.
 { const r = document.documentElement, g = k => { try{ return JSON.parse(localStorage.getItem(k)); }catch{ return null; } };
   r.dataset.design = g("dpm:design") === "deck" ? "deck" : "dial";
