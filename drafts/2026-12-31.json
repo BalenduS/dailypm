@@ -212,6 +212,90 @@
     "Wrong: 30 is what one cook prepares, and it ignores the second cook and the oven calculation."
    ],
    "interview_tip": "Capacity estimates come up in operations-heavy PM loops such as delivery and quick commerce. List each stage's rate, name the limiting one, and only then give the number."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Fitting an AI claims agent's referrals to what human reviewers can really check each day",
+   "difficulty": "hard",
+   "question": "An AI agent processes 2,000 insurance claims a day and refers uncertain ones to people. It refers 700 a day, but the team can check only 300 carefully. Reviewers now clear cases in seconds to keep up, and wrong payouts are rising. You cannot hire this quarter. What is the best move?",
+   "options": [
+    "Keep referring all 700 and set reviewers a daily target, so that every uncertain claim is still seen by a person",
+    "Refer the 300 claims with the highest expected loss, audit a sample of the rest, and slow intake if errors pass a set limit",
+    "Let the agent decide all the claims by itself until hiring reopens, since rushed reviews are adding no value",
+    "Refer the first 300 uncertain claims each day in order of arrival, and let the agent decide all the remaining ones"
+   ],
+   "answer": 1,
+   "explanation": "Careful review is the scarce resource, so spend it where a mistake costs most: likelihood of error times the size of the loss. The sample audit tells you whether the claims you no longer review are safe, and the limit gives you a rule for slowing down. Referring more than people can check only creates the appearance of oversight.",
+   "rationales": [
+    "Wrong: this is the current failure with a target added; 700 rushed glances are weaker than 300 real checks.",
+    "Correct: it matches referrals to real capacity, ranks by harm, and keeps a way to detect trouble in the unreviewed claims.",
+    "Wrong: rushed review is a reason to fix review, not to remove the only check on expensive or unusual claims.",
+    "Wrong: it respects capacity, but arrival order ignores risk, so a small claim could take the slot of a very large one."
+   ],
+   "interview_tip": "'Human in the loop' is a weak answer unless you size the loop. Strong candidates state reviewer capacity, how cases are ranked, and what triggers a slowdown."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Fully charged cars still plugged in making EV charger usage look healthy",
+   "difficulty": "medium",
+   "question": "An EV charging network reports that its chargers are 'in use' 70% of the day, so the growth team wants to build more stations. Drivers complain that they can never find a free charger. Energy sold per charger is only 30% of what it could deliver. Which metric should you add before deciding?",
+   "options": [
+    "The number of new drivers who register in the app each week in every city",
+    "The average rating drivers give each station after they finish a session",
+    "The number of times each driver opens the station map before they start a trip",
+    "The share of plugged-in time during which the car is actually drawing power"
+   ],
+   "answer": 3,
+   "explanation": "'In use' counts any plugged-in car, including one that finished charging an hour ago. The gap between 70% occupied and 30% of possible energy suggests many cars are full or barely charging. Splitting plugged-in time into charging and idle time shows whether you need more chargers or faster turnover.",
+   "rationales": [
+    "Wrong: registrations show demand growth, but they do not explain why occupied chargers sell so little energy.",
+    "Wrong: ratings would confirm that drivers are unhappy without showing what is blocking the chargers.",
+    "Wrong: map opens hint at search effort, but they do not tell you what happens at the charger itself.",
+    "Correct: it separates useful time from blocked time, which decides between building stations and freeing up existing ones."
+   ],
+   "interview_tip": "Interviewers like metrics whose definition hides waste. Ask what counts as 'in use', then compare it with the output the business sells."
+  },
+  {
+   "topic": "Experimentation",
+   "concept": "Needing two metrics to win at once lowers the chance of a successful test",
+   "difficulty": "medium",
+   "question": "Your team will ship a new checkout only if the test shows a significant lift in both conversion and repeat purchase. The test is sized so that each metric has an 80% chance of detecting its expected lift. If the two results are roughly independent and both lifts are real, what is the chance that the test meets the ship rule?",
+   "options": [
+    "About 64%, because both detections have to happen together",
+    "About 80%, because each metric was given the same power",
+    "About 96%, because two metrics give two chances to win",
+    "About 40%, because the power is split between two metrics"
+   ],
+   "answer": 0,
+   "explanation": "Both events must happen, so multiply: 0.8 x 0.8 = 0.64. A real improvement would fail the rule about one time in three. If both metrics truly matter, size each for higher power (about 90% each gives 81% jointly), or make one the decision metric and the other a guardrail.",
+   "rationales": [
+    "Correct: 0.8 x 0.8 = 0.64, so the rule is much stricter than the sizing suggests.",
+    "Wrong: 80% is the chance for each metric alone, not for both in the same test.",
+    "Wrong: 96% is the chance that at least one is detected, which would fit an 'either metric' rule.",
+    "Wrong: power is not divided between metrics; every user contributes to both measurements."
+   ],
+   "interview_tip": "Decision rules are part of test design. Saying how an 'and' rule changes the odds shows you can read a test plan critically before it runs."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Offering your own engineers to the team whose work limits the company goal",
+   "difficulty": "hard",
+   "question": "The company goal is faster seller onboarding. Your team's catalogue tool is ahead of plan and well liked. The data shows sellers now wait nine days on the verification team, which has two engineers and a long backlog. Your roadmap still has six weeks of approved catalogue work. What would a strong PM do?",
+   "options": [
+    "Finish the approved work first, since your team committed to it, then raise the verification delay at the next planning cycle",
+    "Ask the leadership team to put pressure on the verification team, since their delay is putting the company goal at risk",
+    "Show both leads the data, and propose pausing lower-value catalogue work to lend engineers for a defined verification fix",
+    "Start building a separate verification flow inside your own tool, so that sellers no longer depend on the other team"
+   ],
+   "answer": 2,
+   "explanation": "More catalogue work cannot shorten onboarding while sellers wait nine days elsewhere. Strong ownership means acting for the company goal, even when it slows your own roadmap. Agreeing it with the other lead, with a clear scope and end date, makes the help useful and not an intrusion.",
+   "rationales": [
+    "Wrong: keeping a commitment sounds responsible, but it spends six weeks on work that no longer moves the goal.",
+    "Wrong: pressure does not create capacity for two engineers, and it damages the relationship you need.",
+    "Correct: it uses evidence, gives up something real, respects the other team's ownership and limits the commitment.",
+    "Wrong: it duplicates a sensitive system and bypasses its owners, adding risk and long-term maintenance."
+   ],
+   "interview_tip": "This tests ownership beyond your own team. In your story, name what you gave up, how you got the other lead's agreement, and what happened to the shared goal."
   }
  ]
 }
