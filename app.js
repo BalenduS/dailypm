@@ -395,4 +395,13 @@ document.addEventListener("visibilitychange", async ()=>{
 if("serviceWorker" in navigator){
   navigator.serviceWorker.register("sw.js").then(r=>document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") r.update().catch(()=>{}); })).catch(()=>{});
 }
-(async()=>{ tint(); await Promise.all([loadIndex(),loadScores()]); addEventListener("hashchange",route); route(); syncPending(); })();
+/* Open straight away from this phone's saved copy, then refresh. The first ever visit waits for the network. */
+(async()=>{
+  tint(); index = store.get("dpm:index") || index; attempts = store.get("dpm:attempts") || []; marks = new Set(store.get("dpm:bookmarks")||[]);
+  const known = index.quizzes.length && store.get("dpm:attempts"), home = () => !location.hash.slice(1);
+  const look = () => JSON.stringify([index.quizzes[0],index.quizzes.length,attempts.length,marks.size]), was = look();
+  addEventListener("hashchange",route); if(known) route();
+  await Promise.all([loadIndex(),loadScores()]);
+  if(!known) route(); else if(home() && look()!==was){ renderHome(); placeDial(); }
+  syncPending();
+})();

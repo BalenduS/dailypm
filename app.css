@@ -36,6 +36,8 @@ h1{font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.025em}
 .rise{animation:rise .55s var(--out) both;animation-delay:var(--d,0s)}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
 
+.load{display:grid;place-items:center;height:100dvh;animation:fade .4s .5s both}
+
 /* the dial: one ring that travels between screens */
 #dial{position:absolute;left:0;top:0;width:300px;height:300px;transform-origin:0 0;transition:transform .75s var(--spring),opacity .3s;pointer-events:none;z-index:2}
 #dial.snap{transition:opacity .3s}
