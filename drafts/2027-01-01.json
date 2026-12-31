@@ -254,6 +254,90 @@
     "Wrong: it affects few users and is easy to change later."
    ],
    "interview_tip": "When asked to critique a spec, rank gaps by likelihood, severity and cost to change later. Walking through joining, changing and leaving is a quick way to find the missing states."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "AI role-play customer that gives in too easily, so sales trainees do well in practice and badly on real calls",
+   "difficulty": "hard",
+   "question": "A software company uses an AI 'customer' so new salespeople can practise calls before their first real one. Trainees now average 9 out of 10 in practice, yet they close no more real deals than earlier joiners. Transcripts show the AI customer raises one mild objection, then agrees to buy as soon as the trainee replies. What should the PM do first?",
+   "options": [
+    "Raise the pass mark from 8 to 9.5 so that only the very best trainees move on to real customers",
+    "Ask trainees to complete twice as many practice calls before they speak to their first real customer",
+    "Build the AI customer from objections in real lost calls, and check that weak answers don't win it over",
+    "Replace the scoring model with a newer one that writes longer and more detailed feedback for each trainee"
+   ],
+   "answer": 2,
+   "explanation": "The practice doesn't look like the job. Chat models tend to be agreeable, so without firm instructions and testing, the 'customer' folds. Real objections make the practice relevant. Checking that poor answers fail makes the score mean something. Only then does it make sense to tune pass marks or practice volume.",
+   "rationales": [
+    "Wrong: a stricter mark on an easy exam still measures the wrong thing; trainees are beating a pushover.",
+    "Wrong: more practice against an unrealistic customer builds confidence, not skill.",
+    "Correct: it fixes the realism gap the transcripts show, and tests that the simulation can tell strong answers from weak ones.",
+    "Wrong: richer feedback on a call that was too easy doesn't prepare anyone for a customer who says no."
+   ],
+   "interview_tip": "For any simulation or eval, ask whether scores there predict results in the real world. Bringing up that check yourself is a strong AI PM signal."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Capping daily orders during a new dark store's opening week",
+   "difficulty": "easy",
+   "question": "A grocery-delivery company opens its first dark store in Jaipur on Monday. Staff are newly hired, and shelf locations have never been tested with real orders. Marketing wants a city-wide '50% off' launch on day one. What is the best opening plan?",
+   "options": [
+    "Open to a few nearby areas with a daily order cap, fix what breaks, then widen and advertise",
+    "Launch city-wide with the offer, because a busy first day trains the new staff most quickly",
+    "Delay the opening until staff have run through every possible order type without one mistake",
+    "Launch city-wide with the offer, but show customers a longer delivery time during the first week"
+   ],
+   "answer": 0,
+   "explanation": "Day one will surface problems nobody can predict: wrong shelf labels, slow packing, missing stock. A cap keeps those mistakes few and fixable, and first-time customers get decent service. The big offer works better once the store can serve the demand it creates, because first impressions are hard to win back.",
+   "rationales": [
+    "Correct: it uses real orders to learn while limiting how many customers feel the early mistakes.",
+    "Wrong: overload teaches staff to cut corners, and the most customers would meet the store at its worst.",
+    "Wrong: practice helps, but zero mistakes before opening isn't realistic, and real orders are needed to learn.",
+    "Wrong: a longer promise helps a little, but heavy demand can still bring missing items and cancellations."
+   ],
+   "interview_tip": "Launch questions often hide a capacity limit. Say what you want to learn, what would make you widen, and what would make you stop."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Company glossary so an internal assistant understands acronyms that mean something else outside",
+   "difficulty": "easy",
+   "question": "A company gives new joiners an AI assistant that answers questions from internal documents. A new joiner asks, 'When does the CAB meet?' Inside the company, CAB means Change Advisory Board. The assistant searches for 'cab' and explains the taxi reimbursement policy. The right document exists, but uses the full name only. Which fix targets the cause?",
+   "options": [
+    "Raise the model's temperature so that it thinks of more possible meanings for each word",
+    "Ask new joiners to avoid short forms and always type the full name of every team",
+    "Fine-tune the model on all company documents again every week so it stays up to date",
+    "Add a company glossary that expands short forms in the question before the search runs"
+   ],
+   "answer": 3,
+   "explanation": "The search step failed because the question and the document use different words for the same thing. A glossary maps 'CAB' to 'Change Advisory Board' before searching, so the right document can be found. It is cheap, easy to update, and helps most the people who don't know the jargon yet.",
+   "rationales": [
+    "Wrong: temperature changes how varied the wording is; it doesn't tell the system what CAB means here.",
+    "Wrong: new joiners are the people least likely to know what the short form stands for.",
+    "Wrong: it is slow and costly, and the missing piece is one lookup, not new model behaviour.",
+    "Correct: it closes the gap between the user's words and the document's words at the step that failed."
+   ],
+   "interview_tip": "For a wrong RAG answer, first ask whether the right document was found. Splitting 'search failed' from 'the model misread it' shows that you can debug AI products."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "How to act when the launch you argued against fails the way you predicted",
+   "difficulty": "hard",
+   "question": "In October you argued against launching a loyalty programme without a fraud check. Your director heard you out and chose to launch anyway, and you committed to it. It's now January. Fraud is costing ₹12 lakh a month, just as you warned. In tomorrow's review the director will ask the group what to do. What is the best way to handle it?",
+   "options": [
+    "Open by reminding everyone that you raised this exact risk in October, so your fix gets taken seriously",
+    "Bring the loss figures, two or three options with costs and a recommendation, and offer to lead the fix",
+    "Stay quiet in the review and tell the director in private afterwards that you had been right all along",
+    "Suggest closing the programme straight away, since the idea was flawed from the start as you had said"
+   ],
+   "answer": 1,
+   "explanation": "The group needs a way out, not a verdict on October. Committing to a decision includes helping when it goes wrong. Clear numbers, real options and an offer to lead earn more influence than being right does, and people will find it easier to listen next time you raise a risk.",
+   "rationales": [
+    "Wrong: it may be true, but it turns the meeting towards blame and makes the director defensive when speed matters.",
+    "Correct: it keeps attention on customers and money, gives the director a real choice, and shows ownership after disagreeing.",
+    "Wrong: it withholds help when the group needs it and makes the private talk about you.",
+    "Wrong: it jumps to the most extreme answer without comparing it with adding the missing fraud check."
+   ],
+   "interview_tip": "For 'tell me about a time you disagreed', the ending matters most. Interviewers listen for whether you stayed invested in the outcome, not for proof that you were right."
   }
  ]
 }
