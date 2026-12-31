@@ -170,6 +170,90 @@
     "Correct: it names the risk, takes ownership of the past choice, and leaves no gap in who does the check."
    ],
    "interview_tip": "Interviewers use handover stories to test ownership beyond your job title. Tell them what you made uncomfortable to protect customers, and what changed as a result."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "New-home inspection startup choosing between buyer-paid and builder-paid reports",
+   "difficulty": "hard",
+   "question": "Your startup inspects new flats before buyers take the keys and lists defects such as leaks and uneven floors. Buyers pay ₹5,000 each, but finding them is slow and costly. A large builder offers to pay for inspecting all 3,000 of its flats, if it can see each report first and approve what buyers receive. What is the best response?",
+   "options": [
+    "Accept it, because one contract brings 3,000 inspections with almost no cost to find buyers",
+    "Refuse all builder money for good, because any payment from a builder ruins your independence",
+    "Offer the builder its own pre-handover checks, but keep buyer reports paid for and controlled by buyers",
+    "Accept it, but add a small note on every report saying that the builder has approved its contents"
+   ],
+   "answer": 2,
+   "explanation": "What buyers pay for is an honest view from someone on their side. Letting the builder edit reports would sell that asset for one contract. But the builder has a real need too: finding defects before handover. Serving that as a separate product, with no say over buyer reports, captures the volume without damaging trust.",
+   "rationales": [
+    "Wrong: the volume is real, but once buyers learn that builders approve the reports, the reports lose their worth.",
+    "Wrong: it protects trust but gives up a fair second business; the harm comes from control over the report, not from the money alone.",
+    "Correct: it separates two customers with different jobs and keeps the promise that makes the brand worth paying for.",
+    "Wrong: disclosure is better than hiding it, but it tells buyers plainly that the report isn't independent."
+   ],
+   "interview_tip": "When revenue and trust pull apart, name the asset customers are really paying for. Then look for a structure that earns the revenue without giving the asset away."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Plant-care reminders that ask users to check the soil instead of telling them to water on schedule",
+   "difficulty": "hard",
+   "question": "A plant-care app sends 'Water your plant today' every five days. Users follow the reminders closely, yet many quit within two months because their plants die. Photos sent to support mostly show rotting roots from too much water. Users live in different cities, with different light, pots and seasons. Which change should you make first?",
+   "options": [
+    "Turn the reminder into a quick check, 'Is the top inch of soil dry?', and adjust the timing from the answers",
+    "Send the reminders more often in summer so that plants don't dry out during the hottest months of the year",
+    "Add a streak and badges so that users feel rewarded for following every watering reminder on time",
+    "Sell a bundle of hardy plants that survive almost any watering schedule to users whose plants have died"
+   ],
+   "answer": 0,
+   "explanation": "Users are doing exactly what the app says, and that is the problem: a fixed schedule is wrong for most homes. Asking for one observation makes each reminder correct for that plant today, teaches the skill, and gives the app data to set better timing. Better compliance with bad advice would only kill more plants.",
+   "rationales": [
+    "Correct: it fixes the faulty instruction at its source and adapts to light, pot and season without extra hardware.",
+    "Wrong: the evidence shows too much water, so more frequent reminders would make the main failure worse.",
+    "Wrong: it rewards obedience to advice that is harming the plants; compliance is already high.",
+    "Wrong: it may earn a sale, but it works around the product's bad advice and does nothing for the plants people own."
+   ],
+   "interview_tip": "Look for cases where users comply and still fail. That points to the product's advice, not user motivation, and saying so sets you apart from candidates who reach for gamification."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Defects fixed before move-in rather than defects logged as the success metric for a home-handover app",
+   "difficulty": "easy",
+   "question": "A builder launches an app where buyers of new flats report defects before they move in. Which metric best shows that the app is doing its job for buyers?",
+   "options": [
+    "Number of defects that buyers log in the app each month",
+    "Number of buyers who download the app and open it at least once",
+    "Average time that buyers spend in the app on each visit",
+    "Share of reported defects that are fixed before the buyer moves in"
+   ],
+   "answer": 3,
+   "explanation": "Buyers don't want to report defects; they want a flat without them on moving day. The share fixed before move-in measures that outcome and has the deadline built in. Defects logged could rise because the flats are worse, or because the app is easier to use, so it can't tell you if buyers are better off.",
+   "rationales": [
+    "Wrong: more reports could mean worse building work or easier reporting, so the direction isn't clearly good.",
+    "Wrong: opening the app shows reach, not whether anything was repaired.",
+    "Wrong: longer visits may mean the app is confusing; nobody wants to spend time here.",
+    "Correct: it measures the result buyers care about, by the moment it matters to them."
+   ],
+   "interview_tip": "Test every metric with one question: could this go up while the user is worse off? Saying that aloud shows you separate activity from outcome."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Spec gap: what happens to a team workspace when its only admin leaves the company",
+   "difficulty": "medium",
+   "question": "You're reviewing a spec for shared workspaces in a B2B design tool. It covers creating a workspace, inviting people, roles and billing. Only admins can add members, change the plan or export files, and whoever creates the workspace becomes its admin. Which missing case is most important to settle before the build starts?",
+   "options": [
+    "What a member sees when two people pick the same profile colour in one workspace",
+    "What happens to the workspace when its only admin leaves the company and loses access",
+    "What the invite email should say when the person invited already uses the product",
+    "What order workspaces should appear in when someone belongs to more than ten of them"
+   ],
+   "answer": 1,
+   "explanation": "If the single admin's account is closed, nobody can add people, pay or get files out. The customer is locked out of its own work, and support has to verify ownership by hand. Every growing company will meet this case, and the answer (a second admin, a transfer flow, a verified claim process) shapes the permission model, so it is costly to add later.",
+   "rationales": [
+    "Wrong: it is a small visual clash that can be fixed at any time without touching the design of the system.",
+    "Correct: it is likely, severe, and affects the core permission model, so it has to be decided early.",
+    "Wrong: it is worth polishing, but it is only copy and can change after launch.",
+    "Wrong: it affects few users and is easy to change later."
+   ],
+   "interview_tip": "When asked to critique a spec, rank gaps by likelihood, severity and cost to change later. Walking through joining, changing and leaving is a quick way to find the missing states."
   }
  ]
 }
