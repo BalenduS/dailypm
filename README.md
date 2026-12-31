@@ -2,7 +2,7 @@
 
 30 product-management multiple-choice questions every morning at 8:00 AM IST — strategy, discovery, metrics, experimentation, execution, stakeholders, AI products, technology, growth, and current events. No question concept repeats.
 
-**Take today's quiz:** https://balendus.github.io/dailypm/
+**Take today's quiz:** https://dailypm.balendu.me/
 
 - Answer all 30, submit, and every question shows the correct answer, an explanation, and — if you missed it — why your pick was wrong.
 - Scores, topic breakdowns, and streaks are saved online and shown on the home page.

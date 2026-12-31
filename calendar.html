@@ -413,7 +413,7 @@ document.addEventListener("keydown", e=>{ if(!quiz || !state || done(open) || e.
 
 let synced = Date.now();
 document.addEventListener("visibilitychange", async ()=>{ if(document.visibilityState!=="visible" || Date.now()-synced<60e3) return; synced = Date.now(); await loadIndex(); await loadScores(); renderHome(); });
-if("serviceWorker" in navigator && location.hostname.endsWith("github.io")) navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
 (async()=>{
   document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.body).backgroundColor;
   quizzes = (store.get("dpm:index")||{quizzes:[]}).quizzes; attempts = store.get("dpm:attempts")||[]; marks = new Set(store.get("dpm:bookmarks")||[]);

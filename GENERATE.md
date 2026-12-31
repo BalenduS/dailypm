@@ -69,7 +69,7 @@ It checks the structure, rejects repeated concepts or near-duplicate wording aga
 
 ## 5. Ship and notify
 - Commit everything (`Daily quiz <date>`) and push to `main`.
-- Confirm `https://balendus.github.io/dailypm/quizzes/<date>.json` returns the new quiz (Pages can take a minute or two).
-- Notify Balendu: "Today's 30 PM questions are ready — <theme>. https://balendus.github.io/dailypm/" On a partial day, give the real count instead of 30.
+- Confirm `https://dailypm.balendu.me/quizzes/<date>.json` returns the new quiz (Pages can take a minute or two).
+- Notify Balendu: "Today's 30 PM questions are ready — <theme>. https://dailypm.balendu.me/" On a partial day, give the real count instead of 30.
 
 Scores are saved by the page through the `dailypm-scores` Supabase Edge Function (table `public.dailypm_attempts`). The page holds no keys.
