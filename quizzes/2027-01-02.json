@@ -1,0 +1,667 @@
+{
+ "date": "2027-01-02",
+ "theme": "Second chances: mended things, changed minds and plans that bend",
+ "questions": [
+  {
+   "id": "2027-01-02-01",
+   "topic": "Product Sense",
+   "concept": "Customer-set spending limit for repairs whose real cost shows only after the appliance is opened",
+   "difficulty": "hard",
+   "question": "Your app collects broken mixers and sends them to repair shops. Customers see an estimate at pickup, but the real fault is often found only once the mixer is opened. Technicians then phone for approval, customers miss the call, and mixers sit idle for four days on average. Customers also say surprise bills are their biggest worry. What should you build first?",
+   "options": [
+    "A live tracker that shows which shop has the mixer and which step the repair has reached",
+    "A limit the customer sets at pickup, with photo approval needed only when the repair costs more",
+    "A rule that the pickup estimate is final, with the shop absorbing any extra cost it later finds",
+    "An automated call that redials the customer every hour until the new price is approved"
+   ],
+   "rationales": [
+    "Wrong: it makes the delay easier to see, yet the mixer still sits idle until someone approves the price.",
+    "Correct: most repairs proceed without a call, and the customer never pays more than they agreed to.",
+    "Wrong: it ends surprise bills, but shops will pad every estimate or refuse hard repairs to protect themselves.",
+    "Wrong: it may shorten the wait a little, but the repair still depends on someone answering at the right moment."
+   ],
+   "answer": 1,
+   "explanation": "Two problems share one cause: the price is settled at a moment when the customer can't be reached. Asking for a limit at pickup moves most of the decision to a time when they are present. Cheap repairs then go ahead at once, and costly ones still need a clear yes with proof. That cuts waiting and surprise bills together.",
+   "interview_tip": "Look for one change that fixes several complaints at their shared cause. Strong answers ask whether a decision can be moved to a better moment, not only made faster."
+  },
+  {
+   "id": "2027-01-02-02",
+   "topic": "Metrics",
+   "concept": "Refund spike in early January from last New Year's annual plans renewing automatically",
+   "difficulty": "hard",
+   "question": "A budgeting app's refund requests jump from 40 to 310 a day on 1 January. The app had no release that week, crash rates are flat, and new signups look normal. Almost all the requests come from annual subscribers, and most of them have not opened the app in months. What should you check first?",
+   "options": [
+    "Whether refund requests come from people who bought in last January's campaign and were just renewed",
+    "Whether a competitor's New Year offer is persuading your active subscribers to switch",
+    "Whether support changed the refund form, so that requests became easier to send this week",
+    "Whether a payment provider fault charged a group of annual subscribers twice on 1 January"
+   ],
+   "rationales": [
+    "Correct: it explains the date, the plan type and the long inactivity with one cause you can check in minutes.",
+    "Wrong: a rival's offer would draw people who still use this kind of app, not those who left it months ago.",
+    "Wrong: an easier form would raise requests from monthly subscribers too, and not only from annual ones.",
+    "Wrong: a double charge is worth ruling out, but it would hit active subscribers as well as those who had drifted away."
+   ],
+   "answer": 0,
+   "explanation": "Annual plans come due a year after they were bought, so a big sale leaves a matching wave of renewals twelve months later. The clues fit: annual plans only, people who stopped using the app, and a sharp start on one date. If this is right, the fix is a clear reminder before renewal and an easy way out, not a bug hunt.",
+   "interview_tip": "In root-cause questions, list what is special about who is affected and when it began. Then pick the cause that explains every clue, and say what data would prove it wrong."
+  },
+  {
+   "id": "2027-01-02-03",
+   "topic": "Experimentation",
+   "concept": "Retesting a failed idea only when something specific about it or its users has changed",
+   "difficulty": "medium",
+   "question": "Eight months ago, a well-run test showed that saved shopping lists did not raise repeat orders in your grocery app. A new director likes the idea and wants to test it again. What is the best reason to agree?",
+   "options": [
+    "Most users now reorder the same basket weekly, while few did so when the first test ran",
+    "The new director is confident in the idea, and a fresh test would settle the matter quickly",
+    "A second test costs little to run, and one of the two might well show a positive result",
+    "The first test took place eight months ago, so its result is too old to be trusted now"
+   ],
+   "rationales": [
+    "Correct: it names a specific change that could make the same feature work this time.",
+    "Wrong: confidence from a senior person is not new evidence about how users will behave.",
+    "Wrong: running more tests in the hope that one wins is how chance results get shipped.",
+    "Wrong: age alone doesn't spoil a result; you need to name what has changed since then."
+   ],
+   "answer": 0,
+   "explanation": "A sound result stands until something it depended on changes. Here the users' behaviour has changed in a way that bears directly on the idea: saved lists help people who buy the same things often. Without such a reason, repeating a test until it wins mostly raises the chance of a lucky false positive.",
+   "interview_tip": "Interviewers like to ask when you would revisit a failed idea. Say what you would need to see change, and mention that repeated tries raise the risk of a false win."
+  },
+  {
+   "id": "2027-01-02-04",
+   "topic": "AI Product",
+   "concept": "Changing only the requested paragraph instead of regenerating the whole document",
+   "difficulty": "easy",
+   "question": "In your AI writing tool, a user asks the assistant to make the second paragraph shorter. It does, but it also rewords three other paragraphs that the user had already approved. Users complain that they must re-read everything after each request. What is the best fix?",
+   "options": [
+    "Add a notice asking users to check the full document after each change they request",
+    "Use a larger model, so that the rewritten paragraphs are better than the earlier ones",
+    "Have the assistant return an edit to that paragraph only, and show what was changed",
+    "Let users regenerate the document several times, and keep the version they like best"
+   ],
+   "rationales": [
+    "Wrong: it hands the extra checking to the user, which is the very thing they complain about.",
+    "Wrong: better wording doesn't help, because users had already approved those paragraphs.",
+    "Correct: the untouched text can't change, and the user has only one small edit to check.",
+    "Wrong: each new version can change different parts, so there is even more to re-read."
+   ],
+   "answer": 2,
+   "explanation": "When a model rewrites the full text, small changes can creep in anywhere. Asking it for an edit to one part, then applying that edit in code, leaves the rest exactly as it was. Showing the change lets the user check a few words, not a whole page. It is usually faster and cheaper too, since the model writes less.",
+   "interview_tip": "Trust in AI editing tools depends on leaving approved work alone. A strong answer limits what the model can touch and makes its changes easy to see."
+  },
+  {
+   "id": "2027-01-02-05",
+   "topic": "Product Sense",
+   "concept": "Day-by-day check-ins that separate normal adjustment to progressive glasses from a fitting error",
+   "difficulty": "hard",
+   "question": "You run the app for an online glasses brand. First-time buyers of progressive lenses return them three times as often as other buyers, mostly in the first four days. Opticians say that mild swimming vision usually fades within two weeks, but about one pair in ten really is fitted wrongly. What should the app do?",
+   "options": [
+    "Offer a discount on a second pair to anyone who keeps their progressive lenses for a full month",
+    "Send short checks in the first days that tell normal adjustment from a bad fit, with a free remake",
+    "Hold return requests for two weeks, so that customers have enough time to get used to the lenses",
+    "Show a clearer warning at checkout that progressive lenses feel strange for the first two weeks"
+   ],
+   "rationales": [
+    "Wrong: it pays people to put up with a problem and gives no help to those whose lenses are wrong.",
+    "Correct: each group gets the right advice at the moment when most people give up.",
+    "Wrong: it traps the one in ten with a real fault, who will suffer for two weeks and then distrust the brand.",
+    "Wrong: it sets expectations, but may lead people with a real fitting fault to wait when they shouldn't."
+   ],
+   "answer": 1,
+   "explanation": "Two groups look the same from outside: people whose eyes are still adjusting, and people with a badly fitted pair. They need opposite advice, so the product must tell them apart early. A few simple checks, such as whether reading is clear straight ahead, can reassure the first group and send the second to a remake at once.",
+   "interview_tip": "When one symptom has two causes, don't design for the average user. Show how the product would separate the groups and what each one gets next."
+  },
+  {
+   "id": "2027-01-02-06",
+   "topic": "Estimation",
+   "concept": "Puncture repairers a city needs from two-wheelers, puncture rate and daily repairs",
+   "difficulty": "medium",
+   "question": "A city has 30 lakh two-wheelers in regular use. Each gets about 0.8 punctures a year. A repairer fixes 10 punctures a day and works 300 days a year. Roughly how many repairers does the city need for two-wheeler punctures?",
+   "options": [
+    "About 8,000",
+    "About 1,000",
+    "About 660",
+    "About 800"
+   ],
+   "rationales": [
+    "Wrong: 8,000 is the number of punctures per working day; you still have to divide by 10 repairs each.",
+    "Wrong: this treats every vehicle as having one puncture a year, when the rate given is 0.8.",
+    "Wrong: this spreads the work over 365 days, though each repairer works only 300.",
+    "Correct: 24 lakh punctures a year, divided by 3,000 repairs per repairer, gives 800."
+   ],
+   "answer": 3,
+   "explanation": "Punctures a year: 30 lakh × 0.8 = 24 lakh. One repairer handles 10 × 300 = 3,000 a year. So 24,00,000 ÷ 3,000 = 800 repairers. In practice you'd need more, because punctures don't spread evenly across the day or the city.",
+   "interview_tip": "For 'how many workers' questions, work out yearly demand and yearly output per worker, then divide. Mentioning uneven demand at the end shows good practical sense."
+  },
+  {
+   "id": "2027-01-02-07",
+   "topic": "Behavioural",
+   "concept": "Reversing your own decision after data proves the engineer you overruled was right",
+   "difficulty": "hard",
+   "question": "Three weeks ago you overruled an engineer, Kavya, who argued against splitting checkout into two pages. Early data now shows that she was right: completed orders are down 6%. Nobody else has noticed yet, and your review with leadership is on Friday. What should you do?",
+   "options": [
+    "Undo the split without fuss, then thank Kavya in private so that the team's morale stays high",
+    "Present the drop on Friday as a team learning, and ask leadership whether to undo the split",
+    "Wait for Friday's full data, so that you don't reverse a decision twice on an early reading",
+    "Tell Kavya and the team now, undo the split, and explain on Friday that her concern was correct"
+   ],
+   "rationales": [
+    "Wrong: it fixes the page but hides both the mistake and the fact that Kavya saw it coming.",
+    "Wrong: 'team learning' blurs who decided what, and it delays a fix that you can make yourself.",
+    "Wrong: a 6% drop in orders is costly, and going back to one page is an easy step to change again later.",
+    "Correct: it stops the loss, credits the right person and keeps leadership informed without being asked."
+   ],
+   "answer": 3,
+   "explanation": "Orders are being lost each day, and undoing the change is your call, so act now. Saying openly that Kavya had raised this matters as well. People keep speaking up when they see that being overruled doesn't mean being forgotten. Owning it yourself also means that leadership hears it from you first.",
+   "interview_tip": "Expect 'Tell me about a time you were wrong.' Strong answers name the person who was right, the cost of the error, and how quickly you changed course."
+  },
+  {
+   "id": "2027-01-02-08",
+   "topic": "Technology",
+   "concept": "Practising a full restore, because untested backups may not work when needed",
+   "difficulty": "easy",
+   "question": "Your SaaS product backs up its database every night, and the job has shown 'success' for two years. A customer's security team asks how you know that you could recover from a serious data loss. What is the strongest answer?",
+   "options": [
+    "We get an alert within minutes whenever a nightly backup job fails or takes too long to finish",
+    "We store the backups in a second region, so that one data centre failure can't destroy them all",
+    "We keep each nightly backup for ninety days, so there are always many copies to choose from",
+    "We restore a backup to a spare system each quarter, check the data, and time how long it takes"
+   ],
+   "rationales": [
+    "Wrong: the alert shows that the job ran, not that its output can be used.",
+    "Wrong: a second region protects the files, but nobody has shown that they can be restored.",
+    "Wrong: ninety copies are no help if each of them has the same unnoticed fault.",
+    "Correct: it is the only answer that tests recovery itself, and it gives a real recovery time."
+   ],
+   "answer": 3,
+   "explanation": "A backup is only useful if it can be turned back into a working system. Files can be incomplete, or the steps to use them may be out of date, while the job still reports success. Practising the restore proves that it works, and it tells you how long customers would be without service.",
+   "interview_tip": "Technical rounds often check whether you can tell 'the process ran' from 'the outcome works'. Ask when it was last tried for real, and how long it took."
+  },
+  {
+   "id": "2027-01-02-09",
+   "topic": "Metrics",
+   "concept": "Rising tutor-switch rate after a free-switch button, judged by learners still taking lessons",
+   "difficulty": "hard",
+   "question": "Your online tutoring app adds a button that lets families change tutors for free. In two months, the share of families who switch rises from 4% to 11%. The head of tutors says that matching has become worse and wants the button hidden. Which number would best tell you whether the button is helping?",
+   "options": [
+    "Share of new families still taking lessons after three months, compared with before the button",
+    "Average star rating that families give their first tutor, compared with before the button",
+    "Number of support tickets about tutors each month, compared with the month before the button",
+    "Share of families who switch tutors more than once during their first three months in the app"
+   ],
+   "rationales": [
+    "Correct: if more families stay, the extra switches are rescued customers and not a sign of failure.",
+    "Wrong: it says something about first matches, but not whether switching saved the families who were unhappy.",
+    "Wrong: tickets may fall simply because the button replaced them, whatever happens to the families.",
+    "Wrong: repeat switching shows a group you still can't please, and misses those who switched once and stayed."
+   ],
+   "answer": 0,
+   "explanation": "The switch rate can rise because matching got worse, or because unhappy families who used to leave can now stay and try again. Those look the same in the switch rate but opposite in retention. Checking how many new families are still learning after three months shows which is happening. Then you can improve the first match as a separate goal.",
+   "interview_tip": "When a 'bad' number rises after a launch, ask where those people went before. A strong answer finds the later outcome that separates a new problem from an old one made visible."
+  },
+  {
+   "id": "2027-01-02-10",
+   "topic": "Strategy",
+   "concept": "Mixer brand selling genuine spare parts to independent repair shops as well as its own centres",
+   "difficulty": "hard",
+   "question": "A mixer-grinder brand sells genuine spare parts only through its own 60 service centres, all in big cities. Small-town customers use local repair shops, which fit cheap copies that fail in months, and the brand gets the bad reviews. Service centres earn 5% of profit. What is the best move?",
+   "options": [
+    "Keep parts exclusive, and run a campaign warning customers about copies at local repair shops",
+    "Make the motor unit sealed, so that local shops can no longer open the mixer and fit copies",
+    "Open 200 more service centres in small towns, so that customers stop needing the local shops",
+    "Sell genuine parts to registered local shops, with simple training and a way to check each part"
+   ],
+   "rationales": [
+    "Wrong: customers in small towns still have no genuine option nearby, so the warning changes little.",
+    "Wrong: it stops bad repairs by stopping all repairs, which gives buyers a reason to choose another brand.",
+    "Wrong: it could work, but 200 centres with few repairs each would be slow to build and costly to run.",
+    "Correct: it fixes the cause of the bad reviews and gives up only a small source of profit."
+   ],
+   "answer": 3,
+   "explanation": "The brand makes its money by selling mixers, and that depends on a name for lasting well. Keeping parts scarce protects 5% of profit while harming the other 95%. Local shops already have the customers, so supplying them turns a source of bad repairs into a service network at little cost. A check on each part keeps copies out.",
+   "interview_tip": "Work out which part of the business pays for the rest before protecting any one part. Strong answers show that control over a small profit pool can damage a much larger one."
+  },
+  {
+   "id": "2027-01-02-11",
+   "topic": "AI Product",
+   "concept": "Setting an AI home-repair helper's limits by the danger of each job, not by topic",
+   "difficulty": "hard",
+   "question": "Your AI helper guides people through home repairs. It sends 35% of questions to a technician, including safe ones such as cleaning a filter, and users are leaving. A review also found a few answers that gave risky steps for gas heaters. What should you change first?",
+   "options": [
+    "Refuse every question that mentions gas or electricity, and answer everything else without limits",
+    "Loosen the refusals for all repairs, and add a safety warning to the top of every answer it gives",
+    "Sort jobs by how badly they can go wrong: full steps for safe ones, a firm stop for gas or mains work",
+    "Ask users to confirm their repair experience, and give full steps to those who say they are skilled"
+   ],
+   "rationales": [
+    "Wrong: a keyword rule blocks safe questions such as resetting a tripped switch, and misses dangers worded differently.",
+    "Wrong: it helps with the filter questions but makes the risky gas answers more likely, and warnings are often skipped.",
+    "Correct: it fixes both faults, because the limit follows the possible harm and not the overall topic.",
+    "Wrong: people overrate their skill, and a wrong claim could lead to a gas leak in a shared building."
+   ],
+   "answer": 2,
+   "explanation": "The helper is too strict and too loose at once, so moving one dial in either direction makes one problem worse. What matters is the harm if a step goes wrong. Cleaning a gas heater's outer cover is safe, while opening its valve is not. Rules and test cases built around each job's danger let it help more and still stop where it should.",
+   "interview_tip": "Safety questions in AI interviews often hide two opposite errors. Say how you'd measure both wrong refusals and unsafe answers, and avoid trading one for the other."
+  },
+  {
+   "id": "2027-01-02-12",
+   "topic": "Execution",
+   "concept": "Bringing back a removed feature only after learning what job its few heavy users did with it",
+   "difficulty": "medium",
+   "question": "You removed the 'print weekly plan' button from a staff-scheduling app because only 2% of accounts used it. Within a week, 40 restaurant managers write to say that they can't run their kitchens without it. What should you do first?",
+   "options": [
+    "Restore the button for everyone, since complaints this strong show that the removal was a mistake",
+    "Ask these managers to vote on a list of new features that might make up for the missing button",
+    "Keep it removed, since 98% of accounts never used it and the complaints will fade in a few weeks",
+    "Turn it back on for these accounts, and find out what they use the printed plan for in the kitchen"
+   ],
+   "rationales": [
+    "Wrong: it may end up being right, but it settles the question before you know what the need really is.",
+    "Wrong: a vote on new ideas skips the question that matters, which is what the paper was doing for them.",
+    "Wrong: share of accounts hides how much each one depends on it, and these managers may leave.",
+    "Correct: it ends the disruption at once and gives you what you need for a lasting decision."
+   ],
+   "answer": 3,
+   "explanation": "Low use doesn't mean low value: a few people may rely on something completely. Turning it back on for those accounts stops the harm today. Learning what the paper does, perhaps hanging on a wall where phones aren't allowed, tells you whether to keep the button or build something better. Then you can decide with facts.",
+   "interview_tip": "When asked about removing features, talk about how deeply people rely on them as well as how many use them. Checking who the last users are before removal is even better."
+  },
+  {
+   "id": "2027-01-02-13",
+   "topic": "Behavioural",
+   "concept": "Handing important work back in steps to a junior PM after her mistake caused an outage",
+   "difficulty": "hard",
+   "question": "Two months ago, Ritu, a junior PM on your team, approved a settings change that took payments down for an hour. She owned up, and the missing check has been added. Since then, engineers quietly bring payment questions to you instead of her, and she has stopped speaking up. What should you do?",
+   "options": [
+    "Agree a real payments launch for her to lead, set review points, and send questions back to her",
+    "Ask the engineers, in a team meeting, to stop going around Ritu and treat her as the owner",
+    "Keep answering the payment questions yourself until the engineers begin to trust her again",
+    "Move her to a lower-risk product area for now, so that she can rebuild her confidence there"
+   ],
+   "rationales": [
+    "Correct: she gets a fair chance to show good work, with support that matches the risk.",
+    "Wrong: it embarrasses her in public, and an instruction to trust someone rarely creates trust.",
+    "Wrong: each answer you give teaches the team to keep skipping her, so trust has no way to return.",
+    "Wrong: it confirms in everyone's mind that she can't be trusted with payments, including her own."
+   ],
+   "answer": 0,
+   "explanation": "Trust comes back when people see someone do the work well, so Ritu needs real work to do. Review points lower the risk without taking the job away from her. Sending questions back to her ends the detour that keeps her on the sidelines. The mistake came partly from a missing check, which is already fixed.",
+   "interview_tip": "Leadership rounds ask how you treat people after failure. Show that you separate the person from the gap in the process, and that you give back responsibility with a plan."
+  },
+  {
+   "id": "2027-01-02-14",
+   "topic": "Product Sense",
+   "concept": "Wedding guest-count changes after the caterer's final number is locked",
+   "difficulty": "medium",
+   "question": "Your wedding-planning app lets guests change their reply at any time. Hosts must give the caterer a final count five days before, yet about 8% of guests change their reply after that. Hosts end up phoning guests and caterers in the last days. What should you design?",
+   "options": [
+    "Send the host a notification each time any guest changes a reply, right up to the wedding day itself",
+    "Add 8% to the guest count automatically, so that the caterer always prepares enough food for all",
+    "Ask guests to confirm shortly before the count is due, then flag later changes to the host as extras",
+    "Close all replies five days before the event, so that the count given to the caterer stays correct"
+   ],
+   "rationales": [
+    "Wrong: a stream of alerts adds to the host's load and doesn't show which changes affect the caterer.",
+    "Wrong: some late changes are cancellations, so a fixed extra could mean paying for food nobody eats.",
+    "Correct: it moves most changes ahead of the deadline and makes late ones easy to act on.",
+    "Wrong: guests' plans will still change, but now the host won't find out until the day itself."
+   ],
+   "answer": 2,
+   "explanation": "Plans change, so the design should catch most changes before they cost money and handle the rest calmly. A reminder just before the count is due brings forward changes that guests already know about. After that date, a short list of extras and drop-outs lets the host make one call to the caterer, not twenty.",
+   "interview_tip": "Find the moment when a change starts to cost something, and design around it. Interviewers like answers that reduce late changes and still cope with the ones that happen."
+  },
+  {
+   "id": "2027-01-02-15",
+   "topic": "AI Product",
+   "concept": "Assistant acting on a detail the user already corrected earlier in the same chat",
+   "difficulty": "medium",
+   "question": "A user tells your travel assistant 'a hotel for four', then later says 'sorry, make that six'. After a long chat about areas and prices, the assistant searches for a hotel for four. This happens in about 5% of long chats. What is the most reliable fix?",
+   "options": [
+    "Add a line to the prompt telling the model to read the full chat carefully before every hotel search",
+    "Keep a short trip record that is updated at each correction, and run every search from that record",
+    "Limit chats to ten messages, so that the model never has a long history that it can get confused by",
+    "Ask the user to type all of the trip details again just before the assistant runs the final search"
+   ],
+   "rationales": [
+    "Wrong: it may help a little, but the old number is still there and the model can still pick it.",
+    "Correct: each detail has a single current value, so the search can't pick up the old one.",
+    "Wrong: it cuts off useful conversations, and a correction can be missed in a short chat too.",
+    "Wrong: it would catch the error, but it makes the user do again what the assistant should remember."
+   ],
+   "answer": 1,
+   "explanation": "The chat holds both 'four' and 'six', and the model must work out each time which one still counts. A separate record has one value for each detail, so an old one is replaced and can't come back. The app can also show the record to the user, who can spot a mistake before the search.",
+   "interview_tip": "Show that you know when to take a job away from the model. Facts that must be exact, such as dates and guest numbers, belong in structured data that the app controls."
+  },
+  {
+   "id": "2027-01-02-16",
+   "topic": "Strategy",
+   "concept": "Waiting period on an appliance repair plan so people don't join only after something breaks",
+   "difficulty": "medium",
+   "question": "You launch a ₹1,999-a-year plan that covers all home appliance repairs. In the first quarter, 45% of members ask for a repair within ten days of joining, and the plan loses money. Members who join and ask later are profitable. What change best fixes the plan?",
+   "options": [
+    "Limit every member to one repair a year, so that the cost of each membership stays predictable",
+    "Spend more on advertising, so that a larger number of members spreads the cost of early repairs",
+    "Start cover 30 days after joining, and offer a one-off paid repair to people who need help today",
+    "Raise the price to ₹3,499 a year, so that the plan covers the cost of all these early repairs"
+   ],
+   "rationales": [
+    "Wrong: it caps the cost, but the first repair in ten days is exactly where the loss comes from.",
+    "Wrong: if new members join for the same reason, more of them means a larger loss.",
+    "Correct: it deals with who is joining and why, and still gives urgent customers a way to buy.",
+    "Wrong: a higher price drives away members with working appliances first, and leaves mostly those with broken ones."
+   ],
+   "answer": 2,
+   "explanation": "Many people are joining because something is already broken, so they pay ₹1,999 for a repair that may cost more. A short wait before cover begins removes that reason to join, while those who want protection lose little. The paid repair still serves people with a broken machine, at a price that fits the job.",
+   "interview_tip": "For insurance-like products, ask who is most keen to sign up and why. Strong answers change the rules that attract costly customers before they touch the price."
+  },
+  {
+   "id": "2027-01-02-17",
+   "topic": "Metrics",
+   "concept": "Share of repaired appliances still working 30 days later as a repair service's success metric",
+   "difficulty": "easy",
+   "question": "You run an app that sends technicians to fix washing machines at home. You want one number that shows whether customers are getting what they paid for. Which is best?",
+   "options": [
+    "Share of repaired machines that still work 30 days after the visit",
+    "Average time that a technician spends at each customer's home",
+    "Share of bookings where the technician arrives within the time slot",
+    "Number of repair visits that technicians complete in a day"
+   ],
+   "rationales": [
+    "Correct: it measures the result that the customer wanted, and it can't be raised by rushing.",
+    "Wrong: a short visit could mean skill or carelessness, so the number is hard to read by itself.",
+    "Wrong: being on time is part of good service, but a punctual visit can still leave a broken machine.",
+    "Wrong: it rises when technicians rush, even if the same machines break again next week."
+   ],
+   "answer": 0,
+   "explanation": "Customers pay for a machine that works and keeps working. Checking a month later catches rushed or wrong repairs that looked fine when the technician left. Speed and punctuality still matter, and they are good supporting numbers.",
+   "interview_tip": "Start metric answers with what the customer is really paying for. Then choose a number that would fall if the work were done badly."
+  },
+  {
+   "id": "2027-01-02-18",
+   "topic": "Strategy",
+   "concept": "Returning to a city the company left two years earlier, starting from the cause of the exit",
+   "difficulty": "medium",
+   "question": "Your home-cleaning marketplace left Jaipur two years ago. Demand was good, but cleaners kept quitting because jobs were far apart and travel ate into their pay. Customers in Jaipur still ask for you, and the board wants to return. Which plan is strongest?",
+   "options": [
+    "Launch across the whole city again, with a larger marketing budget to bring customers in faster",
+    "Hire a local manager who knows Jaipur well, and let them choose how to run the city this time",
+    "Start in two dense neighbourhoods, and add areas only when cleaners' jobs are close together",
+    "Return with lower prices for the first six months, to win back customers who moved to rivals"
+   ],
+   "rationales": [
+    "Wrong: more customers spread across the city would repeat the long trips that drove cleaners away.",
+    "Wrong: a good local manager helps, but this plan doesn't say how cleaners' earnings will improve.",
+    "Correct: it goes straight at the cause of the exit, and it limits the loss if the fix doesn't work.",
+    "Wrong: lower prices leave even less to pay cleaners, and demand wasn't the problem in the first place."
+   ],
+   "answer": 2,
+   "explanation": "The first attempt failed on cleaners' earnings, not on customer demand. A second attempt should change the thing that broke. Starting in a small, dense area keeps travel short, so cleaners earn more per day and stay. Growing only when that holds gives an early, cheap signal if the problem returns.",
+   "interview_tip": "For 'should we go back?' questions, say why it failed the first time and what is different now. If nothing that matters has changed, say so."
+  },
+  {
+   "id": "2027-01-02-19",
+   "topic": "AI Product",
+   "concept": "Remembering why a user turned down a suggestion so the assistant doesn't offer it again",
+   "difficulty": "easy",
+   "question": "An AI assistant helps a shop owner plan offers. On Monday it suggests a 'buy one, get one' deal, and she says no because her margins are too thin. On Wednesday and Friday it suggests the same kind of deal. What should the product do?",
+   "options": [
+    "Ask her to rate each suggestion out of five stars, and show her the average score each month",
+    "Save her reason with the rejected idea, and check new suggestions against it before showing them",
+    "Raise the model's randomness setting, so that its ideas differ more from one day to the next",
+    "Show five suggestions in place of one, so that a repeated idea matters less to her on any given day"
+   ],
+   "rationales": [
+    "Wrong: a star rating loses the reason, so the assistant won't know what to do differently.",
+    "Correct: the assistant learns the rule behind the refusal and not just the single idea she refused.",
+    "Wrong: more variety may avoid an exact repeat, but the ideas can still ignore her thin margins.",
+    "Wrong: it hides the problem among more ideas and gives her more to read through."
+   ],
+   "answer": 1,
+   "explanation": "Her 'no' came with a reason, and the reason is the useful part. Thin margins rule out many deals, not only this one. Saving it lets the assistant avoid similar ideas and offer ones that fit, such as a bundle with a small discount. She should be able to see and change what has been saved, since margins can improve.",
+   "interview_tip": "When discussing AI personalisation, say what you'd store and why. Reasons are worth more than ratings, and users should be able to correct them."
+  },
+  {
+   "id": "2027-01-02-20",
+   "topic": "Execution",
+   "concept": "Giving a 'switch back to the old layout' option an end date before launching it",
+   "difficulty": "easy",
+   "question": "Your team is replacing the main screen of a hospital booking system. To calm nervous staff, you plan to add a button that switches back to the old screen. An engineer warns that each new feature must now work on both screens. What should you settle before launch?",
+   "options": [
+    "A plan to hide the button in the settings menu, so that only the most determined staff find it",
+    "A date for removing the old screen, shared with staff, and what must be true before you remove it",
+    "A limit on how many times each person may switch back, so that they get used to the new screen",
+    "A rule that new features are built for the old screen first, as nervous staff rely on it the most"
+   ],
+   "rationales": [
+    "Wrong: staff who most need the way back are the least likely to go looking in settings.",
+    "Correct: staff keep their safety net for now, and the team knows when the double work ends.",
+    "Wrong: it could lock someone out of the screen they know in the middle of a busy shift.",
+    "Wrong: it puts effort into the screen you plan to remove and gives staff less reason to move."
+   ],
+   "answer": 1,
+   "explanation": "A way back lowers the risk for busy staff, and it also shows you who is struggling. But without an end, you run two products for years. A shared date gives staff time to prepare. Conditions such as 'fewer than 5% still switch back' stop you from removing the old screen before the new one is ready.",
+   "interview_tip": "Launch plans should cover how temporary things end. Mentioning the cost of running two versions shows that you think beyond launch day."
+  },
+  {
+   "id": "2027-01-02-21",
+   "topic": "Behavioural",
+   "concept": "Apologising in front of the same people after snapping at a colleague in a meeting",
+   "difficulty": "easy",
+   "question": "In a tense planning meeting, you cut off Arjun, a tester, and told him that his concern was 'not helpful'. Six people were there. Later you realise that you were sharp because you were stressed, and that his point was fair. What should you do?",
+   "options": [
+    "Let it pass, and be extra friendly to Arjun over the next few weeks so that he feels valued",
+    "Apologise to Arjun, then say so in the next team meeting and go back to the concern he raised",
+    "Speak to Arjun in private and explain the pressure you were under, so that he understands why",
+    "Ask Arjun's manager to pass on your apology, so that he isn't put on the spot by you again"
+   ],
+   "rationales": [
+    "Wrong: friendliness without an apology leaves Arjun guessing and the others with the wrong lesson.",
+    "Correct: it repairs things with Arjun and with the people who saw it, and his concern gets heard.",
+    "Wrong: talking in private is a good start, but this is an explanation and the team never hears the correction.",
+    "Wrong: sending someone else looks like avoiding him, and it makes the matter seem more serious."
+   ],
+   "answer": 1,
+   "explanation": "The remark was made in front of others, so others also learned that raising a concern can get you cut off. Putting it right in front of the same people undoes that lesson. Returning to his point matters as much as the apology, because it shows that you now take it seriously. Keep it short, and don't make stress the excuse.",
+   "interview_tip": "Questions about your own mistakes with people test self-awareness. Describe what you did to put it right, and keep the reasons for your behaviour brief."
+  },
+  {
+   "id": "2027-01-02-22",
+   "topic": "Experimentation",
+   "concept": "Judging an apology voucher by comparing late-order customers with and without one",
+   "difficulty": "easy",
+   "question": "Your food app sends a ₹75 voucher to every customer whose order arrives very late. You want to know whether the voucher brings these customers back. Which comparison answers that?",
+   "options": [
+    "Customers with late orders, split at random into those sent a voucher and those not sent one",
+    "Customers with late orders and a voucher, against customers whose orders arrived on time",
+    "Customers with late orders this month, against customers with late orders in the same month last year",
+    "Customers who spent their voucher, against customers who were sent one but didn't spend it"
+   ],
+   "rationales": [
+    "Correct: both groups had the same bad experience, and chance alone decided who got the voucher.",
+    "Wrong: these groups differ in two ways, the late order and the voucher, so you can't separate them.",
+    "Wrong: much else may have changed in a year, such as prices, rivals and how late the orders were.",
+    "Wrong: people who spend a voucher were often coming back anyway, which makes it look better than it is."
+   ],
+   "answer": 0,
+   "explanation": "To see what the voucher does, the two groups should be alike in everything but the voucher. Splitting late-order customers at random achieves that. Any difference in how many order again can then be put down to the voucher, apart from chance.",
+   "interview_tip": "Ask 'compared with whom?' whenever someone claims that a fix worked. Naming the right comparison group is often most of the answer."
+  },
+  {
+   "id": "2027-01-02-23",
+   "topic": "Technology",
+   "concept": "Tagging each bulk upload with an ID so that one wrong file can be undone by itself",
+   "difficulty": "medium",
+   "question": "Shop owners upload spreadsheets to add customers to your CRM. One owner uploads the wrong file, which adds 4,000 contacts and updates 600 existing ones. Since then, staff have added notes and new customers. What design would let you undo only that upload?",
+   "options": [
+    "Record the time of each upload, and delete all contacts that were added after that moment",
+    "Take a full copy of the shop's data every night, and restore last night's copy when asked",
+    "Mark every record with its upload's ID, and keep the old values of any record it changed",
+    "Show the owner a preview of the first ten rows, and ask them to confirm before the upload"
+   ],
+   "rationales": [
+    "Wrong: it would delete real customers that staff added later, and leave the 600 wrong updates in place.",
+    "Wrong: restoring the whole copy would also wipe out the notes and customers added since the upload.",
+    "Correct: it can reverse both the additions and the changes, and it leaves everything else alone.",
+    "Wrong: a preview would prevent some mistakes, but it can't help once a wrong file has gone in."
+   ],
+   "answer": 2,
+   "explanation": "To undo one action, the system must know exactly what that action touched. An upload ID finds the 4,000 added contacts, and the saved old values let you put back the 600 changed ones. Work done since then stays as it is. If staff have edited one of those records, show it for review and don't overwrite it silently.",
+   "interview_tip": "When a feature changes many records at once, ask how it can be undone. Strong answers cover both added and changed data, and work done in between."
+  },
+  {
+   "id": "2027-01-02-24",
+   "topic": "Current Events",
+   "concept": "Shopify enforcing expiring app tokens in steps: no new installs, merchant warnings, then blocked requests (Jan–Apr 2027)",
+   "difficulty": "medium",
+   "question": "Shopify now requires public apps to use access tokens that expire. From 1 January 2027, apps that haven't moved are delisted and can't get new installs. From 15 January, merchants using them see warnings. On 1 April, the apps' affected requests start to fail. What is the strongest product reason for this order?",
+   "options": [
+    "It gives Shopify time to rewrite each old app's code, so that developers don't have to do the work themselves",
+    "It stops the problem growing and pushes developers first, while merchants get time before anything breaks",
+    "It makes merchants responsible for updating the app's tokens before the developer has to do anything about it",
+    "It lets Shopify collect app store fees from the old apps for a further three months before they stop working"
+   ],
+   "rationales": [
+    "Wrong: Shopify's notice tells developers to migrate their own apps; it doesn't offer to rewrite them.",
+    "Correct: each step puts pressure on whoever can act, and the most harmful step is saved for last.",
+    "Wrong: merchants get a warning and a chance to plan, but only the developer can move the app to new tokens.",
+    "Wrong: delisted apps can't win new installs, so the order gives up growth and doesn't chase fees."
+   ],
+   "answer": 1,
+   "explanation": "Developers are the ones who can fix the app, so the first step hurts them: no store listing and no new installs. Merchants did nothing wrong, so their apps keep working while they are warned and can ask the developer or find another app. The hard stop comes last, when fewer shops should still depend on old tokens. The dates are Shopify's; the reasoning is our reading of them.",
+   "interview_tip": "Platform PMs are often asked how to retire something safely. Describe the steps, who feels each one, and what number would make you delay the final cut-off.",
+   "source": "https://shopify.dev/changelog/posts/migrate-to-expiring-offline-access-tokens-before-january-2027"
+  },
+  {
+   "id": "2027-01-02-25",
+   "topic": "Metrics",
+   "concept": "One-tap relisting counted as new listings, hiding a fall in fresh supply on a resale app",
+   "difficulty": "medium",
+   "question": "A resale app for used furniture reports 50,000 new listings this month, up from 40,000 last month. This month it also launched a 'list again' button for items that didn't sell, and 18,000 of the 50,000 came from it. Before the button, very few people listed an unsold item again. What should you report?",
+   "options": [
+    "Supply grew by 25%, since each listing gives buyers one more chance to find something",
+    "Fresh supply fell by about 20%, and relisted items should be counted on a separate line",
+    "Fresh supply fell by 36%, since 18,000 of the 50,000 listings were not really new items",
+    "Supply was flat, since relisted items and fresh items roughly cancel each other out"
+   ],
+   "rationales": [
+    "Wrong: 25% compares the headline totals, which now include items that were already on the app.",
+    "Correct: 32,000 fresh items against 40,000 is a 20% fall, which the single total was hiding.",
+    "Wrong: 36% is the share of this month's listings that were relisted, not the change since last month.",
+    "Wrong: nothing cancels out here; fresh items went down, and the extra listings are old stock."
+   ],
+   "answer": 1,
+   "explanation": "Items that are truly new number 50,000 − 18,000 = 32,000. Against 40,000 last month, that is a fall of 8,000, or 20%. The button made the headline rise while fewer people brought in new furniture. Relisting can still be useful, so track it separately, along with how often relisted items sell.",
+   "interview_tip": "When a count jumps after a launch, check whether the launch changed what gets counted. Work out the like-for-like number before you explain the trend."
+  },
+  {
+   "id": "2027-01-02-26",
+   "topic": "AI Product",
+   "concept": "Scoring the whole answer again after an AI fixes one error, since the fix can break other parts",
+   "difficulty": "medium",
+   "question": "Your AI assistant builds monthly staff rotas. When a manager points out a mistake, the assistant corrects it in 94% of cases. Yet managers say that they go round in circles, with each correction bringing a new problem. Your test set checks only whether the reported mistake was fixed. What should you change?",
+   "options": [
+    "After each correction, check the entire rota against all the rules, and count any new mistakes",
+    "Add more examples of the same reported mistakes, so that the 94% figure becomes more reliable",
+    "Ask managers to report all of their mistakes in one message, so that fewer rounds are needed",
+    "Measure how quickly the assistant replies to a correction, since managers dislike a long wait"
+   ],
+   "rationales": [
+    "Correct: it measures what managers care about, which is a rota that works after the change.",
+    "Wrong: a more exact 94% still says nothing about the mistakes that the correction introduces.",
+    "Wrong: it may cut the number of rounds, but the assistant can still break one rule while fixing another.",
+    "Wrong: speed may matter, but managers are describing new errors and not slow replies."
+   ],
+   "answer": 0,
+   "explanation": "A rota is tightly linked: moving one person to fix Tuesday can leave Friday short. A test that looks only at Tuesday calls this a success. Checking every rule after each change shows how often a fix causes new trouble. It also gives the product something useful to do, since it can run the same check before showing the result.",
+   "interview_tip": "Good evaluation answers test the result that the user needs, not only the step that was requested. Ask what else could have changed when the model made its fix."
+  },
+  {
+   "id": "2027-01-02-27",
+   "topic": "Execution",
+   "concept": "Restarting a project paused for six months by checking what its old plan still gets right",
+   "difficulty": "medium",
+   "question": "A supplier-payments project was paused six months ago, with an approved spec and a third of the code written. You now have four engineers and leadership wants to restart at once. Two of the original engineers have left, and finance has changed its payment tool. What should you do first?",
+   "options": [
+    "Write a new spec from a blank page, as anything from six months ago is likely to be out of date",
+    "Resume from the old spec right away, as it was approved and the new engineers need clear direction",
+    "Ask the two engineers who left to explain their code, and wait for their replies before you begin",
+    "Spend a few days checking the old spec and code against today's needs, then agree what to keep"
+   ],
+   "rationales": [
+    "Wrong: it throws away decisions and code that may still be sound, and takes longer than checking them.",
+    "Wrong: the spec was approved for a payment tool that finance no longer uses, so the team may build the wrong thing.",
+    "Wrong: their knowledge would help, but the project can't depend on people who no longer work there.",
+    "Correct: it costs a few days and prevents weeks of work on plans that no longer fit."
+   ],
+   "answer": 3,
+   "explanation": "Some of the old work is probably still good, and some is not: the payment tool has already changed. A short, time-limited check finds out which is which before four people build on it. It should cover what users need, what other systems expect, and whether the existing code runs. Then set a new date based on what you found.",
+   "interview_tip": "Show that you can restart without either blind trust or a full redo. Name the things most likely to have changed, such as people, systems and user needs, and limit the time you spend."
+  },
+  {
+   "id": "2027-01-02-28",
+   "topic": "Product Sense",
+   "concept": "Letting passengers go back one step at a ticket machine without losing their other choices",
+   "difficulty": "easy",
+   "question": "At a metro ticket machine, passengers pick a station, the number of tickets, and then a payment method. If they notice a wrong station at the payment step, their only choice is 'Cancel', which starts everything again. Queues build up behind them. What is the best change?",
+   "options": [
+    "Ask 'Are you sure?' after each step, so that mistakes are noticed before the payment",
+    "Add a timer that clears the screen sooner, so that the next passenger can begin quickly",
+    "Show their choices on the payment screen, and let them change any one and keep the rest",
+    "Add a message on the first screen asking passengers to check the station with care"
+   ],
+   "rationales": [
+    "Wrong: it slows down every passenger, and people soon tap 'Yes' without reading.",
+    "Wrong: it puts more pressure on passengers, and a slow one may lose a correct order too.",
+    "Correct: the mistake is easy to see and takes one step to fix, with nothing else lost.",
+    "Wrong: people in a hurry skip such messages, and a slip still sends them back to the start."
+   ],
+   "answer": 2,
+   "explanation": "People make small slips, and a good design makes them cheap to fix. Showing all the choices at the payment step helps passengers to spot an error there. Letting them change only the wrong one saves time for them and for everyone in the queue.",
+   "interview_tip": "For product sense questions about errors, cover both halves: how the user notices the mistake, and how little work it takes to put right."
+  },
+  {
+   "id": "2027-01-02-29",
+   "topic": "Estimation",
+   "concept": "Duplicate keys cut per day in a city from home moves, lost keys and shops",
+   "difficulty": "medium",
+   "question": "A city has 24 lakh homes. Each year, 1 in 6 homes gets new occupants, and half of those cut 2 spare keys. In the other homes, 1 in 10 loses a key and cuts 1. Shops and offices add a quarter on top of the total for homes. With 300 working days, about how many duplicate keys are cut each day?",
+   "options": [
+    "About 1,700",
+    "About 2,000",
+    "About 4,200",
+    "About 2,500"
+   ],
+   "rationales": [
+    "Wrong: this counts 1 spare key for each new household that cuts keys, when they cut 2.",
+    "Wrong: this is the figure for homes alone (6 lakh ÷ 300), without the extra quarter for shops and offices.",
+    "Wrong: this assumes that every home with new occupants cuts spare keys, when only half of them do.",
+    "Correct: 7.5 lakh keys a year over 300 working days is 2,500 a day."
+   ],
+   "answer": 3,
+   "explanation": "Homes with new occupants: 24 lakh ÷ 6 = 4 lakh. Half of them cut 2 keys each, which makes 4 lakh keys. The other 20 lakh homes cut 1 key in 10 cases, which makes 2 lakh. That is 6 lakh for homes, and 7.5 lakh with shops and offices. Divided by 300 days, it comes to 2,500 a day.",
+   "interview_tip": "Split demand by the reason people buy, such as moving in or losing a key. Say each assumption aloud, so that the interviewer can correct one without upsetting the rest."
+  },
+  {
+   "id": "2027-01-02-30",
+   "topic": "Growth",
+   "concept": "Same-day rescue for new customers whose very first order goes wrong",
+   "difficulty": "medium",
+   "question": "On your fresh-flowers app, 41% of new customers order again within 60 days. Among those whose first order arrived late or damaged, which is 1 in 8 new customers, only 9% do. You have budget for one retention project this quarter. Which is the most promising?",
+   "options": [
+    "Spot a failed first order the same day, replace it at once, and follow up before they ask",
+    "Send all new customers a 20% discount code one week after their first order has arrived",
+    "Email customers who have been away for 60 days with photos of the new season's flowers",
+    "Start a points scheme, so that customers earn a free bouquet after every ten paid orders"
+   ],
+   "rationales": [
+    "Correct: it helps the group with the biggest drop, at the moment when a replacement can still save the day.",
+    "Wrong: most of the money goes to people who were satisfied, and a code doesn't make up for a ruined gift.",
+    "Wrong: after 60 days, a customer who was let down has probably found another florist.",
+    "Wrong: ten orders is far away for someone who was let down by the first, so it mostly rewards regulars."
+   ],
+   "answer": 0,
+   "explanation": "A failed first order is the only experience these customers have of you, so most of them leave. The gap between 9% and 41% shows how much there is to win back, though not all of it is down to the bad order. Acting on the same day matters, since the flowers were probably for a birthday or a visit. Then test the rescue, and fix the causes of late orders too.",
+   "interview_tip": "Look for a small group with a large, clear drop, and ask when you could still change the outcome. Say that you'd test the fix, because the gap may have other causes."
+  }
+ ]
+}

@@ -1,6 +1,11 @@
 {
  "quizzes": [
   {
+   "date": "2027-01-02",
+   "theme": "Second chances: mended things, changed minds and plans that bend",
+   "count": 30
+  },
+  {
    "date": "2027-01-01",
    "theme": "Day one: first impressions, handovers and habits that last",
    "count": 30
