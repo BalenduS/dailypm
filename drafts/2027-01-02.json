@@ -85,6 +85,90 @@
     "Correct: the untouched text can't change, and the user has only one small edit to check."
    ],
    "interview_tip": "Trust in AI editing tools depends on leaving approved work alone. A strong answer limits what the model can touch and makes its changes easy to see."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Day-by-day check-ins that separate normal adjustment to progressive glasses from a fitting error",
+   "difficulty": "hard",
+   "question": "You run the app for an online glasses brand. First-time buyers of progressive lenses return them three times as often as other buyers, mostly in the first four days. Opticians say that mild swimming vision usually fades within two weeks, but about one pair in ten really is fitted wrongly. What should the app do?",
+   "options": [
+    "Hold return requests for two weeks, so that customers have enough time to get used to the lenses",
+    "Offer a discount on a second pair to anyone who keeps their progressive lenses for a full month",
+    "Send short checks in the first days that tell normal adjustment from a bad fit, with a free remake",
+    "Show a clearer warning at checkout that progressive lenses feel strange for the first two weeks"
+   ],
+   "answer": 2,
+   "explanation": "Two groups look the same from outside: people whose eyes are still adjusting, and people with a badly fitted pair. They need opposite advice, so the product must tell them apart early. A few simple checks, such as whether reading is clear straight ahead, can reassure the first group and send the second to a remake at once.",
+   "rationales": [
+    "Wrong: it traps the one in ten with a real fault, who will suffer for two weeks and then distrust the brand.",
+    "Wrong: it pays people to put up with a problem and gives no help to those whose lenses are wrong.",
+    "Correct: each group gets the right advice at the moment when most people give up.",
+    "Wrong: it sets expectations, but may lead people with a real fitting fault to wait when they shouldn't."
+   ],
+   "interview_tip": "When one symptom has two causes, don't design for the average user. Show how the product would separate the groups and what each one gets next."
+  },
+  {
+   "topic": "Estimation",
+   "concept": "Puncture repairers a city needs from two-wheelers, puncture rate and daily repairs",
+   "difficulty": "medium",
+   "question": "A city has 30 lakh two-wheelers in regular use. Each gets about 0.8 punctures a year. A repairer fixes 10 punctures a day and works 300 days a year. Roughly how many repairers does the city need for two-wheeler punctures?",
+   "options": [
+    "About 8,000",
+    "About 800",
+    "About 1,000",
+    "About 660"
+   ],
+   "answer": 1,
+   "explanation": "Punctures a year: 30 lakh × 0.8 = 24 lakh. One repairer handles 10 × 300 = 3,000 a year. So 24,00,000 ÷ 3,000 = 800 repairers. In practice you'd need more, because punctures don't spread evenly across the day or the city.",
+   "rationales": [
+    "Wrong: 8,000 is the number of punctures per working day; you still have to divide by 10 repairs each.",
+    "Correct: 24 lakh punctures a year, divided by 3,000 repairs per repairer, gives 800.",
+    "Wrong: this treats every vehicle as having one puncture a year, when the rate given is 0.8.",
+    "Wrong: this spreads the work over 365 days, though each repairer works only 300."
+   ],
+   "interview_tip": "For 'how many workers' questions, work out yearly demand and yearly output per worker, then divide. Mentioning uneven demand at the end shows good practical sense."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Reversing your own decision after data proves the engineer you overruled was right",
+   "difficulty": "hard",
+   "question": "Three weeks ago you overruled an engineer, Kavya, who argued against splitting checkout into two pages. Early data now shows that she was right: completed orders are down 6%. Nobody else has noticed yet, and your review with leadership is on Friday. What should you do?",
+   "options": [
+    "Tell Kavya and the team now, undo the split, and explain on Friday that her concern was correct",
+    "Undo the split without fuss, then thank Kavya in private so that the team's morale stays high",
+    "Wait for Friday's full data, so that you don't reverse a decision twice on an early reading",
+    "Present the drop on Friday as a team learning, and ask leadership whether to undo the split"
+   ],
+   "answer": 0,
+   "explanation": "Orders are being lost each day, and undoing the change is your call, so act now. Saying openly that Kavya had raised this matters as well. People keep speaking up when they see that being overruled doesn't mean being forgotten. Owning it yourself also means that leadership hears it from you first.",
+   "rationales": [
+    "Correct: it stops the loss, credits the right person and keeps leadership informed without being asked.",
+    "Wrong: it fixes the page but hides both the mistake and the fact that Kavya saw it coming.",
+    "Wrong: a 6% drop in orders is costly, and going back to one page is an easy step to change again later.",
+    "Wrong: 'team learning' blurs who decided what, and it delays a fix that you can make yourself."
+   ],
+   "interview_tip": "Expect 'Tell me about a time you were wrong.' Strong answers name the person who was right, the cost of the error, and how quickly you changed course."
+  },
+  {
+   "topic": "Technology",
+   "concept": "Practising a full restore, because untested backups may not work when needed",
+   "difficulty": "easy",
+   "question": "Your SaaS product backs up its database every night, and the job has shown 'success' for two years. A customer's security team asks how you know that you could recover from a serious data loss. What is the strongest answer?",
+   "options": [
+    "We keep each nightly backup for ninety days, so there are always many copies to choose from",
+    "We get an alert within minutes whenever a nightly backup job fails or takes too long to finish",
+    "We store the backups in a second region, so that one data centre failure can't destroy them all",
+    "We restore a backup to a spare system each quarter, check the data, and time how long it takes"
+   ],
+   "answer": 3,
+   "explanation": "A backup is only useful if it can be turned back into a working system. Files can be incomplete, or the steps to use them may be out of date, while the job still reports success. Practising the restore proves that it works, and it tells you how long customers would be without service.",
+   "rationales": [
+    "Wrong: ninety copies are no help if each of them has the same unnoticed fault.",
+    "Wrong: the alert shows that the job ran, not that its output can be used.",
+    "Wrong: a second region protects the files, but nobody has shown that they can be restored.",
+    "Correct: it is the only answer that tests recovery itself, and it gives a real recovery time."
+   ],
+   "interview_tip": "Technical rounds often check whether you can tell 'the process ran' from 'the outcome works'. Ask when it was last tried for real, and how long it took."
   }
  ]
 }
