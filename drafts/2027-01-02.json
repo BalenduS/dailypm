@@ -337,6 +337,90 @@
     "Correct: it deals with who is joining and why, and still gives urgent customers a way to buy."
    ],
    "interview_tip": "For insurance-like products, ask who is most keen to sign up and why. Strong answers change the rules that attract costly customers before they touch the price."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Share of repaired appliances still working 30 days later as a repair service's success metric",
+   "difficulty": "easy",
+   "question": "You run an app that sends technicians to fix washing machines at home. You want one number that shows whether customers are getting what they paid for. Which is best?",
+   "options": [
+    "Number of repair visits that technicians complete in a day",
+    "Share of repaired machines that still work 30 days after the visit",
+    "Average time that a technician spends at each customer's home",
+    "Share of bookings where the technician arrives within the time slot"
+   ],
+   "answer": 1,
+   "explanation": "Customers pay for a machine that works and keeps working. Checking a month later catches rushed or wrong repairs that looked fine when the technician left. Speed and punctuality still matter, and they are good supporting numbers.",
+   "rationales": [
+    "Wrong: it rises when technicians rush, even if the same machines break again next week.",
+    "Correct: it measures the result that the customer wanted, and it can't be raised by rushing.",
+    "Wrong: a short visit could mean skill or carelessness, so the number is hard to read by itself.",
+    "Wrong: being on time is part of good service, but a punctual visit can still leave a broken machine."
+   ],
+   "interview_tip": "Start metric answers with what the customer is really paying for. Then choose a number that would fall if the work were done badly."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Returning to a city the company left two years earlier, starting from the cause of the exit",
+   "difficulty": "medium",
+   "question": "Your home-cleaning marketplace left Jaipur two years ago. Demand was good, but cleaners kept quitting because jobs were far apart and travel ate into their pay. Customers in Jaipur still ask for you, and the board wants to return. Which plan is strongest?",
+   "options": [
+    "Launch across the whole city again, with a larger marketing budget to bring customers in faster",
+    "Return with lower prices for the first six months, to win back customers who moved to rivals",
+    "Hire a local manager who knows Jaipur well, and let them choose how to run the city this time",
+    "Start in two dense neighbourhoods, and add areas only when cleaners' jobs are close together"
+   ],
+   "answer": 3,
+   "explanation": "The first attempt failed on cleaners' earnings, not on customer demand. A second attempt should change the thing that broke. Starting in a small, dense area keeps travel short, so cleaners earn more per day and stay. Growing only when that holds gives an early, cheap signal if the problem returns.",
+   "rationales": [
+    "Wrong: more customers spread across the city would repeat the long trips that drove cleaners away.",
+    "Wrong: lower prices leave even less to pay cleaners, and demand wasn't the problem in the first place.",
+    "Wrong: a good local manager helps, but this plan doesn't say how cleaners' earnings will improve.",
+    "Correct: it goes straight at the cause of the exit, and it limits the loss if the fix doesn't work."
+   ],
+   "interview_tip": "For 'should we go back?' questions, say why it failed the first time and what is different now. If nothing that matters has changed, say so."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Remembering why a user turned down a suggestion so the assistant doesn't offer it again",
+   "difficulty": "easy",
+   "question": "An AI assistant helps a shop owner plan offers. On Monday it suggests a 'buy one, get one' deal, and she says no because her margins are too thin. On Wednesday and Friday it suggests the same kind of deal. What should the product do?",
+   "options": [
+    "Save her reason with the rejected idea, and check new suggestions against it before showing them",
+    "Show five suggestions in place of one, so that a repeated idea matters less to her on any given day",
+    "Raise the model's randomness setting, so that its ideas differ more from one day to the next",
+    "Ask her to rate each suggestion out of five stars, and show her the average score each month"
+   ],
+   "answer": 0,
+   "explanation": "Her 'no' came with a reason, and the reason is the useful part. Thin margins rule out many deals, not only this one. Saving it lets the assistant avoid similar ideas and offer ones that fit, such as a bundle with a small discount. She should be able to see and change what has been saved, since margins can improve.",
+   "rationales": [
+    "Correct: the assistant learns the rule behind the refusal and not just the single idea she refused.",
+    "Wrong: it hides the problem among more ideas and gives her more to read through.",
+    "Wrong: more variety may avoid an exact repeat, but the ideas can still ignore her thin margins.",
+    "Wrong: a star rating loses the reason, so the assistant won't know what to do differently."
+   ],
+   "interview_tip": "When discussing AI personalisation, say what you'd store and why. Reasons are worth more than ratings, and users should be able to correct them."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Customer no longer needs the custom feature you are halfway through building for them",
+   "difficulty": "easy",
+   "question": "Your team is three weeks into a six-week feature that one large customer asked for. The customer now says that their process has changed and they no longer need it. Two engineers want to finish it, as half the work is done. What should you do?",
+   "options": [
+    "Finish it as planned, because stopping now would waste the three weeks already spent on it",
+    "Finish a smaller version in one week, so that the team has something to show for its effort",
+    "Stop and check whether other customers need it, and finish only if it beats your next-best work",
+    "Ask the customer to pay for the time spent, and finish the work if they agree to cover the cost"
+   ],
+   "answer": 2,
+   "explanation": "The three weeks are gone whichever way you choose. What matters is whether the next three weeks are best spent here. Other customers might want the feature, so a quick check is fair. If they don't, the team's time is worth more on the next item in the plan.",
+   "rationales": [
+    "Wrong: past effort can't be recovered by finishing something that nobody needs.",
+    "Wrong: a smaller version still costs a week, and still has no user who is waiting for it.",
+    "Correct: it judges the work by what it can do from now on, and not by what has been spent.",
+    "Wrong: being paid for past time is a separate matter, and it doesn't make the feature useful."
+   ],
+   "interview_tip": "Interviewers test whether spent effort sways you. Say clearly that you compare the remaining cost with the remaining value, and then explain how you'd tell the team."
   }
  ]
 }
