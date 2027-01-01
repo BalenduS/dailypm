@@ -1,0 +1,90 @@
+{
+ "date": "2027-01-02",
+ "theme": "Second chances: mended things, changed minds and plans that bend",
+ "questions": [
+  {
+   "topic": "Product Sense",
+   "concept": "Customer-set spending limit for repairs whose real cost shows only after the appliance is opened",
+   "difficulty": "hard",
+   "question": "Your app collects broken mixers and sends them to repair shops. Customers see an estimate at pickup, but the real fault is often found only once the mixer is opened. Technicians then phone for approval, customers miss the call, and mixers sit idle for four days on average. Customers also say surprise bills are their biggest worry. What should you build first?",
+   "options": [
+    "A rule that the pickup estimate is final, with the shop absorbing any extra cost it later finds",
+    "A limit the customer sets at pickup, with photo approval needed only when the repair costs more",
+    "An automated call that redials the customer every hour until the new price is approved",
+    "A live tracker that shows which shop has the mixer and which step the repair has reached"
+   ],
+   "answer": 1,
+   "explanation": "Two problems share one cause: the price is settled at a moment when the customer can't be reached. Asking for a limit at pickup moves most of the decision to a time when they are present. Cheap repairs then go ahead at once, and costly ones still need a clear yes with proof. That cuts waiting and surprise bills together.",
+   "rationales": [
+    "Wrong: it ends surprise bills, but shops will pad every estimate or refuse hard repairs to protect themselves.",
+    "Correct: most repairs proceed without a call, and the customer never pays more than they agreed to.",
+    "Wrong: it may shorten the wait a little, but the repair still depends on someone answering at the right moment.",
+    "Wrong: it makes the delay easier to see, yet the mixer still sits idle until someone approves the price."
+   ],
+   "interview_tip": "Look for one change that fixes several complaints at their shared cause. Strong answers ask whether a decision can be moved to a better moment, not only made faster."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Refund spike in early January from last New Year's annual plans renewing automatically",
+   "difficulty": "hard",
+   "question": "A budgeting app's refund requests jump from 40 to 310 a day on 1 January. The app had no release that week, crash rates are flat, and new signups look normal. Almost all the requests come from annual subscribers, and most of them have not opened the app in months. What should you check first?",
+   "options": [
+    "Whether refund requests come from people who bought in last January's campaign and were just renewed",
+    "Whether a payment provider fault charged a group of annual subscribers twice on 1 January",
+    "Whether a competitor's New Year offer is persuading your active subscribers to switch",
+    "Whether support changed the refund form, so that requests became easier to send this week"
+   ],
+   "answer": 0,
+   "explanation": "Annual plans come due a year after they were bought, so a big sale leaves a matching wave of renewals twelve months later. The clues fit: annual plans only, people who stopped using the app, and a sharp start on one date. If this is right, the fix is a clear reminder before renewal and an easy way out, not a bug hunt.",
+   "rationales": [
+    "Correct: it explains the date, the plan type and the long inactivity with one cause you can check in minutes.",
+    "Wrong: a double charge is worth ruling out, but it would hit active subscribers as well as those who had drifted away.",
+    "Wrong: a rival's offer would draw people who still use this kind of app, not those who left it months ago.",
+    "Wrong: an easier form would raise requests from monthly subscribers too, and not only from annual ones."
+   ],
+   "interview_tip": "In root-cause questions, list what is special about who is affected and when it began. Then pick the cause that explains every clue, and say what data would prove it wrong."
+  },
+  {
+   "topic": "Experimentation",
+   "concept": "Retesting a failed idea only when something specific about it or its users has changed",
+   "difficulty": "medium",
+   "question": "Eight months ago, a well-run test showed that saved shopping lists did not raise repeat orders in your grocery app. A new director likes the idea and wants to test it again. What is the best reason to agree?",
+   "options": [
+    "The first test took place eight months ago, so its result is too old to be trusted now",
+    "A second test costs little to run, and one of the two might well show a positive result",
+    "Most users now reorder the same basket weekly, while few did so when the first test ran",
+    "The new director is confident in the idea, and a fresh test would settle the matter quickly"
+   ],
+   "answer": 2,
+   "explanation": "A sound result stands until something it depended on changes. Here the users' behaviour has changed in a way that bears directly on the idea: saved lists help people who buy the same things often. Without such a reason, repeating a test until it wins mostly raises the chance of a lucky false positive.",
+   "rationales": [
+    "Wrong: age alone doesn't spoil a result; you need to name what has changed since then.",
+    "Wrong: running more tests in the hope that one wins is how chance results get shipped.",
+    "Correct: it names a specific change that could make the same feature work this time.",
+    "Wrong: confidence from a senior person is not new evidence about how users will behave."
+   ],
+   "interview_tip": "Interviewers like to ask when you would revisit a failed idea. Say what you would need to see change, and mention that repeated tries raise the risk of a false win."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Changing only the requested paragraph instead of regenerating the whole document",
+   "difficulty": "easy",
+   "question": "In your AI writing tool, a user asks the assistant to make the second paragraph shorter. It does, but it also rewords three other paragraphs that the user had already approved. Users complain that they must re-read everything after each request. What is the best fix?",
+   "options": [
+    "Use a larger model, so that the rewritten paragraphs are better than the earlier ones",
+    "Add a notice asking users to check the full document after each change they request",
+    "Let users regenerate the document several times, and keep the version they like best",
+    "Have the assistant return an edit to that paragraph only, and show what was changed"
+   ],
+   "answer": 3,
+   "explanation": "When a model rewrites the full text, small changes can creep in anywhere. Asking it for an edit to one part, then applying that edit in code, leaves the rest exactly as it was. Showing the change lets the user check a few words, not a whole page. It is usually faster and cheaper too, since the model writes less.",
+   "rationales": [
+    "Wrong: better wording doesn't help, because users had already approved those paragraphs.",
+    "Wrong: it hands the extra checking to the user, which is the very thing they complain about.",
+    "Wrong: each new version can change different parts, so there is even more to re-read.",
+    "Correct: the untouched text can't change, and the user has only one small edit to check."
+   ],
+   "interview_tip": "Trust in AI editing tools depends on leaving approved work alone. A strong answer limits what the model can touch and makes its changes easy to see."
+  }
+ ]
+}
