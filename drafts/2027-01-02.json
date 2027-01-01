@@ -403,24 +403,87 @@
   },
   {
    "topic": "Execution",
-   "concept": "Customer no longer needs the custom feature you are halfway through building for them",
+   "concept": "Giving a 'switch back to the old layout' option an end date before launching it",
    "difficulty": "easy",
-   "question": "Your team is three weeks into a six-week feature that one large customer asked for. The customer now says that their process has changed and they no longer need it. Two engineers want to finish it, as half the work is done. What should you do?",
+   "question": "Your team is replacing the main screen of a hospital booking system. To calm nervous staff, you plan to add a button that switches back to the old screen. An engineer warns that each new feature must now work on both screens. What should you settle before launch?",
    "options": [
-    "Finish it as planned, because stopping now would waste the three weeks already spent on it",
-    "Finish a smaller version in one week, so that the team has something to show for its effort",
-    "Stop and check whether other customers need it, and finish only if it beats your next-best work",
-    "Ask the customer to pay for the time spent, and finish the work if they agree to cover the cost"
+    "A date for removing the old screen, shared with staff, and what must be true before you remove it",
+    "A rule that new features are built for the old screen first, as nervous staff rely on it the most",
+    "A limit on how many times each person may switch back, so that they get used to the new screen",
+    "A plan to hide the button in the settings menu, so that only the most determined staff find it"
+   ],
+   "answer": 0,
+   "explanation": "A way back lowers the risk for busy staff, and it also shows you who is struggling. But without an end, you run two products for years. A shared date gives staff time to prepare. Conditions such as 'fewer than 5% still switch back' stop you from removing the old screen before the new one is ready.",
+   "rationales": [
+    "Correct: staff keep their safety net for now, and the team knows when the double work ends.",
+    "Wrong: it puts effort into the screen you plan to remove and gives staff less reason to move.",
+    "Wrong: it could lock someone out of the screen they know in the middle of a busy shift.",
+    "Wrong: staff who most need the way back are the least likely to go looking in settings."
+   ],
+   "interview_tip": "Launch plans should cover how temporary things end. Mentioning the cost of running two versions shows that you think beyond launch day."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Apologising in front of the same people after snapping at a colleague in a meeting",
+   "difficulty": "easy",
+   "question": "In a tense planning meeting, you cut off Arjun, a tester, and told him that his concern was 'not helpful'. Six people were there. Later you realise that you were sharp because you were stressed, and that his point was fair. What should you do?",
+   "options": [
+    "Let it pass, and be extra friendly to Arjun over the next few weeks so that he feels valued",
+    "Speak to Arjun in private and explain the pressure you were under, so that he understands why",
+    "Apologise to Arjun, then say so in the next team meeting and go back to the concern he raised",
+    "Ask Arjun's manager to pass on your apology, so that he isn't put on the spot by you again"
    ],
    "answer": 2,
-   "explanation": "The three weeks are gone whichever way you choose. What matters is whether the next three weeks are best spent here. Other customers might want the feature, so a quick check is fair. If they don't, the team's time is worth more on the next item in the plan.",
+   "explanation": "The remark was made in front of others, so others also learned that raising a concern can get you cut off. Putting it right in front of the same people undoes that lesson. Returning to his point matters as much as the apology, because it shows that you now take it seriously. Keep it short, and don't make stress the excuse.",
    "rationales": [
-    "Wrong: past effort can't be recovered by finishing something that nobody needs.",
-    "Wrong: a smaller version still costs a week, and still has no user who is waiting for it.",
-    "Correct: it judges the work by what it can do from now on, and not by what has been spent.",
-    "Wrong: being paid for past time is a separate matter, and it doesn't make the feature useful."
+    "Wrong: friendliness without an apology leaves Arjun guessing and the others with the wrong lesson.",
+    "Wrong: talking in private is a good start, but this is an explanation and the team never hears the correction.",
+    "Correct: it repairs things with Arjun and with the people who saw it, and his concern gets heard.",
+    "Wrong: sending someone else looks like avoiding him, and it makes the matter seem more serious."
    ],
-   "interview_tip": "Interviewers test whether spent effort sways you. Say clearly that you compare the remaining cost with the remaining value, and then explain how you'd tell the team."
+   "interview_tip": "Questions about your own mistakes with people test self-awareness. Describe what you did to put it right, and keep the reasons for your behaviour brief."
+  },
+  {
+   "topic": "Experimentation",
+   "concept": "Judging an apology voucher by comparing late-order customers with and without one",
+   "difficulty": "easy",
+   "question": "Your food app sends a ₹75 voucher to every customer whose order arrives very late. You want to know whether the voucher brings these customers back. Which comparison answers that?",
+   "options": [
+    "Customers with late orders and a voucher, against customers whose orders arrived on time",
+    "Customers who spent their voucher, against customers who were sent one but didn't spend it",
+    "Customers with late orders this month, against customers with late orders in the same month last year",
+    "Customers with late orders, split at random into those sent a voucher and those not sent one"
+   ],
+   "answer": 3,
+   "explanation": "To see what the voucher does, the two groups should be alike in everything but the voucher. Splitting late-order customers at random achieves that. Any difference in how many order again can then be put down to the voucher, apart from chance.",
+   "rationales": [
+    "Wrong: these groups differ in two ways, the late order and the voucher, so you can't separate them.",
+    "Wrong: people who spend a voucher were often coming back anyway, which makes it look better than it is.",
+    "Wrong: much else may have changed in a year, such as prices, rivals and how late the orders were.",
+    "Correct: both groups had the same bad experience, and chance alone decided who got the voucher."
+   ],
+   "interview_tip": "Ask 'compared with whom?' whenever someone claims that a fix worked. Naming the right comparison group is often most of the answer."
+  },
+  {
+   "topic": "Technology",
+   "concept": "Tagging each bulk upload with an ID so that one wrong file can be undone by itself",
+   "difficulty": "medium",
+   "question": "Shop owners upload spreadsheets to add customers to your CRM. One owner uploads the wrong file, which adds 4,000 contacts and updates 600 existing ones. Since then, staff have added notes and new customers. What design would let you undo only that upload?",
+   "options": [
+    "Take a full copy of the shop's data every night, and restore last night's copy when asked",
+    "Mark every record with its upload's ID, and keep the old values of any record it changed",
+    "Show the owner a preview of the first ten rows, and ask them to confirm before the upload",
+    "Record the time of each upload, and delete all contacts that were added after that moment"
+   ],
+   "answer": 1,
+   "explanation": "To undo one action, the system must know exactly what that action touched. An upload ID finds the 4,000 added contacts, and the saved old values let you put back the 600 changed ones. Work done since then stays as it is. If staff have edited one of those records, show it for review and don't overwrite it silently.",
+   "rationales": [
+    "Wrong: restoring the whole copy would also wipe out the notes and customers added since the upload.",
+    "Correct: it can reverse both the additions and the changes, and it leaves everything else alone.",
+    "Wrong: a preview would prevent some mistakes, but it can't help once a wrong file has gone in.",
+    "Wrong: it would delete real customers that staff added later, and leave the 600 wrong updates in place."
+   ],
+   "interview_tip": "When a feature changes many records at once, ask how it can be undone. Strong answers cover both added and changed data, and work done in between."
   }
  ]
 }
