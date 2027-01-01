@@ -169,6 +169,90 @@
     "Correct: it is the only answer that tests recovery itself, and it gives a real recovery time."
    ],
    "interview_tip": "Technical rounds often check whether you can tell 'the process ran' from 'the outcome works'. Ask when it was last tried for real, and how long it took."
+  },
+  {
+   "topic": "Metrics",
+   "concept": "Rising tutor-switch rate after a free-switch button, judged by learners still taking lessons",
+   "difficulty": "hard",
+   "question": "Your online tutoring app adds a button that lets families change tutors for free. In two months, the share of families who switch rises from 4% to 11%. The head of tutors says that matching has become worse and wants the button hidden. Which number would best tell you whether the button is helping?",
+   "options": [
+    "Share of new families still taking lessons after three months, compared with before the button",
+    "Average star rating that families give their first tutor, compared with before the button",
+    "Share of families who switch tutors more than once during their first three months in the app",
+    "Number of support tickets about tutors each month, compared with the month before the button"
+   ],
+   "answer": 0,
+   "explanation": "The switch rate can rise because matching got worse, or because unhappy families who used to leave can now stay and try again. Those look the same in the switch rate but opposite in retention. Checking how many new families are still learning after three months shows which is happening. Then you can improve the first match as a separate goal.",
+   "rationales": [
+    "Correct: if more families stay, the extra switches are rescued customers and not a sign of failure.",
+    "Wrong: it says something about first matches, but not whether switching saved the families who were unhappy.",
+    "Wrong: repeat switching shows a group you still can't please, and misses those who switched once and stayed.",
+    "Wrong: tickets may fall simply because the button replaced them, whatever happens to the families."
+   ],
+   "interview_tip": "When a 'bad' number rises after a launch, ask where those people went before. A strong answer finds the later outcome that separates a new problem from an old one made visible."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Mixer brand selling genuine spare parts to independent repair shops as well as its own centres",
+   "difficulty": "hard",
+   "question": "A mixer-grinder brand sells genuine spare parts only through its own 60 service centres, all in big cities. Small-town customers use local repair shops, which fit cheap copies that fail in months, and the brand gets the bad reviews. Service centres earn 5% of profit. What is the best move?",
+   "options": [
+    "Keep parts exclusive, and run a campaign warning customers about copies at local repair shops",
+    "Open 200 more service centres in small towns, so that customers stop needing the local shops",
+    "Sell genuine parts to registered local shops, with simple training and a way to check each part",
+    "Make the motor unit sealed, so that local shops can no longer open the mixer and fit copies"
+   ],
+   "answer": 2,
+   "explanation": "The brand makes its money by selling mixers, and that depends on a name for lasting well. Keeping parts scarce protects 5% of profit while harming the other 95%. Local shops already have the customers, so supplying them turns a source of bad repairs into a service network at little cost. A check on each part keeps copies out.",
+   "rationales": [
+    "Wrong: customers in small towns still have no genuine option nearby, so the warning changes little.",
+    "Wrong: it could work, but 200 centres with few repairs each would be slow to build and costly to run.",
+    "Correct: it fixes the cause of the bad reviews and gives up only a small source of profit.",
+    "Wrong: it stops bad repairs by stopping all repairs, which gives buyers a reason to choose another brand."
+   ],
+   "interview_tip": "Work out which part of the business pays for the rest before protecting any one part. Strong answers show that control over a small profit pool can damage a much larger one."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Setting an AI home-repair helper's limits by the danger of each job, not by topic",
+   "difficulty": "hard",
+   "question": "Your AI helper guides people through home repairs. It sends 35% of questions to a technician, including safe ones such as cleaning a filter, and users are leaving. A review also found a few answers that gave risky steps for gas heaters. What should you change first?",
+   "options": [
+    "Loosen the refusals for all repairs, and add a safety warning to the top of every answer it gives",
+    "Sort jobs by how badly they can go wrong: full steps for safe ones, a firm stop for gas or mains work",
+    "Refuse every question that mentions gas or electricity, and answer everything else without limits",
+    "Ask users to confirm their repair experience, and give full steps to those who say they are skilled"
+   ],
+   "answer": 1,
+   "explanation": "The helper is too strict and too loose at once, so moving one dial in either direction makes one problem worse. What matters is the harm if a step goes wrong. Cleaning a gas heater's outer cover is safe, while opening its valve is not. Rules and test cases built around each job's danger let it help more and still stop where it should.",
+   "rationales": [
+    "Wrong: it helps with the filter questions but makes the risky gas answers more likely, and warnings are often skipped.",
+    "Correct: it fixes both faults, because the limit follows the possible harm and not the overall topic.",
+    "Wrong: a keyword rule blocks safe questions such as resetting a tripped switch, and misses dangers worded differently.",
+    "Wrong: people overrate their skill, and a wrong claim could lead to a gas leak in a shared building."
+   ],
+   "interview_tip": "Safety questions in AI interviews often hide two opposite errors. Say how you'd measure both wrong refusals and unsafe answers, and avoid trading one for the other."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Bringing back a removed feature only after learning what job its few heavy users did with it",
+   "difficulty": "medium",
+   "question": "You removed the 'print weekly plan' button from a staff-scheduling app because only 2% of accounts used it. Within a week, 40 restaurant managers write to say that they can't run their kitchens without it. What should you do first?",
+   "options": [
+    "Restore the button for everyone, since complaints this strong show that the removal was a mistake",
+    "Keep it removed, since 98% of accounts never used it and the complaints will fade in a few weeks",
+    "Ask these managers to vote on a list of new features that might make up for the missing button",
+    "Turn it back on for these accounts, and find out what they use the printed plan for in the kitchen"
+   ],
+   "answer": 3,
+   "explanation": "Low use doesn't mean low value: a few people may rely on something completely. Turning it back on for those accounts stops the harm today. Learning what the paper does, perhaps hanging on a wall where phones aren't allowed, tells you whether to keep the button or build something better. Then you can decide with facts.",
+   "rationales": [
+    "Wrong: it may end up being right, but it settles the question before you know what the need really is.",
+    "Wrong: share of accounts hides how much each one depends on it, and these managers may leave.",
+    "Wrong: a vote on new ideas skips the question that matters, which is what the paper was doing for them.",
+    "Correct: it ends the disruption at once and gives you what you need for a lasting decision."
+   ],
+   "interview_tip": "When asked about removing features, talk about how deeply people rely on them as well as how many use them. Checking who the last users are before removal is even better."
   }
  ]
 }
