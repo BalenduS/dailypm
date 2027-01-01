@@ -253,6 +253,90 @@
     "Correct: it ends the disruption at once and gives you what you need for a lasting decision."
    ],
    "interview_tip": "When asked about removing features, talk about how deeply people rely on them as well as how many use them. Checking who the last users are before removal is even better."
+  },
+  {
+   "topic": "Behavioural",
+   "concept": "Handing important work back in steps to a junior PM after her mistake caused an outage",
+   "difficulty": "hard",
+   "question": "Two months ago, Ritu, a junior PM on your team, approved a settings change that took payments down for an hour. She owned up, and the missing check has been added. Since then, engineers quietly bring payment questions to you instead of her, and she has stopped speaking up. What should you do?",
+   "options": [
+    "Move her to a lower-risk product area for now, so that she can rebuild her confidence there",
+    "Ask the engineers, in a team meeting, to stop going around Ritu and treat her as the owner",
+    "Agree a real payments launch for her to lead, set review points, and send questions back to her",
+    "Keep answering the payment questions yourself until the engineers begin to trust her again"
+   ],
+   "answer": 2,
+   "explanation": "Trust comes back when people see someone do the work well, so Ritu needs real work to do. Review points lower the risk without taking the job away from her. Sending questions back to her ends the detour that keeps her on the sidelines. The mistake came partly from a missing check, which is already fixed.",
+   "rationales": [
+    "Wrong: it confirms in everyone's mind that she can't be trusted with payments, including her own.",
+    "Wrong: it embarrasses her in public, and an instruction to trust someone rarely creates trust.",
+    "Correct: she gets a fair chance to show good work, with support that matches the risk.",
+    "Wrong: each answer you give teaches the team to keep skipping her, so trust has no way to return."
+   ],
+   "interview_tip": "Leadership rounds ask how you treat people after failure. Show that you separate the person from the gap in the process, and that you give back responsibility with a plan."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Wedding guest-count changes after the caterer's final number is locked",
+   "difficulty": "medium",
+   "question": "Your wedding-planning app lets guests change their reply at any time. Hosts must give the caterer a final count five days before, yet about 8% of guests change their reply after that. Hosts end up phoning guests and caterers in the last days. What should you design?",
+   "options": [
+    "Close all replies five days before the event, so that the count given to the caterer stays correct",
+    "Ask guests to confirm shortly before the count is due, then flag later changes to the host as extras",
+    "Send the host a notification each time any guest changes a reply, right up to the wedding day itself",
+    "Add 8% to the guest count automatically, so that the caterer always prepares enough food for all"
+   ],
+   "answer": 1,
+   "explanation": "Plans change, so the design should catch most changes before they cost money and handle the rest calmly. A reminder just before the count is due brings forward changes that guests already know about. After that date, a short list of extras and drop-outs lets the host make one call to the caterer, not twenty.",
+   "rationales": [
+    "Wrong: guests' plans will still change, but now the host won't find out until the day itself.",
+    "Correct: it moves most changes ahead of the deadline and makes late ones easy to act on.",
+    "Wrong: a stream of alerts adds to the host's load and doesn't show which changes affect the caterer.",
+    "Wrong: some late changes are cancellations, so a fixed extra could mean paying for food nobody eats."
+   ],
+   "interview_tip": "Find the moment when a change starts to cost something, and design around it. Interviewers like answers that reduce late changes and still cope with the ones that happen."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Assistant acting on a detail the user already corrected earlier in the same chat",
+   "difficulty": "medium",
+   "question": "A user tells your travel assistant 'a hotel for four', then later says 'sorry, make that six'. After a long chat about areas and prices, the assistant searches for a hotel for four. This happens in about 5% of long chats. What is the most reliable fix?",
+   "options": [
+    "Keep a short trip record that is updated at each correction, and run every search from that record",
+    "Add a line to the prompt telling the model to read the full chat carefully before every hotel search",
+    "Limit chats to ten messages, so that the model never has a long history that it can get confused by",
+    "Ask the user to type all of the trip details again just before the assistant runs the final search"
+   ],
+   "answer": 0,
+   "explanation": "The chat holds both 'four' and 'six', and the model must work out each time which one still counts. A separate record has one value for each detail, so an old one is replaced and can't come back. The app can also show the record to the user, who can spot a mistake before the search.",
+   "rationales": [
+    "Correct: each detail has a single current value, so the search can't pick up the old one.",
+    "Wrong: it may help a little, but the old number is still there and the model can still pick it.",
+    "Wrong: it cuts off useful conversations, and a correction can be missed in a short chat too.",
+    "Wrong: it would catch the error, but it makes the user do again what the assistant should remember."
+   ],
+   "interview_tip": "Show that you know when to take a job away from the model. Facts that must be exact, such as dates and guest numbers, belong in structured data that the app controls."
+  },
+  {
+   "topic": "Strategy",
+   "concept": "Waiting period on an appliance repair plan so people don't join only after something breaks",
+   "difficulty": "medium",
+   "question": "You launch a ₹1,999-a-year plan that covers all home appliance repairs. In the first quarter, 45% of members ask for a repair within ten days of joining, and the plan loses money. Members who join and ask later are profitable. What change best fixes the plan?",
+   "options": [
+    "Raise the price to ₹3,499 a year, so that the plan covers the cost of all these early repairs",
+    "Limit every member to one repair a year, so that the cost of each membership stays predictable",
+    "Spend more on advertising, so that a larger number of members spreads the cost of early repairs",
+    "Start cover 30 days after joining, and offer a one-off paid repair to people who need help today"
+   ],
+   "answer": 3,
+   "explanation": "Many people are joining because something is already broken, so they pay ₹1,999 for a repair that may cost more. A short wait before cover begins removes that reason to join, while those who want protection lose little. The paid repair still serves people with a broken machine, at a price that fits the job.",
+   "rationales": [
+    "Wrong: a higher price drives away members with working appliances first, and leaves mostly those with broken ones.",
+    "Wrong: it caps the cost, but the first repair in ten days is exactly where the loss comes from.",
+    "Wrong: if new members join for the same reason, more of them means a larger loss.",
+    "Correct: it deals with who is joining and why, and still gives urgent customers a way to buy."
+   ],
+   "interview_tip": "For insurance-like products, ask who is most keen to sign up and why. Strong answers change the rules that attract costly customers before they touch the price."
   }
  ]
 }
