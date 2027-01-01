@@ -33,7 +33,7 @@ const COVERS = ["#ff6a45","#ffc933","#86cbff","#bba8ff","#6fd6ae","#ff9ec2","#d8
 
 /* ---------- data ---------- */
 let index = {quizzes:[]}, attempts = [], marks = new Set(), pending = store.get("dpm:pending") || {};
-let quiz = null, st = null, timer = 0;
+let quiz = null, st = null;
 const cache = {};
 const api = body => fetch(API, body ? {method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)} : {cache:"no-store"});
 async function loadScores(){
@@ -171,7 +171,16 @@ function handBars(has,count){
 /* ---------- quiz ---------- */
 const isAns = q => st.answers[q.id]!==undefined;
 const count = () => Object.keys(st.answers).length;
-const optsHTML = (q,k) => q.options.map((o,j)=>`<button class="opt ${k===j?"sel":""}" data-k="${j}" aria-pressed="${k===j}"><span>${esc(o)}</span>${ic("tick")}</button>`).join("");
+const isRight = q => st.answers[q.id]===q.answer;
+const tally = qs => `${qs.filter(isRight).length} of ${qs.filter(isAns).length} right`;
+/* The options. Your first pick is final: it locks them and opens the answer underneath. */
+function optsHTML(q){
+  const k = st.answers[q.id];
+  if(k===undefined) return `<div class="opts">${q.options.map((o,j)=>`<button class="opt" data-k="${j}">${esc(o)}</button>`).join("")}</div>`;
+  const ok = k===q.answer;
+  return `<div class="opts done">${q.options.map((o,j)=>{ const c = j===q.answer?"ok":j===k?"no":""; return `<div class="opt ${c}"><span>${esc(o)}${c==="no"?` <span class="miss small">Your pick</span>`:""}</span>${c?ic(c==="ok"?"tick":"x"):""}</div>`; }).join("")}</div>
+    <div class="fb"><h3 class="${ok?"hit":"miss"}">${ok?"Right":"Not this time"}</h3>${whyHTML(q,k)}</div>`;
+}
 const lenOf = q => { const n = q.question.length+q.options.join("").length; return n>560?"len3":n>330?"len2":""; };
 function renderQuiz(){
   const D = deck(); cards.clear();
@@ -182,20 +191,23 @@ function renderQuiz(){
     <footer><button class="icon" id="prev" aria-label="Previous question">${ic("back")}</button><button class="pill" id="mid"></button><button class="icon" id="next" aria-label="Next question">${ic("next")}</button></footer>
   </div>`;
   one("#prev").onclick = ()=>move(st.i-1); one("#next").onclick = ()=>move(st.i+1);
-  one("#mid").onclick = ()=>{ if(count()===quiz.questions.length) submit(); else overview(); };
+  one("#mid").onclick = ()=>{ if(count()===quiz.questions.length) submit(); else if(isAns(quiz.questions[st.i])) onward(); else overview(); };
   show(1);
 }
 function paintChrome(){
   const qs = quiz.questions, n = count(), full = n===qs.length;
   one("#prev").disabled = st.i===0; one("#next").disabled = st.i===qs.length-1;
-  const m = one("#mid"); m.className = "pill num"+(full?"":" soft"); m.textContent = full ? "See your score" : `${n} of ${qs.length} answered`;
+  const m = one("#mid"); const q = qs[st.i], seen = isAns(q);
+  m.className = "pill num"+(full||seen?"":" soft"); m.textContent = full ? "See your score" : seen ? "Next question" : `${n} of ${qs.length} answered`;
+  m.setAttribute("aria-label",(seen ? (isRight(q)?"Right. ":"Not this time. ") : "")+m.textContent);
+  const right = part => part.some(isAns) ? `, ${part.filter(isRight).length} right` : "";
   if(deck()){
     const h = Math.floor(st.i/HAND), size = Math.min(HAND,qs.length-h*HAND);
-    one("#c").textContent = `${st.i%HAND+1} of ${size}`;
+    one("#c").textContent = `${st.i%HAND+1} of ${size}`+right(qs.slice(h*HAND,h*HAND+HAND));
     one("#hands").querySelectorAll("i").forEach((b,k)=>{ const part = qs.slice(k*HAND,k*HAND+HAND); b.style.setProperty("--p",part.filter(isAns).length/part.length*100+"%"); });
   }else{
-    one("#c").textContent = `${st.i+1} of ${qs.length}`;
-    paintDial(qs.length, k => k===st.i && !isAns(qs[k]) ? "cur" : isAns(qs[k]) ? "on" : "idle");
+    one("#c").textContent = `${st.i+1} of ${qs.length}`+right(qs);
+    paintDial(qs.length, k => isAns(qs[k]) ? (isRight(qs[k])?"ok":"no") : k===st.i ? "cur" : "idle");
   }
 }
 function show(dir){
@@ -203,7 +215,7 @@ function show(dir){
   if(deck()) syncCards();
   else{
     const b = one("#body"); b.scrollTop = 0;
-    b.innerHTML = `<div class="q ${lenOf(q)} ${dir<0?"back":""}"><div><div class="qtop"><span class="small muted">${esc(q.topic)}, ${esc(q.difficulty)}</span>${saveBtn(q.id)}</div><h2 tabindex="-1">${esc(q.question)}</h2></div><div class="opts">${optsHTML(q,st.answers[q.id])}</div></div>`;
+    b.innerHTML = `<div class="q ${lenOf(q)} ${dir<0?"back":""}"><div><div class="qtop"><span class="small muted">${esc(q.topic)}, ${esc(q.difficulty)}</span>${saveBtn(q.id)}</div><h2 tabindex="-1">${esc(q.question)}</h2></div>${optsHTML(q)}</div>`;
     wireOpts(b);
   }
   paintChrome();
@@ -211,24 +223,28 @@ function show(dir){
 }
 const wireOpts = el => el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>choose(+b.dataset.k));
 function move(i){
-  if(i<0 || i>=quiz.questions.length) return; clearTimeout(timer);
+  if(i<0 || i>=quiz.questions.length) return; picked = false;
   const dir = i-st.i; st.i = i; saveDraft(); show(dir);
 }
+let picked = false; // true while the answer on screen was given just now
 function choose(k){
-  const qs = quiz.questions, q = qs[st.i], was = count(); clearTimeout(timer);
-  st.answers[q.id] = k; saveDraft();
-  (deck()?cards.get(st.i):one("#body")).querySelectorAll(".opt").forEach(b=>{ const on = +b.dataset.k===k; b.classList.toggle("sel",on); b.classList.toggle("now",on); b.setAttribute("aria-pressed",on); });
-  paintChrome();
-  const order = [...qs.keys()].slice(st.i+1).concat([...qs.keys()].slice(0,st.i)), j = order.find(x=>!isAns(qs[x]));
-  if(j===undefined) return;
-  timer = setTimeout(()=>{
-    const h = Math.floor(st.i/HAND), over = deck() && count()>was && qs.slice(h*HAND,h*HAND+HAND).every(isAns);
-    move(j); if(over) handOver(h);
-  },420);
+  const q = quiz.questions[st.i]; if(isAns(q)) return;
+  st.answers[q.id] = k; saveDraft(); picked = true;
+  const box = deck() ? cards.get(st.i).firstElementChild : one("#body"), old = box.querySelector(".opts"), from = old.getBoundingClientRect().top;
+  old.insertAdjacentHTML("afterend",optsHTML(q)); old.remove();
+  // Bring the explanation into view, but keep the right answer on screen with it.
+  const at = el => el.getBoundingClientRect().top-box.getBoundingClientRect().top+box.scrollTop, opts = box.querySelector(".opts"), fb = box.querySelector(".fb"), H = box.clientHeight;
+  box.scrollTop = Math.max(at(fb)+110-H, Math.min(at(fb)+fb.offsetHeight+16-H, at(opts.querySelector(".ok,.no"))-12)); box.onscroll?.();
+  if(!calm.matches) opts.animate([{transform:`translateY(${from-opts.getBoundingClientRect().top}px)`},{transform:"none"}],{duration:420,easing:"cubic-bezier(.2,.9,.3,1)"});
+  paintChrome(); one("#mid").focus({preventScroll:true});
+}
+function onward(){ // to the next unanswered question
+  const qs = quiz.questions, all = [...qs.keys()], h = Math.floor(st.i/HAND), over = deck() && picked && qs.slice(h*HAND,h*HAND+HAND).every(isAns);
+  move(all.slice(st.i+1).concat(all.slice(0,st.i)).find(x=>!isAns(qs[x]))); if(over) handOver(h);
 }
 function handOver(h){
-  const left = quiz.questions.length-count(), n = Math.ceil(left/HAND);
-  sheet(`<h2>Hand ${h+1} done</h2><p class="muted" style="margin-top:8px">${left} cards to go, about ${minutes(left)} minutes. Your answers are saved, so you can stop here and come back.</p>
+  const left = quiz.questions.length-count();
+  sheet(`<h2>Hand ${h+1}: ${tally(quiz.questions.slice(h*HAND,h*HAND+HAND))}</h2><p class="muted" style="margin-top:8px">${left} cards to go, about ${minutes(left)} minutes. Your answers are saved, so you can stop here and come back.</p>
     <div class="stack"><button class="pill" data-close>Deal the next ${Math.min(HAND,left)}</button><button class="pill soft" id="rest">Take a break</button></div>`, s=>s.querySelector("#rest").onclick=()=>{ s.close(); go(""); });
 }
 function overview(){
@@ -248,7 +264,7 @@ function syncCards(){
   want.forEach(k=>{
     if(cards.has(k)) return;
     const q = qs[k], el = document.createElement("div"); el.className = "card "+(k<i?"gone":"p3"); el.style.cssText = tone(q.topic)+`;z-index:${100-k}`;
-    el.innerHTML = `<div class="in"><div class="body ${lenOf(q)}"><div class="qtop"><span class="small" style="font-weight:600">${esc(q.topic)}, ${esc(q.difficulty)}</span>${saveBtn(q.id)}</div><h2 tabindex="-1">${esc(q.question)}</h2><div class="opts">${optsHTML(q,st.answers[q.id])}</div></div></div>`;
+    el.innerHTML = `<div class="in"><div class="body ${lenOf(q)}"><div class="qtop"><span class="small" style="font-weight:600">${esc(q.topic)}, ${esc(q.difficulty)}</span>${saveBtn(q.id)}</div><h2 tabindex="-1">${esc(q.question)}</h2>${optsHTML(q)}</div></div>`;
     wireOpts(el); stage.append(el); cards.set(k,el);
     const box = el.firstElementChild, more = () => el.classList.toggle("more",box.scrollHeight-box.scrollTop-box.clientHeight>12); box.onscroll = more; more();
   });
@@ -256,13 +272,11 @@ function syncCards(){
   cards.forEach((el,k)=>{
     const d = k-i;
     el.className = "card "+(d<0?"gone":"p"+Math.min(d,3)); el.inert = d!==0;
-    if(d===0) el.querySelectorAll(".opt").forEach(b=>b.classList.remove("now"));
     if(!want.includes(k)){ cards.delete(k); setTimeout(()=>el.remove(),600); }
   });
 }
 
 async function submit(){
-  clearTimeout(timer);
   const m = one("#mid"); if(m.disabled) return; m.disabled = true; m.className = "pill"; m.textContent = "Saving";
   const z = quiz, topic_scores = {}; let score = 0;
   z.questions.forEach(q=>{ const ok = st.answers[q.id]===q.answer, t = topic_scores[q.topic] ||= {correct:0,total:0}; t.total++; if(ok){ score++; t.correct++; } });
@@ -300,6 +314,8 @@ function renderResult(){
   draw(); scrollTo(0,0); if(!D) paintDial(qs.length,k=>f[k]?"ok":"no",true); placeDial(true); countUp(one("#n"),a.score);
 }
 const topicRow = (t,c,n) => `<div class="topic"><div><span>${esc(t)}</span><span class="muted num">${c} of ${n}</span></div><div class="meter"><i style="--p:${c/n*100}%"></i></div></div>`;
+const whyHTML = (q,pick) => `${pick!==undefined && pick!==null && pick!==q.answer ? `<p><b class="miss">Why not your pick</b>${esc((q.rationales?.[pick]||"").replace(/^Wrong: ?/,"").replace(/^./,c=>c.toUpperCase()))}</p>` : ""}
+      <p><b>Why it's right</b>${esc(q.explanation)}</p>${q.interview_tip?`<p><b>In interviews</b>${esc(q.interview_tip)}</p>`:""}${/^https?:/.test(q.source||"")?`<p><a href="${esc(q.source)}" target="_blank" rel="noopener">Read the source</a></p>`:""}`;
 /* One question with its answer. tryIt hides the answer until you pick. */
 function review(q,label,{pick,tryIt,show,was}={}){
   const open = show || pick!==undefined, blank = pick===undefined || pick===null, ok = pick===q.answer;
@@ -307,8 +323,7 @@ function review(q,label,{pick,tryIt,show,was}={}){
   return `<article class="rv" style="${tone(q.topic)}"><div class="face"><div class="qtop"><span class="small muted">${label}${deck()?state.replace(/ class="\w+"/,""):state}</span>${saveBtn(q.id)}</div><h3>${esc(q.question)}</h3></div>
     ${!open ? `<div class="opts">${q.options.map((o,k)=>`<button class="opt" data-try="${q.id}" data-k="${k}">${esc(o)}</button>`).join("")}</div>`
     : `<ul>${q.options.map((o,k)=>{ const c = k===q.answer?"ok":k===pick?"no":""; return `<li class="${c}">${ic(c==="no"?"x":"tick")}<span>${esc(o)}${c==="no"?` <span class="miss small">Your pick</span>`:""}</span></li>`; }).join("")}</ul>
-      ${!blank && !ok ? `<p><b class="miss">Why not your pick</b>${esc((q.rationales?.[pick]||"").replace(/^Wrong: ?/,"").replace(/^./,c=>c.toUpperCase()))}</p>` : ""}
-      <p><b>Why it's right</b>${esc(q.explanation)}</p>${q.interview_tip?`<p><b>In interviews</b>${esc(q.interview_tip)}</p>`:""}${/^https?:/.test(q.source||"")?`<p><a href="${esc(q.source)}" target="_blank" rel="noopener">Read the source</a></p>`:""}`}
+      ${whyHTML(q,pick)}`}
   </article>`;
 }
 
@@ -366,7 +381,7 @@ matchMedia("(prefers-color-scheme:dark)").addEventListener("change",tint);
 /* ---------- routing ---------- */
 let turn = 0;
 async function route(){
-  const me = ++turn, h = location.hash.slice(1), m = h.match(/^\/q\/(\d{4}-\d{2}-\d{2})$/); clearTimeout(timer); if($sheet.open) $sheet.close();
+  const me = ++turn, h = location.hash.slice(1), m = h.match(/^\/q\/(\d{4}-\d{2}-\d{2})$/); if($sheet.open) $sheet.close();
   if(m){
     const z = await getQuiz(m[1]); if(me!==turn) return; quiz = z;
     if(!z){ $app.innerHTML = `<div class="wrap">${backBar()}<div class="empty"><h2>Can't load this quiz</h2><p class="muted">Check your connection and try again.</p></div></div>`; placeDial(); return; }

@@ -4,7 +4,7 @@
 
 **Take today's quiz:** https://dailypm.balendu.me/
 
-- Answer all 30, submit, and every question shows the correct answer, an explanation, and — if you missed it — why your pick was wrong.
+- Pick an answer and you see straight away whether it's right, why, and (if you missed it) why your pick was wrong. Your first pick is final. Submit at the end to save your score.
 - Scores, topic breakdowns, and streaks are saved online and shown on the home page.
 - Tap the bookmark on any question to keep it in **Saved questions** for later revision (answers stay hidden until you pick one).
 - **Settings** switches between the Dial and Deck designs, and light or dark.

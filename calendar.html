@@ -140,9 +140,7 @@ h1,h2,p{margin:0}
 .opts button:hover{background:var(--press)}
 .opts button:last-child{border-radius:0 0 22px 7px}
 .opts b{color:var(--muted);flex:none;width:14px}
-.opts .was{background:var(--mine)}
 .me .meta{justify-content:flex-end;gap:5px;margin-top:2px}
-.me .chg{margin-right:auto;font-weight:600;color:var(--right-text);padding:6px 10px 6px 0}
 .me.bad{background:var(--wrong-soft)}
 .me.bad .meta b{color:var(--wrong-text)}
 .me:not(.bad) .meta b{color:var(--right-text)}
@@ -153,7 +151,7 @@ h1,h2,p{margin:0}
 .foot .in{max-width:680px;margin:0 auto;display:flex;align-items:center;gap:14px}
 .segs{flex:1;display:flex;gap:2px;height:22px;align-items:center}
 .segs i{flex:1;height:6px;border-radius:2px;background:var(--seg)}
-.segs i{transition:background .3s}.segs i.on{background:var(--right)}
+.segs i{transition:background .3s}.segs i.on{background:var(--right)}.segs i.no{background:var(--wrong)}
 .btn{transition:transform .35s var(--spring);background:var(--ink);color:var(--on-ink);font-weight:600;border-radius:25px;min-height:50px;padding:10px 20px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .btn.quiet{background:var(--press);color:var(--ink)}
 .btn:disabled{opacity:.4}
@@ -196,7 +194,7 @@ const dayName = d => say(d,{weekday:"long",day:"numeric",month:"long"});
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 
 let quizzes = [], attempts = [], pending = store.get("dpm:pending") || {}, marks = new Set();
-let month = todayIST().slice(0,7), quiz = null, state = null, open = null, reopened = null, filter = "wrong", armed = false;
+let month = todayIST().slice(0,7), quiz = null, state = null, open = null, just = null, filter = "wrong", armed = false;
 
 /* ---------- data (shared with the main page: same scores, same drafts, same saved questions) ---------- */
 const api = body => fetch(API, body ? {method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)} : {cache:"no-store"});
@@ -335,28 +333,36 @@ function blank(){
   $("chat").innerHTML = `<div class="blank"><h2>Pick a date to start</h2><p class="muted">Every marked date has a quiz waiting. Your answers save as you go.</p><button class="btn" id="go">Open ${q.date===todayIST()?"today's":"the latest"} quiz</button></div>`;
   $("go").onclick = ()=>{ location.hash = q.date; };
 }
+/* One finished question: what was asked, your reply, and why. */
+function answered(q,i,total,pick){
+  const ok = pick===q.answer, blankAns = pick===undefined||pick===null;
+  return `<div class="msg q"><div class="meta"><span class="num">${i+1} of ${total}, ${esc(q.topic)}</span>${star(q.id)}</div><p class="text">${esc(q.question)}</p></div>
+      <div class="msg me ${ok?"":"bad"}">${blankAns?"<i>Left blank</i>":esc(q.options[pick])}<div class="meta">${ok?`<b>Right</b>${TICK()}`:`<b>${blankAns?"Skipped":"Not right"}</b>`}</div></div>
+      <div class="msg q why" style="margin-bottom:18px">${ok?"":`<p><b>${esc(q.options[q.answer])}</b></p>`}<p>${esc(q.explanation)}</p>${!ok&&!blankAns?`<p class="muted">Your pick: ${esc(q.rationales?.[pick]||"").replace(/^Wrong: /,"")}</p>`:""}${q.interview_tip?`<p><b>In interviews:</b> ${esc(q.interview_tip)}</p>`:""}</div>`;
+}
+/* "just" is the question answered a moment ago. Its explanation stays on screen until you ask for the next one. */
 function drawQuiz(fresh){
-  const qs = quiz.questions, n = Object.keys(state.answers).length;
-  const cur = reopened ?? qs.findIndex(q=>state.answers[q.id]===undefined);
-  state.i = cur<0 ? qs.length-1 : cur;
-  let h = `<p class="note">${qs.length} questions. Answers and explanations arrive after you submit.</p>`;
+  const qs = quiz.questions, has = q => state.answers[q.id]!==undefined, n = qs.filter(has).length, right = qs.filter(q=>state.answers[q.id]===q.answer).length;
+  const cur = just!==null ? -1 : qs.findIndex(q=>!has(q)), next = just!==null && n<qs.length;
+  state.i = just ?? (cur<0 ? qs.length-1 : cur);
+  let h = `<p class="note">${qs.length} questions. Each answer is checked as you go, and your first pick counts.</p>`;
   qs.forEach((q,i)=>{
-    const pick = state.answers[q.id];
-    if(i===cur) h += `<div class="msg q live ${fresh?"pop":""}" id="live"><div class="meta"><span class="num">${i+1} of ${qs.length}, ${esc(q.topic)}</span>${star(q.id)}</div><p class="text">${esc(q.question)}</p><div class="opts">${q.options.map((o,k)=>`<button data-k="${k}" class="${pick===k?"was":""}"><b>${L[k]}</b><span>${esc(o)}</span></button>`).join("")}</div></div>`;
-    else if(pick!==undefined) h += `<div class="msg q"><div class="meta"><span class="num">${i+1} of ${qs.length}, ${esc(q.topic)}</span></div><p class="text">${esc(q.question)}</p></div><div class="msg me">${esc(q.options[pick])}<div class="meta"><button class="chg" data-chg="${i}">Change</button>${TICK("grey")}</div></div>`;
+    if(i===cur) h += `<div class="msg q live ${fresh?"pop":""}" id="live"><div class="meta"><span class="num">${i+1} of ${qs.length}, ${esc(q.topic)}</span>${star(q.id)}</div><p class="text">${esc(q.question)}</p><div class="opts">${q.options.map((o,k)=>`<button data-k="${k}"><b>${L[k]}</b><span>${esc(o)}</span></button>`).join("")}</div></div>`;
+    else if(has(q)) h += `<div ${i===just?'id="just"':""} style="display:contents">${answered(q,i,qs.length,state.answers[q.id])}</div>`;
   });
-  if(cur<0) h += `<p class="note">All ${qs.length} answered. Submit to see your score.</p>`;
-  frame(h, `<div class="foot"><div class="in"><div class="segs" role="img" aria-label="${n} of ${qs.length} answered">${qs.map(q=>`<i class="${state.answers[q.id]!==undefined?"on":""}"></i>`).join("")}</div>
-    <button class="btn num" id="submit" ${n?"":"disabled"}>${n===qs.length?"Submit answers":armed?`Submit with ${qs.length-n} blank?`:`Submit ${n} of ${qs.length}`}</button></div></div>`);
+  if(n===qs.length) h += `<p class="note">All ${qs.length} answered. Submit to save your score.</p>`;
+  frame(h, `<div class="foot"><div class="in"><div class="segs" role="img" aria-label="${n} of ${qs.length} answered, ${right} right">${qs.map(q=>`<i class="${!has(q)?"":state.answers[q.id]===q.answer?"on":"no"}"></i>`).join("")}</div>
+    <button class="btn num" id="submit" ${n?"":"disabled"}>${next?"Next question":n===qs.length?"Submit answers":armed?`Submit with ${qs.length-n} blank?`:`Submit ${n} of ${qs.length}`}</button></div></div>`);
   $("chat").querySelectorAll(".opts button").forEach(b=>b.onclick=()=>choose(+b.dataset.k));
-  $("chat").querySelectorAll("[data-chg]").forEach(b=>b.onclick=()=>{ reopened = +b.dataset.chg; drawQuiz(); });
-  $("submit").onclick = ()=>{ if(n<qs.length && !armed){ armed = true; const b=$("submit"); b.textContent = `Submit with ${qs.length-n} blank?`; return; } submit(); };
-  const th = $("thread"), live = $("live");
-  th.scrollTop = live ? live.offsetTop-th.offsetTop-14 : th.scrollHeight;
+  $("submit").onclick = ()=>{ if(next){ just = null; drawQuiz(true); return; } if(n<qs.length && !armed){ armed = true; const b=$("submit"); b.textContent = `Submit with ${qs.length-n} blank?`; return; } submit(); };
+  const th = $("thread"), live = $("live"), box = $("just"), top = el => el.getBoundingClientRect().top-th.getBoundingClientRect().top+th.scrollTop;
+  if(box){ // show as much of the question as still leaves the whole explanation in view
+    const [q,me,why] = box.children; th.scrollTop = Math.min(top(me)-14, Math.max(top(q)-14, top(why)+why.offsetHeight+20-th.clientHeight)); $("submit").focus({preventScroll:true});
+  }else th.scrollTop = live ? top(live)-14 : th.scrollHeight;
 }
 function choose(k){
-  const qs = quiz.questions, i = reopened ?? qs.findIndex(q=>state.answers[q.id]===undefined); if(i<0) return;
-  state.answers[qs[i].id] = k; reopened = null; armed = false;
+  const qs = quiz.questions, i = qs.findIndex(q=>state.answers[q.id]===undefined); if(i<0 || just!==null) return;
+  state.answers[qs[i].id] = k; just = i; armed = false;
   drawQuiz(true); store.set("dpm:draft:"+quiz.date,state); renderHome();
 }
 async function submit(){
@@ -382,10 +388,8 @@ function drawResult(keep){
     ${pending[open]?`<p class="note">Saved on this device only. It will retry the next time you open this page.</p>`:""}
     <div class="chips"><button data-f="wrong" aria-pressed="${filter==="wrong"}" ${wrong?"":"disabled"}>Missed ${wrong}</button><button data-f="all" aria-pressed="${filter==="all"}">All ${qs.length}</button></div>`;
   qs.forEach((q,i)=>{
-    const ok = flags[i], pick = ans[q.id], blankAns = pick===undefined||pick===null; if(filter==="wrong" && ok) return;
-    h += `<div class="msg q"><div class="meta"><span class="num">${i+1} of ${qs.length}, ${esc(q.topic)}</span>${star(q.id)}</div><p class="text">${esc(q.question)}</p></div>
-      <div class="msg me ${ok?"":"bad"}">${blankAns?"<i>Left blank</i>":esc(q.options[pick])}<div class="meta">${ok?`<b>Right</b>${TICK()}`:`<b>${blankAns?"Skipped":"Not right"}</b>`}</div></div>
-      <div class="msg q why" style="margin-bottom:18px">${ok?"":`<p><b>${esc(q.options[q.answer])}</b></p>`}<p>${esc(q.explanation)}</p>${!ok&&!blankAns?`<p class="muted">Your pick: ${esc(q.rationales?.[pick]||"").replace(/^Wrong: /,"")}</p>`:""}${q.interview_tip?`<p><b>In interviews:</b> ${esc(q.interview_tip)}</p>`:""}</div>`;
+    if(filter==="wrong" && flags[i]) return;
+    h += answered(q,i,qs.length,ans[q.id]);
   });
   const y = keep ? $("thread").scrollTop : 0;
   frame(h); $("thread").scrollTop = y;
@@ -398,7 +402,7 @@ async function toggleStar(id){
   try{ const r = await api({action:"bookmark",question_id:id,on}); if(!r.ok) throw 0; }catch{ on ? marks.delete(id) : marks.add(id); paint(); }
 }
 async function openDay(d){
-  open = d; quiz = null; state = null; reopened = null; armed = false; filter = "wrong"; month = d.slice(0,7);
+  open = d; quiz = null; state = null; just = null; armed = false; filter = "wrong"; month = d.slice(0,7);
   $("app").dataset.view = "chat"; renderHome(); frame(`<p class="note">Loading questions</p>`);
   let q; try{ const r = await fetch(`quizzes/${d}.json`); if(!r.ok) throw 0; q = await r.json(); }
   catch{ if(open===d) frame(`<p class="note">Can't load this quiz. Check your connection, then open the date again.</p>`); return; }
