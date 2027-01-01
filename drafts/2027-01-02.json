@@ -569,6 +569,69 @@
     "Wrong: their knowledge would help, but the project can't depend on people who no longer work there."
    ],
    "interview_tip": "Show that you can restart without either blind trust or a full redo. Name the things most likely to have changed, such as people, systems and user needs, and limit the time you spend."
+  },
+  {
+   "topic": "Product Sense",
+   "concept": "Letting passengers go back one step at a ticket machine without losing their other choices",
+   "difficulty": "easy",
+   "question": "At a metro ticket machine, passengers pick a station, the number of tickets, and then a payment method. If they notice a wrong station at the payment step, their only choice is 'Cancel', which starts everything again. Queues build up behind them. What is the best change?",
+   "options": [
+    "Add a message on the first screen asking passengers to check the station with care",
+    "Show their choices on the payment screen, and let them change any one and keep the rest",
+    "Ask 'Are you sure?' after each step, so that mistakes are noticed before the payment",
+    "Add a timer that clears the screen sooner, so that the next passenger can begin quickly"
+   ],
+   "answer": 1,
+   "explanation": "People make small slips, and a good design makes them cheap to fix. Showing all the choices at the payment step helps passengers to spot an error there. Letting them change only the wrong one saves time for them and for everyone in the queue.",
+   "rationales": [
+    "Wrong: people in a hurry skip such messages, and a slip still sends them back to the start.",
+    "Correct: the mistake is easy to see and takes one step to fix, with nothing else lost.",
+    "Wrong: it slows down every passenger, and people soon tap 'Yes' without reading.",
+    "Wrong: it puts more pressure on passengers, and a slow one may lose a correct order too."
+   ],
+   "interview_tip": "For product sense questions about errors, cover both halves: how the user notices the mistake, and how little work it takes to put right."
+  },
+  {
+   "topic": "Estimation",
+   "concept": "Duplicate keys cut per day in a city from home moves, lost keys and shops",
+   "difficulty": "medium",
+   "question": "A city has 24 lakh homes. Each year, 1 in 6 homes gets new occupants, and half of those cut 2 spare keys. In the other homes, 1 in 10 loses a key and cuts 1. Shops and offices add a quarter on top of the total for homes. With 300 working days, about how many duplicate keys are cut each day?",
+   "options": [
+    "About 1,700",
+    "About 2,000",
+    "About 4,200",
+    "About 2,500"
+   ],
+   "answer": 3,
+   "explanation": "Homes with new occupants: 24 lakh ÷ 6 = 4 lakh. Half of them cut 2 keys each, which makes 4 lakh keys. The other 20 lakh homes cut 1 key in 10 cases, which makes 2 lakh. That is 6 lakh for homes, and 7.5 lakh with shops and offices. Divided by 300 days, it comes to 2,500 a day.",
+   "rationales": [
+    "Wrong: this counts 1 spare key for each new household that cuts keys, when they cut 2.",
+    "Wrong: this is the figure for homes alone (6 lakh ÷ 300), without the extra quarter for shops and offices.",
+    "Wrong: this assumes that every home with new occupants cuts spare keys, when only half of them do.",
+    "Correct: 7.5 lakh keys a year over 300 working days is 2,500 a day."
+   ],
+   "interview_tip": "Split demand by the reason people buy, such as moving in or losing a key. Say each assumption aloud, so that the interviewer can correct one without upsetting the rest."
+  },
+  {
+   "topic": "Growth",
+   "concept": "Same-day rescue for new customers whose very first order goes wrong",
+   "difficulty": "medium",
+   "question": "On your fresh-flowers app, 41% of new customers order again within 60 days. Among those whose first order arrived late or damaged, which is 1 in 8 new customers, only 9% do. You have budget for one retention project this quarter. Which is the most promising?",
+   "options": [
+    "Spot a failed first order the same day, replace it at once, and follow up before they ask",
+    "Send all new customers a 20% discount code one week after their first order has arrived",
+    "Start a points scheme, so that customers earn a free bouquet after every ten paid orders",
+    "Email customers who have been away for 60 days with photos of the new season's flowers"
+   ],
+   "answer": 0,
+   "explanation": "A failed first order is the only experience these customers have of you, so most of them leave. The gap between 9% and 41% shows how much there is to win back, though not all of it is down to the bad order. Acting on the same day matters, since the flowers were probably for a birthday or a visit. Then test the rescue, and fix the causes of late orders too.",
+   "rationales": [
+    "Correct: it helps the group with the biggest drop, at the moment when a replacement can still save the day.",
+    "Wrong: most of the money goes to people who were satisfied, and a code doesn't make up for a ruined gift.",
+    "Wrong: ten orders is far away for someone who was let down by the first, so it mostly rewards regulars.",
+    "Wrong: after 60 days, a customer who was let down has probably found another florist."
+   ],
+   "interview_tip": "Look for a small group with a large, clear drop, and ask when you could still change the outcome. Say that you'd test the fix, because the gap may have other causes."
   }
  ]
 }
