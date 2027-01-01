@@ -484,6 +484,91 @@
     "Wrong: it would delete real customers that staff added later, and leave the 600 wrong updates in place."
    ],
    "interview_tip": "When a feature changes many records at once, ask how it can be undone. Strong answers cover both added and changed data, and work done in between."
+  },
+  {
+   "topic": "Current Events",
+   "concept": "Shopify enforcing expiring app tokens in steps: no new installs, merchant warnings, then blocked requests (Jan–Apr 2027)",
+   "difficulty": "medium",
+   "question": "Shopify now requires public apps to use access tokens that expire. From 1 January 2027, apps that haven't moved are delisted and can't get new installs. From 15 January, merchants using them see warnings. On 1 April, the apps' affected requests start to fail. What is the strongest product reason for this order?",
+   "options": [
+    "It lets Shopify collect app store fees from the old apps for a further three months before they stop working",
+    "It gives Shopify time to rewrite each old app's code, so that developers don't have to do the work themselves",
+    "It makes merchants responsible for updating the app's tokens before the developer has to do anything about it",
+    "It stops the problem growing and pushes developers first, while merchants get time before anything breaks"
+   ],
+   "answer": 3,
+   "explanation": "Developers are the ones who can fix the app, so the first step hurts them: no store listing and no new installs. Merchants did nothing wrong, so their apps keep working while they are warned and can ask the developer or find another app. The hard stop comes last, when fewer shops should still depend on old tokens. The dates are Shopify's; the reasoning is our reading of them.",
+   "rationales": [
+    "Wrong: delisted apps can't win new installs, so the order gives up growth and doesn't chase fees.",
+    "Wrong: Shopify's notice tells developers to migrate their own apps; it doesn't offer to rewrite them.",
+    "Wrong: merchants get a warning and a chance to plan, but only the developer can move the app to new tokens.",
+    "Correct: each step puts pressure on whoever can act, and the most harmful step is saved for last."
+   ],
+   "interview_tip": "Platform PMs are often asked how to retire something safely. Describe the steps, who feels each one, and what number would make you delay the final cut-off.",
+   "source": "https://shopify.dev/changelog/posts/migrate-to-expiring-offline-access-tokens-before-january-2027"
+  },
+  {
+   "topic": "Metrics",
+   "concept": "One-tap relisting counted as new listings, hiding a fall in fresh supply on a resale app",
+   "difficulty": "medium",
+   "question": "A resale app for used furniture reports 50,000 new listings this month, up from 40,000 last month. This month it also launched a 'list again' button for items that didn't sell, and 18,000 of the 50,000 came from it. Before the button, very few people listed an unsold item again. What should you report?",
+   "options": [
+    "Supply grew by 25%, since each listing gives buyers one more chance to find something",
+    "Fresh supply fell by about 20%, and relisted items should be counted on a separate line",
+    "Supply was flat, since relisted items and fresh items roughly cancel each other out",
+    "Fresh supply fell by 36%, since 18,000 of the 50,000 listings were not really new items"
+   ],
+   "answer": 1,
+   "explanation": "Items that are truly new number 50,000 − 18,000 = 32,000. Against 40,000 last month, that is a fall of 8,000, or 20%. The button made the headline rise while fewer people brought in new furniture. Relisting can still be useful, so track it separately, along with how often relisted items sell.",
+   "rationales": [
+    "Wrong: 25% compares the headline totals, which now include items that were already on the app.",
+    "Correct: 32,000 fresh items against 40,000 is a 20% fall, which the single total was hiding.",
+    "Wrong: nothing cancels out here; fresh items went down, and the extra listings are old stock.",
+    "Wrong: 36% is the share of this month's listings that were relisted, not the change since last month."
+   ],
+   "interview_tip": "When a count jumps after a launch, check whether the launch changed what gets counted. Work out the like-for-like number before you explain the trend."
+  },
+  {
+   "topic": "AI Product",
+   "concept": "Scoring the whole answer again after an AI fixes one error, since the fix can break other parts",
+   "difficulty": "medium",
+   "question": "Your AI assistant builds monthly staff rotas. When a manager points out a mistake, the assistant corrects it in 94% of cases. Yet managers say that they go round in circles, with each correction bringing a new problem. Your test set checks only whether the reported mistake was fixed. What should you change?",
+   "options": [
+    "After each correction, check the entire rota against all the rules, and count any new mistakes",
+    "Add more examples of the same reported mistakes, so that the 94% figure becomes more reliable",
+    "Measure how quickly the assistant replies to a correction, since managers dislike a long wait",
+    "Ask managers to report all of their mistakes in one message, so that fewer rounds are needed"
+   ],
+   "answer": 0,
+   "explanation": "A rota is tightly linked: moving one person to fix Tuesday can leave Friday short. A test that looks only at Tuesday calls this a success. Checking every rule after each change shows how often a fix causes new trouble. It also gives the product something useful to do, since it can run the same check before showing the result.",
+   "rationales": [
+    "Correct: it measures what managers care about, which is a rota that works after the change.",
+    "Wrong: a more exact 94% still says nothing about the mistakes that the correction introduces.",
+    "Wrong: speed may matter, but managers are describing new errors and not slow replies.",
+    "Wrong: it may cut the number of rounds, but the assistant can still break one rule while fixing another."
+   ],
+   "interview_tip": "Good evaluation answers test the result that the user needs, not only the step that was requested. Ask what else could have changed when the model made its fix."
+  },
+  {
+   "topic": "Execution",
+   "concept": "Restarting a project paused for six months by checking what its old plan still gets right",
+   "difficulty": "medium",
+   "question": "A supplier-payments project was paused six months ago, with an approved spec and a third of the code written. You now have four engineers and leadership wants to restart at once. Two of the original engineers have left, and finance has changed its payment tool. What should you do first?",
+   "options": [
+    "Resume from the old spec right away, as it was approved and the new engineers need clear direction",
+    "Write a new spec from a blank page, as anything from six months ago is likely to be out of date",
+    "Spend a few days checking the old spec and code against today's needs, then agree what to keep",
+    "Ask the two engineers who left to explain their code, and wait for their replies before you begin"
+   ],
+   "answer": 2,
+   "explanation": "Some of the old work is probably still good, and some is not: the payment tool has already changed. A short, time-limited check finds out which is which before four people build on it. It should cover what users need, what other systems expect, and whether the existing code runs. Then set a new date based on what you found.",
+   "rationales": [
+    "Wrong: the spec was approved for a payment tool that finance no longer uses, so the team may build the wrong thing.",
+    "Wrong: it throws away decisions and code that may still be sound, and takes longer than checking them.",
+    "Correct: it costs a few days and prevents weeks of work on plans that no longer fit.",
+    "Wrong: their knowledge would help, but the project can't depend on people who no longer work there."
+   ],
+   "interview_tip": "Show that you can restart without either blind trust or a full redo. Name the things most likely to have changed, such as people, systems and user needs, and limit the time you spend."
   }
  ]
 }
